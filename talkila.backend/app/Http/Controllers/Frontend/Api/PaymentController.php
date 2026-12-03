@@ -19,7 +19,7 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $request->request->add(['adding_card_pointer' => true]);
+        $request->merge(['adding_card_pointer' => true]);
 
         $addCardsObject = new CreditCardController();
         $addCards       = $addCardsObject->addCard($request)->getData(true);

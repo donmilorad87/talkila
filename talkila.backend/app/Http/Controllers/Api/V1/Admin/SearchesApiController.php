@@ -250,7 +250,7 @@ class SearchesApiController extends Controller
             $searchData = [];
 
             $bookings = Booking::query()->selectRaw(
-                'COUNT(id) AS taken_slots, talk_id, start_call::date AS start_call_date'
+                'COUNT(id) AS taken_slots, talk_id, DATE(start_call) AS start_call_date'
             )
                 ->where('state', Booking::STATE['paid'])
                 ->groupBy('start_call_date', 'talk_id');
@@ -286,7 +286,7 @@ class SearchesApiController extends Controller
                     'start_call_date',
                 )
                 ->selectRaw(
-                    "TO_CHAR(start_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes." hours', 'HH24:MI:SS') AS start_time_call, TO_CHAR(end_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes." hours', 'HH24:MI:SS') AS end_time_call"
+                    "DATE_FORMAT(start_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS end_time_call"
                 )
                 ->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END  AS taken_places')
                 ->selectRaw('CASE WHEN talks.teacher_user_id = '.$request->user()->id.' THEN true ELSE false END  AS is_edit_enabled')
@@ -419,11 +419,11 @@ class SearchesApiController extends Controller
             $usersList = User::query()->select('users.id', 'name', 'username', 'profession')
                 ->selectRaw(
                     '
-                    CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(users.ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings'
+                    CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(users.ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings'
                 )
                 ->selectRaw(
                     '
-                    CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews'
+                    CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews'
                 )
                 ->selectRaw('CASE WHEN COUNT(user_followeds.id) > 0 THEN COUNT(user_followeds.id) ELSE 0 END AS total_followers')
                 ->selectRaw("CASE WHEN users.id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")

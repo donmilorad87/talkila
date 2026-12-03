@@ -135,7 +135,7 @@ class PaymentMethodController extends Controller
 
         if ($type === PaymentMethodTypes::STRIPE) {
             if (! $request->has('card_id')) {
-                $request->request->add(['card_id' => $payment_method_id]);
+                $request->merge(['card_id' => $payment_method_id]);
             }
 
             $response = (new StripeController())->deletePaymentMethod($request)->getData(true);

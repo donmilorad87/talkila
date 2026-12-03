@@ -153,7 +153,7 @@ class UsersController extends Controller
                 $youtubeVideo = '';
             }
             DB::beginTransaction();
-            $request->request->add(['youtube_video' => $youtubeVideo]);
+            $request->merge(['youtube_video' => $youtubeVideo]);
 
             $user = User::create($request->all());
             $user->roles()->sync($request->input('roles', []));
@@ -280,7 +280,7 @@ class UsersController extends Controller
             $this->userSpam($user);
         }
 
-        $request->request->add(['youtube_video' => $youtubeVideo]);
+        $request->merge(['youtube_video' => $youtubeVideo]);
 
         $user->update($request->all());
         $user->roles()->sync($request->input('roles', []));

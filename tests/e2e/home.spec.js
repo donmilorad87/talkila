@@ -15,7 +15,7 @@ test( 'home page loads without server errors', async ( { page } ) => {
 	expect( serverErrors ).toEqual( [] );
 } );
 
-// Through the browser (not the `request` fixture): only Chromium uses the talkila.local → stack IP mapping.
+// Through the browser (not the `request` fixture): only Chromium uses the local.talkila.com → stack IP mapping.
 test( 'health endpoint reports app and database ok', async ( { page } ) => {
 	const response = await page.goto( '/v1/health' );
 

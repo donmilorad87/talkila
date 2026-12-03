@@ -166,11 +166,11 @@ class BookingController extends Controller
     public function setBookingNotification(Request $request)
     {
         if (!empty($request->input('booking_id'))) {
-            $request->request->add(['booking_id' => $request->input('booking_id')]);
+            $request->merge(['booking_id' => $request->input('booking_id')]);
         }
 
         if (!empty($request->input('notification_state'))) {
-            $request->request->add(['notification_state' => $request->input('notification_state')]);
+            $request->merge(['notification_state' => $request->input('notification_state')]);
         }
 
         $setBookingNotificationObject = new BookingsApiController();
@@ -192,21 +192,21 @@ class BookingController extends Controller
     public function getRating(Request $request, $user_id)
     {
         $loggedUserData = UserController::loggedUserData($request);
-        $request->request->add(['user_id' => $loggedUserData['data']['id']]);
+        $request->merge(['user_id' => $loggedUserData['data']['id']]);
 
 
         if (!$request->has('limit')) {
-            $request->request->add(['limit' => 2]);
+            $request->merge(['limit' => 2]);
         }
         if (!$request->has('offset')) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         if (!$request->has('stars_rating')) {
-            $request->request->add(['stars_rating' => 5]);
+            $request->merge(['stars_rating' => 5]);
         }
-        $request->request->add(['user_id' => $user_id]);
-        $request->request->add(['feedback_type' => Feedback::TYPE['received']]);
+        $request->merge(['user_id' => $user_id]);
+        $request->merge(['feedback_type' => Feedback::TYPE['received']]);
 
         $teacherFeedbackObject = new UserProfileApiController();
         $teacherFeedback       = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
@@ -240,7 +240,7 @@ class BookingController extends Controller
 
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
 
-        $request->request->add(['talk_id' => $talkId]);
+        $request->merge(['talk_id' => $talkId]);
         $teacherAvailabilityObject = new UserProfileApiController();
         $teacherAvailability       = $teacherAvailabilityObject->getTeacherAvailability($request, $talkId)->getData(true);
 
@@ -334,7 +334,7 @@ class BookingController extends Controller
 
             $checkToday = true;
             if($to < $from){
-                if($to->diffInMinutes($from) > 120){
+                if($to->diffInMinutes($from, true) > 120){
                     $checkToday = false;
                 }
             }
@@ -415,7 +415,7 @@ class BookingController extends Controller
         }
 
         if (session()->has('extension_time')) {
-            $request->request->add([
+            $request->merge([
                 'order_id'       => session()->get('order_id'),
                 'payment_type'   => session()->get('payment_type'),
                 'amount'            => session()->get('amount'),
@@ -454,7 +454,7 @@ class BookingController extends Controller
         }
 
         if ($request->has('token') && $request->has('PayerID')) {
-            $request->request->add([
+            $request->merge([
                 'order_id'     => $request->input('token'),
                 'amount'       => $realBO['bookingPrice'],
                 'payment_type' => 'paypal',
@@ -476,7 +476,7 @@ class BookingController extends Controller
         $userObject = new UserProfileApiController();
         $user       = $userObject->show($request, $teacherUser['data']['id'])->getData(true);
 
-        $request->request->add(['talk_id' => $bookingObj->id]);
+        $request->merge(['talk_id' => $bookingObj->id]);
         $userTalkDataObject = new UserProfileApiController();
         $userTalkData       = $userTalkDataObject->teacherTalks($request, $user['data']['id'])->getData(true);
         if (!isset($userTalkData['data'])) {
@@ -575,7 +575,7 @@ class BookingController extends Controller
         }
 
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
-        $request->request->add([
+        $request->merge([
             'start_call' => $realBO['bookingDateTime'],
             'anonym'     => $realBO['anonymousMeeting'] ? 1 : 0,
             'talk_id'    => $realBO['id'],
@@ -588,7 +588,7 @@ class BookingController extends Controller
         if ($bookingData['success'] && isset($bookingData['data']['booking_id'])) {
             $bookingData['data']['booking_id'];
 
-            $request->request->add([
+            $request->merge([
                 'user_id'    => auth()->user()->id,
                 'booking_id' => $bookingData['data']['booking_id'],
             ]);
@@ -626,7 +626,7 @@ class BookingController extends Controller
         $startTime = $data['booking_date_time'];
         $anonym    = ($data['anonym'] == 1 ? 1 : 0);
 
-        $request->request->add(['talk_id' => $talkId]);
+        $request->merge(['talk_id' => $talkId]);
         $userTalkDataObject = new UserProfileApiController();
         $userTalkData       = $userTalkDataObject->teacherTalks($request, $data['teacher_id'])->getData(true);
 
@@ -642,7 +642,7 @@ class BookingController extends Controller
             ]);
         }
 
-        $request->request->add([
+        $request->merge([
             'start_call' => $startTime,
             'anonym'     => $anonym,
             'talk_id'    => $talkId,
@@ -688,7 +688,7 @@ class BookingController extends Controller
             return redirect()->route('login');
         }
 
-        $request->request->add(['user_id' => auth()->user()->id]);
+        $request->merge(['user_id' => auth()->user()->id]);
         $lastBookingDataObject = new BookingsApiController();
         $lastBookingData       = $lastBookingDataObject->getUserLastBooking($request)->getData(true);
 

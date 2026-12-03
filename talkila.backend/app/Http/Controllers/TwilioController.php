@@ -31,6 +31,7 @@ use App\Models\HelperModel;
 use App\Models\Notifications;
 use App\Models\SocketCallsProtocol;
 use App\Models\SocketParticipant;
+use App\Models\Booking;
 use App\Models\SocketRoom;
 use App\Models\Talk;
 use Carbon\Carbon;
@@ -193,7 +194,7 @@ class TwilioController extends Controller
                 ? UserTypes::CLIENT
                 : UserTypes::PROVIDER;
 
-            $payload->request->add([
+            $payload->merge([
                 'socket_room_id'        => $socket_room->id,
                 'socket_participant_id' => isset($client) && $user_type === UserTypes::CLIENT
                     ? $client->id
@@ -208,7 +209,7 @@ class TwilioController extends Controller
             }
 
             if ($event === Events::EXTEND_CALL_SUCCESSFUL) {
-                $payload->request->add([
+                $payload->merge([
                     'supplier_id'            => $supplier->user_id,
                     'client_name'            => $client->name_of_user,
                     'client_profile_picture' => $client_profile_picture,
@@ -833,11 +834,11 @@ class TwilioController extends Controller
             $new_end_time = Carbon::parse($current_end_time)
                 ->addMinutes(0);
 
-            $new_minutes = Carbon::parse($participant->room_joined)
-                ->diffInMinutes($new_end_time);
+            $new_minutes = (int) Carbon::parse($participant->room_joined)
+                ->diffInMinutes($new_end_time, true);
 
-            $current_minutes = Carbon::now()
-                ->diffInMinutes($new_end_time);
+            $current_minutes = (int) Carbon::now()
+                ->diffInMinutes($new_end_time, true);
 
             event(
                 new SingleUserExtension(
@@ -882,6 +883,50 @@ class TwilioController extends Controller
         }
     }
 
+    /**
+     * Twilio room status callback (statusCallback set in StartNewRooms). When Twilio closes a room nobody joined,
+     * the room becomes NONE_SHOWED so the call page can explain why it is gone.
+     */
+    public function roomEvent(Request $request)
+    {
+        // Public URL: only accept requests signed with our Twilio auth token. Twilio signs the URL it was given.
+        $signed = (new \Twilio\Security\RequestValidator((string) config('services.twilio.auth_token')))
+            ->validate((string) $request->header('X-Twilio-Signature'), config('app.url') . '/api/twilio-room-event', $request->post());
+        if (! $signed) {
+            return response('Invalid Twilio signature', 403);
+        }
+
+        if ($request->input('StatusCallbackEvent') === 'room-ended' && ($room = SocketRoom::query()->find($request->input('RoomName')))) {
+            $this->markNoneShowed($room);
+        }
+
+        return response()->noContent();
+    }
+
+    /**
+     * For /talk/incall without a live call: "you have no talk right now" plus the user's next paid talk (as student or
+     * teacher) that has not ended yet, in the user's own timezone and language.
+     */
+    public function nextTalk(Request $request)
+    {
+        $user = $request->user();
+        app()->setLocale($user->last_language ?: app()->getLocale());
+
+        return response()->json([
+            'success' => true,
+            'message' => __('NO_TALK_NOW'),
+            'next'    => Booking::nextTalkMessage($user),
+        ]);
+    }
+
+    /** A room still "in progress" that neither teacher nor student joined becomes NONE_SHOWED. */
+    private function markNoneShowed(SocketRoom $room): void
+    {
+        if ((int) $room->state === RoomStates::ROOM_IN_PROGRESS && $room->teacher_joined != StateTypes::YES && $room->student_joined != StateTypes::YES) {
+            $room->update(['state' => RoomStates::NONE_SHOWED]);
+        }
+    }
+
     public function roomStatus(Request $request)
     {
         Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
@@ -895,6 +940,22 @@ class TwilioController extends Controller
             $room_info   = SocketRoom::where('id', '=', $socket_room_id)->first();
             $currentTime = date('Y-m-d H:i:s');
             $response    = [];
+
+            // Only participants of this room may trigger the Twilio check or get its explanation, in their own language.
+            $isParticipant = $room_info && SocketParticipant::query()->where('socket_room_id', $room_info->id)->where('user_id', $user_id)->exists();
+            app()->setLocale($request->user()->last_language ?: app()->getLocale());
+
+            // The call page sends twilio_room_missing when Twilio says "room not found"; confirm with Twilio before acting.
+            if ($isParticipant && $request->boolean('twilio_room_missing') && ! (new Twilio())->roomIsActive($room_info->id)) {
+                $this->markNoneShowed($room_info);
+            }
+
+            if ($isParticipant && (int) $room_info->state === RoomStates::NONE_SHOWED) {
+                return response()->error([
+                    'message' => __('ROOM_CLOSED_NOBODY_JOINED'),
+                    'data'    => ['state' => RoomStates::NONE_SHOWED],
+                ]);
+            }
 
             if ($room_info) {
                 $response["state"]         = $room_info->state;
@@ -922,7 +983,7 @@ class TwilioController extends Controller
                     ]);
                 }
 
-                $response["duration"]        = Carbon::now()->diffInMinutes(Carbon::parse($participant->room_end), false);
+                $response["duration"]        = (int) Carbon::now()->diffInMinutes(Carbon::parse($participant->room_end), false);
                 $reqUserTimezone              = (int) $request->user()->timezone;
                 $response["talk_start_time"] = Carbon::parse($room_info->talk_start_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
                 $response["talk_end_time"]   = Carbon::parse($room_info->talk_end_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
@@ -934,7 +995,7 @@ class TwilioController extends Controller
                     $response["talk_end_time"]   = Carbon::parse($response["talk_start_time"])->addMinutes((int) $room_info->duration)->toDateTimeString();
                 }
 
-                $response["total_duration"] = Carbon::parse($room_info->talk_start_time)->diffInMinutes(Carbon::parse($participant->room_end), false);
+                $response["total_duration"] = (int) Carbon::parse($room_info->talk_start_time)->diffInMinutes(Carbon::parse($participant->room_end), false);
 
                 $voice_status_query_sub_query = SocketCallsProtocol::query()
                     ->selectRaw('socket_participant_id, max(created_at) as max_date')

@@ -38,7 +38,7 @@
     @guest
         @include('frontend.partials.components.header_one')
     @endguest
-@elseif (Route::current()->getName() === 'video_conference')
+@elseif (Route::current()->getName() === 'video_conference' && empty($bodyClass)) {{-- no_talk page: normal header, no call controls --}}
     @include('frontend.partials.components.header-call')
 @elseif (Route::current()->getName() === 'jtc_welcome' ||
         Route::current()->getName() === 'login' ||

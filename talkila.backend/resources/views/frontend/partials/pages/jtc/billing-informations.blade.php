@@ -81,7 +81,7 @@
                     @if (!empty($userAccounting)) value="{{ $userAccounting['tax_number'] }}" @endif
                     autocomplete="off" />
                 <div class="verified-svg">@include('frontend.partials.svg.icons.check-verified')</div>
-                <label class="count-label">0/50</label>
+                <label class="count-label">0/20</label>
                 <button type="button" class="clear-button" tabindex="-1">✖</button>
                 <label class="default-warn">{{ __('REQUIRED_FIELD') }}</label>
                 <span class="bar"></span>

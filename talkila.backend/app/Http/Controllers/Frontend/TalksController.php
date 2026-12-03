@@ -101,10 +101,10 @@ class TalksController extends Controller
     public function talkCategory(Request $request, TalkCategories $category)
     {
         if (! $request->has('limit')) {
-            $request->request->add(['limit' => config('app.show_more_talks')]);
+            $request->merge(['limit' => config('app.show_more_talks')]);
         }
         if (! $request->has('offset')) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         $user_language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language: 'en')];
@@ -168,10 +168,10 @@ class TalksController extends Controller
         }
 
         if (! $request->has('limit')) {
-            $request->request->add(['limit' => config('app.show_more_talks')]);
+            $request->merge(['limit' => config('app.show_more_talks')]);
         }
         if (! $request->has('offset')) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         $user_language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language : 'en')];

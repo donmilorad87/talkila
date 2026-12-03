@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean( process.env.CI );
-const HOST = 'talkila.local';
+const HOST = 'local.talkila.com';
 // The Docker stack's nginx listens on 127.0.0.8 (docker-compose.yml). Chromium resolves the site name there directly,
 // so no hosts-file entry is needed locally or in GitHub Actions.
 const STACK_IP = process.env.E2E_STACK_IP || '127.0.0.8';

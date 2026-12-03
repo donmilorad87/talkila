@@ -235,6 +235,26 @@ class Booking extends Model
         return $this->hasOne(Feedback::class, 'booking_id', 'id');
     }
 
+    /**
+     * The user's next paid talk (as student or teacher) that has not ended yet, as a translated sentence in the
+     * user's own timezone, or null when there is none.
+     */
+    public static function nextTalkMessage(User $user): ?string
+    {
+        $next = self::query()
+            ->with('talk:id,headline')
+            ->where('state', self::STATE['paid'])
+            ->where('end_call', '>', now())
+            ->where(fn ($query) => $query->where('participant_user_id', $user->id)->orWhere('teacher_user_id', $user->id))
+            ->orderBy('start_call')
+            ->first();
+
+        return $next ? __('NEXT_TALK_AT', [
+            'talk' => $next->talk->headline ?? '',
+            'date' => Carbon::parse($next->start_call)->addMinutes((int) $user->timezone)->format('d.m.Y H:i'), // timezone: UTC offset in minutes
+        ]) : null;
+    }
+
     public function talk()
     {
         return $this->belongsTo(Talk::class, 'talk_id');

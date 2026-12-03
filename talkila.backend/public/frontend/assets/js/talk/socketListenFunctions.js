@@ -159,21 +159,32 @@ function EndCall_Socket_Listen_Function(call) {
 
         hideStuffOnEndCall()
 
-        setReviewPopupups().then(() => {
-            hideLoading()
-        }).then(() => {
-            calculatePopUpHeight(document.getElementById('reviewPopUp'))
-        }).then(() => {
-            let popupers = document.getElementsByClassName('popuper')
-            for (let i = 0; i < popupers.length; i++) {
-                if (popupers[i].parentElement.id !== 'reviewPopUp') {
-                    closePopup(popupers[i].parentElement.id)
-                }
+        openReviewPopup()
 
+    })
+}
+
+/**
+ * After the call ends for this user (talk over, or kicked by the teacher): let them review the other side.
+ * Runs once: in a 1-on-1 kick the student receives both SingleUserEndCall and EndCall.
+ */
+function openReviewPopup() {
+    if (window.reviewPopupOpened) {
+        return
+    }
+    window.reviewPopupOpened = true
+    setReviewPopupups().then(() => {
+        hideLoading()
+    }).then(() => {
+        calculatePopUpHeight(document.getElementById('reviewPopUp'))
+    }).then(() => {
+        let popupers = document.getElementsByClassName('popuper')
+        for (let i = 0; i < popupers.length; i++) {
+            if (popupers[i].parentElement.id !== 'reviewPopUp') {
+                closePopup(popupers[i].parentElement.id)
             }
-            openPopup('reviewPopUp')
-        })
-
+        }
+        openPopup('reviewPopUp')
     })
 }
 
@@ -554,10 +565,10 @@ function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
     window.Echo.channel("user." + call.user_id).listen("SingleUserEndCall", function (data) {
 
         if (data.is_kicked) {
-            // show kicked popup here and get the reason from e.reason
+            // In the student's own language (data.reason was translated in the teacher's browser).
             document.getElementById('reasonForCallEndTitle').classList.remove('dn')
             document.getElementById('reasonForCallEnd').classList.remove('dn')
-            document.getElementById("reasonForCallEnd").innerHTML = data.reason
+            document.getElementById("reasonForCallEnd").textContent = getPoTranslate('SUPPLIER_KICKED_STUDENT_FROM_TALK')
         } else {
             // show normal popup here
             document.getElementById('reasonForCallEnd').classList.remove('dn')
@@ -578,6 +589,14 @@ function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
         }
 
         hideStuffOnEndCall()
+
+        // A kicked student can still review the teacher; in a group talk the talk goes on for the others.
+
+        if (data.is_kicked) {
+
+            openReviewPopup()
+
+        }
 
     })
 }

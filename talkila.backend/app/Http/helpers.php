@@ -13,9 +13,10 @@ function getLocalTimeZone()
     return isset($_COOKIE['timezone']) ? $_COOKIE['timezone'] : '';
 }
 
-function getLocalTimeZoneName()
+// $timezone: UTC offset in minutes. Queued e-mails have no logged-in user, so they pass the recipient's offset.
+function getLocalTimeZoneName($timezone = null)
 {
-    $timezone = request()->user()->timezone ?: null;
+    $timezone ??= request()->user()?->timezone ?: 0;
     $date     = \Carbon\Carbon::now();
     $date->utcOffset($timezone);
     return $date->tzName;
@@ -142,7 +143,7 @@ function getTimeDifferentMinuteFormat($start, $end)
     $startTime = \Carbon\Carbon::parse($start);
     $endTime   = \Carbon\Carbon::parse($end);
 
-    $totalDuration = $endTime->diffInMinutes($startTime);
+    $totalDuration = (int) $endTime->diffInMinutes($startTime, true);
 
     return $totalDuration;
 }

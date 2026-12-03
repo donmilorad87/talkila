@@ -99,8 +99,8 @@ class UserProfileApiController extends Controller
 
             // $aTeacherBookingList = User::query()->selectRaw(
             //     '
-            //         CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews,
-            //         CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings
+            //         CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews,
+            //         CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings
             //     '
             // )
             //     ->where('id', $id)
@@ -386,8 +386,8 @@ class UserProfileApiController extends Controller
 
             $aTeacherBookingList = User::query()->selectRaw(
                 '
-                    CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews,
-                    CAST(SUM(ratings) AS NUMERIC(10,1)) as total_ratings
+                    CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews,
+                    CAST(SUM(ratings) AS DECIMAL(10,1)) as total_ratings
                 '
             )
                 ->where('id', $userId)
@@ -430,7 +430,7 @@ class UserProfileApiController extends Controller
             $feedbackComments = Feedback::query()
                 ->select(['feedback.id', 'headline', 'user_id', 'stars_content', 'feedback.description', 'name'])
                 ->selectRaw("CASE WHEN users.id = $loggedUserID THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")
-                ->selectRaw("TO_CHAR(feedback.created_at,'FMMonth YYYY') as created_date")
+                ->selectRaw("DATE_FORMAT(feedback.created_at, '%M %Y') as created_date")
                 ->leftJoin('users', function ($join) {
                     $join->on('users.id', '=', 'feedback.user_id');
                 })
@@ -523,7 +523,7 @@ class UserProfileApiController extends Controller
 
         $availability = \App\Models\Availability::query()->select('id', 'weekday', 'state')
             ->selectRaw(
-                "TO_CHAR(start_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours', 'HH24:MI:SS') AS start_time, TO_CHAR(end_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours', 'HH24:MI:SS') AS end_time"
+                "DATE_FORMAT(start_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS start_time, DATE_FORMAT(end_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS end_time"
             )
             ->where('user_id', $user_id)
             ->orderBy('weekday')
@@ -613,8 +613,8 @@ class UserProfileApiController extends Controller
 
             $requestedTalk = Talk::query()
                 ->select('*')
-                ->selectRaw("CAST(reviews AS NUMERIC(10,1)) as total_reviews")
-                ->selectRaw("CAST(CASE WHEN reviews > 0 THEN ROUND(ratings::NUMERIC / reviews::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS computed_ratings")
+                ->selectRaw("CAST(reviews AS DECIMAL(10,1)) as total_reviews")
+                ->selectRaw("CAST(CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS DECIMAL(10,1)) AS computed_ratings")
                 ->find($talkId);
 
             $talkUser = User::query()
@@ -798,11 +798,11 @@ class UserProfileApiController extends Controller
             $user = User::query()->select('id', 'name', 'username', 'profession', 'approved')
                 ->selectRaw(
                     '
-                                    CAST(CASE WHEN SUM(users.reviews) > 0 THEN ROUND(SUM(users.ratings)::NUMERIC / SUM(users.reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS rating'
+                                    CAST(CASE WHEN SUM(users.reviews) > 0 THEN ROUND(SUM(users.ratings) / SUM(users.reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS rating'
                 )
                 ->selectRaw(
                     '
-                                    CAST(SUM(users.reviews) AS NUMERIC(10,1)) as total_reviews'
+                                    CAST(SUM(users.reviews) AS DECIMAL(10,1)) as total_reviews'
                 )
                 ->selectRaw('CONCAT("/", username) AS profile_url')
                 ->selectRaw("CASE WHEN id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")

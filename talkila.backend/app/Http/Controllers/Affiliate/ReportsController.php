@@ -67,7 +67,7 @@ class ReportsController extends Controller
             ->first();
 
         $registrations = User::query()
-            ->selectRaw('COUNT(*) registrations, TO_CHAR(created_at, \'DD.MM.YYYY\') date, TO_CHAR(created_at, \'DD\') day')
+            ->selectRaw('COUNT(*) registrations, DATE_FORMAT(created_at, \'%d.%m.%Y\') date, DATE_FORMAT(created_at, \'%d\') day')
             ->where('affiliates_sub_affiliate_id', $request->user()->affiliate->id)
             ->where('created_at','LIKE',Carbon::parse($selectedMonth->month)->format('Y-m').'%')
             ->groupBy('date')

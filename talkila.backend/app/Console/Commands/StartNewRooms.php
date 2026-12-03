@@ -88,8 +88,10 @@ class StartNewRooms extends Command
                         "uniqueName"          => $room->id,
                         "type"                => $room_type,
                         "duration"            => $room->duration,
-                        'empty_room_timeout'  => 60,
-                        'unused_room_timeout' => 20,
+                        // Twilio SDK option names are camelCase; snake_case keys were silently ignored, so every room
+                        // closed after Twilio's 5-minute default when nobody had joined yet ("Room not found").
+                        'emptyRoomTimeout'    => 60,
+                        'unusedRoomTimeout'   => max(5, (int) $room->duration), // minutes: stay open for the whole talk
                         "statusCallback"      => config('app.url') . "/api/twilio-room-event",
                     ];
 

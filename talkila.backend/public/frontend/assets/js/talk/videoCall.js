@@ -53,7 +53,8 @@ const RoomStates = {
     TEACHER_CANCELLED: 3,
     TEACHER_DONT_SHOW: 4,
     ROOM_IN_PROGRESS: 5,
-    STUDENT_DONT_SHOW: 6
+    STUDENT_DONT_SHOW: 6,
+    NONE_SHOWED: 8, // App\Entity\RoomStates::NONE_SHOWED: Twilio closed the room, nobody joined
 }
 
 // call type constants
@@ -234,11 +235,7 @@ function connectToSocket(connectFun, createLocalTracksFun, createLocalVideoTrack
     if (!fromAppObj) {
         call = JSON.parse(window.localStorage.getItem('call'))
         if (!call) {
-            console.error('No call data found in localStorage')
-            toastify(getPoTranslate('SOMETHING_WENT_WRONG'))
-            setTimeout(() => {
-                location.assign('/')
-            }, 3000)
+            showNoTalkPopup(null)
             return
         }
         preCallConfiguration()
@@ -282,7 +279,7 @@ function connectToRoom(data) {
             document.getElementById('callSettingsInner').innerHTML = ''
             document.getElementById('enterRoom').classList.remove('dn')
             document.getElementById('studentContainer').classList.add('dn')
-            document.getElementById('viewUsTab').classList.add('dn')
+            document.getElementById('viewUsTab')?.classList.add('dn')
             if (document.getElementById("video-mute-unmute")) {
                 document.getElementById('video-mute-unmute').parentElement.remove()
             }
@@ -316,7 +313,7 @@ function connectToRoom(data) {
 
 
             /* document.getElementById('studentContainer').classList.add('dn')
-            document.getElementById('viewUsTab').classList.add('dn') */
+            document.getElementById('viewUsTab')?.classList.add('dn') */
 
             if (document.getElementById("video-mute-unmute")) {
                 document.getElementById('video-mute-unmute').parentElement.remove()
@@ -344,7 +341,7 @@ function connectToRoom(data) {
     } else {
         if (call.interactive_mode === CallInteractionTypes.WATCH) {
             document.getElementById('studentContainer').classList.add('dn')
-            document.getElementById('viewUsTab').classList.add('dn')
+            document.getElementById('viewUsTab')?.classList.add('dn')
 
             document.getElementById('groupMuteUnmuteContainer').remove()
 
@@ -950,6 +947,25 @@ function participantConnected(participant) {
             document.getElementById('errorMsgText').textContent = error.message
             document.getElementById('errorMsgAdvice').textContent = 'Please refresh the page or contact our customer support'
             openPopup('errorPopup')
+            // 53106 = Twilio "Room not found": the room may have closed because nobody joined. The backend confirms
+            // with Twilio, marks the room and returns the explanation to show instead of Twilio's message.
+            if (error.code === 53106) {
+                fetch(socketServerUrl + '/api/room-status', {
+                    method: "POST",
+                    body: JSON.stringify({ socket_room_id: call.socket_room_id, twilio_room_missing: 1 }),
+                    headers: {
+                        "Content-type": "application/json; charset=UTF-8",
+                        "Authorization": document.querySelector("meta[name='access_token']").getAttribute("content"),
+                        "Accept": "application/json",
+                    }
+                }).then(response => response.json())
+                    .then(response => {
+                        if (response.data && response.data.state === RoomStates.NONE_SHOWED) {
+                            showNoTalkPopup(response.message)
+                        }
+                    })
+                    .catch(fetchError => Sentry.captureException(fetchError))
+            }
         })
 
 
@@ -1309,7 +1325,7 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
     } else if (callType === 2) {
 
-        document.getElementById('viewUsTab').style.left = '0'
+        if (document.getElementById('viewUsTab')) document.getElementById('viewUsTab').style.left = '0'
 
 
         document.getElementsByClassName('chating-wrap-right')[0].style.cssText = 'opacity:1'
@@ -1681,8 +1697,9 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
         dropdown_menu_field.insertBefore(pinStudent, dropdown_menu_field.firstChild)
     }
 
-    // only add kick if its a group call and  a provider
-    if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP) {
+    // The teacher can kick a student in group and 1-on-1 talks. The backend (TwilioController::kickUser) checks
+    // the role itself and, when the last student is kicked, closes the room and ends the call.
+    if (call.user_type == UserTypes.PROVIDER) {
 
 
         let kickUser = document.createElement('li')
@@ -2694,6 +2711,33 @@ async function applyVideoInputDeviceChange(event) {
 
 }
 
+/**
+ * No usable call on /talk/incall: show the reason (default: "you have no talk right now", from the backend) and,
+ * as advice, when the user's next talk starts.
+ */
+function showNoTalkPopup(reason) {
+    // No call: show only the error, not the empty call interface (tabs, video area, chat, raise-hand panel).
+    document.querySelectorAll('#viewUsTab, .confefence-video-inner, .chating-wrap-right, #raise_hand_list').forEach(element => element.remove())
+    closePopup('loadingPopup')
+    document.getElementById('errorMsgtitle').textContent = userObj1.name
+    document.getElementById('errorMsgText').textContent = reason || ''
+    document.getElementById('errorMsgAdvice').textContent = ''
+    openPopup('errorPopup')
+    fetch(socketServerUrl + '/api/next-talk', {
+        headers: {
+            "Authorization": document.querySelector("meta[name='access_token']").content,
+            "Accept": "application/json"
+        }
+    }).then(response => response.json())
+        .then(response => {
+            if (!reason) {
+                document.getElementById('errorMsgText').textContent = response.message
+            }
+            document.getElementById('errorMsgAdvice').textContent = response.next || ''
+        })
+        .catch(fetchError => Sentry.captureException(fetchError))
+}
+
 function getRoomStatusBeforeConnect() {
     fetch(socketServerUrl + '/api/room-status', {
         method: "POST",
@@ -2804,31 +2848,11 @@ function getRoomStatusBeforeConnect() {
 
                 } else {
 
-                    // show room invalid / ended popup
-
-                    console.log(error, '_________ROOM_NOT_IN_PROGRESS________99999999')
-                    document.getElementById('errorMsgtitle').textContent = userObj1.name
-                    document.getElementById('errorMsgText').textContent = getPoTranslate('ROOM_FINISHED')
-                    document.getElementById('errorMsgAdvice').textContent = getPoTranslate('BOOK_NEW_TALK')
-
-                    openPopup('errorPopup')
-
-                    setTimeout(function () {
-                        closePopup('loadingPopup')
-                    }, 2000)
-
+                    showNoTalkPopup(getPoTranslate('ROOM_FINISHED'))
                 }
-
             } else {
-
-                em = getPoTranslate('NOT_HAVE_BOOKED_ROOM')
-                closePopup('loadingPopup')
-                console.log(error, '_________ROOM_NOT_IN_PROGRESS________11111111111111111111111')
-                document.getElementById('errorMsgtitle').textContent = userObj1.name
-                document.getElementById('errorMsgText').textContent = em ? em.length > 0 ? em : error.message : error.message
-                document.getElementById('errorMsgAdvice').textContent = ''
-                openPopup('errorPopup')
-                toastify(em)
+                // No room for this user, or Twilio closed it because nobody joined (room-status explains why)
+                showNoTalkPopup(response.data && response.data.state === RoomStates.NONE_SHOWED ? response.message : null)
             }
         }).catch(function (error) {
 

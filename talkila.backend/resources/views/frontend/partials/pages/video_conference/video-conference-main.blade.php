@@ -1,5 +1,7 @@
 <div id="_token">@csrf</div>
 
+{{-- View switcher (teacher / grid) only makes sense with several students: group talks only. --}}
+@if (optional($booking?->talk)->call_type == \App\Entity\CallTypes::GROUP)
 <div id="viewUsTab">
     <ul class="tabs-re-manage">
         <li class="tabs-title1">
@@ -13,6 +15,7 @@
         </li>
     </ul>
 </div>
+@endif
 
 <div id="raise_hand_list" class="zi9999 posrelative">
     <div>

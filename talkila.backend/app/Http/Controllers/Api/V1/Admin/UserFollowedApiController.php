@@ -854,8 +854,8 @@ class UserFollowedApiController extends Controller
                 ->toArray();
 
             $talks = Talk::query()->select('teacher_user_id')
-                ->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(talks.ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS rating')
-                ->selectRaw('CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews')
+                ->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(talks.ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS rating')
+                ->selectRaw('CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews')
                 ->groupBy('teacher_user_id');
 
             $user = User::query()->select('id', 'name', 'username', 'profession', 'rating')

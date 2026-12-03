@@ -97,6 +97,8 @@
                                 <option value="2">room successfully closed</option>
                                 <option value="3">teacher cancelled room</option>
                                 <option value="4">teacher didnt join</option>
+                                <option value="9">teacher kicked all students</option>
+                                <option value="10">teacher kicked last participant</option>
                             </select>
                         </td>
                     </tr>
@@ -187,6 +189,18 @@
                                     return '<span class="success-color">room in progress</span>';
                                 case {{ RoomStates::STUDENT_DONT_SHOW }}:
                                     return '<span class="danger-color">student didnt join</span>';
+                                case {{ RoomStates::ALL_STUDENTS_HANGUP }}:
+                                    return '<span class="success-color">all students hung up</span>';
+                                case {{ RoomStates::NONE_SHOWED }}:
+                                    return '<span class="danger-color">nobody joined</span>';
+                                case {{ RoomStates::ALL_CLIENTS_KICKED }}:
+                                    return '<span class="success-color">teacher kicked all students</span>';
+                                case {{ RoomStates::TEACHER_KICKED_LAST_PARTICIPANT }}:
+                                    return '<span class="success-color">teacher kicked last participant</span>';
+                                case {{ RoomStates::USER_DELETED }}:
+                                    return '<span class="danger-color">user deleted</span>';
+                                case {{ RoomStates::REFUNDED }}:
+                                    return '<span class="danger-color">refunded</span>';
                                 default:
                                     return 'Undefined';
                             }

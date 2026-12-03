@@ -120,8 +120,8 @@ function pinStudentEvent2(e) {
 
                 if (noPinnedStudentsFrame.getElementsByClassName('videoBox').length === 0) {
 
-                    document.getElementsByClassName('viewStudents')[0].classList.remove('is-active')
-                    document.getElementsByClassName('viewProfesor')[0].classList.add('is-active')
+                    document.getElementsByClassName('viewStudents')[0]?.classList.remove('is-active')
+                    document.getElementsByClassName('viewProfesor')[0]?.classList.add('is-active')
 
                     //noPinnedStudentsFrame.style.width = '0'
                     document.getElementById('mainVideoBigFrame').classList.remove('small-8')
@@ -167,8 +167,8 @@ function pinStudentEvent2(e) {
 
         if (noPinnedStudentsFrame.getElementsByClassName('videoBox').length === 0) {
 
-            document.getElementsByClassName('viewStudents')[0].classList.add('is-active')
-            document.getElementsByClassName('viewProfesor')[0].classList.remove('is-active')
+            document.getElementsByClassName('viewStudents')[0]?.classList.add('is-active')
+            document.getElementsByClassName('viewProfesor')[0]?.classList.remove('is-active')
             noPinnedStudentsFrame.style.width = '100%'
             document.getElementById('mainVideoBigFrame').classList.remove('small-12')
             document.getElementById('mainVideoBigFrame').classList.add('small-8')
@@ -680,7 +680,7 @@ function showHideStudents(callType) {
         if (document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox').length === 0) {
             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.remove('small-8')
             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.add('small-12')
-            document.getElementById('viewUsTab').style.left = '-300px'
+            if (document.getElementById('viewUsTab')) document.getElementById('viewUsTab').style.left = '-300px'
 
         }
         if (document.getElementsByClassName('pinnedStudentsFrame')[0].getElementsByClassName('videoBox').length === 0) {
@@ -870,7 +870,7 @@ function showHideParticipants() {
                 }
 
                 this.classList.add('is-active')
-                document.getElementsByClassName('viewStudents')[0].classList.remove('is-active')
+                document.getElementsByClassName('viewStudents')[0]?.classList.remove('is-active')
             })
         }
 
@@ -882,8 +882,8 @@ function showHideParticipants() {
 
                     if (document.getElementsByClassName('talk-top')[0].getElementsByClassName('videoBox')[0]) {
 
-                        document.getElementsByClassName('viewProfesor')[0].classList.remove('is-active')
-                        document.getElementsByClassName('viewStudents')[0].classList.add('is-active')
+                        document.getElementsByClassName('viewProfesor')[0]?.classList.remove('is-active')
+                        document.getElementsByClassName('viewStudents')[0]?.classList.add('is-active')
                         let videoBox = document.getElementById('rowOne')
                         let talkTop = document.getElementsByClassName('talk-top')[0].getElementsByClassName('videoBox')[0]
                         document.getElementsByClassName('talk-top')[0].style.display = 'none'
@@ -988,7 +988,7 @@ function showHideParticipants() {
                     }
 
                     this.classList.add('is-active')
-                    document.getElementsByClassName('viewProfesor')[0].classList.remove('is-active')
+                    document.getElementsByClassName('viewProfesor')[0]?.classList.remove('is-active')
                 }
 
             })

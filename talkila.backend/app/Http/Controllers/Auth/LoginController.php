@@ -103,7 +103,7 @@ class LoginController extends Controller
                     return redirect()->route('affiliate.home');
                 } else {
                     $authController = new AuthController();
-                    $request->request->add([
+                    $request->merge([
                         'accessToken' => $social_user->token,
                     ]);
                     $authController->loginWithSocialite($request, $driver);
@@ -155,7 +155,7 @@ class LoginController extends Controller
                     // ]);
                 } else {
                     $authController = new AuthController();
-                    $request->request->add([
+                    $request->merge([
                         'accessToken' => $social_user->token,
                     ]);
                     $authController->loginWithSocialite($request, $driver);

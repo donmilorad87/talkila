@@ -449,17 +449,19 @@ class FeedbackApiController extends Controller
 
             $aTeacherBookingList = User::query()->selectRaw(
                 '
-                    CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews,
-                    CAST(SUM(ratings) AS NUMERIC(10,1)) as total_ratings
+                    CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews,
+                    CAST(SUM(ratings) AS DECIMAL(10,1)) as total_ratings
                 '
             )
                 ->where('id', $userId)
                 ->first()
                 ->toArray();
 
+            // Teacher ratings (profile, booking page) count only the bookings the user taught. The settings reviews page
+            // (include_student_bookings) also shows what the user received as a student from their teachers.
             $aUserBookingList = Booking::query()
                 ->where('teacher_user_id', $userId)
-                ->where('teacher_user_id', $userId)
+                ->when($request->boolean('include_student_bookings'), fn ($query) => $query->orWhere('participant_user_id', $userId))
                 ->get()
                 ->pluck('id')
                 ->toArray();
@@ -503,7 +505,7 @@ class FeedbackApiController extends Controller
             $loggedUser       = $request->user();
             $feedbackComments = Feedback::query()
                 ->select('booking_id', 'feedback.id', 'user_id', 'stars_content', 'feedback.description', 'name', 'feedback.anonym')
-                ->selectRaw("TO_CHAR(feedback.created_at,'YYYY-MM-DD HH24:MI:SS') as created_date")
+                ->selectRaw("DATE_FORMAT(feedback.created_at, '%Y-%m-%d %H:%i:%s') as created_date")
                 ->leftJoin('users', function ($join) {
                     $join
                         ->on('users.id', '=', 'feedback.user_id');
@@ -607,8 +609,8 @@ class FeedbackApiController extends Controller
                 ->selectRaw(
                     '
                     id,
-                    CAST(SUM(reviews) AS NUMERIC(10,1)) as reviews,
-                    CAST(SUM(ratings) AS NUMERIC(10,1)) as ratings
+                    CAST(SUM(reviews) AS DECIMAL(10,1)) as reviews,
+                    CAST(SUM(ratings) AS DECIMAL(10,1)) as ratings
                 '
                 )
                 ->where('id', $talk_id)
@@ -624,7 +626,7 @@ class FeedbackApiController extends Controller
                     sum(case when stars_content = 3 then 1 else 0 end) as three_stars,
                     sum(case when stars_content = 2 then 1 else 0 end) as two_stars,
                     sum(case when stars_content = 1 then 1 else 0 end) as one_stars,
-                    CAST(SUM(stars_content) AS NUMERIC(10,1)) as totalRatings,
+                    CAST(SUM(stars_content) AS DECIMAL(10,1)) as totalRatings,
                     COUNT(id) as totalReviews
                 '
             )
@@ -648,7 +650,7 @@ class FeedbackApiController extends Controller
             $feedbackComments = Feedback::query()
                 ->select('feedback.id', 'user_id', 'stars_content', 'feedback.description', 'name')
                 ->selectRaw("CASE WHEN users.id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")
-                ->selectRaw("TO_CHAR(feedback.created_at,'FMMonth YYYY') as created_date")
+                ->selectRaw("DATE_FORMAT(feedback.created_at, '%M %Y') as created_date")
                 ->whereHas('user')
                 ->leftJoin('users', function ($join) {
                     $join

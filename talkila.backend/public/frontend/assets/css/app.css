@@ -33515,3 +33515,42 @@ html {
 }
 
 /*# sourceMappingURL=app.css.map */
+
+/* 1-on-1 call: the small (swapped) preview - teacher or student - has the same responsive size on every screen.
+   !important: about ten nested breakpoint rules target these videos with higher specificity; on tablet and phone
+   none of them limited the student preview, so the "small" preview stayed 640px wide and covered the screen. */
+.talk-top.swipeD video,
+.videoBoxProfesorCont.swipeD video {
+    width: clamp(110px, 25vw, 240px) !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 6px;
+}
+
+/* Stay in the corner (width: auto stretched the box and centred the video). */
+.videoBoxProfesorCont.swipeD {
+    width: fit-content !important;
+}
+
+/* The student as the big video fills the screen like the teacher does (it kept the camera's 640x480 before). */
+.talk-top:not(.swipeD) #privateTalkStudentHelder video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+}
+
+/* /talk/incall with no talk: placeholder centred between header and footer */
+body.no_talk {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+body.no_talk > main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

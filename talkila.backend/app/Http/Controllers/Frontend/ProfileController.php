@@ -107,13 +107,13 @@ class ProfileController extends Controller
             return redirect()->back();
         }
 
-        $request->request->add(['user_id' => $requestedUser['id']]);
+        $request->merge(['user_id' => $requestedUser['id']]);
         $userFeedbackRatingObject = new UserProfileApiController();
         $userFeedbackRating       = $userFeedbackRatingObject->getTeacherRating($request)->getData(true);
 
-        // $request->request->add(['call_type' => CallTypes::ONE_TO_ONE]);
-        $request->request->add(['limit' => 5]);
-        $request->request->add(['offset' => 0]);
+        // $request->merge(['call_type' => CallTypes::ONE_TO_ONE]);
+        $request->merge(['limit' => 5]);
+        $request->merge(['offset' => 0]);
         $userPublicTalksObject = new TalksApiController();
         $userPublicTalks       = $userPublicTalksObject->teacherTalks($request, $requestedUser['id'])->getData(true);
 
@@ -122,7 +122,7 @@ class ProfileController extends Controller
         $userExperienceObject = new ProfilCvApiController();
         $userExperience       = $userExperienceObject->userCv($request)->getData(true);
 
-        $request->request->add(['user_id' => $requestedUser['id']]);
+        $request->merge(['user_id' => $requestedUser['id']]);
 
         $category = $user->load('talks', 'talks.category')
             ->talks
@@ -136,19 +136,20 @@ class ProfileController extends Controller
 
         $otherTeachers = $subcategory->talks()
             ->with('teacher')
-            ->select(\DB::raw('DISTINCT ON (teacher_user_id) *'))
             ->where('teacher_user_id', '!=', $user->id)
             ->whereHas('teacher', function ($query) {
                 $query->where('type', UserTypes::PROVIDER);
             })
             ->orderBy('teacher_user_id')
-            ->get();
+            ->get()
+            ->unique('teacher_user_id') // one talk per teacher (was PostgreSQL DISTINCT ON)
+            ->values();
 
         /**
          * In case the Subcategory has no other teacher, Query the Category for other teachers.
          */
         if ($otherTeachers->isEmpty()) {
-            $otherTeachers = Talk::select(\DB::raw('DISTINCT ON (teacher_user_id) *'))
+            $otherTeachers = Talk::query()
                 ->where('teacher_user_id', '!=', $user->id)
                 ->where('talk_categories_id', $category->id)
                 ->whereHas('teacher_user', function ($query) {
@@ -159,7 +160,9 @@ class ProfileController extends Controller
                         ->where('user_verification_requests.status', 1);
                 })
                 ->orderBy('teacher_user_id')
-                ->get();
+                ->get()
+                ->unique('teacher_user_id')
+                ->values();
         }
 
 

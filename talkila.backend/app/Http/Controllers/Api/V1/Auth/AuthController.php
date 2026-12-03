@@ -880,8 +880,8 @@ class AuthController extends Controller
             )->getData(true);
 
             $userFeedback = User::query()
-                ->selectRaw('CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews')
-                ->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings')
+                ->selectRaw('CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews')
+                ->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings')
                 ->where('id', $request->user()->id)
                 ->first()
                 ->toArray();

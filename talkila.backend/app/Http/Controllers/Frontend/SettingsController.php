@@ -122,7 +122,7 @@ class SettingsController extends Controller
         if ($request->has('code')) {
             $paypal = new PayPalController();
 
-            $request->request->add([
+            $request->merge([
                 'authorization_code' => $request->input('code'),
             ]);
 
@@ -226,7 +226,7 @@ class SettingsController extends Controller
     {
         #settings transaction history
 
-        $request->request->add(['user_id' => auth()->user()->id]);
+        $request->merge(['user_id' => auth()->user()->id]);
 
         $historyDataObject = new WalletController();
         $historyData       = $historyDataObject->getTransactionHistory($request)->getData(true);

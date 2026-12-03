@@ -3,7 +3,7 @@
 @endguest
 
 @auth
-    @if (Route::current()->getName() !== 'video_conference')
+    @if (Route::current()->getName() !== 'video_conference' || !empty($bodyClass)) {{-- the no_talk page still receives incoming calls --}}
         @include('frontend.partials.components.call-popup')
     @endif
 

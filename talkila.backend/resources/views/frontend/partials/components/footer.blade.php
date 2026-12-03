@@ -19,7 +19,8 @@
         Route::current()->getName() === 'account_verification' ||
         Route::current()->getName() === 'courses_all' ||
         Route::current()->getName() === 'profile' ||
-        Route::current()->getName() === 'about_me')
+        Route::current()->getName() === 'about_me' ||
+        ($bodyClass ?? null) === 'no_talk')
     @auth
         @include('frontend.partials.components.footer-seccond')
         @include('frontend.partials.components.mobile-menu')

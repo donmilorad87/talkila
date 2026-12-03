@@ -35,6 +35,12 @@
                                 {{ __('SUPPLIER') . ' | ' }}
                             @endif @lang('REJECTED_BY_SUPPLIER')
                         </div>
+                    @elseif (in_array($item['room_status'], [\App\Entity\RoomStates::ALL_CLIENTS_KICKED, \App\Entity\RoomStates::TEACHER_KICKED_LAST_PARTICIPANT]))
+                        <div class="fv600 o07 rejectedBookingProfesor">
+                            @include('frontend.partials.svg.icons.info-icon') @if ($item['teacher_id'] == $user->id)
+                                {{ __('SUPPLIER') . ' | ' }}
+                            @endif @lang('ENDED_BY_SUPPLIER')
+                        </div>
                     @else
                         <div class="fw600 activeBooking">
                             <a href="{{ route('video_conference') }}">

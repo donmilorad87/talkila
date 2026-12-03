@@ -2209,8 +2209,8 @@ class UserApiController extends Controller
                 ->whereIn('booking_id', $userBookings)
                 ->sum('amount_value');
 
-            $payoutAmount = Payout::query()->selectRaw('TO_CHAR(payout_date, \'YYYY-MM\') as formatted_dop')
-                ->selectRaw('ROUND(CAST(SUM(price) AS NUMERIC(10,2)),2) AS total_all, 0 as current_month')
+            $payoutAmount = Payout::query()->selectRaw('DATE_FORMAT(payout_date, \'%Y-%m\') as formatted_dop')
+                ->selectRaw('ROUND(CAST(SUM(price) AS DECIMAL(10,2)),2) AS total_all, 0 as current_month')
                 ->where('user_id', $loggedInUserId)
                 ->orderByDesc('formatted_dop')
                 ->groupBy('formatted_dop')
@@ -2218,7 +2218,7 @@ class UserApiController extends Controller
 
             if (!empty($currentMonthSum)) {
                 $currentMonthBooking['formatted_dop'] = $currentYear . '-' . $currentMonth;
-                $currentMonthBooking['total_all']     = (integer)number_format($currentMonthSum / 100, 2, '.', '');
+                $currentMonthBooking['total_all']     = (int)number_format($currentMonthSum / 100, 2, '.', '');
                 $currentMonthBooking['current_month'] = 1;
                 array_unshift($payoutAmount, $currentMonthBooking);
             }
@@ -2827,7 +2827,7 @@ class UserApiController extends Controller
     public function verification(Request $request)
     {
         try {
-            $request->request->add(['api_call' => true]);
+            $request->merge(['api_call' => true]);
 
             return (new \App\Http\Controllers\Admin\UsersController)->verification($request);
         } catch (\Exception $e) {
@@ -2864,7 +2864,7 @@ class UserApiController extends Controller
     public function newAccountVerification(Request $request)
     {
         try {
-            $request->request->add(['api_call' => true]);
+            $request->merge(['api_call' => true]);
 
             return (new \App\Http\Controllers\Admin\UsersController)->registrationVerification($request);
         } catch (\Exception $e) {
@@ -2898,7 +2898,7 @@ class UserApiController extends Controller
                 return response()->error(__('ALREADY_VERIFIED'));
             }
 
-            $diffInMinutes = now()->diffInMinutes($user->updated_at);
+            $diffInMinutes = (int) now()->diffInMinutes($user->updated_at, true);
 
             if ($diffInMinutes < 5) {
                 return response()->error(

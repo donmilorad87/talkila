@@ -119,7 +119,7 @@ class NotifyCallDuration extends Command
             foreach ($room_participants as $participant) {
                 $current_time                                     = Carbon::now();
                 $room_end_time                                    = Carbon::parse($participant->room_end);
-                $current_duration                                 = $current_time->diffInMinutes($room_end_time);
+                $current_duration                                 = (int) $current_time->diffInMinutes($room_end_time, true);
                 $participant_with_duration[$participant->user_id] = $current_duration;
             }
 
@@ -152,7 +152,7 @@ class NotifyCallDuration extends Command
                 $booking                 = $room_info->booking;
                 $talk                    = $room_info->talk;
                 $type                    = $room_info->talk_type === TalkTypes::VOICE_CALL ? 'Voice Call' : 'Video Call';
-                $duration                = Carbon::now()->diffInMinutes(Carbon::parse($room_info->talk_end_time), false);
+                $duration                = (int) Carbon::now()->diffInMinutes(Carbon::parse($room_info->talk_end_time), false);
                 $contributor_pickup_time = $room_info->duration > 15 ? config('duration.room.long') : config('duration.room.short');
 
                 Log::notice('room', [$room_info->id]);
@@ -345,8 +345,8 @@ class NotifyCallDuration extends Command
                 ->get();
 
             foreach ($active_participants as $participant) {
-                $current_duration = Carbon::now()->diffInMinutes($participant->room_end);
-                $total_duration   = Carbon::parse($participant->room_end)->diffInMinutes(Carbon::parse($participant->room_joined));
+                $current_duration = (int) Carbon::now()->diffInMinutes($participant->room_end, true);
+                $total_duration   = (int) Carbon::parse($participant->room_end)->diffInMinutes(Carbon::parse($participant->room_joined), true);
                 $start_time       = Carbon::parse($participant->room_joined)->addMinutes($participant->user->timezone)->toDateTimeString();
                 $end_time         = Carbon::parse($participant->room_end)->addMinutes($participant->user->timezone)->toDateTimeString();
 
@@ -378,8 +378,8 @@ class NotifyCallDuration extends Command
             if ($provider) {
                 $current_time   = Carbon::now();
                 $room_end_time  = Carbon::parse($socket_room->talk_end_time);
-                $duration       = $current_time->diffInMinutes($room_end_time);
-                $total_duration = Carbon::parse($socket_room->talk_end_time)->diffInMinutes(Carbon::parse($socket_room->talk_start_time));
+                $duration       = (int) $current_time->diffInMinutes($room_end_time, true);
+                $total_duration = (int) Carbon::parse($socket_room->talk_end_time)->diffInMinutes(Carbon::parse($socket_room->talk_start_time), true);
                 $start_time     = Carbon::parse($socket_room->talk_start_time)->addMinutes($provider->user->timezone)->toDateTimeString();
                 $end_time       = Carbon::parse($socket_room->talk_end_time)->addMinutes($provider->user->timezone)->toDateTimeString();
 

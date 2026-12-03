@@ -810,7 +810,7 @@ class User extends Authenticatable
                 'static_vat.english AS country',
                 \DB::raw('ROUND(bookings.price-bookings.price*0.2, 2) AS payout'),
                 \DB::raw('CONCAT(bookings.start_date, " ", SUBSTRING(bookings.start_time, 1, LENGTH(bookings.start_time)-3), " - ", SUBSTRING(bookings.end_time, 1, LENGTH(bookings.end_time)-3)) AS date'),
-                \DB::raw("TO_CHAR(bookings.start_date, 'FMMonth') AS month"),
+                \DB::raw("DATE_FORMAT(bookings.start_date, '%M') AS month"),
             ])
             ->get();
     }
@@ -862,7 +862,7 @@ class User extends Authenticatable
                 \DB::raw('ROUND(SUM((bookings.price-bookings.price*0.2)-(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01))), 2) AS tax'),
                 \DB::raw('ROUND(SUM(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01)), 2) AS net'),
                 \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
-                \DB::raw("TO_CHAR(bookings.start_date, 'FMMonth') AS month"),
+                \DB::raw("DATE_FORMAT(bookings.start_date, '%M') AS month"),
                 \DB::raw('YEAR(bookings.start_date) AS year'),
             ])
             ->whereNull('cancel_type')
@@ -950,8 +950,8 @@ class User extends Authenticatable
                 'talks.headline AS headline',
                 'static_vat.english AS country',
                 \DB::raw('ROUND(bookings.price-bookings.price*0.2, 2) AS payout'),
-                \DB::raw("CONCAT(TO_CHAR(bookings.start_date, 'DD.MM.YYYY'), ' ', TO_CHAR(bookings.start_time, 'HH24:MI'), ' - ', TO_CHAR(bookings.end_time, 'HH24:MI')) AS date"),
-                \DB::raw("TO_CHAR(bookings.start_date, 'FMMonth') AS month"),
+                \DB::raw("CONCAT(DATE_FORMAT(bookings.start_date, '%d.%m.%Y'), ' ', DATE_FORMAT(bookings.start_time, '%H:%i'), ' - ', DATE_FORMAT(bookings.end_time, '%H:%i')) AS date"),
+                \DB::raw("DATE_FORMAT(bookings.start_date, '%M') AS month"),
             ]);
 
         return collect([
@@ -1468,7 +1468,7 @@ class User extends Authenticatable
             }
 
             if ($booking->state == $booking::STATE['cancelled_due_client']) {
-                $time_difference = \Illuminate\Support\Carbon::parse($booking->updated_at)->diffInHours(now()->addHours(48));
+                $time_difference = (int) \Illuminate\Support\Carbon::parse($booking->updated_at)->diffInHours(now()->addHours(48), true);
                 $talk            = $booking->talk;
                 $talk_type       = $talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
                 $client          = $booking->participant_user()->withTrashed()->first();

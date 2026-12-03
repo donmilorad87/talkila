@@ -74,7 +74,7 @@ class HomeController
         $talks          = Talk::query()->select('talks.id', 'languages.language_value', 'start_time_call', 'end_time_call', 'headline', 'talk_type', 'call_type', 'duration', 'weekday', 'max_participiants', 'anonym_call', 'price', 'teacher_name', 'teacher_username', 'teacher_profile_picture')
             ->selectRaw('
                     reviews as total_reviews,
-                    CASE WHEN reviews > 0 THEN ROUND(ratings::NUMERIC / reviews::NUMERIC, 1) ELSE 0 END AS ratings
+                    CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS ratings
                 ')
             ->where('teacher_user_id', '!=', $loggedUser)
             ->where('state', Talk::STATE['valid'])
@@ -350,9 +350,9 @@ class HomeController
                                                       ->where('state', 1)
                                                       ->get();
 
-        $oBooking = Booking::query()->selectRaw("TO_CHAR(start_call,'YYYY-MM') as date_period, count(*) as count, SUM(price) AS total_price")
-                                    ->whereRaw("TO_CHAR(start_call,'YYYY-MM') IN ('".implode('\',\'',$monthCondition)."')")
-                                    ->groupByRaw("TO_CHAR(start_call,'YYYY-MM')")
+        $oBooking = Booking::query()->selectRaw("DATE_FORMAT(start_call, '%Y-%m') as date_period, count(*) as count, SUM(price) AS total_price")
+                                    ->whereRaw("DATE_FORMAT(start_call, '%Y-%m') IN ('".implode('\',\'',$monthCondition)."')")
+                                    ->groupByRaw("DATE_FORMAT(start_call, '%Y-%m')")
                                     ->where('state', 1)
                                     ->get();
         foreach($oBooking as $booking) {

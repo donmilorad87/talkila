@@ -111,8 +111,8 @@ class UsersApiController extends Controller
 
             $aTeacherBookingList = User::query()->selectRaw(
                 '
-                    CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews,
-                    CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings
+                    CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews,
+                    CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings
                 '
             )
                 ->where('id', $user['id'])
@@ -230,7 +230,9 @@ class UsersApiController extends Controller
                     ->where('user_id', $userId)
                     ->first()
             )
-                ->toArray();
+                ->toArray()
+                // New users have no static_metrics row yet.
+                ?? ['teacher_booked_hours' => 0, 'teacher_booked_talks' => 0, 'teacher_booked_bookings' => 0, 'teacher_booked_review_count' => 0, 'total_followers' => 0];
 
             // Get count of unique students on logged in user talks
             $teacherBookingData = optional(

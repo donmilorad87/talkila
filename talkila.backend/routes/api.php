@@ -383,9 +383,13 @@ Route::group(['prefix' => 'v1/static', 'as' => 'api.'], function () {
 | Twilio / Socket Routes (merged from talkila.twiliobackend)
 |--------------------------------------------------------------------------
 */
+// Twilio room status callback: no user session, protected by Twilio's request signature instead.
+Route::post('/api/twilio-room-event', [\App\Http\Controllers\TwilioController::class, 'roomEvent']);
+
 Route::group(['prefix' => 'api', 'middleware' => ['auth:api']], function () {
     Route::post('/socket-event', [\App\Http\Controllers\TwilioController::class, 'handleEvents']);
     Route::post('/room-status', [\App\Http\Controllers\TwilioController::class, 'roomStatus']);
     Route::post('/network-quality', [\App\Http\Controllers\SocketNetworkQualityController::class, 'store']);
     Route::post('/user-rooms', [\App\Http\Controllers\TwilioController::class, 'userRooms']);
+    Route::get('/next-talk', [\App\Http\Controllers\TwilioController::class, 'nextTalk']);
 });

@@ -22,7 +22,9 @@ use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Controller;
 
 use App\Http\Requests\ApiRequests\UpdateTalkRequest;
+use App\Entity\RoomStates;
 use App\Models\Booking;
+use App\Models\SocketRoom;
 
 use App\ModelsApi\Talk;
 use App\ModelsApi\User;
@@ -149,9 +151,9 @@ class HomeController extends Controller
         $offset    = $request->input('offset');
         $limit     = $request->input('limit');
 
-        $request->request->add(['call_type' => $talk_type]);
-        $request->request->add(['offset' => $offset]);
-        $request->request->add(['limit' => $limit]);
+        $request->merge(['call_type' => $talk_type]);
+        $request->merge(['offset' => $offset]);
+        $request->merge(['limit' => $limit]);
 
 
 
@@ -295,7 +297,7 @@ class HomeController extends Controller
 
     public function getUserAvailability(Request $request, $userId = null)
     {
-        $request->request->add(['user_id' => auth()->user()->id]);
+        $request->merge(['user_id' => auth()->user()->id]);
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
         $userAvailabilityObject = new UserProfileApiController();
         $userAvailability       = $userAvailabilityObject->getUserAvailability($request)->getData(true);
@@ -433,6 +435,18 @@ class HomeController extends Controller
 
     public function video_conference(Request $request)
     {
+        // No talk right now: send only the message (and the next talk), never the call interface or its scripts.
+        // The mobile app (fromApp) brings its own call data and always gets the call page.
+        if (! $request->has('fromApp') && ! ($room = $this->currentCallRoom(auth()->id()))) {
+            $next = Booking::nextTalkMessage(auth()->user());
+
+            return view('frontend.pages.no_talk', [
+                'bodyClass' => 'no_talk',
+                'message'   => $next ? __('NO_TALK_NOW') : __('NO_TALKS'), // upcoming talk booked → "none right now", else "no talks"
+                'next'      => $next,
+            ]);
+        }
+
         $loggedUserData = UserController::loggedUserData($request);
 
         $user_id       = auth()->user()->id;
@@ -475,6 +489,20 @@ class HomeController extends Controller
                 'fromApp'         => $request->has('fromApp') ? '1' : null
             ]
         );
+    }
+
+    /**
+     * The open room the user is a participant of. Decided by the room, not the booking time: rooms open a minute
+     * before the booking starts, and that is when the incoming-call popup sends the user here.
+     */
+    private function currentCallRoom(int $userId): ?SocketRoom
+    {
+        return SocketRoom::query()
+            ->where('state', RoomStates::ROOM_IN_PROGRESS)
+            ->where('talk_end_time', '>', now())
+            ->whereHas('participants', fn ($query) => $query->where('user_id', $userId))
+            ->latest('id')
+            ->first();
     }
 
     public function joinVideoViaToken(Request $request): RedirectResponse
@@ -560,7 +588,7 @@ class HomeController extends Controller
     public function legal(Request $request, $slug)
     {
         if (empty($request->input('language'))) {
-            $request->request->add(['lang' => App::getLocale()]);
+            $request->merge(['lang' => App::getLocale()]);
         }
 
         $contentObject = new PageController();
@@ -624,7 +652,7 @@ class HomeController extends Controller
 
     public function forgotPassword(Request $request)
     {
-        $request->request->add([
+        $request->merge([
             'lang'  => strtolower(App::getLocale()),
             'email' => $request->input('email'),
         ]);
@@ -676,7 +704,7 @@ class HomeController extends Controller
     {
 
 
-        $request->request->add(['user_id' => auth()->user()->id]);
+        $request->merge(['user_id' => auth()->user()->id]);
 
         $userCardsObject = new CreditCardController();
         $userCards       = $userCardsObject->cardList($request)->getData(true);

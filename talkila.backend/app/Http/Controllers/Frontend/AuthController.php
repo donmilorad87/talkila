@@ -231,7 +231,7 @@ class AuthController extends Controller
             //            ])->post(config('app.appBackendServerUrl', '').'/login-with-facebook', [
             //                'accessToken' => $fUser->token
             //            ]);
-            $request->request->add([
+            $request->merge([
                 'accessToken' => $fUser->token,
             ]);
             $authController            = new \App\Http\Controllers\Api\V1\Auth\AuthController();

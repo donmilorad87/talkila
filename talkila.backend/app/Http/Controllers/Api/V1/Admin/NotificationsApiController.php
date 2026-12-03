@@ -151,9 +151,9 @@ class NotificationsApiController extends Controller
                     'payload',
                     'profile_picture',
                 ])
-                ->selectRaw("TO_CHAR(pushed_at + INTERVAL '$calculatedTimezone', 'YYYY-MM-DD HH24:MI:SS') AS pushed_at")
-                ->selectRaw("TO_CHAR(pushed_at + INTERVAL '$calculatedTimezone', 'DD.MM.YYYY') AS pushed_date")
-                ->selectRaw("TO_CHAR(pushed_at + INTERVAL '$calculatedTimezone', 'HH24:MI:SS') AS pushed_time")
+                ->selectRaw("DATE_FORMAT(pushed_at + INTERVAL '$calculatedTimezone' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS pushed_at")
+                ->selectRaw("DATE_FORMAT(pushed_at + INTERVAL '$calculatedTimezone' HOUR_MINUTE, '%d.%m.%Y') AS pushed_date")
+                ->selectRaw("DATE_FORMAT(pushed_at + INTERVAL '$calculatedTimezone' HOUR_MINUTE, '%H:%i:%s') AS pushed_time")
                 ->where('users_id', $request->user()->id)
                 ->leftJoinSub($user, 'users', function ($join) {
                     $join->on('users.id', '=', 'notifications.users_id');
@@ -515,7 +515,7 @@ class NotificationsApiController extends Controller
      * @return bool
      * @throws Throwable
      */
-    private function markAsRead(Notifications $notification = null): bool
+    private function markAsRead(?Notifications $notification = null): bool
     {
         try {
             DB::beginTransaction();
@@ -570,7 +570,7 @@ class NotificationsApiController extends Controller
      * @return bool
      * @throws Throwable
      */
-    private function softDelete(Notifications $notification = null): bool
+    private function softDelete(?Notifications $notification = null): bool
     {
         try {
             DB::beginTransaction();

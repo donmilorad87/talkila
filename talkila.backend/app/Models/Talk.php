@@ -123,7 +123,7 @@ class Talk extends Model implements HasMedia
             $query
                 ->join('user_verification_requests', 'users.id', '=', 'user_verification_requests.user_id')
                 ->join('availabilities', 'users.id', '=', 'availabilities.user_id')
-                // ->where('users.id', '!=', $user ? $user->id : 0) // TODO: re-enable in production to hide own talks from search
+                ->where('users.id', '!=', $user ? $user->id : 0) // own talks never appear in search
                 ->where('approved', User::STATE['approved'])
                 ->where('type', User::TYPE['supplier'])
                 ->where('user_verification_requests.status', UserVerificationRequests::STATE['approved'])
@@ -203,7 +203,7 @@ class Talk extends Model implements HasMedia
         return $this->hasMany(UserBookmarkedTalks::class, 'talks_id')->where('state', true);
     }
 
-    public function registerMediaConversions(Media $media = null): void
+    public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')->width(50)->height(50);
     }
@@ -288,7 +288,7 @@ class Talk extends Model implements HasMedia
                 'talks.state',
                 'taken_places' => DB::table('talks')->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END AS taken_places')->where('id', $id),
                 'talks.reviews as total_reviews',
-                'ratings'      => DB::table('talks')->selectRaw('CASE WHEN reviews > 0 THEN ROUND(ratings::NUMERIC / reviews::NUMERIC, 1) ELSE 0 END AS ratings')->where('id', $id),
+                'ratings'      => DB::table('talks')->selectRaw('CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS ratings')->where('id', $id),
             ])
             ->selectRaw('CASE WHEN user_bookmarked_talks.state = 1 THEN 1 ELSE 0 END AS is_favorite')
             ->join('users', 'talks.teacher_user_id', '=', 'users.id')

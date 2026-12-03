@@ -25,20 +25,20 @@ docker compose exec -u www-data laravel php artisan passport:client --personal -
 
 Run `artisan` and `phpunit` as **`-u www-data`** (php-fpm's user). Files they create as root (logs, compiled views) make the site fail with HTTP 500.
 
-The stack binds to the loopback IP **127.0.0.8**, so it can run next to other Docker projects without port clashes. It is exposed on the LAN through the shared reverse proxy (`~/Desktop/gambling/reverse-proxy`) as **https://talkila.local**.
+The stack binds to the loopback IP **127.0.0.8**, so it can run next to other Docker projects without port clashes. It is exposed on the LAN through the shared reverse proxy (`~/Desktop/reverse-proxy`) as **https://local.talkila.com**.
 
 Add this to the hosts file of the machine you browse from (Windows: `C:\Windows\System32\drivers\etc\hosts`):
 
 ```
-192.168.0.109  talkila.local
+192.168.0.109  local.talkila.com
 ```
 
 | What | URL |
 |---|---|
-| Website | https://talkila.local |
-| Admin login | https://talkila.local/login (redirects to `/adminIndex`) |
-| phpMyAdmin | https://talkila.local/phpmyadmin/ (server `mariadb`, user/password from `.env`) |
-| Supervisor UI | https://talkila.local/supervisor/ |
+| Website | https://local.talkila.com |
+| Admin login | https://local.talkila.com/login (redirects to `/adminIndex`) |
+| phpMyAdmin | https://local.talkila.com/phpmyadmin/ (server `mariadb`, user/password from `.env`) |
+| Supervisor UI | https://local.talkila.com/supervisor/ |
 | MariaDB (from the host) | `127.0.0.8:3306` |
 
 The seeded admin account is `admin@admin.com` / `password`. Change it on any shared machine.
@@ -70,7 +70,7 @@ The seeded admin account is `admin@admin.com` / `password`. Change it on any sha
 
 ```mermaid
 flowchart LR
-    Browser["Browser / mobile app"] -->|"HTTPS talkila.local"| Proxy["Shared reverse proxy<br/>192.168.0.109:443"]
+    Browser["Browser / mobile app"] -->|"HTTPS local.talkila.com"| Proxy["Shared reverse proxy<br/>192.168.0.109:443"]
     Proxy -->|"HTTPS 127.0.0.8:443"| Nginx
 
     subgraph talkila-network ["Docker network: talkila-network"]
@@ -178,7 +178,7 @@ sequenceDiagram
 ```
 
 - **Stripe** goes through Laravel Cashier. Locally, forward webhooks with the Stripe CLI:
-  `stripe listen --forward-to https://talkila.local/stripe/webhook --skip-verify`
+  `stripe listen --forward-to https://local.talkila.com/stripe/webhook --skip-verify`
 - **PayPal** uses the REST API (`app/Http/Controllers/PayPal`, sandbox by default).
 - **Wallet / coins**: balance and history (`Wallet`, `WalletHistory`) used for refunds and payments.
 - **Refunds**: soft and hard refunds, automatic refund when the teacher does not show up (`RefundIfSupplierDidNotShow`).
@@ -249,7 +249,7 @@ The usual pattern is **Event → queued Job → Mail and/or push**:
 
 ### Other integrations
 
-- **Social login**: Google, Facebook, Apple, LinkedIn, Instagram, Twitter (Socialite). Redirect URLs must be registered with each provider for `https://talkila.local`.
+- **Social login**: Google, Facebook, Apple, LinkedIn, Instagram, Twitter (Socialite). Redirect URLs must be registered with each provider for `https://local.talkila.com`.
 - **Media**: Spatie Media Library and `public/assets/images/user/{id}/` for profile and verification photos.
 - **Image moderation**: Google Cloud Vision SafeSearch. The service account key goes in `talkila.backend/storage/app/google/` and is never committed.
 
@@ -265,8 +265,8 @@ The usual pattern is **Event → queued Job → Mail and/or push**:
 
 Important Laravel variables:
 
-- `APP_URL`, `APP_FRONTEND_URL`, `APP_BACKEND_URL`: must use the host you browse with (`https://talkila.local`). E-mail links (account activation, …) are built from `APP_FRONTEND_URL`.
-- `SESSION_DOMAIN=talkila.local`
+- `APP_URL`, `APP_FRONTEND_URL`, `APP_BACKEND_URL`: must use the host you browse with (`https://local.talkila.com`). E-mail links (account activation, …) are built from `APP_FRONTEND_URL`.
+- `SESSION_DOMAIN=local.talkila.com`
 - `DB_*`, `REDIS_HOST=redis`
 - `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_*`
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_API_SID`, `TWILIO_API_SECRET`
@@ -287,7 +287,7 @@ npm run lint                                                                    
 ```
 
 - **PHPUnit** (`talkila.backend/tests/Feature/Api`, `tests/Feature/Web`) runs against the separate `talkila_test` database. `tests/TestCase.php` refuses to run against any database not named `*_test`, because `RefreshDatabase` drops every table.
-- **Playwright** (`tests/e2e`) opens `https://talkila.local` in Chromium (desktop + mobile) and maps the name straight to the stack's `127.0.0.8`, so no hosts entry is needed.
+- **Playwright** (`tests/e2e`) opens `https://local.talkila.com` in Chromium (desktop + mobile) and maps the name straight to the stack's `127.0.0.8`, so no hosts entry is needed.
 - **Lint** covers our own JS/CSS in `public/` (vendored libraries and compiled bundles are skipped). It is **report-only** in CI for now.
 
 ---

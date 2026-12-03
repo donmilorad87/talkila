@@ -19,6 +19,10 @@
                                     <h2 class="danger-color">TEACHER CANCELLED ROOM</h2>
                                 @elseif($socketRoom->state === 4)
                                     <h2 class="danger-color">TEACHER DIDNT JOIN</h2>
+                                @elseif($socketRoom->state === 9)
+                                    <h2 class="success-color">TEACHER KICKED ALL STUDENTS</h2>
+                                @elseif($socketRoom->state === 10)
+                                    <h2 class="success-color">TEACHER KICKED LAST PARTICIPANT</h2>
                                 @endif
                             @endif
                         </div>

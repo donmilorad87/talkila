@@ -34,7 +34,7 @@ class TalksController extends Controller
         $talk_id = $request->input('id');
 
         if (isset($talk_id) && ! empty($talk_id)) {
-            $request->request->add(['talk_id' => $talk_id]);
+            $request->merge(['talk_id' => $talk_id]);
 
             $requestedTalkDataObject = new TalksApiController();
             $requestedTalkData       = $requestedTalkDataObject->teacherTalks($request, $loggedUser['data']['id'])->getData(true);

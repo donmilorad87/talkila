@@ -18,7 +18,7 @@ class TalkDetailsController extends Controller
             return abort(404);
         }
 
-        $request->request->add(['logged_in_user' => auth()->user()->id]);
+        $request->merge(['logged_in_user' => auth()->user()->id]);
         $talkDetailsObject = new UserProfileApiController();
         $talkDetails = $talkDetailsObject->getTalkUserData($request, $id)->getData(true);
 

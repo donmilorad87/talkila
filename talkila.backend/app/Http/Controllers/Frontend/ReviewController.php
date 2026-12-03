@@ -14,25 +14,23 @@ class ReviewController extends Controller
 
     public function settingsReviews(Request $request)
     {
+        // Settings reviews: received reviews include those got as a student (FeedbackApiController::getTeacherRating).
+        $request->merge(['include_student_bookings' => true]);
         $pointer = $request->pointer;
 
+        // Every user (teacher or student) sees the reviews they received and the ones they gave.
         $loggedUserData = UserController::loggedUserData($request);
-
-        if ($loggedUserData['data']['type'] != 2) {
-            Session::flash('alert-danger', __('PAGE_AVAILABLE_ONLY_FOR_SUPPLIERS'));
-            return redirect()->back();
-        }
 
         $userFeedbackRatingObject = new FeedbackApiController();
         $userFeedbackRating = $userFeedbackRatingObject->getRating($request)->getData(true);
 
-        $request->request->add(['user_id' => $loggedUserData['data']['id']]);
+        $request->merge(['user_id' => $loggedUserData['data']['id']]);
 
-        $request->request->add(['feedback_type' => Feedback::TYPE['received']]);
+        $request->merge(['feedback_type' => Feedback::TYPE['received']]);
         $teacherFeedbackObject = new FeedbackApiController();
         $teacherFeedback = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
 
-        $request->request->add(['feedback_type' => Feedback::TYPE['given']]);
+        $request->merge(['feedback_type' => Feedback::TYPE['given']]);
         $teacherFeedbackGiven = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
 
         // $notificationsCount = new NotificationsApiController();
@@ -41,16 +39,16 @@ class ReviewController extends Controller
         $data = $request->all();
 
         if (!empty($data['offset'])) {
-            $request->request->add(['offset' => $data['offset']]);
+            $request->merge(['offset' => $data['offset']]);
         }
         if (!empty($data['limit'])) {
-            $request->request->add(['limit' => $data['limit']]);
+            $request->merge(['limit' => $data['limit']]);
         }
         if (!empty($data['star'])) {
-            $request->request->add(['stars_rating' => $data['star']]);
+            $request->merge(['stars_rating' => $data['star']]);
         }
         if (!empty($loggedUserData['data']['id'])) {
-            $request->request->add(['user_id' => $loggedUserData['data']['id']]);
+            $request->merge(['user_id' => $loggedUserData['data']['id']]);
         }
 
 
@@ -133,14 +131,16 @@ class ReviewController extends Controller
 
     public function settingsReviewsPartial(Request $request)
     {
+        // Settings reviews: received reviews include those got as a student (FeedbackApiController::getTeacherRating).
+        $request->merge(['include_student_bookings' => true]);
 
         $pointer = $request->pointer;
 
-        $request->request->add(['user_id' => auth()->user()->id]);
+        $request->merge(['user_id' => auth()->user()->id]);
 
         if($pointer == 1) {
 
-            $request->request->add(['feedback_type' => Feedback::TYPE['received']]);
+            $request->merge(['feedback_type' => Feedback::TYPE['received']]);
             $teacherFeedbackObject = new FeedbackApiController();
             $teacherFeedback = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
 
@@ -153,7 +153,7 @@ class ReviewController extends Controller
             ];
         }else if($pointer == 2) {
 
-            $request->request->add(['feedback_type' => Feedback::TYPE['given']]);
+            $request->merge(['feedback_type' => Feedback::TYPE['given']]);
             $teacherFeedbackObject = new FeedbackApiController();
             $teacherFeedbackGiven = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
 
@@ -170,26 +170,28 @@ class ReviewController extends Controller
 
     public function getFeedbackComments(Request $request)
     {
+        // Settings reviews: received reviews include those got as a student (FeedbackApiController::getTeacherRating).
+        $request->merge(['include_student_bookings' => true]);
         $loggedUserData = UserController::loggedUserData($request);
         $data = $request->all();
 
         if (!empty($data['offset'])) {
-            $request->request->add(['offset' => $data['offset']]);
+            $request->merge(['offset' => $data['offset']]);
         }
         if (!empty($data['limit'])) {
-            $request->request->add(['limit' => $data['limit']]);
+            $request->merge(['limit' => $data['limit']]);
         }
         if (!empty($data['star'])) {
-            $request->request->add(['stars_rating' => $data['star']]);
+            $request->merge(['stars_rating' => $data['star']]);
         }
         if (!empty($loggedUserData['data']['id'])) {
-            $request->request->add(['user_id' => $loggedUserData['data']['id']]);
+            $request->merge(['user_id' => $loggedUserData['data']['id']]);
         }
         if (!empty($data['pointer'])) {
             if($data['pointer'] == 1){
-                $request->request->add(['feedback_type' => Feedback::TYPE['received']]);
+                $request->merge(['feedback_type' => Feedback::TYPE['received']]);
             }else if($data['pointer'] == 2){
-                $request->request->add(['feedback_type' => Feedback::TYPE['given']]);
+                $request->merge(['feedback_type' => Feedback::TYPE['given']]);
             }
 
         }

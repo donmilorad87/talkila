@@ -18,7 +18,7 @@ class AffiliateController extends Controller
 
         $affiliateUserId = 3; //this is id of affilaite user,
 
-        $request->request->add(['talk_type' => 1]);
+        $request->merge(['talk_type' => 1]);
         $userPrivateTalksObject = new TalksApiController();
         $userPrivateTalks = $userPrivateTalksObject->teacherTalks($request, $affiliateUserId)->getData(true);
 

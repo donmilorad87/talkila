@@ -1575,6 +1575,9 @@ function gotToBookings(button) {
 
             eventFire(document.getElementById('sevenDaysCalendar').getElementsByClassName('active')[0].getElementsByClassName('active')[0], 'click')
         } else {
+            // No upcoming booking: show the current week instead of an empty calendar.
+            let today = new Date()
+            setBookingStateToDefault(today.getFullYear() + '-' + addZero(today.getMonth() + 1) + '-' + addZero(today.getDate()))
             hideLoading()
         }
 

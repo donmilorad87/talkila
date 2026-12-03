@@ -525,8 +525,8 @@ class JoinTheClubApiController extends Controller
             $availabilities = $request->user()
                 ->availabilities()
                 ->select(['id', 'weekday', 'state'])
-                ->selectRaw("TO_CHAR(start_time + INTERVAL '{$timezoneDifference}', 'HH24:MI:SS') AS start_time")
-                ->selectRaw("TO_CHAR(end_time + INTERVAL '{$timezoneDifference}', 'HH24:MI:SS') AS end_time")
+                ->selectRaw("DATE_FORMAT(start_time + INTERVAL '{$timezoneDifference}' HOUR_MINUTE, '%H:%i:%s') AS start_time")
+                ->selectRaw("DATE_FORMAT(end_time + INTERVAL '{$timezoneDifference}' HOUR_MINUTE, '%H:%i:%s') AS end_time")
                 ->orderBy('weekday')
                 ->orderBy('start_time')
                 ->get();

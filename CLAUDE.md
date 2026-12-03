@@ -19,10 +19,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Start everything
 docker compose up --build -d
 
-# Served via ~/Desktop/gambling/reverse-proxy (talkila binds 127.0.0.8). Hosts: "192.168.0.109 talkila.local"
-# App:          https://talkila.local
-# phpMyAdmin:   https://talkila.local/phpmyadmin/ (server mariadb, credentials from .env)
-# Supervisord:  https://talkila.local/supervisor/ (admin / talkila)
+# Served via ~/Desktop/reverse-proxy (talkila binds 127.0.0.8). Hosts: "192.168.0.109 local.talkila.com"
+# App:          https://local.talkila.com
+# phpMyAdmin:   https://local.talkila.com/phpmyadmin/ (server mariadb, credentials from .env)
+# Supervisord:  https://local.talkila.com/supervisor/ (admin / talkila)
 
 # Run artisan inside container — ALWAYS as www-data: root-created logs/views break php-fpm (HTTP 500)
 docker compose exec -u www-data laravel php artisan <command>
@@ -203,5 +203,5 @@ Several files in `app/Virtual/Resources/` have typos in filenames (`Rersource.ph
 
 ```bash
 stripe login
-stripe listen --forward-to https://talkila.local/stripe/webhook --skip-verify
+stripe listen --forward-to https://local.talkila.com/stripe/webhook --skip-verify
 ```

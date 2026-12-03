@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Http\Controllers\Admin\EmailHistoriesLogController;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Container\Container;
 use Illuminate\Mail\Mailable;
@@ -81,7 +82,7 @@ class BookingConfirmationSupplier extends Mailable
                 'booking_start_date' => $this->booking_start_date,
                 'booking_start_time' => $this->booking_start_time,
                 'booking_end_time'   => $this->booking_end_time,
-                'timezone'           => getLocalTimeZoneName(),
+                'timezone'           => getLocalTimeZoneName(User::query()->where('email', $this->email_mentor)->value('timezone')),
                 'course_duration'    => $this->course_duration,
                 'price'              => $this->price,
                 'teacher_billing'    => $this->teacher_billing,
@@ -102,7 +103,7 @@ class BookingConfirmationSupplier extends Mailable
             'booking_start_date' => $this->booking_start_date,
             'booking_start_time' => $this->booking_start_time,
             'booking_end_time'   => $this->booking_end_time,
-            'timezone'           => getLocalTimeZoneName(),
+            'timezone'           => getLocalTimeZoneName(User::query()->where('email', $this->email_mentor)->value('timezone')),
             'course_duration'    => $this->course_duration,
             'price'              => $this->price,
             'teacher_billing'    => $this->teacher_billing,

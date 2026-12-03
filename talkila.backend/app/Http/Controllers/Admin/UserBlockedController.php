@@ -134,7 +134,7 @@ class UserBlockedController extends Controller
                     'user_blockeds.blocked_user_id',
                     'user_blockeds.state',
                 ])
-                ->selectRaw("TO_CHAR(user_blockeds.created_at + INTERVAL '{$timezoneDifference}', 'DD.MM.YYYY HH24:MI:SS') AS created_at")
+                ->selectRaw("DATE_FORMAT(user_blockeds.created_at + INTERVAL '{$timezoneDifference}' HOUR_MINUTE, '%d.%m.%Y %H:%i:%s') AS created_at")
                 ->get();
 
             $table = Datatables::of($query);

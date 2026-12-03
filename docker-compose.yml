@@ -79,7 +79,7 @@ services:
     container_name: talkila-phpmyadmin
     environment:
       PMA_HOST: mariadb
-      PMA_ABSOLUTE_URI: https://talkila.local/phpmyadmin/
+      PMA_ABSOLUTE_URI: https://local.talkila.com/phpmyadmin/
       UPLOAD_LIMIT: 256M
     depends_on:
       - mariadb

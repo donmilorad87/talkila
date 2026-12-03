@@ -572,7 +572,7 @@ class TalksApiController extends Controller
             }
             $monthDateDiff = date('Y-m-d 23:59:59', strtotime('+1 months'));
 
-            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, start_call::date AS start_call_date')
+            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, DATE(start_call) AS start_call_date')
                 ->where('state', true)
                 ->whereBetween('start_call', [date('Y-m-d 00:00:00'), $monthDateDiff])
                 ->groupBy('start_call_date', 'talk_id');
@@ -644,7 +644,7 @@ class TalksApiController extends Controller
                 })
                 ->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END AS taken_places')
                 ->selectRaw('CASE WHEN talks.teacher_user_id = ' . $loggedUserID . ' THEN true ELSE false END AS is_edit_enabled')
-                ->selectRaw('reviews as total_reviews, CASE WHEN reviews > 0 THEN ROUND(ratings::NUMERIC / reviews::NUMERIC, 1) ELSE 0 END AS ratings')
+                ->selectRaw('reviews as total_reviews, CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS ratings')
                 ->whereRaw("CASE WHEN talks.teacher_user_id = $loggedUserID THEN talks.state IN ('0', '1', '2') ELSE talks.state IN ('1') END")
                 ->withCount('followers_count as countFollowers')
                 ->withCount('talk_bookings as bookingsCount');
@@ -1007,7 +1007,7 @@ class TalksApiController extends Controller
 
             $requestedTalk = Talk::query()
                 ->select('*')
-                ->selectRaw('CAST(SUM(reviews) AS NUMERIC(10,1)) as total_reviews, CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings')
+                ->selectRaw('CAST(SUM(reviews) AS DECIMAL(10,1)) as total_reviews, CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings')
                 ->find($talkId);
 
             $talkUser = User::query()->select(\App\Models\User::API_COLUMNS)
@@ -1076,8 +1076,8 @@ class TalksApiController extends Controller
                 ->groupBy('teacher_user_id');
 
             $user = User::query()->select('id', 'name', 'username', 'profession', 'approved')
-                ->selectRaw('CAST(CASE WHEN SUM(users.reviews) > 0 THEN ROUND(SUM(users.ratings)::NUMERIC / SUM(users.reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS rating')
-                ->selectRaw('CAST(SUM(users.reviews) AS NUMERIC(10,1)) as total_reviews')
+                ->selectRaw('CAST(CASE WHEN SUM(users.reviews) > 0 THEN ROUND(SUM(users.ratings) / SUM(users.reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS rating')
+                ->selectRaw('CAST(SUM(users.reviews) AS DECIMAL(10,1)) as total_reviews')
                 ->selectRaw('CONCAT("/", username) AS profile_url')
                 ->selectRaw("CASE WHEN id = $loggedUser THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")
                 ->where('id', '!=', $loggedUser)
@@ -1313,7 +1313,7 @@ class TalksApiController extends Controller
 
             $userLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language : 'en')];
 
-            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, start_call::date AS start_call_date')
+            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, DATE(start_call) AS start_call_date')
                 ->where('state', true)
                 ->whereBetween('start_call', [date('Y-m-d 00:00:00'), $monthDateDiff])
                 ->groupBy('start_call_date', 'talk_id')->get()->toArray();
@@ -1365,9 +1365,9 @@ class TalksApiController extends Controller
                     'users.profile_picture as teacher_profile_picture',
                     'talks.created_at',
                 ])
-                ->selectRaw('talks.reviews as total_reviews, CASE WHEN talks.reviews > 0 THEN ROUND(talks.ratings::NUMERIC / talks.reviews::NUMERIC, 1) ELSE 0 END AS ratings')
+                ->selectRaw('talks.reviews as total_reviews, CASE WHEN talks.reviews > 0 THEN ROUND(talks.ratings / talks.reviews, 1) ELSE 0 END AS ratings')
                 ->selectRaw('CASE WHEN user_bookmarked_talks.state = true THEN 1 ELSE 0 END AS is_favorite')
-                // ->where('teacher_user_id', '!=', $loggedUser) // TODO: re-enable in production to hide own talks from search
+                ->where('teacher_user_id', '!=', $loggedUser) // own talks never appear in search
                 ->where('talks.state', Talk::STATE['valid'])
                 ->join('users', 'users.id', '=', 'talks.teacher_user_id')
                 ->whereHas('teacher', function ($query) use ($following_users, $blocked_users) {

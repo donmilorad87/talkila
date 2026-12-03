@@ -251,7 +251,7 @@ class TalkCategoriesApiController extends Controller
                     },
                     'talks'         => function ($query) {
                         $query->select(['talks.id', 'talks.headline', 'talks.description', 'talks.duration', 'talks.price', 'talks.talk_type', 'talks.reviews', 'talks.anonym_call as is_anonymous_allowed', 'talks.state', 'talks.talk_categories_id', 'talks.teacher_user_id']);
-                        $query->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings)::NUMERIC / SUM(reviews)::NUMERIC, 1) ELSE 0 END AS NUMERIC(10,1)) AS ratings');
+                        $query->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings');
                         $query->where('talks.state', Talk::STATE['valid']);
                         $query->withEligibleSuppliers();
                         $query->with('supplier:id,name,username,profile_picture,profile_picture_tmp');

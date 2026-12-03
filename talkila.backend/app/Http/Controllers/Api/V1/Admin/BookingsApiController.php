@@ -835,6 +835,10 @@ class BookingsApiController extends Controller
                 ];
                 $notification     = NotificationsApiController::sendNotification($request, $notificationData);
 
+                // The teacher gets the same in-app notification ("You have a new booking: …").
+                $notificationData['user_id'] = $newBooking->teacher_user_id;
+                NotificationsApiController::sendNotification($request, $notificationData);
+
                 Log::notice("\n\n" . '::BookingsApiController::store::$notification');
                 Log::notice($notification);
 
@@ -1381,7 +1385,7 @@ class BookingsApiController extends Controller
 
             $oBookings = Booking::query()
                 ->whereIn('id', $bookings->pluck('id'))
-                ->selectRaw("TO_CHAR(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours', 'YYYY-MM-DD') as date_period, count(*) as count, bool_or(state = '" . Booking::STATE['paid'] . "') as has_paid")
+                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%Y-%m-%d') as date_period, count(*) as count, MAX(state = '" . Booking::STATE['paid'] . "') as has_paid")
                 ->groupByRaw("date_period")
                 ->orderBy('date_period')
                 ->get()
@@ -1525,16 +1529,16 @@ class BookingsApiController extends Controller
                     'bookings.vat as vat_value',
                 ])
                 ->selectRaw("start_call AS database_start_time")
-                ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS start_call")
-                ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS end_call")
-                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS paid_at")
+                ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
+                ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
+                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
                 ->selectRaw("CASE WHEN '$todayDateTime' < start_call THEN 1 ELSE 0 END AS upcoming_lesson")
                 ->selectRaw("notification_before_meeting AS notification_before_meeting")
                 ->selectRaw("CASE WHEN talk_data.state = $validTalks THEN 1 ELSE 0 END AS book_again")
                 ->selectRaw("teacher_data.teacher_id, teacher_data.profile_picture, teacher_data.teacher_username, teacher_data.teacher_name")
                 ->selectRaw("CASE WHEN '$sCurrentTimePlusChange' > start_call THEN 0 ELSE 1 END AS cancellation_refundable")
-                ->selectRaw("CASE WHEN bookings.cancel_type = 1 THEN bookings.created_at ELSE NULL END + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS cancellation_date")
-                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS paid_at")
+                ->selectRaw("CASE WHEN bookings.cancel_type = 1 THEN bookings.created_at ELSE NULL END + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS cancellation_date")
+                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
                 ->selectRaw(
                     "
                         CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::PAYPAL . "
@@ -1544,8 +1548,8 @@ class BookingsApiController extends Controller
                     "
                 )
                 ->selectRaw("bookings.price as gross_price")
-                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100))::NUMERIC, 2) AS TEXT) ELSE null END as net_price")
-                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100)))::NUMERIC, 2) AS TEXT) ELSE null END as tax")
+                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price")
+                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax")
                 ->selectRaw("talk_data.*")
                 ->where(function ($query) {
                     $query->where('bookings.state', '!=', Booking::STATE['waiting']);
@@ -1590,7 +1594,7 @@ class BookingsApiController extends Controller
                     $query->where('participant_user_id', $userId);
                     $query->orWhere('teacher_user_id', $userId);
                 });
-                $oBookings->whereRaw("TO_CHAR(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "', 'YYYY-MM-DD') = '$requestedDayDate'");
+                $oBookings->whereRaw("DATE_FORMAT(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%Y-%m-%d') = '$requestedDayDate'");
             }
             //            $oBookings->groupBy(['talk_id'/*, 'start_call'*/]);
 
@@ -1599,8 +1603,8 @@ class BookingsApiController extends Controller
             foreach ($bookingsData as $booking) {
                 if ($booking->booking_status == 19) {
                     $postponed_booking             = Booking::where('parent_id', $booking->id)
-                        ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS start_call")
-                        ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS end_call")
+                        ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
+                        ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
                         ->first();
                     $booking->postponed_start_call = $postponed_booking->start_call;
                     $booking->postponed_end_call   = $postponed_booking->end_call;
@@ -1608,9 +1612,9 @@ class BookingsApiController extends Controller
                 $extends = Booking::query()
                     ->where('parent_id', $booking->id)
                     ->select(['bookings.id', 'parent_id', 'duration', 'billing_addresses.pays_vat', 'bookings.vat_id', 'bookings.vat as vat_value'])
-                    ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS start_call")
-                    ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS end_call")
-                    ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' AS paid_at")
+                    ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
+                    ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
+                    ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
                     ->selectRaw(
                         "
                         CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::PAYPAL . "
@@ -1620,8 +1624,8 @@ class BookingsApiController extends Controller
                     "
                     )
                     ->selectRaw("bookings.price as gross_price")
-                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100))::NUMERIC, 2) AS TEXT) ELSE null END as net_price")
-                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100)))::NUMERIC, 2) AS TEXT) ELSE null END as tax")
+                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price")
+                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax")
                     ->join('billing_addresses', 'bookings.supplier_billing_address_id', '=', 'billing_addresses.id')
                     ->leftJoin('wallet_ledgers', 'bookings.id', '=', 'wallet_ledgers.booking_id')
                     ->groupBy('bookings.id', 'parent_id', 'duration', 'billing_addresses.pays_vat', 'bookings.vat_id', 'bookings.vat', 'bookings.price', 'bookings.supplier_billing_address_id', 'billing_addresses.id', 'wallet_ledgers.created_at', 'wallet_ledgers.card_details', 'wallet_ledgers.booking_id', 'bookings.start_call', 'bookings.end_call')
@@ -1642,7 +1646,7 @@ class BookingsApiController extends Controller
                     ->where('feedback.user_id', $booking->participant_user_id)
                     ->join('socket_participants', 'feedback.user_id', '=', 'socket_participants.user_id')
                     ->select(['socket_participants.name_of_user as name', 'feedback.description', 'feedback.stars_content', 'feedback.stars_voice_quality'])
-                    ->selectRaw("feedback.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . " hours' as created_at")
+                    ->selectRaw("feedback.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE as created_at")
                     ->first();
 
                 if ($feedback) {
@@ -1802,6 +1806,7 @@ class BookingsApiController extends Controller
                 $return['extension_of_15']['success'] ||
                 $return['extension_of_30']['success'] ||
                 $return['extension_of_45']['success'] ||
+                $return['extension_of_60']['success'] ||
                 $return['extension_of_75']['success'] ||
                 $return['extension_of_90']['success'] ||
                 $return['extension_of_105']['success'] ||
@@ -2142,7 +2147,7 @@ class BookingsApiController extends Controller
             // if (isset($calendar_account) && $oBooking->event_id) {
             //     $calendar = $calendar_account->talkila();
             //
-            //     $request->request->add([
+            //     $request->merge([
             //         'data' => [
             //             'end' => [
             //                 'dateTime' => convertToUserTimezone($newBooking->end_call)->toDateTimeLocalString(),
@@ -2213,11 +2218,11 @@ class BookingsApiController extends Controller
         $new_end_time = Carbon::parse($current_end_time)
             ->addMinutes($minutes_increased);
 
-        $new_minutes = Carbon::parse($participant->room_joined)
-            ->diffInMinutes($new_end_time);
+        $new_minutes = (int) Carbon::parse($participant->room_joined)
+            ->diffInMinutes($new_end_time, true);
 
-        $current_minutes = Carbon::now()
-            ->diffInMinutes($new_end_time);
+        $current_minutes = (int) Carbon::now()
+            ->diffInMinutes($new_end_time, true);
 
         SocketParticipant::where('socket_room_id', '=', $socket_room_id)
             ->where('user_id', '=', $user_id)
@@ -3011,12 +3016,12 @@ class BookingsApiController extends Controller
             $booking = Booking::query()
                 ->where('participant_user_id', $loggedUserId)
                 ->select('*')
-                ->selectRaw("TO_CHAR(start_call + INTERVAL '" . $caluclated_timezone . " hours', 'YYYY-MM-DD HH24:MI:SS') AS start_call")
-                ->selectRaw("TO_CHAR(end_call + INTERVAL '" . $caluclated_timezone . " hours', 'YYYY-MM-DD HH24:MI:SS') AS end_call")
-                ->selectRaw("TO_CHAR(start_date + INTERVAL '" . $caluclated_timezone . " hours', 'YYYY-MM-DD') AS start_date")
-                ->selectRaw("TO_CHAR(end_date + INTERVAL '" . $caluclated_timezone . " hours', 'YYYY-MM-DD') AS end_date")
-                ->selectRaw("TO_CHAR(start_time + INTERVAL '" . $caluclated_timezone . " hours', 'HH24:MI:SS') AS start_time")
-                ->selectRaw("TO_CHAR(end_time + INTERVAL '" . $caluclated_timezone . " hours', 'HH24:MI:SS') AS end_time")
+                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS start_call")
+                ->selectRaw("DATE_FORMAT(end_call + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS end_call")
+                ->selectRaw("DATE_FORMAT(start_date + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d') AS start_date")
+                ->selectRaw("DATE_FORMAT(end_date + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d') AS end_date")
+                ->selectRaw("DATE_FORMAT(start_time + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%H:%i:%s') AS start_time")
+                ->selectRaw("DATE_FORMAT(end_time + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%H:%i:%s') AS end_time")
                 ->orderByDesc('id')
                 ->first();
 
@@ -3036,8 +3041,8 @@ class BookingsApiController extends Controller
             }
 
             $talkByIdData = new TalksApiController();
-            $request->request->add(['talk_id' => $booking->talk_id]);
-            $request->request->add(['talk_type' => $talk->talk_type]);
+            $request->merge(['talk_id' => $booking->talk_id]);
+            $request->merge(['talk_type' => $talk->talk_type]);
 
             $talkRequestData  = $talkByIdData->teacherTalks($request, $booking->teacher_user_id)->getData(true);
             $talkData         = $talkRequestData['data'][0] ?? [];
@@ -3180,7 +3185,7 @@ class BookingsApiController extends Controller
         $calendar_user = $calendar_account->user;
         $url           = config('app.frontend_url') . '/booking/' . $booking->id;
 
-        $request->request->add([
+        $request->merge([
             'data' => [
                 'summary'     => $booking->talk->headline,
                 'description' => "{$booking->talk->description} \n\n More details: {$url}",

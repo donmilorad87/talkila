@@ -3,7 +3,7 @@
         <div class="tabs-content" data-tabs-content="collapsing-tabs">
             <div class="cblack tabs-panel chating-main-wrap dn" id="chat-tabs1">
                 <div class="d-flex title-participats-manage bb1">
-                    <p>{{ __('GROUP_TALK') }}</p>
+                    <p>{{ __(optional($booking?->talk)->call_type == \App\Entity\CallTypes::GROUP ? 'GROUP_TALK' : 'PRIVATE_TALK') }}</p>
                     <p class="hideParticipants" data-opened="0">@lang('HIDE')
                         @include('frontend.partials.svg.icons.arrow-bottom')</p>
                 </div>

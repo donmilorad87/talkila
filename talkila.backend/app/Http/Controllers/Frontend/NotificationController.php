@@ -17,11 +17,11 @@ class NotificationController extends Controller
     {
 
         if (empty($request->input('offset'))) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         if (empty($request->input('limit'))) {
-            $request->request->add(['limit' => config('app.default_notifications_count_show_more')]);
+            $request->merge(['limit' => config('app.default_notifications_count_show_more')]);
         }
 
         $notificationsDataObject = new NotificationsApiController();

@@ -6,7 +6,7 @@
 </head>
 
 <body
-    class="{{ Route::current()->getName() == 'home' && isset(auth()->user()->id) ? 'logged_in' : Route::current()->getName() }}">
+    class="{{ $bodyClass ?? (Route::current()->getName() == 'home' && isset(auth()->user()->id) ? 'logged_in' : Route::current()->getName()) }}">
 
 
 

@@ -510,9 +510,9 @@ class AvailabilityApiController
 
             $requestedDay = date('N', strtotime($requestedDayDate));
             $talk         = Talk::query()->select('id', 'duration', 'teacher_user_id')->find($talkId)->toArray();
-            $bookings     = Booking::query()->selectRaw("TO_CHAR(start_call, 'YYYY-MM-DD') as date_period")
-                ->selectRaw("TO_CHAR(start_call, 'HH24:MI:SS') as start_time_call")
-                ->selectRaw("TO_CHAR(end_call, 'HH24:MI:SS') as end_time_call")
+            $bookings     = Booking::query()->selectRaw("DATE_FORMAT(start_call, '%Y-%m-%d') as date_period")
+                ->selectRaw("DATE_FORMAT(start_call, '%H:%i:%s') as start_time_call")
+                ->selectRaw("DATE_FORMAT(end_call, '%H:%i:%s') as end_time_call")
                 ->where('state', Booking::STATE['paid'])
                 ->whereDate('start_call', $requestedDayDate);
 

@@ -75,6 +75,12 @@ class Twilio
         return $this->getTwilio()->video->v1->rooms->create($roomData)->sid;
     }
 
+    /** Whether Twilio still has an open room with this unique name (rooms are named by their SocketRoom id). */
+    public function roomIsActive($uniqueName): bool
+    {
+        return count($this->getTwilio()->video->v1->rooms->read(['uniqueName' => (string) $uniqueName, 'status' => 'in-progress'], 1)) > 0;
+    }
+
     public function createAccessToken($identity, $roomName)
     {
 
@@ -92,21 +98,33 @@ class Twilio
 
         $client = $this->getTwilio();
 
-        $room = $client->video->v1->rooms($roomName)->fetch();
-        if ($room->status == "in-progress") {
+        // Like closeRoom(): if Twilio already closed the room or the participant left, record it and carry on, so the
+        // kick is still saved and the call still ends instead of the whole kick failing.
+        try {
+            $room = $client->video->v1->rooms($roomName)->fetch();
+            if ($room->status == "in-progress") {
 
-            $participant = $client->video->rooms($roomName)
-                ->participants($participantIdentity)
-                ->fetch();
-            if ($participant) {
-                if ($participant->status == "connected") {
-                    $participant = $client->video->rooms($roomName)
-                        ->participants($participantIdentity)
-                        ->update(array("status" => "disconnected"));
-                    return $participant->status;
+                $participant = $client->video->rooms($roomName)
+                    ->participants($participantIdentity)
+                    ->fetch();
+                if ($participant) {
+                    if ($participant->status == "connected") {
+                        $participant = $client->video->rooms($roomName)
+                            ->participants($participantIdentity)
+                            ->update(array("status" => "disconnected"));
+                        return $participant->status;
+                    }
                 }
             }
+        } catch (TwilioException $e) {
+            $socket_room_error = new SocketRoomError();
+            $socket_room_error->socket_room_id = $roomName;
+            $socket_room_error->error = $e->getMessage();
+            $socket_room_error->created_at = new DateTime();
+            $socket_room_error->save();
         }
+
+        return null;
     }
 
     public function closeRoom($roomId)

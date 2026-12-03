@@ -558,7 +558,7 @@ class UserBookmarkedTalksApiController extends Controller
                 ->pluck('blocked_user_id')
                 ->toArray();
 
-            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, start_call::date AS start_call_date')
+            $bookings = Booking::query()->selectRaw('COUNT(id) AS taken_slots, talk_id, DATE(start_call) AS start_call_date')
                 ->where('state', Booking::STATE['paid'])
                 ->whereIn('talk_id', $bookmarkedTalks)
                 ->groupBy('start_call_date', 'talk_id');
@@ -599,7 +599,7 @@ class UserBookmarkedTalksApiController extends Controller
                     'teacher_name'            => User::select('name')->whereColumn('id', 'talks.teacher_user_id')->take(1),
                     'teacher_profile_picture' => User::select('profile_picture')->whereColumn('id', 'talks.teacher_user_id')->take(1),
                 ])
-                ->selectRaw("TO_CHAR(start_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "', 'HH24:MI:SS') AS start_time_call, TO_CHAR(end_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "', 'HH24:MI:SS') AS end_time_call")
+                ->selectRaw("DATE_FORMAT(start_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS end_time_call")
                 ->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END  AS taken_places')
                 ->selectRaw('CASE WHEN talks.teacher_user_id = ' . $request->user()->id . ' THEN true ELSE false END  AS is_edit_enabled')
                 ->whereIn('talks.id', $bookmarkedTalks)

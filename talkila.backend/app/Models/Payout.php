@@ -171,7 +171,7 @@ class Payout extends Model
                 'bookings.id',
                 'talks.headline',
                 "countries.{$this->setLanguage(request()->headers->get('accept-language'))} AS location",
-                \DB::raw("CONCAT(TO_CHAR(bookings.start_date, 'DD.MM.YYYY'), ' ', SUBSTRING(bookings.start_time, 1, LENGTH(bookings.start_time)-3), ' - ', SUBSTRING(bookings.end_time, 1, LENGTH(bookings.end_time)-3)) AS date"),
+                \DB::raw("CONCAT(DATE_FORMAT(bookings.start_date, '%d.%m.%Y'), ' ', SUBSTRING(bookings.start_time, 1, LENGTH(bookings.start_time)-3), ' - ', SUBSTRING(bookings.end_time, 1, LENGTH(bookings.end_time)-3)) AS date"),
                 'bookings.price',
                 \DB::raw('CASE WHEN bookings.parent_id IS NOT NULL THEN true ELSE false END AS extension'),
             ]);
@@ -198,7 +198,7 @@ class Payout extends Model
                 'countries.english AS country',
                 \DB::raw('ROUND(bookings.price-bookings.price*0.2, 2) AS payout'),
                 \DB::raw('CONCAT(bookings.start_date, " ", SUBSTRING(bookings.start_time, 1, LENGTH(bookings.start_time)-3), " - ", SUBSTRING(bookings.end_time, 1, LENGTH(bookings.end_time)-3)) AS date'),
-                \DB::raw("TO_CHAR(bookings.start_date, 'FMMonth') AS month"),
+                \DB::raw("DATE_FORMAT(bookings.start_date, '%M') AS month"),
             ])
             ->selectRaw(
                 "
@@ -362,7 +362,7 @@ class Payout extends Model
     {
         return $this->query()
             ->groupBy('payout_date')
-            ->selectRaw('TO_CHAR(payout_date, \'YYYY-MM-DD\') AS date')
+            ->selectRaw('DATE_FORMAT(payout_date, \'%Y-%m-%d\') AS date')
             ->selectRaw('invoice_number')
             ->selectRaw('reference')
             ->selectRaw('ROUND(SUM(price), 2) as revenue')

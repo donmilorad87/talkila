@@ -54,7 +54,7 @@ class FavoriteController extends Controller
 
         if (auth()->user()) {
 
-            $request->request->add(['page' => $offset]);
+            $request->merge(['page' => $offset]);
 
             $limit = config('app.default_favorites_show_more_users');
 
@@ -85,18 +85,18 @@ class FavoriteController extends Controller
         $pointer = $request->input('pointer');
 
         if (empty($request->input('offset'))) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         if (empty($request->input('limit'))) {
-            $request->request->add(['limit' => config('app.default_favorites_show_more_users')]);
+            $request->merge(['limit' => config('app.default_favorites_show_more_users')]);
         }
 
         if (empty($request->input('filter'))) {
-            $request->request->add(['filter' => '']);
+            $request->merge(['filter' => '']);
         }
 
-        $request->request->add(['favorite_type' => 1]);
+        $request->merge(['favorite_type' => 1]);
 
         $favoritesUsersDataObject = new UserFollowedApiController();
         $favoritesUsersData       = $favoritesUsersDataObject->userTalkFollowers($request)->getData(true);
@@ -149,19 +149,19 @@ class FavoriteController extends Controller
 
 
         if (!$request->has('offset')) {
-            $request->request->add(['offset' => 0]);
+            $request->merge(['offset' => 0]);
         }
 
         if (!$request->has('limit')) {
-            $request->request->add(['limit' => config('app.show_more_talks')]);
+            $request->merge(['limit' => config('app.show_more_talks')]);
         }
 
         if (!$request->has('filter')) {
-            $request->request->add(['filter' => []]);
+            $request->merge(['filter' => []]);
         }
 
         if (!$request->has('favorite_type')) {
-            $request->request->add(['favorite_type' => 1]);
+            $request->merge(['favorite_type' => 1]);
         }
 
         // Get all Favored talks for a current user.
