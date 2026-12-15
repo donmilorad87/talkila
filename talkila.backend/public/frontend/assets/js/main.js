@@ -721,4 +721,4 @@ let isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
 let isIE11 = !!window.MSInputMethodContext && !!document.documentMode
 
 //main bundle load
-loadScript(assetsUlr+version, function() {})
+loadScript(assetsUlr+version, function() {}, 'module')

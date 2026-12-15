@@ -171,7 +171,7 @@ class ProfileVerificationApiController extends Controller
                     mkdir($imagePathPublic, 0777, true);
                 }
 
-                Image::read($file)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+                Image::decode($file)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
 
                 $userImage          = new UserImagesApi;
                 $userImage->user_id = $user->id;

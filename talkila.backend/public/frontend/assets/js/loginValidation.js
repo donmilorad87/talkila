@@ -121,7 +121,7 @@ function initLoginValidation() {
             if (emailStatus.isOk && passwordStatus.isOk) {
 
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     headers: {
                         "Accept": 'application/json',

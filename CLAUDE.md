@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 | Directory | Purpose |
 |-----------|---------|
-| `talkila.backend/` | Combined Laravel 12 app (main site + Twilio call server) |
+| `talkila.backend/` | Combined Laravel 13 app (main site + Twilio call server) |
 | `Docker/` | Docker infrastructure (Nginx, Laravel, MariaDB init, configs) |
 | `scripts/`, `deploy/`, `.github/` | CI/CD: release bundle, SSH deploy, workflow (see `DEPLOYMENT.md`) |
 | `tests/e2e/` | Playwright E2E tests (root `package.json`) |
@@ -50,9 +50,8 @@ docker compose up --build -d
 ### Docker Architecture
 
 - **Nginx** — SSL termination (self-signed for local.talkila.com), reverse proxy to PHP-FPM, phpMyAdmin, Supervisord, and WebSockets
-- **Laravel** (PHP 8.5-FPM, same as production) — Supervisord manages: php-fpm, 2x queue workers (Redis), scheduler (every minute), Reverb WebSocket server (port 6001)
-- **MariaDB 11.8** — Database, same engine/version as production (DB_CONNECTION=mysql)
-- **Redis 7** — Cache, sessions, queue
+- **Laravel** (PHP 8.6-FPM; production is PHP 8.5, and `composer.json` pins `config.platform.php` to 8.5 so the lock file stays installable there) — Supervisord manages: php-fpm, 2x queue workers (database queue), scheduler (every minute), Reverb WebSocket server (port 6001)
+- **MariaDB 12.3 LTS** — Database (production: MariaDB 11.8; DB_CONNECTION=mysql)
 - **phpMyAdmin** — Database management UI
 
 ## Common Commands
@@ -69,7 +68,7 @@ docker compose exec laravel php artisan l5-swagger:generate
 docker compose exec laravel php artisan reverb:start
 
 # Queue
-docker compose exec laravel php artisan queue:work redis
+docker compose exec laravel php artisan queue:work database
 ```
 
 ### Code Style
@@ -80,9 +79,9 @@ StyleCI with Laravel preset (`.styleci.yml`). No local linter configured.
 
 ### Tech Stack
 
-- **Laravel 12.53** on **PHP 8.5**
-- **MariaDB 11.8** (production: Hostinger, same version)
-- **Redis 7** for cache/queue/sessions
+- **Laravel 13.46** on **PHP 8.6** locally / in CI, **PHP 8.5** in production
+- **MariaDB 12.3 LTS** locally / in CI (production: Hostinger MariaDB 11.8)
+- No Redis: cache and sessions are files, the queue is the `jobs` table — the same drivers as production
 - **Pusher Channels** (cluster eu) for WebSockets, locally and in production. `PUSHER_HOST` empty = Pusher; set it only to use a self-hosted Reverb server instead
 - **Spatie MediaLibrary v11** for file/image uploads
 - **OpCodes Log Viewer v3** (replaced arcanedev/log-viewer)
@@ -174,7 +173,6 @@ Pattern: **Event → Job → Mail**
 ## Key Environment Variables
 
 - `DB_CONNECTION=mysql`, `DB_HOST=mariadb` — MariaDB via Docker
-- `REDIS_HOST=redis` — Redis for cache/queue/sessions
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_API_SID`, `TWILIO_API_SECRET`
 - `STRIPE_KEY`, `STRIPE_SECRET`, `PAYPAL_*`
 - `GOOGLE_*`, `FACEBOOK_*`, `APPLE_*`, `LINKEDIN_*` — Social OAuth
@@ -183,7 +181,7 @@ Pattern: **Event → Job → Mail**
 
 ## Database Notes
 
-- **MariaDB 11.8** locally (Docker), in CI and in production. All 216 migrations and the seeders run on it.
+- **MariaDB 12.3** locally (Docker) and in CI, **11.8** in production. All 216 migrations and the seeders run on it.
 - Migrations must stay database-agnostic: use the schema builder (`->change()`), never engine-specific raw SQL.
 
 ## CI/CD

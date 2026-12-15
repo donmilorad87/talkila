@@ -1,0 +1,234 @@
+// Rules that used to be appended by hand to the compiled assets/css/app.css: social login buttons, calendar chooser,
+// identity confirmation, profile slots, toasts. Kept last so they still win over earlier rules of equal specificity.
+
+/* /talk/incall with no talk: placeholder centred between header and footer */
+body.no_talk {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+body.no_talk > main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GitHub / LinkedIn login and signup buttons */
+.btn.btn--github {
+    background: #24292f !important;
+}
+.btn.btn--github:hover {
+    background: #32383f !important;
+}
+.btn.btn--linkedin {
+    background: #0a66c2 !important;
+}
+.btn.btn--linkedin:hover {
+    background: #004182 !important;
+}
+.btn.btn--microsoft {
+    background: #2f2f2f !important;
+}
+.btn.btn--microsoft:hover {
+    background: #454545 !important;
+}
+.btn.btn--x {
+    background: #000000 !important;
+}
+.btn.btn--x:hover {
+    background: #333333 !important;
+}
+.btn.btn--yahoo {
+    background: #6001d2 !important;
+}
+.btn.btn--yahoo:hover {
+    background: #4a01a3 !important;
+}
+.btn.btn--yahoo p,
+.btn.btn--github p,
+.btn.btn--linkedin p,
+.btn.btn--microsoft p,
+.btn.btn--x p {
+    color: white;
+}
+
+/* "Add calendar" provider choice (frontend/pages/add_calendar.blade.php) */
+.add-calendar {
+    padding-top: 5rem; /* clears the fixed site header */
+}
+.add-calendar__subtitle {
+    font-size: 1.25rem;
+}
+.add-calendar__connected {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: 0.5rem;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background: #1a7f37;
+    vertical-align: middle;
+}
+
+/* "Confirm my identity" on the profile page */
+.identity__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    list-style: none;
+}
+.identity__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+}
+.identity__link.btn--facebook,
+.btn.btn--facebook {
+    background: #1877f2;
+    color: #fff;
+}
+.identity__link.btn--github {
+    background: #24292f;
+}
+.identity__link.btn--x {
+    background: #000;
+}
+.identity__link:focus-visible,
+.identity__remove-button:focus-visible {
+    outline: 2px solid #172b4d;
+    outline-offset: 2px;
+}
+.identity__remove {
+    margin-top: -0.75rem;
+    text-align: right;
+}
+.identity__remove-button {
+    background: none;
+    border: 0;
+    color: #b42318;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.identity__choices {
+    border: 0;
+    padding: 0;
+}
+.identity__choice {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    word-break: break-all;
+}
+.identity__link.btn--instagram,
+.btn.btn--instagram {
+    background: #c13584;
+    color: #fff;
+}
+.identity__link.btn--linkedin {
+    background: #0a66c2;
+}
+
+/* about-me: Received / Given tabs, same look as the favourites tabs (.favoritesMenuS) */
+#aboutMeContaR {
+  margin-top: 24px;
+  overflow: hidden; /* contains the floats and clips the off-screen tab panel */
+}
+#aboutMeContaR .bMySlotsButtons {
+  width: 100%;
+  max-width: 320px;
+  border: 0;
+  border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+  border-radius: 8px;
+  background: #d6d6d6;
+}
+#aboutMeContaR .bMySlotsButtonsCont p {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 48px;
+  color: #5b6474;
+}
+#aboutMeContaR .bMySlotsButtonsCont.active p {
+  color: #172b4d;
+}
+#aboutMeContaR .buttonLine {
+  top: 0;
+  bottom: auto;
+  width: 50%;
+  height: 48px;
+  margin: 0;
+  /* transparent border keeps the 4px inset while JS animates `left` between 0% and 50% */
+  border: 4px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  background-clip: padding-box;
+  box-shadow: inset 0 -2px 0 #ffb805;
+}
+#aboutMeContaR .coursesBlock {
+  padding: 24px 0 0;
+}
+#aboutMeContaR .coursesBlock.groupC {
+  top: 49px;
+}
+#aboutMeContaR .form-wrapper .subTitle {
+  width: 100%;
+  margin: 4px 0 16px;
+}
+#aboutMeContaR .owl-item .small-12 > .df {
+  flex-direction: column;
+  gap: 8px;
+}
+#aboutMeContaR .no-found-heading {
+  flex-direction: column;
+  margin: 8px 0 0;
+}
+#aboutMeContaR .no-found-heading img {
+  width: 180px;
+  height: 180px;
+}
+.identity__menu {
+    position: relative;
+}
+.identity__menu > summary {
+    cursor: pointer;
+    list-style: none;
+}
+.identity__menu > summary::-webkit-details-marker {
+    display: none;
+}
+.identity__menu-list {
+    position: absolute;
+    z-index: 5;
+    top: 2.5rem;
+    left: 0;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #dfe1e6;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(23, 43, 77, 0.15);
+}
+.identity__menu-list a {
+    display: block;
+    padding: 0.25rem 0;
+    color: #172b4d;
+    word-break: break-word;
+}
+
+/* toasts sit above everything: `.notification` (z-index 992000) used to override `.toastify` and
+   hide them under the header and popups. 2147483647 is the largest z-index browsers honour. */
+.toastify,
+.toastify.notification {
+  z-index: 2147483647;
+}

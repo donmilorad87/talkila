@@ -7,6 +7,8 @@
 
 @section('popup_section')
     @include('frontend.partials.components.share-profile-popup-profile')
+    @includeWhen(auth()->id() === ($userData['id'] ?? null), 'frontend.partials.pages.profile.confirm_identity_popup')
+    @includeWhen(auth()->id() === ($userData['id'] ?? null) && is_array(session('identity_choices')), 'frontend.partials.pages.profile.identity_choose_popup')
     @include('frontend.partials.components.app-popup')
     @include('frontend.partials.pages.profile.private-followers-popup-cancel')
 @endsection
@@ -15,7 +17,7 @@
 
 @section('content')
     <div class="container mb16">
-        <div class="show-for-mobile2 mobilePaddings">
+        <div class="show-for-mobile2 profile__mobile-header">
             @include('frontend.partials.pages.profile.user-info4', [
                 'userId' => $userData['id'],
                 'online' => '0',
@@ -52,11 +54,14 @@
                     <div class="p1reme w-100 pb0 df pb1dot5rem">
                         @include('frontend.partials.pages.profile.user-info-buttons')
                     </div>
+                    <div class="p1reme w-100 pb0 pb1dot5rem">
+                        @include('frontend.partials.pages.profile.identity')
+                    </div>
 
                 </div>
 
                 <div class="w-65 back df fdc jcsb">
-                    <div class="talksProfiler pl32 pr32 pt2rem">
+                    <div class="profile-talks pl32 pr32 pt2rem">
 
                         @if (empty($userPrivateTalks) && empty($userPrivateTalks))
                             @include('frontend.partials.pages.profile.no-talks-box')
@@ -80,9 +85,9 @@
                         @endif
 
                     </div>
-                    <div class="talksProfiler mobileIconsContainerProfile">
+                    <div class="profile-talks profile-talks--app-links">
                         <div class="df aic jcsb cblack p024">
-                            <span class="mr8 spanerMobiler">
+                            <span class="mr8 profile-talks__app-text">
                                 {{ __('BOOK_YOUR_FIRST_TALK') }} {{ __('WITH') }} <b> {{ $userData['username'] }}
                                 </b> {{ __('VIA') }} Talkila.
                             </span>
@@ -110,13 +115,13 @@
                 @if (isset($userData['description']) && !empty($userData['description']))
                     <div class="medium-12 br0 bb0">
 
-                        <div class="talksProfiler">
+                        <div class="profile-talks">
 
-                            <h5 class="talksProfilerh5">
+                            <h5 class="profile-talks__name">
                                 {{ __('ABOUT') }}
                             </h5>
 
-                            <p class="talksProfilerP">
+                            <p class="profile-talks__description">
                                 {{ $userData['description'] }}
                             </p>
 
@@ -129,7 +134,7 @@
                 @if (!empty($userExperience))
                     <div class="medium-4 bb0">
 
-                        <div class="talksProfiler">
+                        <div class="profile-talks">
                             @include('frontend.partials.pages.profile.experience')
                         </div>
 
@@ -140,9 +145,9 @@
                         <div class="reviewContRecieved">
 
 
-                            <div class="talksProfiler mt0 pt0">
+                            <div class="profile-talks mt0 pt0">
 
-                                <h4 class="tac reviewHeadingProfile">
+                                <h4 class="tac profile-reviews__title">
                                     {{ $userData['teacher_booked_review_count'] }} {{ __('VERIFIED_USER_RATINGS') }}
                                 </h4>
                                 <p class="tac">
@@ -162,18 +167,18 @@
                     (isset($userData['description']) && !empty($userData['description'])) ||
                         (isset($teacherFeedback) && !empty($teacherFeedback))) bt1 @endif">
                     <div class="w-90 mauto posrelative">
-                        <h4 class="tac mt60 mb48 cardsTitleZ">
+                        <h4 class="tac mt60 mb48 profile-steps__title">
                             {{ __('PROFILE_INFO_TITLE_1') }}
                         </h4>
                         <div class="df jcsa mb64">
                             <div class="tac f1">
                                 <div class="df aic jcc">
-                                    <div class="br50 circledIconsProfile br51">
+                                    <div class="br50 profile-steps__icon br51">
                                         @include('frontend.partials.svg.icons.talkila_logo_small')
                                     </div>
                                 </div>
 
-                                <div class="bottomShadowed mt0">
+                                <div class="profile-steps__card mt0">
 
                                     <div class="w-100 fl mmh80">
                                         <h6 class="mb8">
@@ -191,7 +196,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.dark_blue_camera')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('VIDEO_TALKS') }}
                                                     </p>
@@ -204,7 +209,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.black_phone')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('VOICE_TALKS') }}
                                                     </p>
@@ -217,7 +222,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.black_uneversity_cap')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('PRIVATE_TALKS') }}
                                                     </p>
@@ -235,12 +240,12 @@
 
                             <div class="tac f1">
                                 <div class="df aic jcc">
-                                    <div class="br50 circledIconsProfile br52">
+                                    <div class="br50 profile-steps__icon br52">
                                         @include('frontend.partials.svg.icons.booking_small')
                                     </div>
                                 </div>
 
-                                <div class="bottomShadowed mt0 df fdc">
+                                <div class="profile-steps__card mt0 df fdc">
                                     <div class="w-100 fl mmh80">
                                         <h6 class="mb8">
                                             {{ __('SELECT_AN_APPOINTMENT') }}
@@ -257,7 +262,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.black_calendar')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('SELECT_DATE') }}
                                                     </p>
@@ -270,7 +275,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.black_clock')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('SELECT_TIME') }}
                                                     </p>
@@ -288,12 +293,12 @@
 
                             <div class="tac f1">
                                 <div class="df aic jcc">
-                                    <div class="br50 circledIconsProfile br53">
+                                    <div class="br50 profile-steps__icon br53">
                                         @include('frontend.partials.svg.icons.credit_card_small')
                                     </div>
                                 </div>
 
-                                <div class="bottomShadowed mt0">
+                                <div class="profile-steps__card mt0">
                                     <div class="w-100 fl mmh80">
                                         <h6 class="mb8">
                                             {{ __('PAY_SAFE') }}
@@ -310,7 +315,7 @@
                                                 <div class="mr8 df aic">
                                                     @include('frontend.partials.svg.icons.pay_pal_dark_blue')
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         PayPal
                                                     </p>
@@ -332,7 +337,7 @@
                                                     </div>
 
                                                 </div>
-                                                <div class="iconDivs">
+                                                <div class="profile-steps__talk-type">
                                                     <p class="fl w-100 m0 fw600">
                                                         {{ __('CREDIT_CARD') }}
                                                     </p>
@@ -372,10 +377,10 @@
                     </div>
                 @endif
                 @if ($otherTeachers->isNotEmpty())
-                    <div class="medium-12 otherTeachersSection pb52">
-                        <h5 class="tac otherTeachersHeading"> @lang('OTHER_SUPPLIERS') </h5>
+                    <div class="medium-12 profile-others pb52">
+                        <h5 class="tac profile-others__title"> @lang('OTHER_SUPPLIERS') </h5>
 
-                        <div id="otherTeachersCarousel" class="owl-carousel testimonialAboutMe">
+                        <div id="other-teachers-carousel" class="owl-carousel testimonialAboutMe">
                             @foreach ($otherTeachers as $otherTeacher)
                                 <div>
                                     @include('frontend.partials.pages.profile.user_info_summary', [

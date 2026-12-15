@@ -29,6 +29,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Login providers Socialite has no (working) driver for.
+        $socialiteProviders = [
+            'microsoft' => \App\Services\MicrosoftSocialiteProvider::class,
+            'yahoo'     => \App\Services\YahooSocialiteProvider::class,
+            'instagram' => \Laravel\Socialite\Two\FacebookProvider::class, // Meta business app, see config/services.php
+        ];
+
+        foreach ($socialiteProviders as $name => $class) {
+            \Laravel\Socialite\Facades\Socialite::extend($name, fn () => \Laravel\Socialite\Facades\Socialite::buildProvider(
+                $class,
+                config("services.{$name}")
+            ));
+        }
+
         //
        /* DB::listen(function($query) {
             Log::info($query->sql);

@@ -17,7 +17,7 @@
 
 
                 <div class="small-12">
-                    <form class="mt32 mb16" id="edit_full_name_form">
+                    <form class="mt32 mb16" id="edit-full-name-form">
                         @csrf
                         <div class="grid-x grid-margin-x">
 
@@ -43,7 +43,7 @@
                         </div>
                     </form>
                     <div class="flex-content-right">
-                        <button class="btn warning submit-button" id="editFullNameButton">{{ __('SAVE') }}</button>
+                        <button class="btn warning submit-button" id="edit-full-name-submit">{{ __('SAVE') }}</button>
                     </div>
                 </div>
             </div>

@@ -28,8 +28,8 @@
             <div class="heading-slider">
 
                 <div class="df aic jcsb">
-                    <h6 class="affiliateTitleMob">{{ $userTalks['headline'] }} </h6>
-                    <span class="cBlack crossRed crossRed2">{{ $userTalks['price'] }} €</span>
+                    <h6 class="profile-talk__affiliate-title">{{ $userTalks['headline'] }} </h6>
+                    <span class="cBlack crossRed profile-talk__old-price">{{ $userTalks['price'] }} €</span>
                 </div>
 
                 <div class="df aic jcsb">

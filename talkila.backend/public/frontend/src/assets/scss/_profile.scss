@@ -61,7 +61,7 @@
     }
 }
 
-#reviewWrap {
+#profile-reviews {
     > .wrapper-review {
         padding-top: 2rem;
     }
@@ -720,13 +720,13 @@ body.favorites_talks {
 .lh1 {
     line-height: 1;
 }
-.otherTeachersHeading {
+.profile-others__title {
     font-size: 35px;
     line-height: 24px;
     padding-bottom: 41px;
 }
 
-#otherTeachersCarousel {
+#other-teachers-carousel {
     .bookingSummaryHDmobile {
         min-height: 164px;
         box-shadow: inset 0px 0px 12px -8px #000000;
@@ -742,7 +742,7 @@ body.favorites_talks {
 }
 
 .profile {
-    .talksProfiler {
+    .profile-talks {
         .course-item {
             margin-bottom: 0;
 
@@ -1191,7 +1191,7 @@ body.favorites_talks {
     margin-right: 16px;
 }
 
-.rounderReviewImage {
+.profile-review__avatar {
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -1237,7 +1237,7 @@ body.favorites_talks {
     }
 }
 
-#otherTeachersCarousel {
+#other-teachers-carousel {
     .profPict {
         svg {
             max-width: 102px;
@@ -1451,7 +1451,7 @@ body.talk_details {
 }
 
 .profile {
-    .mobilePaddings {
+    .profile__mobile-header {
         background: #f4f5f9;
         padding-top: 0px;
     }
@@ -1479,7 +1479,7 @@ body.talk_details {
     margin-bottom: 40px !important;
 }
 
-.affiliateTitleMob {
+.profile-talk__affiliate-title {
     display: inline-block !important;
     width: 77%;
     white-space: nowrap;
@@ -1516,7 +1516,7 @@ body.talk_details {
 .right1rem {
     right: 1rem;
 }
-#intersectTester {
+#profile-sticky-name {
     position: fixed;
     background: #f4f5f9;
     width: 100%;
@@ -1929,7 +1929,7 @@ body.talk_details {
         }
     }
 
-    .fabButCont {
+    .profile-about__favorite {
         width: 100%;
     }
 
@@ -2421,7 +2421,7 @@ body.talk_details {
 }
 
 @media (min-width: 480px) {
-    .yTV {
+    .profile-video {
         iframe {
             width: 100%;
             height: 315;
@@ -2480,8 +2480,8 @@ body.talk_details {
     }
 }
 
-.mobilePaddings {
-    .follow_user {
+.profile__mobile-header {
+    .profile-follow__follow {
         border: 0 !important;
         color: #313131;
         font-weight: 600;
@@ -2511,7 +2511,7 @@ body.talk_details {
     z-index: 10;
 }
 
-.posOptons {
+.profile-info__options {
     position: absolute;
     right: 0;
     top: 0;
@@ -2537,7 +2537,7 @@ body.talk_details {
 .steperko33 {
     padding: 0 16px !important;
 }
-#goBack2 {
+#profile-go-back {
     position: absolute;
     left: 16px;
     top: 8px;
@@ -2667,20 +2667,20 @@ body.talk_details {
             display: block;
         }
 
-        .userInfo3 {
+        .profile-about {
             display: none;
         }
     }
 
     .profile {
         main {
-            .mobilePaddings {
+            .profile__mobile-header {
                 padding-right: 0;
                 padding-left: 0;
             }
         }
 
-        .teacherDesc {
+        .profile-bio {
             font-size: 14px;
         }
 
@@ -3304,8 +3304,8 @@ body.talk_details {
     .mt16-768x10204 {
         margin-top: 16px;
     }
-    .mobileIconsContainerProfile {
-        .spanerMobiler {
+    .profile-talks--app-links {
+        .profile-talks__app-text {
             font-size: 12px;
         }
 
@@ -3317,7 +3317,7 @@ body.talk_details {
             }
         }
     }
-    .suplierHeading {
+    .profile-talks__title {
         font-size: 18px;
     }
     .bannerBoutonGroup {
@@ -3446,8 +3446,8 @@ body.talk_details {
             display: block;
         }
 
-        .bottomShadowed {
-            .iconDivs {
+        .profile-steps__card {
+            .profile-steps__talk-type {
                 line-height: 1;
                 margin-bottom: 0px;
 
@@ -3752,7 +3752,7 @@ body.talk_details {
     .mt16-768x10204 {
         margin-top: 0px;
     }
-    .suplierHeading {
+    .profile-talks__title {
         font-size: 28px;
     }
     .bannerBoutonGroup {
@@ -3830,17 +3830,17 @@ body.talk_details {
             }
         }
 
-        .mobileIconsContainerProfile {
+        .profile-talks--app-links {
             b {
                 font-size: 16px;
             }
         }
 
-        .bottomShadowed {
+        .profile-steps__card {
             padding: 2rem;
         }
 
-        .iconDivs {
+        .profile-steps__talk-type {
             line-height: 1.5;
             margin-bottom: 15px;
 
@@ -3884,7 +3884,7 @@ body.talk_details {
         padding-top: 24px;
     }
 
-    .yTV {
+    .profile-video {
         iframe {
             width: 100%;
             height: 480px;
@@ -4093,7 +4093,7 @@ body.talk_details {
 }
 
 @media (min-width: 1280px) {
-    .suplierHeading {
+    .profile-talks__title {
         font-size: 35px;
     }
     .p1rem640only {
@@ -4479,7 +4479,7 @@ body.talk_details {
     color: white;
 }
 
-.bookShowMoreCont {
+.profile-talks__more {
     padding: 0;
 
     .zs {
@@ -4663,7 +4663,7 @@ textarea {
     border: 1px solid rgba(6, 4, 1, 0.1) !important;
 }
 
-.profileSubTitle {
+.profile-how__title {
     font-weight: 500;
     font-size: 35px;
     line-height: 24px;
@@ -4671,7 +4671,7 @@ textarea {
     text-align: center;
 }
 
-.fristSmallerDivProfile {
+.profile-how__step--1 {
     position: absolute;
     left: 44px;
     top: 235px;
@@ -4699,7 +4699,7 @@ textarea {
     }
 }
 
-.secondSmallerDivProfile {
+.profile-how__step--2 {
     position: absolute;
     left: 573px;
     top: 235px;
@@ -4729,7 +4729,7 @@ textarea {
     }
 }
 
-.thirdSmallerDivProfile {
+.profile-how__step--3 {
     position: absolute;
     left: 290px;
     top: 568px;
@@ -4747,7 +4747,7 @@ textarea {
     }
 }
 
-.fourthSmallerDivProfile {
+.profile-how__step--4 {
     position: absolute;
     left: 309px;
     top: 504px;
@@ -4761,7 +4761,7 @@ textarea {
     }
 }
 
-.fifthSmallerDivProfile {
+.profile-how__step--5 {
     position: absolute;
     left: 658px;
     top: 618px;
@@ -4775,7 +4775,7 @@ textarea {
     }
 }
 
-.sixthSmallerDivProfile {
+.profile-how__step--6 {
     position: absolute;
     left: 50px;
     top: 618px;
@@ -4803,7 +4803,7 @@ textarea {
     margin-bottom: 6px !important;
 }
 
-.imageOfProfile {
+.profile-info__image {
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -4818,7 +4818,7 @@ textarea {
     }
 }
 
-.playButtonProfile {
+.profile-info__play {
     position: absolute;
     top: calc((100% - 93px) / 2);
     left: calc((100% - 91px) / 2);
@@ -4834,7 +4834,7 @@ textarea {
     }
 }
 
-.circledIconsProfile {
+.profile-steps__icon {
     box-shadow: 0px 8px 10px rgba(163, 163, 164, 0.2);
     border-radius: 50%;
     width: 72px;
@@ -4885,7 +4885,7 @@ textarea {
     list-style-type: none;
 }
 
-.listItemTalksProfile {
+.profile-talk__details {
     margin: 0;
 }
 
@@ -4918,7 +4918,7 @@ textarea {
     border-right: 0 !important;
 }
 
-.talksProfiler {
+.profile-talks {
     float: left;
     width: 100%;
     padding: 1.5rem;
@@ -4937,7 +4937,7 @@ textarea {
         }
     }
 
-    .mobileIconsContainerProfile {
+    .profile-talks--app-links {
         border-top: 1px solid rgba(6, 4, 3, 0.1);
         height: 93px;
         background: #f9f9fa;
@@ -5157,12 +5157,12 @@ textarea {
         }
     }
 
-    .talksProfiler {
+    .profile-talks {
         .inner-box-book {
             float: left;
             width: 100%;
 
-            .showHideButter {
+            .profile-talks__toggle {
                 bottom: 0;
 
                 button {
@@ -5229,7 +5229,7 @@ textarea {
     margin: auto;
 }
 
-.bottomShadowed {
+.profile-steps__card {
     float: left;
 
     box-shadow: 0px 10px 14px -4px rgba(163, 163, 164, 0.3);
@@ -5256,7 +5256,7 @@ textarea {
     margin-top: 42px;
 }
 
-.otherTeachersSection {
+.profile-others {
     background: #f4f5f9;
     padding-top: 50px;
 }
@@ -5323,7 +5323,7 @@ textarea {
     margin-top: 0 !important;
 }
 
-.suplierHeading {
+.profile-talks__title {
     line-height: 24px;
 }
 
@@ -5343,18 +5343,18 @@ textarea {
     margin: 1.5rem;
 }
 
-.about_my_Butt {
+.profile-about-link {
     border: 1px solid rgba(6, 4, 3, 0.1);
     border-radius: 6px;
     height: 48px;
 }
 
-.talksProfilerh5 {
+.profile-talks__name {
     font-size: 16px;
     line-height: 24px;
 }
 
-.talksProfilerP {
+.profile-talks__description {
     font-size: 14px;
     line-height: 20px;
 }
@@ -5389,7 +5389,7 @@ textarea {
     }
 }
 
-.reviewHeadingProfile {
+.profile-reviews__title {
     font-size: 35px;
     line-height: 24px;
     padding-top: 48px;

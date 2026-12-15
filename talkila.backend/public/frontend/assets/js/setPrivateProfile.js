@@ -20,7 +20,7 @@ function initSetPrivateProfile() {
 
             let token = document.getElementById("_token").getElementsByTagName("input")[0].value;
 
-            jQuery.ajax({
+            ajax({
                 type: 'POST',
                 url: '/frontend/api/edit-profile-private-status',
                 data: {

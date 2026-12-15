@@ -174,7 +174,7 @@ class UsersController extends Controller
                         mkdir($imagePathPublic, 0777, true);
                     }
 
-                    Image::read($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+                    Image::decode($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
 
                     $userImage          = new UserImages;
                     $userImage->user_id = $user->id;

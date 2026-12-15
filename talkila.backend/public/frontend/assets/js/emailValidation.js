@@ -65,7 +65,7 @@ function initEmailValidation() {
         {
             let token = document.querySelector('meta[name="csrf-token"]').content
 
-            jQuery.ajax({
+            ajax({
                 type:'POST',
                 url: '/frontend/api/edit-profile-email',
                 data: {

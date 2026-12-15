@@ -49,6 +49,19 @@ class AuthController extends Controller
     const SOCIALITE_TYPE_GOOGLE   = 'google';
     const SOCIALITE_TYPE_FACEBOOK = 'facebook';
     const SOCIALITE_TYPE_APPLE    = 'apple';
+    const SOCIALITE_TYPE_GITHUB   = 'github';
+    const SOCIALITE_TYPE_LINKEDIN = 'linkedin';
+
+    /** Our provider name => Socialite driver, where they differ ("linkedin" is the legacy driver used by profile verification). */
+    private const SOCIALITE_DRIVER_NAMES = [self::SOCIALITE_TYPE_LINKEDIN => 'linkedin-openid'];
+
+    public static function socialiteDriver(string $provider)
+    {
+        $driver = Socialite::driver(self::SOCIALITE_DRIVER_NAMES[$provider] ?? $provider);
+
+        // Facebook Login for Business takes its permissions from a configuration made in the Meta dashboard, not from scopes.
+        return $provider === 'instagram' ? $driver->setScopes([])->with(['config_id' => config('services.instagram.config_id')]) : $driver;
+    }
 
     use ResetsPasswords;
 
@@ -286,7 +299,7 @@ class AuthController extends Controller
                 $credentials['accessToken'] = $apple_response->json('id_token');
             }
 
-            $socialiteUser = Socialite::driver($driver)->stateless()->userFromToken($credentials['accessToken']);
+            $socialiteUser = self::socialiteDriver($driver)->stateless()->userFromToken($credentials['accessToken']);
             $partnerUser   = PartnerUser::query()
                 ->where('email', '=', $request->partner_email ?? session()->get('email'))
                 ->where('partner_id', '=', $request->partner_id)
@@ -315,6 +328,18 @@ class AuthController extends Controller
             } else {
                 $socialiteUserEmail = $socialiteUser->getEmail();
 
+                // LinkedIn and Yahoo also return unverified e-mails; accepting one would let anyone log in as that address's owner.
+                if (in_array($driver, [self::SOCIALITE_TYPE_LINKEDIN, 'yahoo'], true) && empty($socialiteUser->getRaw()['email_verified'])) {
+                    $socialiteUserEmail = null;
+                }
+
+                // Facebook accounts registered with a phone number have no e-mail; accounts are keyed by e-mail.
+                if (empty($socialiteUserEmail)) {
+                    DB::rollBack();
+
+                    return response()->error(__('SOCIAL_ACCOUNT_WITHOUT_EMAIL'), 422);
+                }
+
                 Log::notice("\n\n" . '::AuthController::loginWithSocialite::$user::email');
                 Log::notice($socialiteUserEmail);
 
@@ -325,20 +350,13 @@ class AuthController extends Controller
             Log::notice(json_encode($user));
 
             if (empty($user)) {
-                if ($driver === self::SOCIALITE_TYPE_GOOGLE) {
+                if ($driver !== self::SOCIALITE_TYPE_APPLE) {
                     $fields = [
-                        'google_token'        => $socialiteUser->getID(),
-                        'google_details'      => json_encode($socialiteUser),
-                        'login_type'          => User::LOGIN_TYPE['gmail'],
-                        'name'                => $partnerUser ? $request->name : $socialiteUser->getName(),
-                        'profile_picture_tmp' => config('app.default_image'),
-                    ];
-                } elseif ($driver === self::SOCIALITE_TYPE_FACEBOOK) {
-                    $fields = [
-                        'facebook_token'      => $socialiteUser->getID(),
-                        'facebook_details'    => json_encode($socialiteUser),
-                        'login_type'          => User::LOGIN_TYPE['facebook'],
-                        'name'                => $partnerUser ? $request->name : $socialiteUser->getName(),
+                        "{$driver}_token"     => $socialiteUser->getID(),
+                        "{$driver}_details"   => json_encode($socialiteUser),
+                        'login_type'          => User::LOGIN_TYPE[$driver === self::SOCIALITE_TYPE_GOOGLE ? 'gmail' : $driver],
+                        // GitHub users may have no display name; fall back to their login.
+                        'name'                => $partnerUser ? $request->name : ($socialiteUser->getName() ?: $socialiteUser->getNickname()),
                         'profile_picture_tmp' => config('app.default_image'),
                     ];
                 } else {
@@ -480,13 +498,14 @@ class AuthController extends Controller
 
             Auth::login($user);
 
-            $avatar = \Http::withHeaders(['Authorization' => "Bearer $token"])
-                ->post(config('app.backend_url') . '/v1/profile-picture', [
-                    'avatar' => $request->image ?? $socialiteUser->getAvatar(),
-                ]);
-
-            Log::notice("\n\n" . '::AuthController::loginWithSocialite::$avatar status');
-            Log::notice($avatar->status());
+            // New accounts only: never overwrite a picture the user uploaded. Direct call, not HTTP: the new user and token
+            // aren't committed yet, so a separate request couldn't see them.
+            if ($new_user) {
+                $this->storeProfilePicture(
+                    Request::create('', 'POST', ['avatar' => $request->image ?? $this->downloadSocialAvatar($socialiteUser->getAvatar())])
+                        ->setUserResolver(fn () => $user)
+                );
+            }
 
             $user = $request->user();
 
@@ -582,7 +601,7 @@ class AuthController extends Controller
             }
 
             $response = response()->success([
-                'message' => 'Successfully logged-in using ' . ($driver === self::SOCIALITE_TYPE_GOOGLE ? 'google' : ($driver === self::SOCIALITE_TYPE_FACEBOOK ? 'facebook' : 'apple')) . ' account.',
+                'message' => "Successfully logged-in using {$driver} account.",
                 'data'    => [
                     'access_token' => $tokenResult->accessToken,
                     'token_type'   => 'Bearer',
@@ -1086,6 +1105,26 @@ class AuthController extends Controller
      * )
      */
 
+    /**
+     * The image library can't read URLs, so fetch the provider's avatar (a URL the provider gave us, not user input).
+     */
+    private function downloadSocialAvatar(?string $url): ?string
+    {
+        if (empty($url) || !str_starts_with($url, 'https://')) {
+            return null;
+        }
+
+        try {
+            $response = \Http::timeout(10)->get($url);
+
+            return $response->successful() ? $response->body() : null;
+        } catch (\Exception $e) {
+            Log::warning('Social avatar download failed: ' . $e->getMessage());
+
+            return null;
+        }
+    }
+
     public function storeProfilePicture(Request $request)
     {
         Log::notice("\n\n" . '::AuthController::storeProfilePicture::$request');
@@ -1102,7 +1141,7 @@ class AuthController extends Controller
         }
 
         try {
-            Image::read($avatar)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+            Image::decode($avatar)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
             $image = config('app.backend_url') . '/assets/images/user/' . $user->id . '/' . $imageName;
         } catch (\Exception $e) {
             $image = config('app.backend_url') . '/assets/images/avatar.svg';

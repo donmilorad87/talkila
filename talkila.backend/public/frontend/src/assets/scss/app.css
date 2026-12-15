@@ -634,7 +634,7 @@ $topbar-input-width: 200px;
 $topbar-unstack-breakpoint: medium; */
 /**
  * Foundation for Sites
- * Version 6.7.5
+ * Version 6.9.0
  * https://get.foundation
  * Licensed under MIT Open Source
  */
@@ -922,6 +922,7 @@ textarea {
 
 [type=text], [type=password], [type=date], [type=datetime], [type=datetime-local], [type=month], [type=week], [type=email], [type=number], [type=search], [type=tel], [type=time], [type=url], [type=color],
 textarea {
+  appearance: none;
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -946,10 +947,6 @@ textarea:focus {
   background-color: #fefefe;
   box-shadow: 0 0 5px #cacaca;
   transition: box-shadow 0.5s, border-color 0.25s ease-in-out;
-}
-[type=text], [type=password], [type=date], [type=datetime], [type=datetime-local], [type=month], [type=week], [type=email], [type=number], [type=search], [type=tel], [type=time], [type=url], [type=color],
-textarea {
-  appearance: none;
 }
 
 textarea {
@@ -1127,20 +1124,18 @@ select {
   font-weight: normal;
   line-height: 1.5;
   color: #1D293F;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="32" height="24" viewBox="0 0 32 24"><polygon points="0,0 32,0 16,24" style="fill: rgb%28138, 138, 138%29"></polygon></svg>');
-}
-@media screen and (min-width: 0\0 ) {
-  select {
-    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAIpJREFUeNrEkckNgDAMBBfRkEt0ObRBBdsGXUDgmQfK4XhH2m8czQAAy27R3tsw4Qfe2x8uOO6oYLb6GlOor3GF+swURAOmUJ+RwtEJs9WvTGEYxBXqI1MQAZhCfUQKRzDMVj+TwrAIV6jvSUEkYAr1LSkcyTBb/V+KYfX7xAeusq3sLDtGH3kEGACPWIflNZfhRQAAAABJRU5ErkJggg==");
-  }
-}
-select {
+  transition: box-shadow 0.5s, border-color 0.25s ease-in-out;
   background-origin: content-box;
   background-position: right -1rem center;
   background-repeat: no-repeat;
   background-size: 9px 6px;
   padding-right: 1.5rem;
-  transition: box-shadow 0.5s, border-color 0.25s ease-in-out;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="32" height="24" viewBox="0 0 32 24"><polygon points="0,0 32,0 16,24" style="fill: rgb%28138, 138, 138%29"></polygon></svg>');
+}
+@media screen and (min-width: 0�) {
+  select {
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAYCAYAAACbU/80AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAIpJREFUeNrEkckNgDAMBBfRkEt0ObRBBdsGXUDgmQfK4XhH2m8czQAAy27R3tsw4Qfe2x8uOO6oYLb6GlOor3GF+swURAOmUJ+RwtEJs9WvTGEYxBXqI1MQAZhCfUQKRzDMVj+TwrAIV6jvSUEkYAr1LSkcyTBb/V+KYfX7xAeusq3sLDtGH3kEGACPWIflNZfhRQAAAABJRU5ErkJggg==");
+  }
 }
 select:focus {
   outline: none;
@@ -1167,7 +1162,7 @@ select:not([multiple]) {
 
 .is-invalid-input:not(:focus) {
   border-color: #cc4b37;
-  background-color: rgb(249, 236.1, 234.1);
+  background-color: rgb(97.6470588235%, 92.5882352941%, 91.8039215686%);
 }
 .is-invalid-input:not(:focus)::placeholder {
   color: #cc4b37;
@@ -1360,7 +1355,7 @@ a {
   cursor: pointer;
 }
 a:hover, a:focus {
-  color: rgb(0, 116.344587156, 251.12);
+  color: rgb(0%, 45.6253282965%, 98.4784313725%);
 }
 a img {
   border: 0;
@@ -1643,6 +1638,9 @@ ul.no-bullet, ol.no-bullet {
 }
 /* Grids (choose one)*/
 .grid-container {
+  max-width: 75rem;
+  margin-left: auto;
+  margin-right: auto;
   padding-right: 0.5rem;
   padding-left: 0.5rem;
 }
@@ -1652,12 +1650,10 @@ ul.no-bullet, ol.no-bullet {
     padding-left: 1rem;
   }
 }
-.grid-container {
-  max-width: 75rem;
+.grid-container.fluid {
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
-}
-.grid-container.fluid {
   padding-right: 0.5rem;
   padding-left: 0.5rem;
 }
@@ -1667,17 +1663,12 @@ ul.no-bullet, ol.no-bullet {
     padding-left: 1rem;
   }
 }
-.grid-container.fluid {
+.grid-container.full {
   max-width: 100%;
   margin-left: auto;
   margin-right: auto;
-}
-.grid-container.full {
   padding-right: 0;
   padding-left: 0;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .grid-x {
@@ -4524,6 +4515,15 @@ input:checked ~ .switch-paddle {
 input:checked ~ .switch-paddle::after {
   left: 2.25rem;
 }
+input:focus-visible ~ .switch-paddle {
+  background: rgb(71.2941176471%, 71.2941176471%, 71.2941176471%);
+}
+input:focus-visible ~ .switch-paddle::after {
+  background: #fefefe;
+}
+input:checked:focus-visible ~ .switch-paddle {
+  background: rgb(16.3333333333%, 16.3333333333%, 16.3333333333%);
+}
 input:disabled ~ .switch-paddle {
   cursor: not-allowed;
   opacity: 0.5;
@@ -4616,7 +4616,7 @@ table {
 thead,
 tbody,
 tfoot {
-  border: 1px solid rgb(241.3, 241.3, 241.3);
+  border: 1px solid rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   background-color: #fefefe;
 }
 
@@ -4626,12 +4626,12 @@ caption {
 }
 
 thead {
-  background: rgb(247.65, 247.65, 247.65);
+  background: rgb(97.1176470588%, 97.1176470588%, 97.1176470588%);
   color: #1D293F;
 }
 
 tfoot {
-  background: rgb(241.3, 241.3, 241.3);
+  background: rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   color: #1D293F;
 }
 
@@ -4655,14 +4655,14 @@ tbody td {
 
 tbody tr:nth-child(even) {
   border-bottom: 0;
-  background-color: rgb(241.3, 241.3, 241.3);
+  background-color: rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
 }
 
-table.unstriped tbody tr {
-  border-bottom: 1px solid rgb(241.3, 241.3, 241.3);
+table.unstriped tbody {
   background-color: #fefefe;
 }
-table.unstriped tbody {
+table.unstriped tbody tr {
+  border-bottom: 1px solid rgb(94.6274509804%, 94.6274509804%, 94.6274509804%);
   background-color: #fefefe;
 }
 
@@ -4690,16 +4690,16 @@ table.scroll {
 }
 
 table.hover thead tr:hover {
-  background-color: rgb(242.55, 242.55, 242.55);
+  background-color: rgb(95.1176470588%, 95.1176470588%, 95.1176470588%);
 }
 table.hover tfoot tr:hover {
-  background-color: rgb(236.2, 236.2, 236.2);
+  background-color: rgb(92.6274509804%, 92.6274509804%, 92.6274509804%);
 }
 table.hover tbody tr:hover {
-  background-color: rgb(248.9, 248.9, 248.9);
+  background-color: rgb(97.6078431373%, 97.6078431373%, 97.6078431373%);
 }
 table.hover:not(.unstriped) tr:nth-of-type(even):hover {
-  background-color: rgb(236.15, 236.15, 236.15);
+  background-color: rgb(92.6078431373%, 92.6078431373%, 92.6078431373%);
 }
 
 .table-scroll {
@@ -4708,6 +4708,8 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
 
 /* Basic components */
 .callout {
+  background-color: rgb(99.9411764706%, 99.9411764706%, 99.9411764706%);
+  color: #1D293F;
   position: relative;
   margin: 0 0 1rem 0;
   padding: 1rem;
@@ -4720,28 +4722,24 @@ table.hover:not(.unstriped) tr:nth-of-type(even):hover {
 .callout > :last-child {
   margin-bottom: 0;
 }
-.callout {
-  background-color: rgb(254.85, 254.85, 254.85);
-  color: #1D293F;
-}
 .callout.primary {
-  background-color: rgb(224.1, 224.1, 224.1);
+  background-color: rgb(87.8823529412%, 87.8823529412%, 87.8823529412%);
   color: #1D293F;
 }
 .callout.secondary {
-  background-color: rgb(234.45, 234.45, 234.45);
+  background-color: rgb(91.9411764706%, 91.9411764706%, 91.9411764706%);
   color: #1D293F;
 }
 .callout.success {
-  background-color: rgb(225.45, 249.6, 234.45);
+  background-color: rgb(88.4117647059%, 97.8823529412%, 91.9411764706%);
   color: #1D293F;
 }
 .callout.warning {
-  background-color: rgb(255, 247.35, 216.75);
+  background-color: rgb(100%, 97%, 85%);
   color: #1D293F;
 }
 .callout.alert {
-  background-color: rgb(247.35, 228, 225);
+  background-color: rgb(97%, 89.4117647059%, 88.2352941176%);
   color: #1D293F;
 }
 .callout.small {
@@ -9647,7 +9645,7 @@ body {
   scroll-behavior: smooth;
 }
 
-.crossRed2::after {
+.profile-talk__old-price::after {
   bottom: -48px !important;
 }
 
@@ -9738,6 +9736,9 @@ body.billing_ingormations {
   color: red;
 }
 
+.groupTalkings.group {
+  overflow: clip;
+}
 .groupTalkings #talkInputG, .groupTalkings .verified-svg, .groupTalkings .clear-button, .groupTalkings .input-label {
   margin-top: 22px;
 }
@@ -9793,7 +9794,7 @@ body.billing_ingormations {
     background: white;
     border-radius: 8px;
   }
-  #buttonConta {
+  #profile-social-box {
     font-size: 14px;
   }
   .about_me .seccond-footer {
@@ -10016,16 +10017,16 @@ body.billing_ingormations {
     width: calc(100% - 102px);
     margin-left: 8px;
   }
-  .courses .fallowFavCont .fabButCont,
-  .talkCategory .fallowFavCont .fabButCont,
-  .favorites_talks .fallowFavCont .fabButCont,
-  .favorites_users .fallowFavCont .fabButCont {
+  .courses .fallowFavCont .profile-about__favorite,
+  .talkCategory .fallowFavCont .profile-about__favorite,
+  .favorites_talks .fallowFavCont .profile-about__favorite,
+  .favorites_users .fallowFavCont .profile-about__favorite {
     margin: 0 !important;
   }
-  .courses .fallowFavCont .fabButCont .expanded,
-  .talkCategory .fallowFavCont .fabButCont .expanded,
-  .favorites_talks .fallowFavCont .fabButCont .expanded,
-  .favorites_users .fallowFavCont .fabButCont .expanded {
+  .courses .fallowFavCont .profile-about__favorite .expanded,
+  .talkCategory .fallowFavCont .profile-about__favorite .expanded,
+  .favorites_talks .fallowFavCont .profile-about__favorite .expanded,
+  .favorites_users .fallowFavCont .profile-about__favorite .expanded {
     height: 48px !important;
     line-height: 48px !important;
   }
@@ -10768,7 +10769,7 @@ body.logged_in {
     width: auto;
     margin: auto;
   }
-  .usernameProfile {
+  .profile-info__username {
     font-size: 22px;
   }
   .Setup-payment-wrap .title-bank p {
@@ -11190,7 +11191,7 @@ body.logged_in {
   right: 0;
 }
 
-.reviewPosRelCor {
+.profile-rating__bars {
   position: relative;
   left: 4px;
 }
@@ -11336,7 +11337,7 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .usernameProfile {
+  .profile-info__username {
     font-size: 28px;
   }
   .affiliate_discounts {
@@ -11689,7 +11690,7 @@ label {
 .logged_in #blankPopup h5 {
   text-align: left;
 }
-.logged_in #blankPopup .teacherDesc {
+.logged_in #blankPopup .profile-bio {
   font-size: 20px;
   line-height: 1.2;
 }
@@ -11827,7 +11828,7 @@ label[for=use_another_addres] span {
   margin-top: 1rem;
 }
 
-.shaddowDiver svg {
+.profile-summary__picture svg {
   overflow: hidden;
   border-radius: 50% !important;
 }
@@ -12969,7 +12970,7 @@ input[type=range]::-ms-tooltip {
   display: block;
 }
 
-#reviewWrap > .wrapper-review {
+#profile-reviews > .wrapper-review {
   padding-top: 2rem;
 }
 
@@ -13539,17 +13540,17 @@ body.favorites_talks {
   line-height: 1;
 }
 
-.otherTeachersHeading {
+.profile-others__title {
   font-size: 35px;
   line-height: 24px;
   padding-bottom: 41px;
 }
 
-#otherTeachersCarousel .bookingSummaryHDmobile {
+#other-teachers-carousel .bookingSummaryHDmobile {
   min-height: 164px;
   box-shadow: inset 0px 0px 12px -8px #000000;
 }
-#otherTeachersCarousel span.step1name {
+#other-teachers-carousel span.step1name {
   display: inline-block;
   width: 100%;
   white-space: nowrap;
@@ -13557,10 +13558,10 @@ body.favorites_talks {
   text-overflow: ellipsis;
 }
 
-.profile .talksProfiler .course-item {
+.profile .profile-talks .course-item {
   margin-bottom: 0;
 }
-.profile .talksProfiler .course-item:hover {
+.profile .profile-talks .course-item:hover {
   box-shadow: inset 0px 7px 12px -13px, inset 0px -7px 12px -13px;
 }
 
@@ -13907,7 +13908,7 @@ body.favorites_talks {
   margin-right: 16px;
 }
 
-.rounderReviewImage {
+.profile-review__avatar {
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -13945,7 +13946,7 @@ body.favorites_talks {
   transform: scale(1);
 }
 
-#otherTeachersCarousel .profPict svg {
+#other-teachers-carousel .profPict svg {
   max-width: 102px;
   max-height: 102px;
   filter: drop-shadow(1px 2px 2px #8e9195);
@@ -14091,7 +14092,7 @@ body.talk_details {
   margin-top: 24px;
 }
 
-.profile .mobilePaddings {
+.profile .profile__mobile-header {
   background: #f4f5f9;
   padding-top: 0px;
 }
@@ -14116,7 +14117,7 @@ body.talk_details {
   margin-bottom: 40px !important;
 }
 
-.affiliateTitleMob {
+.profile-talk__affiliate-title {
   display: inline-block !important;
   width: 77%;
   white-space: nowrap;
@@ -14155,7 +14156,7 @@ body.talk_details {
   right: 1rem;
 }
 
-#intersectTester {
+#profile-sticky-name {
   position: fixed;
   background: #f4f5f9;
   width: 100%;
@@ -14456,7 +14457,7 @@ body.talk_details {
   .home .heading-slider h6 {
     display: block;
   }
-  .fabButCont {
+  .profile-about__favorite {
     width: 100%;
   }
   .showFor640andAbove {
@@ -14812,7 +14813,7 @@ body.talk_details {
   }
 }
 @media (min-width: 480px) {
-  .yTV iframe {
+  .profile-video iframe {
     width: 100%;
     height: 315;
   }
@@ -14853,7 +14854,7 @@ body.talk_details {
     width: 100%;
   }
 }
-.mobilePaddings .follow_user {
+.profile__mobile-header .profile-follow__follow {
   border: 0 !important;
   color: #313131;
   font-weight: 600;
@@ -14883,12 +14884,12 @@ body.talk_details {
   z-index: 10;
 }
 
-.posOptons {
+.profile-info__options {
   position: absolute;
   right: 0;
   top: 0;
 }
-.posOptons .optionButton {
+.profile-info__options .optionButton {
   padding: 0;
   margin: 0;
   width: 40px;
@@ -14897,10 +14898,10 @@ body.talk_details {
   align-items: center;
   justify-content: center;
 }
-.posOptons .optionButton svg {
+.profile-info__options .optionButton svg {
   margin: 0 !important;
 }
-.posOptons ul {
+.profile-info__options ul {
   min-width: 104px;
 }
 
@@ -14908,7 +14909,7 @@ body.talk_details {
   padding: 0 16px !important;
 }
 
-#goBack2 {
+#profile-go-back {
   position: absolute;
   left: 16px;
   top: 8px;
@@ -14998,14 +14999,14 @@ body.talk_details {
   .about_me .whiteBackground {
     display: block;
   }
-  .about_me .userInfo3 {
+  .about_me .profile-about {
     display: none;
   }
-  .profile main .mobilePaddings {
+  .profile main .profile__mobile-header {
     padding-right: 0;
     padding-left: 0;
   }
-  .profile .teacherDesc {
+  .profile .profile-bio {
     font-size: 14px;
   }
   .profile .gropings .bMySlotsButtonsCont p {
@@ -15478,17 +15479,17 @@ body.talk_details {
   .mt16-768x10204 {
     margin-top: 16px;
   }
-  .mobileIconsContainerProfile .spanerMobiler {
+  .profile-talks--app-links .profile-talks__app-text {
     font-size: 12px;
   }
-  .mobileIconsContainerProfile a {
+  .profile-talks--app-links a {
     display: flex;
   }
-  .mobileIconsContainerProfile a svg {
+  .profile-talks--app-links a svg {
     max-height: 26px;
     width: auto;
   }
-  .suplierHeading {
+  .profile-talks__title {
     font-size: 18px;
   }
   .bannerBoutonGroup a svg {
@@ -15572,17 +15573,17 @@ body.talk_details {
   .profile .breadcrumpsers {
     display: block;
   }
-  .profile .bottomShadowed .iconDivs {
+  .profile .profile-steps__card .profile-steps__talk-type {
     line-height: 1;
     margin-bottom: 0px;
   }
-  .profile .bottomShadowed .iconDivs p {
+  .profile .profile-steps__card .profile-steps__talk-type p {
     font-size: 13px;
   }
-  .profile .bottomShadowed .iconDivs small {
+  .profile .profile-steps__card .profile-steps__talk-type small {
     font-size: 10px;
   }
-  .profile .bottomShadowed {
+  .profile .profile-steps__card {
     padding: 1rem;
   }
   .logged_in .dataTalkId .aic.tal {
@@ -15785,7 +15786,7 @@ body.talk_details {
   .mt16-768x10204 {
     margin-top: 0px;
   }
-  .suplierHeading {
+  .profile-talks__title {
     font-size: 28px;
   }
   .bannerBoutonGroup a svg {
@@ -15842,20 +15843,20 @@ body.talk_details {
   .profile .course-item a .icon-sn {
     margin-right: 20px;
   }
-  .profile .mobileIconsContainerProfile b {
+  .profile .profile-talks--app-links b {
     font-size: 16px;
   }
-  .profile .bottomShadowed {
+  .profile .profile-steps__card {
     padding: 2rem;
   }
-  .profile .iconDivs {
+  .profile .profile-steps__talk-type {
     line-height: 1.5;
     margin-bottom: 15px;
   }
-  .profile .iconDivs p {
+  .profile .profile-steps__talk-type p {
     font-size: 16px;
   }
-  .profile .iconDivs small {
+  .profile .profile-steps__talk-type small {
     font-size: 13px;
   }
   .book_slot_payment .book-page.slot .grid-container {
@@ -15878,7 +15879,7 @@ body.talk_details {
   .affiliateRefereeHash .bwhite h4 {
     padding-top: 24px;
   }
-  .yTV iframe {
+  .profile-video iframe {
     width: 100%;
     height: 480px;
   }
@@ -16019,7 +16020,7 @@ body.talk_details {
   }
 }
 @media (min-width: 1280px) {
-  .suplierHeading {
+  .profile-talks__title {
     font-size: 35px;
   }
   .p1rem640only {
@@ -16342,10 +16343,10 @@ body.talk_details {
   color: white;
 }
 
-.bookShowMoreCont {
+.profile-talks__more {
   padding: 0;
 }
-.bookShowMoreCont .zs {
+.profile-talks__more .zs {
   border: 1px solid #258aff;
   color: #258aff;
   font-size: 1rem;
@@ -16485,7 +16486,7 @@ textarea {
   border: 1px solid rgba(6, 4, 1, 0.1) !important;
 }
 
-.profileSubTitle {
+.profile-how__title {
   font-weight: 500;
   font-size: 35px;
   line-height: 24px;
@@ -16493,57 +16494,57 @@ textarea {
   text-align: center;
 }
 
-.fristSmallerDivProfile {
+.profile-how__step--1 {
   position: absolute;
   left: 44px;
   top: 235px;
 }
-.fristSmallerDivProfile div {
+.profile-how__step--1 div {
   position: absolute;
   left: -31px;
   top: -8px;
 }
-.fristSmallerDivProfile div svg {
+.profile-how__step--1 div svg {
   width: 103px;
 }
-.fristSmallerDivProfile .firsterica {
+.profile-how__step--1 .firsterica {
   position: relative;
   left: 49px;
 }
-.fristSmallerDivProfile p {
+.profile-how__step--1 p {
   color: #1d293f;
   font-size: 14px;
   margin: 0;
   line-height: 19px;
 }
 
-.secondSmallerDivProfile {
+.profile-how__step--2 {
   position: absolute;
   left: 573px;
   top: 235px;
 }
-.secondSmallerDivProfile div {
+.profile-how__step--2 div {
   position: absolute;
   left: -31px;
   top: -8px;
 }
-.secondSmallerDivProfile div svg {
+.profile-how__step--2 div svg {
   width: 103px;
   position: relative;
   left: 48px;
 }
-.secondSmallerDivProfile .firsterica {
+.profile-how__step--2 .firsterica {
   position: relative;
   left: 98px;
 }
-.secondSmallerDivProfile p {
+.profile-how__step--2 p {
   color: #1d293f;
   font-size: 14px;
   margin: 0;
   line-height: 19px;
 }
 
-.thirdSmallerDivProfile {
+.profile-how__step--3 {
   position: absolute;
   left: 290px;
   top: 568px;
@@ -16554,32 +16555,32 @@ textarea {
   box-shadow: 0 0 15px -7px;
   text-align: center;
 }
-.thirdSmallerDivProfile p {
+.profile-how__step--3 p {
   color: #1d293f;
   font-size: 15px;
   margin: 0;
   line-height: 19px;
 }
 
-.fourthSmallerDivProfile {
+.profile-how__step--4 {
   position: absolute;
   left: 309px;
   top: 504px;
   width: 199px;
 }
-.fourthSmallerDivProfile p {
+.profile-how__step--4 p {
   color: #1d293f;
   font-size: 15px;
   margin: 0;
   line-height: 19px;
 }
 
-.fifthSmallerDivProfile {
+.profile-how__step--5 {
   position: absolute;
   left: 658px;
   top: 618px;
 }
-.fifthSmallerDivProfile p {
+.profile-how__step--5 p {
   color: #1d293f;
   font-size: 20px;
   margin: 0;
@@ -16587,12 +16588,12 @@ textarea {
   font-weight: 600;
 }
 
-.sixthSmallerDivProfile {
+.profile-how__step--6 {
   position: absolute;
   left: 50px;
   top: 618px;
 }
-.sixthSmallerDivProfile p {
+.profile-how__step--6 p {
   color: #1d293f;
   font-size: 20px;
   margin: 0;
@@ -16613,7 +16614,7 @@ textarea {
   margin-bottom: 6px !important;
 }
 
-.imageOfProfile {
+.profile-info__image {
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -16621,24 +16622,24 @@ textarea {
   text-align: center;
   margin: 1rem;
 }
-.imageOfProfile img {
+.profile-info__image img {
   border-radius: 12px;
   width: 100%;
 }
 
-.playButtonProfile {
+.profile-info__play {
   position: absolute;
   top: calc((100% - 93px) / 2);
   left: calc((100% - 91px) / 2);
 }
-.playButtonProfile svg {
+.profile-info__play svg {
   transition: 0.3s;
 }
-.playButtonProfile:hover svg {
+.profile-info__play:hover svg {
   filter: drop-shadow(2px 4px 6px rgba(6, 4, 3, 0.5));
 }
 
-.circledIconsProfile {
+.profile-steps__icon {
   box-shadow: 0px 8px 10px rgba(163, 163, 164, 0.2);
   border-radius: 50%;
   width: 72px;
@@ -16683,7 +16684,7 @@ textarea {
   list-style-type: none;
 }
 
-.listItemTalksProfile {
+.profile-talk__details {
   margin: 0;
 }
 
@@ -16715,7 +16716,7 @@ textarea {
   border-right: 0 !important;
 }
 
-.talksProfiler {
+.profile-talks {
   float: left;
   width: 100%;
   padding: 1.5rem;
@@ -16731,7 +16732,7 @@ textarea {
   border-bottom: 1px solid rgba(6, 4, 3, 0.1);
   border-right: 1px solid rgba(6, 4, 3, 0.1);
 }
-.profile .mobileIconsContainerProfile {
+.profile .profile-talks--app-links {
   border-top: 1px solid rgba(6, 4, 3, 0.1);
   height: 93px;
   background: #f9f9fa;
@@ -16944,21 +16945,21 @@ textarea {
 .profile .privateCourseItem:last-child {
   border-bottom: 0;
 }
-.profile .talksProfiler .inner-box-book {
+.profile .profile-talks .inner-box-book {
   float: left;
   width: 100%;
 }
-.profile .talksProfiler .inner-box-book .showHideButter {
+.profile .profile-talks .inner-box-book .profile-talks__toggle {
   bottom: 0;
 }
-.profile .talksProfiler .inner-box-book .showHideButter button {
+.profile .profile-talks .inner-box-book .profile-talks__toggle button {
   background: white;
   margin: auto;
   padding: 8px 16px;
   text-decoration: underline;
   cursor: pointer;
 }
-.profile .talksProfiler .inner-box-book .showHideButter button:hover {
+.profile .profile-talks .inner-box-book .profile-talks__toggle button:hover {
   text-decoration-style: double;
 }
 
@@ -17010,7 +17011,7 @@ textarea {
   margin: auto;
 }
 
-.bottomShadowed {
+.profile-steps__card {
   float: left;
   box-shadow: 0px 10px 14px -4px rgba(163, 163, 164, 0.3);
   margin: 1rem;
@@ -17036,7 +17037,7 @@ textarea {
   margin-top: 42px;
 }
 
-.otherTeachersSection {
+.profile-others {
   background: #f4f5f9;
   padding-top: 50px;
 }
@@ -17098,7 +17099,7 @@ textarea {
   margin-top: 0 !important;
 }
 
-.suplierHeading {
+.profile-talks__title {
   line-height: 24px;
 }
 
@@ -17118,18 +17119,18 @@ textarea {
   margin: 1.5rem;
 }
 
-.about_my_Butt {
+.profile-about-link {
   border: 1px solid rgba(6, 4, 3, 0.1);
   border-radius: 6px;
   height: 48px;
 }
 
-.talksProfilerh5 {
+.profile-talks__name {
   font-size: 16px;
   line-height: 24px;
 }
 
-.talksProfilerP {
+.profile-talks__description {
   font-size: 14px;
   line-height: 20px;
 }
@@ -17165,7 +17166,7 @@ textarea {
   float: left;
 }
 
-.reviewHeadingProfile {
+.profile-reviews__title {
   font-size: 35px;
   line-height: 24px;
   padding-top: 48px;
@@ -18102,14 +18103,6 @@ header {
   padding: 1em;
 }
 
-@media only screen and (hover: none) {
-  .dial.up svg {
-    display: none;
-  }
-  .dial.down svg {
-    display: none;
-  }
-}
 #pictureEx,
 #teacherExAnswerPicture {
   border-radius: 50%;
@@ -18539,7 +18532,7 @@ header {
   overflow-y: auto;
 }
 
-#videoPopup .popuper > div {
+#profile-video-popup .popuper > div {
   width: 100%;
   align-items: center;
   justify-content: center;
@@ -18555,7 +18548,7 @@ header {
   z-index: 999999;
 }
 
-.playButtonProfile {
+.profile-info__play {
   cursor: pointer;
 }
 
@@ -19925,11 +19918,11 @@ header {
   color: #8e97a7 !important;
 }
 
-.settings_reviews #allRating,
+.settings_reviews #profile-rating__total,
 .settings_reviews .progress-star {
   cursor: pointer;
 }
-.settings_reviews #allRating svg,
+.settings_reviews #profile-rating__total svg,
 .settings_reviews .progress-star svg {
   transition: 0.3s;
   transform: rotate(0deg);
@@ -19939,10 +19932,10 @@ header {
   border-radius: 6px;
 }
 
-.book_slot #allRating {
+.book_slot #profile-rating__total {
   cursor: pointer;
 }
-.book_slot #allRating svg {
+.book_slot #profile-rating__total svg {
   transition: 0.3s;
 }
 .book_slot .progress-star {
@@ -19953,7 +19946,7 @@ header {
   border-radius: 6px;
 }
 
-.smllreviewTextings {
+.profile-rating__caption {
   font-size: 14px;
   line-height: 20px;
   display: flex;
@@ -20121,7 +20114,7 @@ input[type=date]::-webkit-calendar-picker-indicator {
   padding: 1.5rem;
 }
 
-.desktopFollow button {
+.profile-follow--desktop button {
   line-height: initial;
 }
 
@@ -21783,12 +21776,12 @@ html {
   scroll-behavior: smooth;
 }
 
-.unfollow_user {
+.profile-follow__unfollow {
   color: #313131 !important;
   background: transparent !important;
   border: 1px solid rgba(6, 4, 3, 0.1);
 }
-.unfollow_user svg path {
+.profile-follow__unfollow svg path {
   fill: #313131 !important;
 }
 
@@ -22486,6 +22479,13 @@ html {
 }
 .mainHeaderSettings li.is-active:hover {
   pointer-events: none;
+}
+.mainHeaderSettings li.tabs-title {
+  border-bottom: 2px solid transparent;
+}
+.mainHeaderSettings li.tabs-title:hover,
+.mainHeaderSettings li.tabs-title.is-active {
+  border-bottom: 2px solid #ffb805;
 }
 
 .favorites_talks li.is-active, .favorites_users .mainHeaderSettings li.is-active {
@@ -24046,7 +24046,7 @@ input:checked ~ .switch-paddle::after {
   margin-top: 6px;
 }
 
-.cardsTitleZ {
+.profile-steps__title {
   font-size: 35px;
   line-height: 24px;
   margin-bottom: 44px;
@@ -24141,7 +24141,7 @@ table a:hover {
   transition: 0.3s;
 }
 
-#blankPopup #allRating {
+#blankPopup #profile-rating__total {
   pointer-events: none;
 }
 
@@ -27483,6 +27483,32 @@ footer {
   border-right: 1px solid rgba(6, 4, 3, 0.1);
 }
 
+/* 1-on-1 call: the small (swapped) preview - teacher or student - has the same responsive size on every screen.
+   !important: about ten nested breakpoint rules target these videos with higher specificity; on tablet and phone
+   none of them limited the student preview, so the "small" preview stayed 640px wide and covered the screen. */
+.talk-top.swipeD video,
+.videoBoxProfesorCont.swipeD video {
+  width: clamp(110px, 25vw, 240px) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 6px;
+}
+
+/* Stay in the corner (width: auto stretched the box and centred the video). */
+.videoBoxProfesorCont.swipeD {
+  width: fit-content !important;
+}
+
+/* The student as the big video fills the screen like the teacher does (it kept the camera's 640x480 before). */
+.talk-top:not(.swipeD) #privateTalkStudentHelder video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+}
+
 .pageBackLink .right-left-wrap {
   padding: 0;
   float: left;
@@ -28699,7 +28725,7 @@ h5.tycim {
   bottom: 2px;
 }
 
-.verifyGreen {
+.profile-info__verify {
   background-color: #f5ffee;
   border: 1px solid #30a75d;
 }
@@ -29753,7 +29779,7 @@ h5.tycim {
   font-size: 18px;
 }
 
-.settings_reviews .titleRating {
+.settings_reviews .profile-rating__title {
   display: none;
 }
 .settings_reviews .subTitle {
@@ -29784,7 +29810,7 @@ h5.tycim {
   top: 0px;
 }
 
-.profile .posOptons {
+.profile .profile-info__options {
   right: 1px;
 }
 
@@ -31620,7 +31646,7 @@ html body {
   padding: 24px !important;
 }
 
-.coursesStars {
+.profile-talk__stars {
   position: relative;
   bottom: 4px;
 }
@@ -31631,7 +31657,7 @@ html body {
   bottom: 2px;
 }
 
-.shaddowDiver a {
+.profile-summary__picture a {
   border-radius: 50%;
   overflow: hidden;
   display: flex;
@@ -31870,7 +31896,7 @@ html body {
   .jtc_welcome #private-talk-form {
     padding: 0;
   }
-  #goBack2 {
+  #profile-go-back {
     display: none;
   }
   .logout main > .grid-container.grid-x {
@@ -33022,7 +33048,7 @@ input[type=radio] {
   margin-right: 2%;
 }
 
-.unfollow_user {
+.profile-follow__unfollow {
   width: 100%;
 }
 
@@ -33513,5 +33539,400 @@ html {
     overflow: hidden;
   }
 }
+.date_range_container {
+  margin: 0 auto;
+  width: 100%;
+}
 
-/*# sourceMappingURL=app.css.map */
+.date_range_from,
+.date_range_to {
+  float: left;
+  width: calc(50% - 12.5px);
+  text-align: center;
+}
+
+.date_range_to {
+  margin-left: 25px;
+}
+
+.date_range_header {
+  height: 40px;
+}
+.date_range_header span.title {
+  float: left;
+  color: #313131;
+  font-weight: 600;
+  text-align: left;
+}
+.date_range_header span.selection {
+  float: right;
+  margin-right: 12px;
+  color: #2684ff;
+  font-weight: 600;
+  text-align: right;
+}
+
+.form_div {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+
+.date_range .date_range_container .lines {
+  position: absolute;
+  top: 53px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  border-top: 1px solid rgba(6, 4, 3, 0.2);
+  border-bottom: 1px solid rgba(6, 4, 3, 0.2);
+  pointer-events: none;
+}
+.date_range .date_range_container .lines div {
+  color: #323232;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.drum {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+.drum:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #2684ff;
+  outline-offset: 2px;
+}
+
+.drum__row {
+  height: 34px;
+  overflow: hidden;
+  color: #6c6c6c;
+  line-height: 34px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drum__row--current {
+  color: #313131;
+  font-weight: 600;
+  cursor: ns-resize;
+}
+
+.drum__dial {
+  position: relative;
+  height: 19px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.drum__dial::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #8b95a6;
+  border-left: 2px solid #8b95a6;
+  content: "";
+  transform: translate(-50%, -25%) rotate(45deg);
+}
+.drum__dial:hover::before {
+  border-color: #323232;
+}
+
+.drum__dial--down::before {
+  transform: translate(-50%, -75%) rotate(225deg);
+}
+
+@media (hover: none) {
+  .drum__dial {
+    visibility: hidden;
+  }
+}
+.date-scheduler-wrap div {
+  width: calc(14.2857142857% - 3.4285714286px);
+  text-align: center;
+  cursor: pointer;
+}
+.date-scheduler-wrap div.active {
+  cursor: auto;
+  pointer-events: none;
+}
+
+/* /talk/incall with no talk: placeholder centred between header and footer */
+body.no_talk {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.no_talk > main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* GitHub / LinkedIn login and signup buttons */
+.btn.btn--github {
+  background: #24292f !important;
+}
+
+.btn.btn--github:hover {
+  background: #32383f !important;
+}
+
+.btn.btn--linkedin {
+  background: #0a66c2 !important;
+}
+
+.btn.btn--linkedin:hover {
+  background: #004182 !important;
+}
+
+.btn.btn--microsoft {
+  background: #2f2f2f !important;
+}
+
+.btn.btn--microsoft:hover {
+  background: #454545 !important;
+}
+
+.btn.btn--x {
+  background: #000000 !important;
+}
+
+.btn.btn--x:hover {
+  background: #333333 !important;
+}
+
+.btn.btn--yahoo {
+  background: #6001d2 !important;
+}
+
+.btn.btn--yahoo:hover {
+  background: #4a01a3 !important;
+}
+
+.btn.btn--yahoo p,
+.btn.btn--github p,
+.btn.btn--linkedin p,
+.btn.btn--microsoft p,
+.btn.btn--x p {
+  color: white;
+}
+
+/* "Add calendar" provider choice (frontend/pages/add_calendar.blade.php) */
+.add-calendar {
+  padding-top: 5rem; /* clears the fixed site header */
+}
+
+.add-calendar__subtitle {
+  font-size: 1.25rem;
+}
+
+.add-calendar__connected {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  background: #1a7f37;
+  vertical-align: middle;
+}
+
+/* "Confirm my identity" on the profile page */
+.identity__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  list-style: none;
+}
+
+.identity__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.identity__link.btn--facebook,
+.btn.btn--facebook {
+  background: #1877f2;
+  color: #fff;
+}
+
+.identity__link.btn--github {
+  background: #24292f;
+}
+
+.identity__link.btn--x {
+  background: #000;
+}
+
+.identity__link:focus-visible,
+.identity__remove-button:focus-visible {
+  outline: 2px solid #172b4d;
+  outline-offset: 2px;
+}
+
+.identity__remove {
+  margin-top: -0.75rem;
+  text-align: right;
+}
+
+.identity__remove-button {
+  background: none;
+  border: 0;
+  color: #b42318;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.identity__choices {
+  border: 0;
+  padding: 0;
+}
+
+.identity__choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  word-break: break-all;
+}
+
+.identity__link.btn--instagram,
+.btn.btn--instagram {
+  background: #c13584;
+  color: #fff;
+}
+
+.identity__link.btn--linkedin {
+  background: #0a66c2;
+}
+
+/* about-me: Received / Given tabs, same look as the favourites tabs (.favoritesMenuS) */
+#aboutMeContaR {
+  margin-top: 24px;
+  overflow: hidden; /* contains the floats and clips the off-screen tab panel */
+}
+
+#aboutMeContaR .bMySlotsButtons {
+  width: 100%;
+  max-width: 320px;
+  border: 0;
+  border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+  border-radius: 8px;
+  background: #d6d6d6;
+}
+
+#aboutMeContaR .bMySlotsButtonsCont p {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 48px;
+  color: #5b6474;
+}
+
+#aboutMeContaR .bMySlotsButtonsCont.active p {
+  color: #172b4d;
+}
+
+#aboutMeContaR .buttonLine {
+  top: 0;
+  bottom: auto;
+  width: 50%;
+  height: 48px;
+  margin: 0;
+  /* transparent border keeps the 4px inset while JS animates `left` between 0% and 50% */
+  border: 4px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  background-clip: padding-box;
+  box-shadow: inset 0 -2px 0 #ffb805;
+}
+
+#aboutMeContaR .coursesBlock {
+  padding: 24px 0 0;
+}
+
+#aboutMeContaR .coursesBlock.groupC {
+  top: 49px;
+}
+
+#aboutMeContaR .form-wrapper .subTitle {
+  width: 100%;
+  margin: 4px 0 16px;
+}
+
+#aboutMeContaR .owl-item .small-12 > .df {
+  flex-direction: column;
+  gap: 8px;
+}
+
+#aboutMeContaR .no-found-heading {
+  flex-direction: column;
+  margin: 8px 0 0;
+}
+
+#aboutMeContaR .no-found-heading img {
+  width: 180px;
+  height: 180px;
+}
+
+.identity__menu {
+  position: relative;
+}
+
+.identity__menu > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.identity__menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.identity__menu-list {
+  position: absolute;
+  z-index: 5;
+  top: 2.5rem;
+  left: 0;
+  min-width: 12rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #dfe1e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(23, 43, 77, 0.15);
+}
+
+.identity__menu-list a {
+  display: block;
+  padding: 0.25rem 0;
+  color: #172b4d;
+  word-break: break-word;
+}
+
+/* toasts sit above everything: `.notification` (z-index 992000) used to override `.toastify` and
+   hide them under the header and popups. 2147483647 is the largest z-index browsers honour. */
+.toastify,
+.toastify.notification {
+  z-index: 2147483647;
+}

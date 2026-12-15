@@ -1,4 +1,4 @@
-<div class="popupBase" id="privatePopupCancel" data-opened="0">
+<div class="popupBase" id="follow-request-cancel-popup" data-opened="0">
     <div class="popuper ppR popupBackgroundGray">
         <div class="grid-container p0">
 
@@ -22,8 +22,8 @@
 
                     </p>
                     <div class="w-100 g1rem df mb16">
-                        <button class="btn submit-btn-red lh40 w-100 cancelRequest" data-user="{{ $userData['id'] }}">{{ __('YES') }}</button>
-                        <button class="btn submit-btn-red lh40 w-100 hollow" onclick="closePopup('privatePopupCancel')">{{ __('DECLINE') }}</button>
+                        <button class="btn submit-btn-red lh40 w-100 follow-request__cancel" data-user="{{ $userData['id'] }}">{{ __('YES') }}</button>
+                        <button class="btn submit-btn-red lh40 w-100 hollow" onclick="closePopup('follow-request-cancel-popup')">{{ __('DECLINE') }}</button>
                     </div>
 
                 </div>

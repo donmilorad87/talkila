@@ -1,7 +1,7 @@
 name: Start the Docker stack
 description: >-
-  Loads the Laravel image built by the "Build Docker image" job and starts nginx, Laravel (PHP 8.5), MariaDB 11.8
-  and Redis with a migrated and seeded database. Needs the repository checked out and env LARAVEL_IMAGE set.
+  Loads the Laravel image built by the "Build Docker image" job and starts nginx, Laravel (PHP 8.6) and MariaDB 12.3
+  with a migrated and seeded database. Needs the repository checked out and env LARAVEL_IMAGE set.
 runs:
   using: composite
   steps:
@@ -12,7 +12,7 @@ runs:
         key: laravel-image-${{ hashFiles('Docker/Laravel/**', 'talkila.backend/composer.json', 'talkila.backend/composer.lock') }}
         fail-on-cache-miss: true
 
-    - name: Start the stack (nginx, Laravel, MariaDB 11.8, Redis)
+    - name: Start the stack (nginx, Laravel, MariaDB 12.3)
       shell: bash
       run: |
         docker load -i /tmp/laravel-image.tar

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the production bundle that scripts/deploy.sh uploads:
 #   - the files of talkila.backend tracked by git at HEAD (never .env, uploads, logs or local node_modules)
-#   - production composer dependencies, installed with the same PHP 8.5 Docker image the tests ran in
+#   - production composer dependencies, installed with the same PHP 8.6 Docker image the tests ran in (composer.json pins platform.php to 8.5, production's version)
 #   - deploy/root.htaccess as the bundle's .htaccess (serves the app from public/)
 # Usage: scripts/build-release.sh [output-dir]   (default: release)   Env: PHP_IMAGE (default talkila-laravel:ci)
 set -euo pipefail

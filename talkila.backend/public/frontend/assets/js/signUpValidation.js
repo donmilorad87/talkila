@@ -24,10 +24,10 @@ function initSignUpValidation() {
         nameInput.addEventListener("input", nameHandler)
         emailInput.addEventListener("input", emailHandler)
         passwordInput.addEventListener("input", passwordHandler)
+        // With reCAPTCHA, Google binds the button itself and calls onSignupCaptcha -> window.handleSubmitto once it has a token.
+        // A click listener here as well would submit a second time, without a token.
         if(!document.getElementById('reCapatchaInputero')){
             submitButton.addEventListener("click", handleSubmit)
-        }else{
-            submitButton.addEventListener("click", window.handleSubmitto)
         }
 
 
@@ -127,8 +127,8 @@ function initSignUpValidation() {
             }
         }
 
-        window.handleSubmitto = function(e) {
-            helperRecapatcha(e)
+        window.handleSubmitto = function(e, captchaToken) {
+            helperRecapatcha(e, captchaToken)
 
 
         }
@@ -139,7 +139,7 @@ function initSignUpValidation() {
 
         }
 
-        function helperRecapatcha(e){
+        function helperRecapatcha(e, captchaToken){
             if(e){
                 e.preventDefault()
             }
@@ -166,7 +166,7 @@ function initSignUpValidation() {
                             affiliateRefereeHash = false
                         }
 
-                        jQuery.ajax({
+                        ajax({
                             type: 'POST',
                             headers: {
                                 "Accept": 'application/json',
@@ -178,6 +178,7 @@ function initSignUpValidation() {
                                 'name': postData.name,
                                 'email': postData.email,
                                 'password': postData.password,
+                                'g-recaptcha-response': captchaToken || '',
                                 'affiliateRefereeHash': affiliateRefereeHash
                             },
                             beforeSend: function () {

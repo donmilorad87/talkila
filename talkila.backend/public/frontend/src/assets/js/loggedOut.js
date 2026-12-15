@@ -3,6 +3,7 @@ import { scrollDirection } from './detectScrollDirection.js';
 import { inputRange } from './inputRange.js';
 
 import { calculator } from './calculator.js';
+import { Carousel } from './lib/Carousel.js'
 
 
 
@@ -23,7 +24,7 @@ function initCarousels() {
     function owlClick(x, y) {
         for (let i = 0; i < x.length; i++) {
             x[i].addEventListener('click', function () {
-                y.trigger('to.owl.carousel', this.dataset.owlIndex)
+                y.to(this.dataset.owlIndex)
             })
         }
     }
@@ -47,8 +48,7 @@ function initCarousels() {
     function desktopCarousels() {
 
         setTimeout(function () {
-            var owl2 = jQuery("#slider-one");
-            owl2.owlCarousel({
+            var owl2 = new Carousel("#slider-one", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -60,7 +60,7 @@ function initCarousels() {
 
             let carOne = document.getElementById('carousel-one').getElementsByClassName('slider-item')
             document.getElementById('slider-one').style.opacity = '1'
-            owl2.on('changed.owl.carousel', function (event) {
+            owl2.on('changed', function (event) {
                 owlSwitch(event.item.index, carOne)
             })
 
@@ -68,8 +68,7 @@ function initCarousels() {
         }, 30)
 
         setTimeout(function () {
-            var owl3 = jQuery("#slider-two");
-            owl3.owlCarousel({
+            var owl3 = new Carousel("#slider-two", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -82,7 +81,7 @@ function initCarousels() {
             let carTwo = document.getElementById('carousel-two').getElementsByClassName('slider-item')
 
             document.getElementById('slider-two').style.opacity = '1'
-            owl3.on('changed.owl.carousel', function (event) {
+            owl3.on('changed', function (event) {
 
                 owlSwitch(event.item.index, carTwo)
 
@@ -109,8 +108,7 @@ function initCarousels() {
     function mobileCarousels() {
 
         setTimeout(function () {
-            var owl4 = jQuery("#mobile-slider-one");
-            owl4.owlCarousel({
+            var owl4 = new Carousel("#mobile-slider-one", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -120,8 +118,7 @@ function initCarousels() {
             document.getElementById('mobile-slider-one').style.opacity = '1'
         }, 30)
         setTimeout(function () {
-            var owl5 = jQuery("#mobile-slider-two");
-            owl5.owlCarousel({
+            var owl5 = new Carousel("#mobile-slider-two", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -158,7 +155,7 @@ export function showMoreTalks() {
 
     let limit = 500
 
-    let privateShowMore = document.getElementsByClassName('privateShowMore')
+    let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
 
     for (let i = 0; i < privateShowMore.length; i++) {
         privateShowMore[i].addEventListener('click', function () {
@@ -167,7 +164,7 @@ export function showMoreTalks() {
         })
     }
 
-    let privateHideMore = document.getElementsByClassName('privateHideMore')
+    let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
     for (let i = 0; i < privateHideMore.length; i++) {
         privateHideMore[i].addEventListener('click', function () {
 
@@ -186,13 +183,13 @@ export function showMoreTalks() {
                 }
 
 
-                let privateShowMore = document.getElementsByClassName('privateShowMore')
+                let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
                 for (let i = 0; i < privateShowMore.length; i++) {
                     privateShowMore[i].parentElement.style.display = 'block'
 
                 }
 
-                let privateHideMore = document.getElementsByClassName('privateHideMore')
+                let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
                 for (let i = 0; i < privateHideMore.length; i++) {
                     privateHideMore[i].parentElement.style.display = 'none'
                 }
@@ -204,7 +201,7 @@ export function showMoreTalks() {
     }
 
     function displayTalks(user, type, limit) {
-        let offset = document.getElementById('privateTeacherTalks').getElementsByClassName('privateCourseItem').length
+        let offset = document.getElementById('profile-teacher-talks').getElementsByClassName('privateCourseItem').length
         let xhr = new XMLHttpRequest()
         let url = '/teacher-talks?talk_type=' + type + '&limit=' + limit + '&teacherId=' + user + '&offset=' + offset  + '&teacher_username=' + location.pathname.split('/')[1]
         xhr.onloadstart = function () {
@@ -220,19 +217,19 @@ export function showMoreTalks() {
                     if (type === "1") {
 
 
-                        let privateTeacherTalks = document.getElementById('privateTeacherTalks')
+                        let privateTeacherTalks = document.getElementById('profile-teacher-talks')
                         privateTeacherTalks.innerHTML += response.html
 
                         let mobilePrivateProfileTeacherTalks = document.getElementById('mobilePrivateProfileTeacherTalks')
                         mobilePrivateProfileTeacherTalks.innerHTML += response.htmlMobile
 
-                        let privateShowMore = document.getElementsByClassName('privateShowMore')
+                        let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
                         for (let i = 0; i < privateShowMore.length; i++) {
                             privateShowMore[i].parentElement.style.display = 'none'
 
                         }
 
-                        let privateHideMore = document.getElementsByClassName('privateHideMore')
+                        let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
                         for (let i = 0; i < privateHideMore.length; i++) {
                             privateHideMore[i].parentElement.style.display = 'block'
                         }

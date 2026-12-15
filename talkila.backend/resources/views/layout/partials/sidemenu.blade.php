@@ -207,6 +207,25 @@
                     </div>
                 </div>
 
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div class="dropdown-title">
+                            <i data-feather="settings" class="icon"></i>
+                            <span class="title">
+                                Configuration
+                                <i data-feather="chevron-right" class="icon fr"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{{ route('admin.site-settings.edit') }}">
+                            <i data-feather="chevron-right" class="icon"></i>
+                            Site settings
+                        </a>
+                    </div>
+                </div>
+
                 <a class="nav-link" href="{{ route('log-viewer.index') }}">
                     <i data-feather="check-square" class="icon"></i>
                     <span class="title"> {{ trans('global.log-viewer') }}</span>

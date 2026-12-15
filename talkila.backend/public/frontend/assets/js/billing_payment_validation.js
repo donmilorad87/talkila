@@ -156,7 +156,7 @@ function billingPaymentValidation() {
             function submitValidationForm(formData) {
                 let token = document.getElementById('billing-information-form').elements['_token'].value
 
-                jQuery.ajax({
+                ajax({
                     type      : 'POST',
                     headers   : {
                         'Accept': 'application/json',

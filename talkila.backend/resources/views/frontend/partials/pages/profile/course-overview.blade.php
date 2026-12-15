@@ -23,7 +23,7 @@
 
 
                 @if ($uRevies > 0)
-                    <ul class="coursesStars pt6">
+                    <ul class="profile-talk__stars pt6">
 
                         <li> @include('frontend.partials.components.rating_stars_affiliate', [
                             'ratings' => $uRevies / ($uRevies != 0 ? $uRevies : 1),

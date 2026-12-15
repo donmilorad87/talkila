@@ -706,7 +706,7 @@ function getCancelationReasonsFunction(booking_id) {
 
                 function getCancelationReasons() {
 
-                    jQuery.ajax({
+                    ajax({
                         type: 'GET',
                         headers: {
                             "Accept": 'application/json',

@@ -22,7 +22,9 @@
                         <h6>{{ $talk_details['talk']['headline'] }}
 
 
-                            @if ($talk_details['talk']['following'])
+                            {{-- owners can neither favourite nor book their own talk --}}
+                            @if ($isOwnTalk ?? false)
+                            @elseif ($talk_details['talk']['following'])
                                 <span class="favoriteHeart" data-fallowing="1"
                                     data-id="{{ $talk_details['talk']['id'] }}">
                                     @include('frontend.partials.svg.icons.full-heart2')
@@ -177,12 +179,14 @@
 
             </div>
         </div>
-        <div class="fixedBookButton">
+        @unless ($isOwnTalk ?? false)
+            <div class="fixedBookButton">
 
-            <a href="/booking-summary/{{ $talk_details['talk']['id'] }}" class="btn w-100 db m0">
-                {{ __('BOOK_TALK') }}</a>
+                <a href="/booking-summary/{{ $talk_details['talk']['id'] }}" class="btn w-100 db m0">
+                    {{ __('BOOK_TALK') }}</a>
 
-        </div>
+            </div>
+        @endunless
     </div>
 
 </div>

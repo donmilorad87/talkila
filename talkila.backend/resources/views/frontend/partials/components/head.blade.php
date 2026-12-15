@@ -120,17 +120,13 @@
         </script> --}}
     @endif
 
-    @if (isset($cookieObject['googleTagManager']))
-        {{-- <script>
-            console.log('googleTagManager enabled');
-        </script> --}}
+    {{-- The consent cookie stores true/false per tracker: check the value, not just that the key exists. --}}
+    @if (!empty($cookieObject['googleTagManager']))
         @include('frontend.partials.components.google_tag_manager_head')
     @endif
 
-    @if (isset($cookieObject['googleAnalytics']))
-        {{-- <script>
-            console.log('googleAnalytics enabled');
-        </script> --}}
+    @if (!empty($cookieObject['googleAnalytics']))
+        @include('frontend.partials.components.google_analytics_head')
     @endif
 
     @if (isset($cookieObject['hotjarBehaviorAnalyrics']))

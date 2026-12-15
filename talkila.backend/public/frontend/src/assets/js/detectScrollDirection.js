@@ -1,3 +1,4 @@
+import { Carousel } from './lib/Carousel.js'
 let sliders = [document.getElementById('sliderDesktop-One'), document.getElementById('sliderDesktop-Two')/* , document.getElementById('sliderDesktop-Three') */]
 
 window.scrollPos = 0;
@@ -73,7 +74,7 @@ function selectCarousel(x) {
         case 'slider-one':
             if (window.scrolPositionHelperDirection === "up") {
 
-                jQuery('#slider-one').trigger('prev.owl');
+                Carousel.get('#slider-one')?.prev();
                 if (document.getElementById('carousel-one').getElementsByClassName('one')[0].className.indexOf('active') !== -1) {
 
                     window.setOne++
@@ -87,7 +88,7 @@ function selectCarousel(x) {
 
             } else if (window.scrolPositionHelperDirection === "down") {
 
-                jQuery('#slider-one').trigger('next.owl');
+                Carousel.get('#slider-one')?.next();
                 if (document.getElementById('carousel-one').getElementsByClassName('three')[0].className.indexOf('active') !== -1) {
 
                     window.setThree++
@@ -103,7 +104,7 @@ function selectCarousel(x) {
         case 'slider-two':
             if (window.scrolPositionHelperDirection === "up") {
 
-                jQuery('#slider-two').trigger('prev.owl');
+                Carousel.get('#slider-two')?.prev();
                 if (document.getElementById('carousel-two').getElementsByClassName('one')[0].className.indexOf('active') !== -1) {
 
                     window.setOne++
@@ -116,7 +117,7 @@ function selectCarousel(x) {
                 }
             } else if (window.scrolPositionHelperDirection === "down") {
 
-                jQuery('#slider-two').trigger('next.owl');
+                Carousel.get('#slider-two')?.next();
                 if (document.getElementById('carousel-two').getElementsByClassName('three')[0].className.indexOf('active') !== -1) {
 
                     window.setThree++
@@ -132,7 +133,7 @@ function selectCarousel(x) {
         case 'testimonial':
             if (window.scrolPositionHelperDirection === "up") {
 
-                jQuery('#testimonial').trigger('prev.owl');
+                Carousel.get('#testimonial')?.prev();
                 if (document.getElementsByClassName('firster')[0].parentNode.className.indexOf('active') !== -1) {
 
                     window.setThree++
@@ -145,7 +146,7 @@ function selectCarousel(x) {
                 }
             } else if (window.scrolPositionHelperDirection === "down") {
 
-                jQuery('#testimonial').trigger('next.owl');
+                Carousel.get('#testimonial')?.next();
                 if (document.getElementsByClassName('laster')[0].parentNode.className.indexOf('active') !== -1) {
 
                     window.setThree++

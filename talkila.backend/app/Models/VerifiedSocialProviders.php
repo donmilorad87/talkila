@@ -16,6 +16,7 @@ class VerifiedSocialProviders extends Model
         'social_providers',
         'social_id',
         'social_username',
+        'profile_url',
         'created_at',
         'updated_at',
         'deleted_at',
@@ -25,7 +26,9 @@ class VerifiedSocialProviders extends Model
         'facebook'   => '0',
         'instagram' => '1',
         'linkedin' => '2',
-        'twitter' => '3'
+        'twitter' => '3',
+        'x' => '3',
+        'github' => '4',
     ];
 
 

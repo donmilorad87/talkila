@@ -26,6 +26,7 @@ class TalkDetailsController extends Controller
             'talk_id'               => $id,
             'talk_details'          => $talkDetails['data'] ?? [],
             'teacher'               => $user->username,
+            'isOwnTalk'             => auth()->id() === $user->id,
             'page_name'             => __('TALK_DETAILS')
         ]);
 

@@ -151,7 +151,7 @@ function initStep4Validation() {
             function submitValidationForm(formData)
             {
                 let token = document.querySelector('meta[name="csrf-token"]').content
-                jQuery.ajax({
+                ajax({
                     type:'POST',
                     url:'/frontend/api/set-profile-payout-methods',
                     data: {

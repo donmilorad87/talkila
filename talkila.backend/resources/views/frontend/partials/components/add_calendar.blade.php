@@ -1,10 +1,5 @@
-<a href="@if (Route::current()->getName() === 'home')
-            {{ route('add_jtc_calendar', ['from' => 'addCalendarFromHome']) }}
-
-        @else
-            https://accounts.google.com/o/oauth2/v2/auth?scope=https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.app.created&access_type=offline&include_granted_scopes=true&response_type=code&state=state_parameter_passthrough_value&redirect_uri={{ config('services.google.calendar_redirect') }}&client_id={{ config('services.google.client_id') }}
-        @endif"
-    class="cell small-12 fl creditCardReset mb16 cp">
+<a href="{{ route('add_jtc_calendar', ['from' => Route::current()->getName() === 'home' ? 'addCalendarFromHome' : 'addCalendarFromSettings']) }}"
+    class="cell small-12 fl creditCardReset mb16 cp" data-popup="calendar_popup" role="button" onclick="event.preventDefault()">
     <span class="add-slot cblack">
         <svg width="48" height="47" viewBox="0 0 48 47" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect opacity="0.1" x="6.10352e-05" width="48" height="47" rx="12" fill="#172B4D"></rect>

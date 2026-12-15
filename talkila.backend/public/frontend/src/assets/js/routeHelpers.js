@@ -1,6 +1,4 @@
-import $ from 'jquery';
-
-window.jQuery = $;
+import { ajax } from './lib/ajax.js'
 
 
 export function calendarLogics() {
@@ -714,7 +712,7 @@ export function followUnfollowUserOptions() {
 
     //put follow events on profile page
 
-    let follow_user = document.getElementsByClassName('follow_user')
+    let follow_user = document.getElementsByClassName('profile-follow__follow')
 
     for (let i = 0; i < follow_user.length; i++) {
         if (typeof follow_user[i].dataset.eventAdded === 'undefined') {
@@ -723,10 +721,10 @@ export function followUnfollowUserOptions() {
         }
     }
 
-    let unfollow_user = document.getElementsByClassName('unfollow_user')
+    let unfollow_user = document.getElementsByClassName('profile-follow__unfollow')
 
     if (document.body.className === 'favorites_users') {
-        unfollow_user = Array.from(document.getElementsByClassName('unfollow_user')).concat(Array.from(document.getElementsByClassName('heartSvg')))
+        unfollow_user = Array.from(document.getElementsByClassName('profile-follow__unfollow')).concat(Array.from(document.getElementsByClassName('heartSvg')))
     }
 
     for (let i = 0; i < unfollow_user.length; i++) {
@@ -805,7 +803,7 @@ export function unfallowFunction(e, t) {
                         }
                     } else if (target.dataset.device === "mobile") {
                         target.closest('.pBottomItemsSearch').remove()
-                        let unfollow_user = document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('unfollow_user')
+                        let unfollow_user = document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('profile-follow__unfollow')
                         for (let i = 0; i < unfollow_user.length; i++) {
                             if (unfollow_user[i].dataset.user === target.dataset.user) {
                                 unfollow_user[i].closest('.favorites_holder').remove()
@@ -850,7 +848,7 @@ export function unfallowFunction(e, t) {
 
                         target.textContent = getPoTranslate('FOLLOW')
 
-                        target.className = "hollow btn w-100 follow_user mb0"
+                        target.className = "hollow btn w-100 profile-follow__follow mb0"
 
                         target.addEventListener('click', followFunction)
 
@@ -905,7 +903,7 @@ export function unfallowFunction(e, t) {
                                 target.textContent = getPoTranslate('FOLLOW')
 
 
-                                target.className = "hollow btn w-100 secondary follow_user mb0"
+                                target.className = "hollow btn w-100 secondary profile-follow__follow mb0"
 
 
                                 target.innerHTML = getPoTranslate('FOLLOW')
@@ -921,7 +919,7 @@ export function unfallowFunction(e, t) {
                     }
 
 
-                    let folowerS = document.getElementsByClassName('folowerS')
+                    let folowerS = document.getElementsByClassName('profile-follow__count')
                     for (let i = 0; i < folowerS.length; i++) {
                         folowerS[i].textContent = parseInt(folowerS[i].textContent) - 1
 
@@ -935,7 +933,7 @@ export function unfallowFunction(e, t) {
                     let userId = e.target.dataset.user
                     e.target.remove()
                     let fallowingButton = document.createElement('button')
-                    fallowingButton.className = "button extended expanded secondary follow_user w-100"
+                    fallowingButton.className = "button extended expanded secondary profile-follow__follow w-100"
                     fallowingButton.dataset.user = userId
 
                     fallowingButton.innerHTML = getPoTranslate('FOLLOW')
@@ -1027,12 +1025,12 @@ export function followFunction(e, t) {
 
                         target.innerHTML = '<svg class="mr4" width="11" height="8" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.76666 6.13325L9.89991 0L10.8333 0.933373L3.76666 8L0 4.23334L0.933373 3.29997L3.76666 6.13325Z" fill="white"></path></svg> ' + privateFollow
 
-                        target.className = "btn warning followingPending w-100 mb0"
+                        target.className = "btn warning profile-follow__pending w-100 mb0"
                         if (target.dataset.private) {
                             if (target.dataset.private === '2') {
-                                target.classList.add('followingPending')
+                                target.classList.add('profile-follow__pending')
                                 target.classList.add('warning')
-                                target.setAttribute('onclick', 'openPopup("privatePopupCancel")')
+                                target.setAttribute('onclick', 'openPopup("follow-request-cancel-popup")')
                             }
                         } else {
                             target.addEventListener('click', unfallowFunction)
@@ -1046,7 +1044,7 @@ export function followFunction(e, t) {
                 }
                 if (!target.dataset.private) {
 
-                    let folowerS = document.getElementsByClassName('folowerS')[0]
+                    let folowerS = document.getElementsByClassName('profile-follow__count')[0]
 
                     folowerS.textContent = parseInt(folowerS.textContent) + 1
                 }
@@ -1060,7 +1058,7 @@ export function followFunction(e, t) {
                 let userId = e.target.dataset.user
                 e.target.remove()
                 let fallowingButton = document.createElement('button')
-                fallowingButton.className = "button extended expanded unfollow_user w-100"
+                fallowingButton.className = "button extended expanded profile-follow__unfollow w-100"
                 fallowingButton.dataset.user = userId
 
                 fallowingButton.innerHTML = '<svg width="11" height="8" viewBox="0 0 11 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.76666 6.13325L9.89991 0L10.8333 0.933373L3.76666 8L0 4.23334L0.933373 3.29997L3.76666 6.13325Z" fill="white"></path></svg> ' + getPoTranslate('FOLLOWING_PENDING')
@@ -1133,7 +1131,7 @@ export function showMoreFavoriteUsers() {
             f = {}
         }
 
-        jQuery.ajax({
+        ajax({
             type: 'GET',
             url: '/favorites/users',
             data: {
@@ -1402,7 +1400,7 @@ function showMoreTeacherTalksOne(element) {
 
         let f = getFilterObj(filter)
 
-        jQuery.ajax({
+        ajax({
             type: 'GET',
             url: '/talks',
             data: {
@@ -1514,18 +1512,19 @@ export function showMoreNotifications() {
     let limiter = parseInt(document.getElementById('default_notifications_count_show_more').value)
     let limit = limiter
 
-    jQuery(".showMoreNotification").on('click', function () {
+    for (const button of document.getElementsByClassName('showMoreNotification')) {
+        button.addEventListener('click', function () {
+            limit += limiter
 
-        limit += limiter
-
-        if (limit > total) {
-            jQuery('.showMoreNotification').hide();
-        }
-        displayNotifications(limit)
-    });
+            if (limit > total) {
+                for (const shown of document.getElementsByClassName('showMoreNotification')) shown.style.display = 'none'
+            }
+            displayNotifications(limit)
+        })
+    }
 
     function displayNotifications(limit) {
-        jQuery.ajax({
+        ajax({
             type: 'GET',
             url: '/settings/notifications',
             data: {
@@ -1541,7 +1540,7 @@ export function showMoreNotifications() {
             success: function (response) {
 
                 if (response.success) {
-                    jQuery('.notificatoin-wrapper').html(response.html);
+                    for (const wrapper of document.getElementsByClassName('notificatoin-wrapper')) wrapper.innerHTML = response.html
                 } else {
                     console.log(response)
                 }

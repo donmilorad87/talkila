@@ -1,5 +1,5 @@
 <div class="grid-x p16 posrelative pb0">
-    <span id="goBack2">
+    <span id="profile-go-back">
         @include('frontend.partials.svg.icons.arrow-left')
     </span>
 
@@ -46,20 +46,20 @@
                                 @include('frontend.partials.svg.icons.full-star')
                                 <strong>{{ $rating }} </strong> {{ __('PROFILE_RATING') }}
                             </li>
-                            <li><strong class="folowerS">{{ $folowers }} </strong>
+                            <li><strong class="profile-follow__count">{{ $folowers }} </strong>
                                 {{ __('FOLLOWERS') }}</li>
                         </ul>
                     </div>
                 </div>
                 @auth
                     @if ($userData['id'] !== $user->id)
-                        <div class="bwhite show-for-mobile posOptons">
+                        <div class="bwhite show-for-mobile profile-info__options">
                             {{-- @include('frontend.partials.components.notifications') --}}
                             <div class="optionButton" data-opened="0">
                                 {{-- @include('frontend.partials.svg.icons.v-dots') --}}
                                 @include('frontend.partials.svg.icons.three_dots')
                                 <ul>
-                                    <li class="noselect userBlcok cp"
+                                    <li class="noselect profile-info__block-user cp"
                                         @if ($userData['blocked']) onclick="userUnblock(this)" @else onclick="userBlock(this)" @endif
                                         data-user-id="{{ $userData['id'] }}">
                                         @if ($userData['blocked'])
@@ -84,7 +84,7 @@
 
     </div>
     <div class="fl w-100 mb16">
-        <p class="fl m0 teacherDesc show-for-mobile pb6 pt6">
+        <p class="fl m0 profile-bio show-for-mobile pb6 pt6">
             @if (isset($userData['description']) && !empty($userData['description']))
                 @if (strlen($userData['description']) > 100)
                     @php
@@ -111,6 +111,9 @@
 
         <div class="w-100 pb0 df">
             @include('frontend.partials.pages.profile.user-info-buttons')
+        </div>
+        <div class="w-100 mt16">
+            @include('frontend.partials.pages.profile.identity')
         </div>
 
     </div>

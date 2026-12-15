@@ -51,6 +51,12 @@ class User extends Authenticatable
         'google_token',
         'facebook_token',
         'apple_token',
+        'github_token',
+        'linkedin_token',
+        'microsoft_token',
+        'x_token',
+        'instagram_token',
+        'yahoo_token',
     ];
 
     protected $dates = [
@@ -102,6 +108,18 @@ class User extends Authenticatable
         'facebook_details',
         'apple_token',
         'apple_details',
+        'github_token',
+        'github_details',
+        'linkedin_token',
+        'linkedin_details',
+        'microsoft_token',
+        'microsoft_details',
+        'x_token',
+        'instagram_token',
+        'x_details',
+        'instagram_details',
+        'yahoo_token',
+        'yahoo_details',
         'paypal_email',
         'paypal_access_token',
         'paypal_refresh_token',
@@ -159,6 +177,12 @@ class User extends Authenticatable
         'gmail'    => '2',
         'facebook' => '3',
         'apple'    => '4',
+        'github'   => '5',
+        'linkedin' => '6',
+        'microsoft' => '7',
+        'x'         => '8',
+        'yahoo'     => '9',
+        'instagram' => '10',
     ];
 
     const API_COLUMNS = [
@@ -1168,9 +1192,12 @@ class User extends Authenticatable
 
         if ($this->calendarAccounts->isNotEmpty()) {
             foreach ($this->calendarAccounts as $calendar_account) {
-                $response = Http::asForm()->post("https://oauth2.googleapis.com/revoke", [
-                    'token' => $calendar_account->access_token,
-                ]);
+                // Outlook tokens and Yahoo credentials must never be sent to Google; neither provider has a revoke call.
+                if ((int) $calendar_account->calendar_provider === CalendarAccount::GOOGLE) {
+                    $response = Http::asForm()->post("https://oauth2.googleapis.com/revoke", [
+                        'token' => $calendar_account->access_token,
+                    ]);
+                }
 
                 foreach ($calendar_account->calendars as $calendar) {
                     $calendar->delete();
@@ -1333,6 +1360,18 @@ class User extends Authenticatable
             'facebook_details'    => null,
             'apple_token'         => null,
             'apple_details'       => null,
+            'github_token'        => null,
+            'github_details'      => null,
+            'linkedin_token'      => null,
+            'linkedin_details'    => null,
+            'microsoft_token'     => null,
+            'microsoft_details'   => null,
+            'x_token'     => null,
+            'x_details'   => null,
+            'instagram_token'   => null,
+            'instagram_details' => null,
+            'yahoo_token'     => null,
+            'yahoo_details'   => null,
             'firebase_id'         => null,
             'voip_token'          => null,
         ]);
@@ -1673,6 +1712,35 @@ class User extends Authenticatable
                 'jtc_started' => true,
                 'step_1'      => $withStepOne,
             ]);
+    }
+
+    public function faqs()
+    {
+        return $this->hasMany(UserFaq::class)->orderBy('id');
+    }
+
+    /**
+     * Copy the site's default FAQ into the user's own list, once: a user who later deletes everything stays empty.
+     */
+    public function seedFaqs(): void
+    {
+        if ($this->faqs_seeded_at) {
+            return;
+        }
+
+        // Atomic claim, so two simultaneous first visits cannot both seed.
+        $claimed = \DB::table('users')->where('id', $this->id)->whereNull('faqs_seeded_at')->update(['faqs_seeded_at' => now()]);
+        if (!$claimed) {
+            return;
+        }
+
+        $locale = $this->last_language ?: app()->getLocale();
+        for ($i = 1; $i <= UserFaq::DEFAULT_COUNT; $i++) {
+            $this->faqs()->create([
+                'question' => __("FAQ_QUESTION_HEADLINE_$i", [], $locale),
+                'answer'   => __("FAQ_ITEM_TEXT_$i", [], $locale),
+            ]);
+        }
     }
 
     /**

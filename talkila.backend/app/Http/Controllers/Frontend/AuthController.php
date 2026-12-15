@@ -3,11 +3,10 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Exceptions\Handler;
+use App\Http\Controllers\Api\V1\Auth\AuthController as ApiAuthController;
 use App\Http\Controllers\Controller;
 use App\Models\VerifiedSocialProviders;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Laravel\Socialite\Facades\Socialite;
@@ -154,114 +153,127 @@ class AuthController extends Controller
 
     public function redirectToGoogle()
     {
-        session()->put('timezone_offset', request()->input('timezone_offset'));
-        session()->put('email', request()->input('email'));
+        $this->rememberSocialLoginContext();
 
         return Socialite::driver('google')->redirect();
     }
 
-    /**
-     * Handle login with google
-     *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
-     */
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request)
     {
-        try {
-            $gUser = Socialite::driver('google')->user();
-
-            // TODO set time headers: 'Time-Zone-Offset-UTC' and 'Time-Zone-Name'
-            $responseLoginWithGoogle = Http::withHeaders([
-                'Accept'               => 'application/json',
-                'Content-Type'         => 'application/json',
-                'Application-Language' => strtolower(App::getLocale()),
-
-            ])->post(config('app.appBackendServerUrl', '') . '/login-with-google', [
-                'accessToken' => $gUser->token,
-            ]);
-
-            if ($responseLoginWithGoogle->failed()) {
-                // throw new NotFoundHttpException();
-                Session::flash('alert-danger', 'Something went wrong!');
-                return redirect()->back();
-            }
-
-            if (! $responseLoginWithGoogle->json()['success']) {
-                Session::flash('alert-danger', $responseLoginWithGoogle->json()['message'] ?? 'Something went wrong!');
-                return redirect()->back();
-            }
-
-            // TODO optimize, move to separate method on global level
-            $tokenType   = $responseLoginWithGoogle->json()['data']['token_type'];
-            $accessToken = $responseLoginWithGoogle->json()['data']['access_token'];
-            $expiresAt   = $responseLoginWithGoogle->json()['data']['expires_at'];
-
-            session(['token_type' => $tokenType]);
-            session(['access_token' => $accessToken]);
-            session(['expires_at' => $expiresAt]);
-
-            return redirect()->route('courses');
-        } catch (\Exception $e) {
-            return redirect('auth/google');
-        }
+        return $this->handleSocialCallback($request, 'google');
     }
 
     public function redirectToFacebook()
     {
-        session()->put('timezone_offset', request()->input('timezone_offset'));
+        $this->rememberSocialLoginContext();
+
         return Socialite::driver('facebook')->redirect();
     }
 
-    /**
-     * Handle login with facebook
-     *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
-     */
     public function handleFacebookCallback(Request $request)
     {
+        return $this->handleSocialCallback($request, 'facebook');
+    }
+
+    /** Every provider except Google/Facebook; the route only accepts providers listed in routes/auth.php. */
+    public function redirectToProvider(string $provider)
+    {
+        $this->rememberSocialLoginContext();
+
+        return ApiAuthController::socialiteDriver($provider)->redirect();
+    }
+
+    public function handleProviderCallback(Request $request, string $provider)
+    {
+        return $this->handleSocialCallback($request, $provider);
+    }
+
+    /** Kept in the session so the callback can use them after the round trip to the provider. */
+    private function rememberSocialLoginContext(): void
+    {
+        session()->put('timezone_offset', request()->input('timezone_offset'));
+        session()->put('email', request()->input('email'));
+    }
+
+    /**
+     * Shared social login callback: find or create the user (API logic, run in this request so it also logs the
+     * browser session in), keep the API token in the session, land on /courses.
+     */
+    private function handleSocialCallback(Request $request, string $driver)
+    {
+        // A logged-in user who started "Confirm my identity" comes back through this same callback address.
+        $identityNetwork = session('identity_confirm');
+
+        if (auth()->check() && is_string($identityNetwork) && (IdentityController::PROVIDERS[$identityNetwork] ?? null) === $driver) {
+            session()->forget('identity_confirm');
+
+            return app(IdentityController::class)->finish($request, $identityNetwork);
+        }
+
+        $providerName = ucfirst($driver);
+
         try {
-            $fUser = Socialite::driver('facebook')->user();
-            //
-            //            // TODO set time headers: 'Time-Zone-Offset-UTC' and 'Time-Zone-Name'
-            //            $responseLoginWithFacebook = Http::withHeaders([
-            //                'Accept'                => 'application/json',
-            //                'Content-Type'          => 'application/json',
-            //                'Application-Language'  =>  strtolower(App::getLocale())
-            //
-            //            ])->post(config('app.appBackendServerUrl', '').'/login-with-facebook', [
-            //                'accessToken' => $fUser->token
-            //            ]);
-            $request->merge([
-                'accessToken' => $fUser->token,
-            ]);
-            $authController            = new \App\Http\Controllers\Api\V1\Auth\AuthController();
-            $responseLoginWithFacebook = $authController->loginWithSocialite($request, 'facebook')->getData(true);
+            $request->merge(['accessToken' => ApiAuthController::socialiteDriver($driver)->user()->token]);
 
+            // Meta has no Instagram login of its own for new apps: "instagram" is its business login, which must come
+            // with an Instagram professional account linked to one of the person's Pages.
+            if ($driver === 'instagram' && IdentityController::instagramAccounts((string) $request->input('accessToken')) === []) {
+                Session::flash('alert-danger', __('INSTAGRAM_NOT_LINKED'));
 
-            if (! $responseLoginWithFacebook['success']) {
-                Session::flash('alert-danger', $responseLoginWithFacebook['message'] ?? 'Something went wrong!');
-                return redirect()->back();
+                return redirect()->route('login');
             }
 
-            // TODO optimize, move to separate method on global level
-            $tokenType   = $responseLoginWithFacebook['data']['token_type'];
-            $accessToken = $responseLoginWithFacebook['data']['access_token'];
-            $expiresAt   = $responseLoginWithFacebook['data']['expires_at'];
+            $result = (new ApiAuthController())->loginWithSocialite($request, $driver)->getData(true);
 
-            session(['token_type' => $tokenType]);
-            session(['access_token' => $accessToken]);
-            session(['expires_at' => $expiresAt]);
+            if (empty($result['success'])) {
+                Log::warning("{$providerName} login rejected: " . ($result['message'] ?? 'no message'));
+                Session::flash('alert-danger', $result['message'] ?? "{$providerName} login failed, please try again.");
+
+                return redirect()->route('login');
+            }
+
+            // loginWithSocialite() already stored session('access_token') as "Bearer <token>", same as e-mail login.
+            // Don't overwrite it with the raw token: the frontend JS sends that value as the Authorization header as-is.
+            session()->regenerate();
 
             return redirect()->route('courses');
         } catch (\Exception $e) {
-            Log::error($e);
-
-
-            return redirect()->back();
+            return $this->socialLoginFailed($driver, $e);
         }
     }
 
+    /** Never redirect back to the provider on failure: a persistent error would loop forever. */
+    private function socialLoginFailed(string $driver, \Exception $e)
+    {
+        $providerName = ucfirst($driver);
+
+        Log::error("{$providerName} login callback failed: " . $e->getMessage(), ['exception' => $e]);
+        Session::flash('alert-danger', "{$providerName} login failed, please try again.");
+
+        return redirect()->route('login');
+    }
+
     public function handleGoogleCalendarCallback(Request $request)
+    {
+        return $this->finishCalendarCallback($request, 'google');
+    }
+
+    public function handleMicrosoftCalendarCallback(Request $request)
+    {
+        $state = session()->pull('calendar_oauth_state');
+
+        // Without this an attacker could make a logged-in victim connect the attacker's calendar.
+        if (! is_string($state) || ! hash_equals($state, (string) $request->query('state'))) {
+            Log::warning('Outlook calendar callback with a missing or wrong state');
+
+            return redirect('/settings/profile')->with('alert-danger', 'Access denied.');
+        }
+
+        return $this->finishCalendarCallback($request, 'outlook');
+    }
+
+    /** Hands the code to the page the user started from; that page calls CalendarController::connect(). */
+    private function finishCalendarCallback(Request $request, string $provider)
     {
         if($request->has('error')) {
             return redirect('/settings/profile')->with('alert-danger', 'Access denied.');
@@ -270,16 +282,19 @@ class AuthController extends Controller
         if ($request->has('code')) {
             if (session()->get('addCalendarFromJtc') === 1) {
                 return redirect()->route('jtc_set_availability', [
-                    'code' => $request->input('code'),
+                    'code'     => $request->input('code'),
+                    'provider' => $provider,
                 ]);
             } else {
                 if (session()->get('addCalendarFromHome') === 1) {
                     return redirect()->route('home', [
-                        'code' => $request->input('code'),
+                        'code'     => $request->input('code'),
+                        'provider' => $provider,
                     ]);
                 } else {
                     return redirect()->route('settings_profile', [
-                        'code' => $request->input('code'),
+                        'code'     => $request->input('code'),
+                        'provider' => $provider,
                     ]);
                 }
             }

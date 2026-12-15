@@ -201,18 +201,32 @@
             </div>
         </div>
     @else
-        <div class="cell small-12">
-            <div class="df aic jcc pt16">
-                <div class="db">
-                    <img src="/frontend/assets/img/no-booking-found.png" alt="No Booking Found">
-                    <h5 class="tac">{{ __('NOT_TALKS_FOUND') }}...</h5>
+        {{-- empty state in the same white card the Users tab uses --}}
+        <div class="cell small-12 fl">
+            <div
+                class="w-100 searchContainerMain pointerForFilter bakareza2 white-box-rounded bordersSquareOposite h50px">
+                <div class="w100 fl df breadCrumps w-100 fl specialDesktopPaddings25">
+                    <h5>{{ __('MAKE_EVERY_DAY_COUNT_WITH_TALKILA') }}</h5>
+                </div>
+            </div>
+            <div class="bwhite w-100 searchContainerMain bordersSquare">
+                <div class="tabDeskFavUsers">
+                    <div class="df aic jcc">
+                        <div class="no-found-heading">
+                            <div>
+                                <img src="/frontend/assets/img/no-booking-found.png" alt="No Booking Found">
+                                <h5>{{ __('NOT_TALKS_FOUND') }}...</h5>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     @endif
 </div>
 
-<div class="w-100 df noFavoriteTalksPicture fdc aic jcc pt16 @if ($talks_count > 0) dn @endif">
+{{-- mobile empty state; desktop shows the card above --}}
+<div class="w-100 df noFavoriteTalksPicture hide-for-medium2 fdc aic jcc pt16 @if ($talks_count > 0) dn @endif">
 
     <img src="/frontend/assets/img/no-booking-found.png" alt="No Booking Found">
     <h5 class="tac">{{ __('NOT_TALKS_FOUND') }}...</h5>

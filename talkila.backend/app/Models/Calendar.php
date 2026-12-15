@@ -12,7 +12,9 @@ class Calendar extends Model
 {
     use HasFactory, SoftDeletes;
 
-    const GOOGLE = 1;
+    const GOOGLE  = 1;
+    const OUTLOOK = 2;
+    const YAHOO   = 3;
 
     const INACTIVE = 0;
     const ACTIVE   = 1;

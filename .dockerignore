@@ -9,3 +9,5 @@ talkila.backend/storage/framework/views/*
 *.md
 Docker/Nginx/ssl/*.key
 Docker/Nginx/ssl/*.crt
+# The Laravel image trusts this (public) certificate; the key stays out of the build context.
+!Docker/Nginx/ssl/local.talkila.com.crt

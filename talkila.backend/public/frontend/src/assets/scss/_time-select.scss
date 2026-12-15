@@ -1,0 +1,172 @@
+// Start/end time picker (partials/components/time-select) and its drums (src/assets/js/lib/Drum.js).
+
+$drum-row-height: 34px; // keep in sync with Drum.ROW_HEIGHT_PX
+$drum-dial-height: 19px;
+
+.date_range_container {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.date_range_from,
+.date_range_to {
+    float: left;
+    width: calc(50% - 12.5px);
+    text-align: center;
+}
+
+.date_range_to {
+    margin-left: 25px;
+}
+
+.date_range_header {
+    height: 40px;
+
+    span.title {
+        float: left;
+        color: #313131;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    span.selection {
+        float: right;
+        margin-right: 12px;
+        color: #2684ff;
+        font-weight: 600;
+        text-align: right;
+    }
+}
+
+.form_div {
+    position: relative;
+    display: flex;
+    gap: 6px;
+}
+
+// The frame around the chosen row, with the ":" between hours and minutes.
+.date_range .date_range_container .lines {
+    position: absolute;
+    top: $drum-dial-height + $drum-row-height;
+    box-sizing: border-box;
+    width: 100%;
+    height: $drum-row-height;
+    border-top: 1px solid rgba(6, 4, 3, 0.2);
+    border-bottom: 1px solid rgba(6, 4, 3, 0.2);
+    pointer-events: none;
+
+    div {
+        color: #323232;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: $drum-row-height - 2px;
+    }
+}
+
+.drum {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    cursor: ns-resize;
+    touch-action: none; // dragging turns the dial instead of scrolling the page
+    user-select: none;
+
+    &:focus-visible {
+        border-radius: 4px;
+        outline: 2px solid #2684ff;
+        outline-offset: 2px;
+    }
+}
+
+.drum__viewport {
+    position: relative;
+    height: $drum-row-height * 3;
+    overflow: hidden;
+    perspective: 420px;
+}
+
+.drum__cylinder {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// One face of the cylinder; Drum.js sets its angle.
+.drum__row {
+    position: absolute;
+    top: calc(50% - #{$drum-row-height / 2});
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: $drum-row-height;
+    overflow: hidden;
+    border: 1px solid #fff;
+    border-radius: 2px;
+    background: #fafafa;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+    color: #6c6c6c;
+    line-height: $drum-row-height - 2px;
+    text-align: center;
+    cursor: pointer;
+    backface-visibility: hidden;
+}
+
+.drum__row--current {
+    background: #fff;
+    box-shadow: inset 0 0 8px 0 rgba(0, 0, 0, 0.1);
+    color: #313131;
+    font-weight: 600;
+    cursor: ns-resize;
+}
+
+.drum__dial {
+    position: relative;
+    height: $drum-dial-height;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    // Chevron drawn with borders.
+    &::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        border-top: 2px solid #8b95a6;
+        border-left: 2px solid #8b95a6;
+        content: '';
+        transform: translate(-50%, -25%) rotate(45deg);
+    }
+
+    &:hover::before {
+        border-color: #323232;
+    }
+}
+
+.drum__dial--down::before {
+    transform: translate(-50%, -75%) rotate(225deg);
+}
+
+@media (hover: none) {
+    .drum__dial {
+        visibility: hidden;
+    }
+}
+
+.date-scheduler-wrap div {
+    width: calc((100% / 7) - (24px / 7));
+    text-align: center;
+    cursor: pointer;
+
+    &.active {
+        cursor: auto;
+        pointer-events: none;
+    }
+}

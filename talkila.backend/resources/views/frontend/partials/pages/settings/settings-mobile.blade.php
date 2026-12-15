@@ -119,6 +119,17 @@
                             </span>
                         </li> --}}
                         <li>
+                            <a href="{{ route('settings_faq') }}">
+                                <span>
+                                    <div class="spacerDivSettings">
+                                        @include('frontend.partials.svg.icons.settings-faq')
+                                    </div>
+                                    {{ __('MY_FAQ') }}
+                                </span>
+                                @include('frontend.partials.svg.icons.arrow-right')
+                            </a>
+                        </li>
+                        <li>
                             <span class="cp spanSettingsMobileMenu" data-popup="connected_calendars">
                                 <span>
                                     <div class="spacerDivSettings">

@@ -96,7 +96,6 @@
 
 
 
-                    @if ($reviews->count())
                         <div class="posrelative" id="aboutMeContaR">
                             <div class="bMySlotsButtons">
                                 <div class="bMySlotsButtonsCont noselect active" data-pointer="pc">
@@ -117,7 +116,7 @@
                                     </p>
                                 </div>
                                 <div class="reviewContRecieved">
-
+                                    @if ($reviews->count())
                                     <div>
                                         <h5 class="fl">{{ __('PROFILE_REVIEWS') }}
                                             ({{ $reviews->count() }})</h5>
@@ -128,21 +127,24 @@
                                     @include('frontend.partials.components.review-carousel', [
                                         'reviews' => $reviews,
                                     ])
-
+                                    @else
+                                        <div class="no-found-heading">
+                                            <img src="{{ asset('frontend/assets/img/no-booking-found.png') }}" alt="" loading="lazy" />
+                                            <h5>{{ __('NO_REVIEWS') }}</h5>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
-                    @endif
-                    @if ($feedbacks->count())
-                        <div class="coursesBlock groupC p24 pl0 pt25">
+                        <div class="coursesBlock groupC pt25">
                             <div class="form-wrapper show-for-medium">
-                                <h6 class="">{{ __('YOUR_PROFILE_RATINGS') }}</h6>
+                                <h6 class="">{{ __('YOUR_GIVEN_RATINGS') }}</h6>
                                 <p class="
                                     subTitle w-50">{{ __('JTC_STEP_1') }}
                                 </p>
                             </div>
 
                             <div class="givenContRecieved">
-
+                                    @if ($feedbacks->count())
                                 <div>
                                     <h5 class="fl">{{ __('PROFILE_REVIEWS') }}
                                         ({{ $feedbacks->count() }})
@@ -154,15 +156,18 @@
                                 @include('frontend.partials.components.review-carousel', [
                                     'reviews' => $feedbacks,
                                 ])
-
+                                    @else
+                                        <div class="no-found-heading">
+                                            <img src="{{ asset('frontend/assets/img/no-booking-found.png') }}" alt="" loading="lazy" />
+                                            <h5>{{ __('NO_REVIEWS') }}</h5>
+                                        </div>
+                                    @endif
                             </div>
                         </div>
-                    @endif
+                        </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-
 </div>
 <input type="hidden" id="userAvailabilites" value="{{ json_encode($userAvailability) }}">

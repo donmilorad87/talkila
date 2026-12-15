@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\Admin\WalletController;
 use App\Http\Controllers\Controller;
 use App\Mail\AccountDeleted;
 use App\Models\Country;
+use App\Models\UserFaq;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Mail;
@@ -221,6 +222,46 @@ class SettingsController extends Controller
     }
 
 
+
+    public function settings_faq()
+    {
+        $user = auth()->user();
+        $user->seedFaqs();
+
+        return view('frontend.pages.settings_faq', [
+            'page_name' => __('MY_FAQ'),
+            'faqs'      => $user->faqs()->get(),
+        ]);
+    }
+
+    public function storeFaq(Request $request)
+    {
+        $data = $request->validate(UserFaq::RULES);
+        $faqs = auth()->user()->faqs();
+
+        if ($faqs->count() >= UserFaq::MAX_PER_USER) {
+            return back()->with('error', __('FAQ_LIMIT_REACHED', ['max' => UserFaq::MAX_PER_USER]));
+        }
+
+        $faqs->create($data);
+
+        return back()->with('success', __('FAQ_SAVED'));
+    }
+
+    public function updateFaq(Request $request, int $faq)
+    {
+        // Looked up through the owner, so another user's id is a 404.
+        auth()->user()->faqs()->findOrFail($faq)->update($request->validate(UserFaq::RULES));
+
+        return back()->with('success', __('FAQ_SAVED'));
+    }
+
+    public function deleteFaq(int $faq)
+    {
+        auth()->user()->faqs()->findOrFail($faq)->delete();
+
+        return back()->with('success', __('FAQ_DELETED'));
+    }
 
     public function settings_transaction_history(Request $request)
     {

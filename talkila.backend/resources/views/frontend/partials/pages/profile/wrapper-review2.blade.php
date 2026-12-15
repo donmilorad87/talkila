@@ -11,7 +11,7 @@
 
                 <div class="grid-x align-middle mb32">
                     @if ($teacherFeedback)
-                        <div class="cell small-4 allRating" id="allRating">
+                        <div class="cell small-4 profile-rating__total" id="profile-rating__total">
                             <div class="rating-box no-margin tac">
 
                                 <p class="w-100 m0 rating-big">
@@ -26,7 +26,7 @@
                                     ]
                                 )
                             </div>
-                            <p class="small smllreviewTextings tac w-100 aic jcc">
+                            <p class="small profile-rating__caption tac w-100 aic jcc">
                                 {{ $totalReviews }} @if ($totalReviews > 1)
                                     {{ __('REVIEWS') }}
                                 @else
@@ -36,7 +36,7 @@
 
                         </div>
 
-                        <div class="cell small-8 ratingS reviewPosRelCor">
+                        <div class="cell small-8 ratingS profile-rating__bars">
                             <div class="grid-x align-middle progress-star" data-id="5"
                                 data-total="{{ $teacherFeedback['stars_feedback']['five_stars'] ?? 0 }}"
                                 style="@if ($teacherFeedback['stars_feedback']['five_stars'] == 0) pointer-events:none; @else pointer-events:all; @endif">
@@ -153,7 +153,7 @@
         <div class="grid-container grid-x pl0 pr0 w-100">
             <div class="cell small-0 medium-6"></div>
             <div class="cell small-12 medium-6">
-                <button class="dn" id="seeMore">
+                <button class="dn" id="reviews-see-more">
                     {{ __('PROFILE_SHOW_MORE_BUTTON_TEXT') }}
                 </button>
             </div>

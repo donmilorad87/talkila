@@ -10,7 +10,7 @@ function connectToSocketCatchError(error) {
 
         function submitValidationForm() {
 
-            jQuery.ajax({
+            ajax({
                 type: 'POST',
                 headers: {
                     "Accept": 'application/json',

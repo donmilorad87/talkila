@@ -37,7 +37,8 @@ return [
         'client_secret'     => env('GOOGLE_CLIENT_SECRET'),
         'redirect'          => env('GOOGLE_REDIRECT'),
         'calendar_redirect' => env('GOOGLE_CALENDAR_REDIRECT'),
-        'recaptcha_sitekey' => env('GOOGLE_RECAPTCHA_SITE_KEY') ?? false
+        'recaptcha_sitekey' => env('GOOGLE_RECAPTCHA_SITE_KEY') ?? false,
+        'recaptcha_secret'  => env('GOOGLE_RECAPTCHA_SECRET_KEY'),
     ],
 
     'facebook' => [
@@ -68,6 +69,38 @@ return [
         "refresh_token_interval_days" => env("APPLE_REFRESH_TOKEN_INTERVAL_DAYS"),
     ],
 
+    'github' => [
+        'client_id'     => env('GITHUB_CLIENT_ID'),
+        'client_secret' => env('GITHUB_CLIENT_SECRET'),
+        'redirect'      => '/auth/github/callback',
+    ],
+
+    // Login ("Sign In with LinkedIn using OpenID Connect" product); 'linkedin' below is the profile-verification flow.
+    'linkedin-openid' => [
+        'client_id'     => env('LINKEDIN_CLIENT_ID'),
+        'client_secret' => env('LINKEDIN_CLIENT_SECRET'),
+        'redirect'      => '/auth/linkedin/callback',
+    ],
+
+    // X (Twitter) OAuth 2.0; the e-mail needs "Request email from users" enabled on the X app.
+    'x' => [
+        'client_id'     => env('X_CLIENT_ID'),
+        'client_secret' => env('X_CLIENT_SECRET'),
+        'redirect'      => '/auth/x/callback',
+    ],
+
+    'yahoo' => [
+        'client_id'     => env('YAHOO_CLIENT_ID'),
+        'client_secret' => env('YAHOO_CLIENT_SECRET'),
+        'redirect'      => '/auth/yahoo/callback',
+    ],
+
+    'microsoft' => [
+        'client_id'     => env('MICROSOFT_CLIENT_ID'),
+        'client_secret' => env('MICROSOFT_CLIENT_SECRET'),
+        'redirect'      => '/auth/microsoft/callback',
+    ],
+
     'linkedin' => [
         'client_id'     => env('LINKEDIN_CLIENT_ID'),
         'client_secret' => env('LINKEDIN_CLIENT_SECRET'),
@@ -80,10 +113,13 @@ return [
         'client_secret_oauth2' => env('TWITTER_CLIENT_SECRET_OAUTH2'),
         'redirect'      => env('TWITTER_REDIRECT_URI'),
     ],
+    // Meta business app ("Facebook Login for Business"): Instagram login, Instagram and Facebook Page identity.
+    // Off until its login configuration id is set; the consumer Facebook app above cannot have these permissions.
     'instagram' => [
-        'client_id'     => env('INSTAGRAM_CLIENT_ID'),
+        'client_id'     => env('INSTAGRAM_LOGIN_CONFIG_ID') ? env('INSTAGRAM_CLIENT_ID') : null,
         'client_secret' => env('INSTAGRAM_CLIENT_SECRET'),
-        'redirect'      => env('INSTAGRAM_REDIRECT_URI'),
+        'config_id'     => env('INSTAGRAM_LOGIN_CONFIG_ID'),
+        'redirect'      => '/auth/instagram/callback',
     ],
 
     // Twilio services (merged from twiliobackend)

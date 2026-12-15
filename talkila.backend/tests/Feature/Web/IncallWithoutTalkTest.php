@@ -23,7 +23,7 @@ class IncallWithoutTalkTest extends TestCase
 
         $html = $this->actingAs($student)->get('/talk/incall')->assertOk()->getContent();
 
-        $this->assertStringContainsString(e(__('NO_TALK_NOW')), $html);
+        $this->assertStringContainsString(e(__('NO_TALKS')), $html); // nothing booked at all
         foreach (['id="viewUsTab"', 'confefence-video-inner', 'chating-wrap-right', 'id="raise_hand_list"'] as $callMarkup) {
             $this->assertStringNotContainsString($callMarkup, $html, "$callMarkup must not be rendered");
         }

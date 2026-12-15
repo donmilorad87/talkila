@@ -4,7 +4,7 @@
         <div class="review-left mr8">
 
             {{-- <div>
-                <h5 class="titleRating">{{ $userData['name'] }}'s {{ __('PROFILE_RATING_AND_FEEDBACK') }}</h5>
+                <h5 class="profile-rating__title">{{ $userData['name'] }}'s {{ __('PROFILE_RATING_AND_FEEDBACK') }}</h5>
             </div> --}}
 
             @php
@@ -15,9 +15,9 @@
             <div class="grid-x align-middle mb32">
                 <div class="cell large-6">
 
-                    <p class="rating-box no-margin allRating df aic" id="allRating" data-pointer="2">
+                    <p class="rating-box no-margin profile-rating__total df aic" id="profile-rating__total" data-pointer="2">
 
-                        <span class="rating-big" id="ratingBigGiven">{{ $totalRatings > 0 ? round($totalRatings / $totalReviews, 1) : 0 }}</span>
+                        <span class="rating-big" id="rating-average-given">{{ $totalRatings > 0 ? round($totalRatings / $totalReviews, 1) : 0 }}</span>
 
                         @include('frontend.partials.svg.icons.book-star')
                     </p>
@@ -25,9 +25,9 @@
                     <h6>{{ __('PROFILE_ALL_STAR_RATING') }}</h6>
 
                     <p class="small">
-                        <span id="totalRatingsGiven">{{ $totalRatings }}</span>
+                        <span id="ratings-total-given">{{ $totalRatings }}</span>
                         {{ __('PROFILE_RATINGS_AND') }}
-                        <span id="totalReviewsGiven">{{ $totalReviews }}</span>
+                        <span id="reviews-total-given">{{ $totalReviews }}</span>
                         @lang('REVIEWS_SMALL_LETTER')
                     </p>
 
@@ -125,14 +125,14 @@
 
         <div class="review-right">
 
-            <div class="no-found-heading dn" id="bookingNoFoundGiven">
+            <div class="no-found-heading dn" id="reviews-empty-given">
                 <div>
                     <img src="/frontend/assets/img/taxi-waiting.png" alt="Nothing Found">
                     <h6 class="w-100">@lang('NO_REVIEW')</h6>
                 </div>
             </div>
 
-            <div class="feedback-comments" id="givenComentsFalback">
+            <div class="feedback-comments" id="reviews-list-given">
                 {!! $feedbackGivenComments !!}
             </div>
             <br/>
@@ -140,7 +140,7 @@
             <div class="pl0 pr0 w-100">
 
                 <div class="tac">
-                    <button class="btn hollow seeMores @if($numberOfGivenComments <= 2) dn @endif" id="showMoresGiven" data-reviews="2" data-type="1">
+                    <button class="btn hollow profile-reviews__more @if($numberOfGivenComments <= 2) dn @endif" id="reviews-more-given" data-reviews="2" data-type="1">
                         {{ __('PROFILE_SHOW_MORE_BUTTON_TEXT') }}
                     </button>
                 </div>

@@ -3,6 +3,8 @@ import * as scrollToTop from './scroll-to-top.js'
 import * as cookieNotice from './cookieNotice.js'
 
 import * as comunicationControler from './comunicationControler.js'
+import { Carousel } from './lib/Carousel.js'
+import { TimeSelect } from './components/TimeSelect.js'
 
 export function isPresent() {
 
@@ -452,9 +454,9 @@ export function isPresent() {
     //private fallow & regular fallow settings flow
 
     //CancelPendingFallowingRequestUser on 'settings_profile' page and 'settings_following' page
-    if (document.getElementsByClassName('cancelRequest')[0]) {
+    if (document.getElementsByClassName('follow-request__cancel')[0]) {
         if (document.body.className === 'settings_profile' || document.body.className === 'settings_following') {
-            let cancelRequest = document.getElementsByClassName('cancelRequest')
+            let cancelRequest = document.getElementsByClassName('follow-request__cancel')
 
             for (let i = 0; i < cancelRequest.length; i++) {
 
@@ -643,8 +645,8 @@ export function isPresent() {
         })
     }
 
-    if (document.getElementById('goBack2')) {
-        document.getElementById('goBack2').addEventListener('click', function () {
+    if (document.getElementById('profile-go-back')) {
+        document.getElementById('profile-go-back').addEventListener('click', function () {
             location.assign('/')
         })
     }
@@ -761,9 +763,7 @@ export function isPresent() {
 
     if (document.getElementById('lengthAvailability')) {
 
-        var owl1 = jQuery("#lengthAvailability");
-
-        owl1.owlCarousel({
+        var owl1 = new Carousel("#lengthAvailability", {
             margin: 4,
             dots: true,
             nav: false,
@@ -902,9 +902,7 @@ export function isPresent() {
 
         let jtcCarousel = document.getElementById('jtcCarousel')
 
-        let jtcCarousel2 = jQuery("#jtcCarousel")
-
-        jtcCarousel2.owlCarousel({
+        let jtcCarousel2 = new Carousel("#jtcCarousel", {
 
             dots: true,
             nav: false,
@@ -917,7 +915,7 @@ export function isPresent() {
         })
 
         document.getElementsByClassName('nextCarousel')[0].addEventListener('click', function nextItem() {
-            jtcCarousel2.trigger('next.owl.carousel')
+            jtcCarousel2.next()
         })
 
         function onChangedfunct(event) {
@@ -961,14 +959,12 @@ export function isPresent() {
 
     }
 
-    if (document.getElementById('otherTeachersCarousel')) {
+    if (document.getElementById('other-teachers-carousel')) {
 
-        let testimonialAboutMeProfile = document.getElementById('otherTeachersCarousel')
+        let testimonialAboutMeProfile = document.getElementById('other-teachers-carousel')
 
 
-        var owl1 = jQuery(testimonialAboutMeProfile)
-
-        owl1.owlCarousel({
+        var owl1 = new Carousel(testimonialAboutMeProfile, {
             margin: 20,
             dots: false,
             nav: true,
@@ -995,9 +991,7 @@ export function isPresent() {
         let testimonialAboutMeProfile = document.getElementById('testimonialAboutMeProfile')
 
 
-        var owl1 = jQuery(testimonialAboutMeProfile)
-
-        owl1.owlCarousel({
+        var owl1 = new Carousel(testimonialAboutMeProfile, {
             margin: 20,
             dots: false,
             nav: true,
@@ -1024,9 +1018,7 @@ export function isPresent() {
             let testimonialAboutMe = document.getElementsByClassName('testimonialAboutMe')
             for (let i = 0; i < testimonialAboutMe.length; i++) {
 
-                var owl1 = jQuery(testimonialAboutMe[i])
-
-                owl1.owlCarousel({
+                var owl1 = new Carousel(testimonialAboutMe[i], {
                     margin: 20,
                     dots: true,
                     nav: false,
@@ -1199,175 +1191,15 @@ export function isPresent() {
 
 
     if (document.getElementsByClassName('date_range')[0]) {
-        let date_rage = document.getElementsByClassName('date_range')
-        loadScript('/frontend/assets/js/lib/hammer.js' + version, function () {
+        TimeSelect.init()
 
-            loadScript('/frontend/assets/js/lib/hammer.fakemultitouch.js' + version, function () {
-                loadCss('/frontend/assets/css/drum.css' + version)
-                loadScript('/frontend/assets/js/drum.js' + version, function () {
-                    function fromHourChange(x) {
-                        document.getElementById('fromHours').textContent = x.value
-                    }
-
-                    function fromMinuteChange(x) {
-                        document.getElementById('fromMinutes').textContent = x.value
-                    }
-
-                    function toHourChange(x) {
-                        document.getElementById('toHours').textContent = x.value
-                    }
-
-                    function toMinuteChange(x) {
-                        document.getElementById('toMinutes').textContent = x.value
-                    }
-
-                    function pad(number) {
-                        if (number < 10) {
-                            return '0' + number;
-                        }
-                        return number;
-                    }
-
-                    function update(section, datetime) {
-
-                        jQuery("#" + section + "_hours").drum('setIndex', datetime.getHours());
-                        jQuery("#" + section + "_minutes").drum('setIndex', datetime.getMinutes());
-                    }
-
-                    let dates = document.getElementsByClassName('date')
-
-                    jQuery(dates).drum({
-                        onChange: function (elem) {
-                            var section = elem.name.substr(0, elem.name.indexOf("_"));
-                            var arr = {
-                                'hours': 'setHours',
-                                'minutes': 'setMinutes'
-                            };
-                            var date = new Date();
-                            for (var s in arr) {
-                                var i = (jQuery("form[name='date_" + section + "'] select[name='" + section + "_" + s + "']"))[0].value;
-                                eval("date." + arr[s] + "(" + i + ")");
-                            }
-                            date.setSeconds(0);
-                            update(section, date);
-
-                            var format = pad(date.getHours()) + ':' + pad(date.getMinutes());
-
-                            jQuery('.date_range_' + section + '_header .selection').html(format);
-                        }
-                    })
-
-                    setTimeout(function () {
-                        if (document.getElementById('time-slot-popup')) {
-                            setDrums(document.getElementById('time-slot-popup'), '10', '00', '11', '00')
-                        }
-                        if (document.getElementById('group-talk-form')) {
-                            setDrums(document.getElementById('group-talk-form'), '10', '00', '11', '00')
-                        }
-                    })
-
-                    /* jQuery("select.date").drum({
-                        onChange: function (elem) {
-                            var section = elem.name.substr(0, elem.name.indexOf("_"));
-                            var arr = {
-                                'hours': 'setHours',
-                                'minutes': 'setMinutes'
-                            };
-                            var date = new Date();
-                            for (var s in arr) {
-                                var i = (jQuery("form[name='date_" + section + "'] select[name='" + section + "_" + s + "']"))[0].value;
-                                eval("date." + arr[s] + "(" + i + ")");
-                            }
-                            date.setSeconds(0);
-                            update(section, date);
-
-                            var format = pad(date.getHours()) + ':' + pad(date.getMinutes());
-
-                            jQuery('.date_range_' + section + '_header .selection').html(format);
-                        }
-                    }); */
-                    if (document.getElementById('time-slot-popup')) {
-                        /* document.getElementById('time-slot-popup').getElementsByClassName('popuper')[0].addEventListener('mouseenter', disableScroll)
-                        document.getElementById('time-slot-popup').getElementsByClassName('popuper')[0].addEventListener('mouseleave', enableScroll) */
-                    }
-
-                    function disableScroll() {
-                        window.addEventListener('DOMMouseScroll', preventDefault, false); // older FF
-                        window.addEventListener(wheelEvent, preventDefault, wheelOpt); // modern desktop
-                        window.addEventListener('touchmove', preventDefault, wheelOpt); // mobile
-                        //window.addEventListener('keydown', preventDefaultForScrollKeys, false);
-                    }
-
-                    // call this to Enable
-                    function enableScroll() {
-                        window.removeEventListener('DOMMouseScroll', preventDefault, false);
-                        window.removeEventListener(wheelEvent, preventDefault, wheelOpt);
-                        window.removeEventListener('touchmove', preventDefault, wheelOpt);
-                        //window.removeEventListener('keydown', preventDefaultForScrollKeys, false);
-                    }
-
-                    function preventDefault(e) {
-                        e.preventDefault();
-                    }
-
-                    function preventDefaultForScrollKeys(e) {
-                        if (keys) {
-
-
-                            if (keys[e.keyCode]) {
-                                preventDefault(e);
-                                return false;
-                            }
-                        }
-                    }
-
-                    // modern Chrome requires { passive: false } when adding event
-                    var supportsPassive = false;
-                    try {
-                        window.addEventListener("test", null, Object.defineProperty({}, 'passive', {
-                            get: function () {
-                                supportsPassive = true;
-                            }
-                        }));
-                    } catch (e) { }
-
-                    var wheelOpt = supportsPassive ? {
-                        passive: false
-                    } : false;
-                    var wheelEvent = 'onwheel' in document.createElement('div') ? 'wheel' : 'mousewheel';
-
-                    let rollers = document.getElementsByClassName('rollers')
-
-                    for (let i = 0; i < rollers.length; i++) {
-
-                        rollers[i].addEventListener('mouseenter', disableScroll);
-
-                        rollers[i].addEventListener('mouseleave', enableScroll);
-                    }
-
-                    function disableScroll2() {
-                        // Get the current page scroll position
-                        scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                        scrollLeft = window.pageXOffset || document.documentElement.scrollLeft,
-
-                            // if any scroll is attempted, set this to the previous value
-                            window.onscroll = function () {
-                                window.scrollTo(scrollLeft, scrollTop);
-                            };
-                    }
-
-                    function enableScroll2() {
-                        window.onscroll = function () { };
-                    }
-                })
-            })
-        })
-        // for(let i = 0; i<date_rage.length; i++){
-
-        // }
-
+        if (document.getElementById('time-slot-popup')) {
+            TimeSelect.set(document.getElementById('time-slot-popup'), '10', '00', '11', '00')
+        }
+        if (document.getElementById('group-talk-form')) {
+            TimeSelect.set(document.getElementById('group-talk-form'), '10', '00', '11', '00')
+        }
     }
-
 
     if (document.getElementsByClassName('popuper2')[0]) {
         document.getElementsByClassName('popuper2')[0].addEventListener('click', function (e) {
@@ -2273,8 +2105,7 @@ export function isPresent() {
 
         let categoryCarousel = document.getElementById('categoryCarousel')
 
-        let defaultCarousel = jQuery(categoryCarousel);
-        defaultCarousel.owlCarousel({
+        let defaultCarousel = new Carousel(categoryCarousel, {
 
             loop: false,
             nav: false,
@@ -2328,8 +2159,7 @@ export function isPresent() {
     if (document.getElementsByClassName('defaultCarousel')[0]) {
         let defaultCarousels = document.getElementsByClassName('defaultCarousel')
         for (let i = 0; i < defaultCarousels.length; i++) {
-            let defaultCarousel = jQuery(defaultCarousels[i]);
-            defaultCarousel.owlCarousel({
+            let defaultCarousel = new Carousel(defaultCarousels[i], {
 
                 // autoplay: true,
 

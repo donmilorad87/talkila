@@ -7,7 +7,7 @@ function initAddBioForm() {
 
         let addBioForm = document.getElementById("add-bio-form").elements
 
-        document.getElementById("bioSubmit").addEventListener("click", handleSubmit)
+        document.getElementById("bio-submit").addEventListener("click", handleSubmit)
 
         let addBio = addBioForm["addBio"]
 
@@ -56,7 +56,7 @@ function initAddBioForm() {
 
         function submitValidationForm(formData) {
             showLoading()
-            jQuery.ajax({
+            ajax({
                 type: 'POST',
                 url: '/frontend/api/edit-profile-biography',
                 data: {
@@ -87,8 +87,8 @@ function initAddBioForm() {
                                     }
 
                                 }
-                                if(document.getElementsByClassName('teacherDescOpenBios')[0]){
-                                    document.getElementsByClassName('teacherDescOpenBios')[0].textContent = formData.addBio.length > 19 ? formData.addBio.substring(0,20) + '...' : formData.addBio
+                                if(document.getElementsByClassName('profile-bio--editable')[0]){
+                                    document.getElementsByClassName('profile-bio--editable')[0].textContent = formData.addBio.length > 19 ? formData.addBio.substring(0,20) + '...' : formData.addBio
                                 }
                             }
                         }else{

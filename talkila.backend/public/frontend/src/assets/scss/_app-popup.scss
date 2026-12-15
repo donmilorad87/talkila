@@ -478,15 +478,6 @@ header{
     padding: 1em;
 }
 
-@media only screen and (hover: none) {
-    .dial.up svg {
-        display: none;
-    }
-    .dial.down svg {
-        display: none;
-    }
-}
-
 #pictureEx,
 #teacherExAnswerPicture {
     border-radius: 50%;
@@ -991,7 +982,7 @@ header{
     overflow-y: auto;
 }
 
-#videoPopup{
+#profile-video-popup{
     .popuper {
         &>div {
             width: 100%;
@@ -1009,6 +1000,6 @@ header{
     cursor: pointer;
     z-index: 999999;
 }
-.playButtonProfile{
+.profile-info__play{
     cursor:pointer;
 }

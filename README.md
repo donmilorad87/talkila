@@ -59,9 +59,9 @@ The seeded admin account is `admin@admin.com` / `password`. Change it on any sha
 ├── DEPLOYMENT.md        # how releases reach production
 ├── Docker/
 │   ├── Nginx/                # nginx image, vhost (default.conf), self-signed SSL cert
-│   ├── Laravel/              # PHP 8.5-FPM image, php.ini, supervisord.conf
+│   ├── Laravel/              # PHP 8.6-FPM image, php.ini, supervisord.conf
 │   └── MariaDB/              # init script: creates the talkila_test database for PHPUnit
-└── talkila.backend/          # the Laravel 12 application (website, admin, REST API, call server)
+└── talkila.backend/          # the Laravel 13 application (website, admin, REST API, call server)
 ```
 
 ---
@@ -81,8 +81,7 @@ flowchart LR
             Scheduler["scheduler (every 60s)"]
             Reverb["Reverb WebSockets :6001"]
         end
-        MariaDB[("MariaDB 11.8")]
-        Redis[("Redis 7")]
+        MariaDB[("MariaDB 12.3")]
         PhpMyAdmin["phpMyAdmin"]
     end
 
@@ -91,8 +90,6 @@ flowchart LR
     Nginx -->|"/phpmyadmin/"| PhpMyAdmin
     Nginx -->|"/supervisor/"| Laravel
     FPM --> MariaDB
-    FPM --> Redis
-    Workers --> Redis
     Workers --> MariaDB
     Scheduler --> MariaDB
     PhpMyAdmin --> MariaDB
@@ -100,10 +97,9 @@ flowchart LR
 
 | Service | Image | Role |
 |---|---|---|
-| `nginx` | `nginx:1.25-alpine` (custom) | Terminates SSL, serves `public/`, sends PHP to FPM, proxies `/app/` (WebSockets), `/phpmyadmin/`, `/supervisor/`. Binds `127.0.0.8:80/443`. |
-| `laravel` | `php:8.5-fpm` (custom) | Runs the app. **Supervisord** manages php-fpm, 2 Redis queue workers, the scheduler loop and the Reverb WebSocket server. Workers run as `www-data`. |
-| `mariadb` | `mariadb:11.8` | Main database, same engine and version as production. Data in the `talkila_mariadb-data` volume. Binds `127.0.0.8:3306`. Also holds `talkila_test` for PHPUnit. |
-| `redis` | `redis:7-alpine` | Cache, sessions and queues. |
+| `nginx` | `nginx:1.31-alpine` (custom) | Terminates SSL, serves `public/`, sends PHP to FPM, proxies `/app/` (WebSockets), `/phpmyadmin/`, `/supervisor/`. Binds `127.0.0.8:80/443`. |
+| `laravel` | `php:8.6-fpm` (custom) | Runs the app. **Supervisord** manages php-fpm, 2 queue workers (database queue), the scheduler loop and the Reverb WebSocket server. Workers run as `www-data`. |
+| `mariadb` | `mariadb:12.3` | Main database (newest LTS; production is still MariaDB 11.8). Data in the `talkila_mariadb-data` volume. Binds `127.0.0.8:3306`. Also holds `talkila_test` for PHPUnit. |
 | `phpmyadmin` | `phpmyadmin:5.2` | Database UI under `/phpmyadmin/`. |
 
 Notes:
@@ -129,7 +125,7 @@ docker compose logs -f laravel                      # app + supervisor logs
 
 ## Application architecture (Laravel)
 
-**Stack:** Laravel 12, PHP 8.5, MariaDB 11.8, Redis 7, Laravel Passport (API tokens), Laravel Cashier (Stripe), Pusher Channels (WebSockets; Laravel Reverb as self-hosted fallback, Pusher protocol), Twilio SDK, Spatie Media Library, Spatie Webhook Client.
+**Stack:** Laravel 13, PHP 8.6 (production: 8.5), MariaDB 12.3 (production: 11.8), Laravel Passport (API tokens), Laravel Cashier (Stripe), Pusher Channels (WebSockets; Laravel Reverb as self-hosted fallback, Pusher protocol), Twilio SDK, Spatie Media Library, Spatie Webhook Client.
 
 ### Layers
 
@@ -139,7 +135,7 @@ HTTP request
   → Middleware              (auth, role, verification, timezone, locale, CSRF)
   → Controllers             (Admin, Frontend, Api\V1, TwilioController, Socket*Controller)
   → Models / app/Entity     (Eloquent models, typed constants, service wrappers)
-  → Events → Jobs → Mail    (async side effects through Redis queues)
+  → Events → Jobs → Mail    (async side effects through the database queue)
 ```
 
 | Folder | Contents |
@@ -260,14 +256,14 @@ The usual pattern is **Event → queued Job → Mail and/or push**:
 | File | Purpose | In git |
 |---|---|---|
 | `.env` | Docker Compose: DB credentials | no (`.env.example` is) |
-| `talkila.backend/.env` | Laravel: app URLs, DB/Redis, mail, Stripe, PayPal, Twilio, OAuth, push, call timing | no (`.env.example` is) |
+| `talkila.backend/.env` | Laravel: app URLs, DB, mail, Stripe, PayPal, Twilio, OAuth, push, call timing | no (`.env.example` is) |
 | `talkila.backend/.env.docker` | Alternative Laravel env for Docker | no (`.env.docker.example` is) |
 
 Important Laravel variables:
 
 - `APP_URL`, `APP_FRONTEND_URL`, `APP_BACKEND_URL`: must use the host you browse with (`https://local.talkila.com`). E-mail links (account activation, …) are built from `APP_FRONTEND_URL`.
 - `SESSION_DOMAIN=local.talkila.com`
-- `DB_*`, `REDIS_HOST=redis`
+- `DB_*`
 - `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_*`
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_API_SID`, `TWILIO_API_SECRET`
 - `PUSHER_*`: the Pusher Channels app (`PUSHER_APP_CLUSTER=eu`). Keep `PUSHER_HOST`, `PUSHER_PORT` and `PUSHER_SCHEME` empty to use Pusher; CI uses `BROADCAST_DRIVER=log`.
@@ -362,6 +358,23 @@ git push origin v1.0.0
 ```
 
 **If a release is rejected or fails:** fix the problem, then release a **new** version (`npm version patch` and push again). To retry the same tag after a temporary failure (e.g. SSH timeout), use **Re-run failed jobs** on that run.
+
+### Deploy without the tests (deploy-only flag)
+
+For a release whose code is already tested (a text change, a hotfix that cannot wait), the pipeline can skip every
+test job and only check the tag, build and deploy. Two ways to set the flag:
+
+```bash
+# 1. In the release commit's message: the tag's run sees it
+npm version patch -m "%s [deploy-only]"
+git push origin master --follow-tags
+
+# 2. Redeploying an existing tag by hand (or tick "Deploy only" in Actions → CI/CD → Run workflow)
+gh workflow run ci-cd.yml --ref v1.1.0 -f deploy_only=true
+```
+
+The release check (🏷️) still runs, and a failed build still stops the deploy. Nothing tests that release: use the
+flag only for changes the tests already passed on.
 
 ### Redeploy a release
 

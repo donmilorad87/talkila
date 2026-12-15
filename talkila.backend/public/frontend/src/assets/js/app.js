@@ -1,4 +1,7 @@
-require('./lib/foundation-explicit-pieces')
+import Toastify from 'toastify-js'
+import { ajax } from './lib/ajax.js'
+import { Carousel } from './lib/Carousel.js'
+import { TimeSelect } from './components/TimeSelect.js'
 
 import {
     isPresent
@@ -85,11 +88,16 @@ class CheckCache {
 
 
 
-window.Toastify = require('toastify-js')
+window.Toastify = Toastify
+
+// Used by the scripts in assets/js that are loaded on demand and are not part of this bundle.
+window.ajax = ajax
+window.Carousel = Carousel
 
 
 
-window.addEventListener('load', function () {
+// Everything below only needs the parsed document, not the images: do not wait for window "load".
+function boot() {
     if (loggedIn) {
         if (document.body.className !== "video_conference") {
             loadScript('/frontend/assets/js/talk/callingScreen.js' + version, function () {
@@ -136,7 +144,8 @@ window.addEventListener('load', function () {
 
 
 
-})
+}
+
 
 
 window.addEventListener("resize", mobileMenu.menuResponsiveCheck);
@@ -276,32 +285,7 @@ window.getDateWithMonthName = function (dateString) {
 }
 
 //unutrasnja
-window.setDrums = function (parentElementOfTimeSelect, t1h, t1m, t2h, t2m) {
-
-    let from_hoursDrum = parentElementOfTimeSelect.getElementsByClassName('from_hours')[0]
-    let from_minutesDrum = parentElementOfTimeSelect.getElementsByClassName('from_minutes')[0]
-    let to_hoursDrum = parentElementOfTimeSelect.getElementsByClassName('to_hours')[0]
-    let to_minutesDrum = parentElementOfTimeSelect.getElementsByClassName('to_minutes')[0]
-
-    jQuery(from_hoursDrum).drum('setIndex', getIndex(t1h, from_hoursDrum))
-    jQuery(from_minutesDrum).drum('setIndex', getIndex(t1m, from_minutesDrum))
-    jQuery(to_hoursDrum).drum('setIndex', getIndex(t2h, to_hoursDrum))
-    jQuery(to_minutesDrum).drum('setIndex', getIndex(t2m, to_minutesDrum))
-
-    function getIndex(time, element) {
-        let index = 0
-        for (let i = 0; i < element.length; i++) {
-
-            if (element[i].value === time) {
-
-                return index
-            } else {
-                index++
-            }
-        }
-    }
-
-}
+window.setDrums = TimeSelect.set
 //unutrasnja
 window.setAndClearDay = function (parentElementOfSevenDays, x) {
     parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].classList.remove('active')
@@ -483,7 +467,7 @@ window.removeProfilePhoto = function () {
         document.getElementById('removePhoto').style.cursor = 'pointer'
         document.getElementById('removePhoto').addEventListener('click', function () {
 
-            jQuery.ajax({
+            ajax({
                 type: 'POST',
 
                 url: '/frontend/api/remove-user-image',
@@ -605,7 +589,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
             function fallowTalk(id, index) {
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     headers: {
                         "Accept": 'application/json',
@@ -670,7 +654,7 @@ window.favoriteAndUnFavoriteTalk = function () {
             function unfallowTalk(id, index) {
 
                 let token = document.querySelector('meta[name="csrf-token"]').content
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     headers: {
                         "Accept": 'application/json',
@@ -750,7 +734,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                             let that = this
                             let index = i
-                            jQuery.ajax({
+                            ajax({
                                 type: 'GET',
                                 url: '/my-tokens',
                                 success: function (res) {
@@ -820,7 +804,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                 function fallowTalk2(res, id, index) {
 
-                    jQuery.ajax({
+                    ajax({
                         type: 'POST',
                         headers: {
                             "Accept": 'application/json',
@@ -887,7 +871,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                 }
 
                 function unfallowTalk2(res, id, index) {
-                    jQuery.ajax({
+                    ajax({
                         type: 'POST',
                         headers: {
                             "Accept": 'application/json',
@@ -1290,4 +1274,11 @@ class RemoveUserImageError extends Error {
         super(message)
         this.name = "RemoveUserImageError"
     }
+}
+
+// Last in the file: boot() uses the window.* helpers defined above.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true })
+} else {
+    boot()
 }

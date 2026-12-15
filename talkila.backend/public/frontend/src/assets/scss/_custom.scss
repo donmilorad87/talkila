@@ -1957,7 +1957,7 @@ body {
 body {
     scroll-behavior: smooth;
 }
-.crossRed2 {
+.profile-talk__old-price {
     &::after {
         bottom: -48px !important;
     }
@@ -2063,6 +2063,10 @@ body.billing_ingormations {
 
 }
 .groupTalkings{
+    // clip, not hidden: the absolute .count-label overflows and a hidden box gets scrolled on focus/typing
+    &.group{
+        overflow: clip;
+    }
     #talkInputG, .verified-svg, .clear-button, .input-label{
         margin-top: 22px;
     }
@@ -2124,7 +2128,7 @@ body.billing_ingormations {
     }
 
 
-    #buttonConta {
+    #profile-social-box {
         font-size: 14px;
     }
     .about_me {
@@ -2455,7 +2459,7 @@ body.billing_ingormations {
             width: calc(100% - 102px);
             margin-left: 8px;
 
-            .fabButCont {
+            .profile-about__favorite {
                 margin: 0 !important;
 
                 .expanded {
@@ -3470,7 +3474,7 @@ body {
         margin: auto;
     }
 
-    .usernameProfile {
+    .profile-info__username {
         font-size: 22px;
     }
 
@@ -4097,7 +4101,7 @@ body {
     right: 0;
 }
 
-.reviewPosRelCor {
+.profile-rating__bars {
     position: relative;
     left: 4px;
 }
@@ -4254,7 +4258,7 @@ body {
 }
 
 @media (min-width: 1024px) {
-    .usernameProfile {
+    .profile-info__username {
         font-size: 28px;
     }
 
@@ -4705,7 +4709,7 @@ label {
             text-align: left;
         }
 
-        .teacherDesc {
+        .profile-bio {
             font-size: 20px;
             line-height: 1.2;
         }
@@ -4848,7 +4852,7 @@ label[for="use_another_addres"] span {
     }
 }
 
-.shaddowDiver {
+.profile-summary__picture {
     svg {
         overflow: hidden;
         border-radius: 50% !important;

@@ -312,6 +312,20 @@ function talksAndAvailabilityValidation() {
                 }
 
                 document.getElementById('group-talk-form').getElementsByClassName('subcat')[0].classList.remove('dn')
+                resetGroupSubcategory()
+            }
+
+            // A new category invalidates the old subcategory: clear its value, state and visuals (neutral, not error).
+            function resetGroupSubcategory() {
+                let subGroup = subCategoryG.parentElement
+                subCategoryG.selectedIndex = 0
+                subCategoryG.classList.remove('ok', 'error')
+                subGroup.getElementsByClassName('default-warn')[0].classList.remove('active')
+                subGroup.getElementsByClassName('verified-svg')[0].style.right = '-55px'
+                subGroup.getElementsByClassName('input-label')[0].style.color = ''
+                subGroup.getElementsByClassName('clear-button')[0].style.right = '-55px'
+                groupStatus["subCategoryGStatus"] = false
+                postGroupData["subCategory"] = ''
             }
 
             function showHideSubmitButton() {
@@ -599,7 +613,7 @@ function talksAndAvailabilityValidation() {
                 let token = document.querySelector('meta[name="csrf-token"]').content
                 if (typeof formData.talkId === 'undefined' || formData.talkId === "") {
 
-                    jQuery.ajax({
+                    ajax({
                         type: 'POST',
                         url: '/frontend/api/add-talk',
                         data: {
@@ -679,7 +693,7 @@ function talksAndAvailabilityValidation() {
                     });
                 } else {
 
-                    jQuery.ajax({
+                    ajax({
                         type: 'PUT',
                         url: '/frontend/api/update-talk',
                         data: {

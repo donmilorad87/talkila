@@ -364,7 +364,7 @@ function submitFiltersSearch(filter, pointer, pointerForAppending, offset) {
 
     }
 
-    jQuery.ajax({
+    ajax({
         type: 'GET',
         url: url,
         data: {
@@ -565,7 +565,7 @@ function favoriteUnFavoriteTalk() {
 
             function fallowTalk(id) {
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     url: '/frontend/api/user-bookmarked-talks',
                     data: {
@@ -647,7 +647,7 @@ function favoriteUnFavoriteTalk() {
 
             function unfallowTalk(id) {
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     url: '/frontend/api/unfollow-single-talk',
                     data: {
@@ -811,8 +811,7 @@ function clearFilters() {
                         filterLengthBadge[i].classList.remove('active')
                     }
 
-                    let owl1 = jQuery("#lengthAvailability");
-                    owl1.trigger('to.owl.carousel', [0, 30, true])
+                    Carousel.get('#lengthAvailability')?.to(0)
 
                     let filterAvailability = document.getElementsByClassName('filterAvailability')[0].getElementsByClassName('filterDayBadge')
                     for (let i = 0; i < filterAvailability.length; i++) {

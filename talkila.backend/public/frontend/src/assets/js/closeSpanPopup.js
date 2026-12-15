@@ -578,7 +578,7 @@ export function showPopup() {
 
             setTimeout(() => {
                 if (mainPopup.id === "editFullName") {
-                    document.getElementById('edit_full_name_form').elements['name'].focus()
+                    document.getElementById('edit-full-name-form').elements['name'].focus()
                 } else if (mainPopup.id === "editEmail") {
                     document.getElementById('edit_email_form').elements['email'].focus()
                 } else if (mainPopup.id === "professionEdit") {

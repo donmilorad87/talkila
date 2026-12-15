@@ -28,3 +28,6 @@
         <span class="closeSpanPopup dn">×</span>
     </div>
 </div>
+@once
+    @include('frontend.partials.pages.settings.calendar_popup')
+@endonce

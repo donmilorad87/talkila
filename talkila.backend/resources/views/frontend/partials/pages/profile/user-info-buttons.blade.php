@@ -16,7 +16,7 @@
 
 
 <div class="f1 small-12 sharbut">
-    <div class="centerVH height100 posrelative cp openShareForTeacher" data-popup="shareProfilePopUpEr">
+    <div class="centerVH height100 posrelative cp profile-share__open" data-popup="shareProfilePopUpEr">
         @include('frontend.partials.svg.icons.share-heart')
         @include('frontend.partials.svg.icons.share')
     </div>

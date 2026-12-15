@@ -4,7 +4,7 @@
         itemtype="https://schema.org/Question">
         <div class="df aic w-100 jcsb pr16">
             <h4 class="noselect" itemprop="name">
-                {{ __('FAQ_QUESTION_HEADLINE_' . ($i + 1)) }}
+                {{ $question ?? __('FAQ_QUESTION_HEADLINE_' . ($i + 1)) }}
             </h4>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 20" width="12" height="20">
                 <path
@@ -16,7 +16,7 @@
         <div class="acceptedAnswer" itemscope itemprop="acceptedAnswer"
             itemtype="https://schema.org/Answer">
             <p itemprop="text" class="pb16">
-                {{ __('FAQ_ITEM_TEXT_' . ($i + 1)) }}
+                {!! nl2br(e($answer ?? __('FAQ_ITEM_TEXT_' . ($i + 1)))) !!}
             </p>
         </div>
     </div>

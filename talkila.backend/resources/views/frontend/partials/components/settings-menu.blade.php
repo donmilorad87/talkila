@@ -30,6 +30,12 @@
     {{--        </li> --}}
     {{--    @endif --}}
 
+    <li class="tabs-title @if ($pointer === __('MY_FAQ')) is-active @endif">
+        <a href="{{ route('settings_faq') }}">
+            {{ __('MY_FAQ') }}
+        </a>
+    </li>
+
     <li class="tabs-title @if ($pointer === __('BILLING_INFORMATION')) is-active @endif">
         <a href="/settings/billing-informations">
             {{ __('BILLING_INFORMATION') }}

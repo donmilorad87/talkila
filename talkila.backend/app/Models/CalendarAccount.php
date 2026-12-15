@@ -13,7 +13,9 @@ class CalendarAccount extends Model
     use HasFactory;
     use SoftDeletes;
 
-    const GOOGLE = 1;
+    const GOOGLE  = 1;
+    const OUTLOOK = 2;
+    const YAHOO   = 3;
 
     const DISABLED      = 0;
     const CLIENT_ONLY   = 1;
@@ -23,6 +25,9 @@ class CalendarAccount extends Model
     /**
      * The attributes that are mass assignable.
      */
+    /** Tokens and the encrypted Yahoo credentials stay out of JSON and logs. */
+    protected $hidden = ['access_token', 'refresh_token'];
+
     protected $fillable = [
         'id',
         'user_id',

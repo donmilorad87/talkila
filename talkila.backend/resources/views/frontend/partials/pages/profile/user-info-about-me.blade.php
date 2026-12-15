@@ -1,4 +1,4 @@
-<div class="grid-x userInfo3">
+<div class="grid-x profile-about">
 
 
     <div class="bbt-none mobileAboutHeader w-100 small-12 large-7">
@@ -29,7 +29,7 @@
 
     </div>
     <div>
-        <p class="teacherDesc mt8 cp teacherDescOpenBios fs16" data-popup="addShortDescription">
+        <p class="profile-bio mt8 cp profile-bio--editable fs16" data-popup="addShortDescription">
             @if (isset($user->description) && !empty($user->description))
                 {{$user->description}}
             @else

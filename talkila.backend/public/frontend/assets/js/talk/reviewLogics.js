@@ -94,7 +94,7 @@ function submitReviewXMLHttpRequestFunction() {
                     } else if (call.user_type == UserTypes.PROVIDER) {
 
                         if (window.reviewCarouselItemsCount > 1) {
-                            jQuery(".owl-carousel").trigger('remove.owl.carousel', [window.reviewCarouselItemIndex]).trigger('refresh.owl.carousel');
+                            Carousel.get('#reviewCarousel')?.remove(window.reviewCarouselItemIndex)
                         } else {
                             submitReviewXMLHttpRequestFunctionHelper(getPoTranslate('SUPPLIER_SUCCESSFULLY_REVIEWED'))
                         }
@@ -251,9 +251,7 @@ async function setReviewPopupups(){
 
             }
 
-            var owl1 = jQuery("#reviewCarousel");
-
-            owl1.owlCarousel({
+            var owl1 = new Carousel("#reviewCarousel", {
                 onChanged: callback,
                 items: 1,
                 dots: true,

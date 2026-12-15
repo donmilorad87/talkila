@@ -3,8 +3,10 @@
 
 
 import Echo from 'laravel-echo'
+import Pusher from 'pusher-js'
+import TwilioVideo from 'twilio-video'
 
-window.Pusher = require('pusher-js')
+window.Pusher = Pusher
 
 window.Echo = new Echo({
     broadcaster: 'pusher',
@@ -23,7 +25,7 @@ const {
     createLocalVideoTrack,
     createLocalAudioTrack,
     LocalVideoTrack
-} = require("twilio-video")
+} = TwilioVideo
 
 
 function startSockets() {

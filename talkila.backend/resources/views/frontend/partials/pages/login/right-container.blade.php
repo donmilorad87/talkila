@@ -2,9 +2,12 @@
     <div class="authCont">
 
         <div class="login-right pt16 pb16">
-            <div class="messageForEmail cblack fw600 mb16">
-
+            <div class="messageForEmail cblack fw600 mb16" role="alert">
+                {{ session('alert-danger') }}
             </div>
+            @if (session('alert-success'))
+                <div class="cblack fw600 mb16" role="status">{{ session('alert-success') }}</div>
+            @endif
             <div class="app-popup-right app-popup-pt">
                 <div class="top-bar-left">
                     <a href="/" class="logoSignUpReg">
@@ -46,6 +49,7 @@
                                 </a>
                             </div>
                         </div>
+                        @include('frontend.partials.components.social_login_buttons')
                         <div class="medium-12  small-12 orReg">
                             <div class="or-mange-wrap">
                                 <p class="text-center"><span>{{ __('OR') }}</span></p>

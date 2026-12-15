@@ -1,4 +1,4 @@
-FROM php:8.5-fpm
+FROM php:8.6-fpm
 
 # System dependencies
 RUN apt-get update && apt-get install -y \
@@ -32,13 +32,11 @@ RUN apt-get update && apt-get install -y \
         curl \
         exif \
         intl \
-    && pecl install redis \
-    && docker-php-ext-enable redis \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Node.js 22 LTS (for frontend assets)
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+# Install Node.js 26 LTS (for frontend assets)
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
     && apt-get install -y nodejs \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -47,6 +45,11 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # PHP configuration
 COPY Docker/Laravel/php.ini /usr/local/etc/php/conf.d/custom.ini
+
+# Trust nginx's self-signed local.talkila.com certificate: Laravel calls its own public URL over HTTPS
+# (Google login → /v1/login-with-google, deposits, notifications), which otherwise fails with cURL error 60.
+COPY Docker/Nginx/ssl/local.talkila.com.crt /usr/local/share/ca-certificates/local.talkila.com.crt
+RUN update-ca-certificates
 
 # Supervisord configuration
 COPY Docker/Laravel/supervisord.conf /etc/supervisor/conf.d/supervisord.conf

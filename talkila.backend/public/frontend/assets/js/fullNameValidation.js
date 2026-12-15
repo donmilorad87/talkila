@@ -7,7 +7,7 @@ function initFullNameValidation() {
 
     let nameValue
 
-    if (document.getElementById("edit_full_name_form")) {
+    if (document.getElementById("edit-full-name-form")) {
 
         let nameInput = document.getElementById('editFullName').getElementsByClassName("name-input")[0]
 
@@ -23,7 +23,7 @@ function initFullNameValidation() {
         nameInput.addEventListener("cange", nameHandler)
 
 
-        document.getElementById("editFullNameButton").addEventListener("click", handleSubmit)
+        document.getElementById("edit-full-name-submit").addEventListener("click", handleSubmit)
 
 
         function nameHandler() {
@@ -100,9 +100,9 @@ function initFullNameValidation() {
 
          function submitValidationForm(formData)
         {
-            let token = document.getElementById('edit_full_name_form').elements['_token'].value
+            let token = document.getElementById('edit-full-name-form').elements['_token'].value
 
-            jQuery.ajax({
+            ajax({
                 type:'POST',
                 headers: {
                     "Accept": 'application/json'

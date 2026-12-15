@@ -17,7 +17,11 @@ services:
       - laravel
       - phpmyadmin
     networks:
-      - talkila-network
+      talkila-network:
+        # Laravel calls its own public URL (e.g. Google login → /v1/login-with-google); without this
+        # alias the container resolves local.talkila.com to 127.0.0.1 (the host's hosts file) and fails.
+        aliases:
+          - local.talkila.com
     restart: unless-stopped
 
   laravel:
@@ -38,28 +42,27 @@ services:
       - DB_DATABASE=${DB_DATABASE:-talkila}
       - DB_USERNAME=${DB_USERNAME:-talkila}
       - DB_PASSWORD=${DB_PASSWORD:-talkila_secret}
-      - REDIS_HOST=redis
-      - CACHE_DRIVER=redis
-      - SESSION_DRIVER=redis
-      - QUEUE_CONNECTION=redis
+      # Same drivers as production (shared hosting has no Redis).
+      - CACHE_DRIVER=file
+      - SESSION_DRIVER=file
+      - QUEUE_CONNECTION=database
     depends_on:
       mariadb:
-        condition: service_healthy
-      redis:
         condition: service_healthy
     networks:
       - talkila-network
     restart: unless-stopped
 
-  # Same engine and major version as production (Hostinger MariaDB 11.8).
+  # Newest LTS. Production (Hostinger) is still MariaDB 11.8: keep migrations and SQL free of 12.x-only features.
   mariadb:
-    image: mariadb:11.8
+    image: mariadb:12.3
     container_name: talkila-mariadb
     environment:
       MARIADB_DATABASE: ${DB_DATABASE:-talkila}
       MARIADB_USER: ${DB_USERNAME:-talkila}
       MARIADB_PASSWORD: ${DB_PASSWORD:-talkila_secret}
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-talkila_root}
+      MARIADB_AUTO_UPGRADE: "1" # upgrades the system tables of an existing data volume after an image bump
     volumes:
       - mariadb-data:/var/lib/mysql
       - ./Docker/MariaDB:/docker-entrypoint-initdb.d:ro
@@ -87,24 +90,8 @@ services:
       - talkila-network
     restart: unless-stopped
 
-  redis:
-    image: redis:7-alpine
-    container_name: talkila-redis
-    command: redis-server --appendonly yes
-    volumes:
-      - redis-data:/data
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
-    networks:
-      - talkila-network
-    restart: unless-stopped
-
 volumes:
   mariadb-data:
-  redis-data:
 
 networks:
   talkila-network:

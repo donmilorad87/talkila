@@ -5,7 +5,7 @@
         @if(!empty(auth()->user()->youtube_video))
             <div class="inner-video">
                 <h5>{{ __('VIDEO') }}</h5>
-                <div class="inner-video-flex yTV">
+                <div class="inner-video-flex profile-video">
                     <iframe
                         width="420"
                         height="315"

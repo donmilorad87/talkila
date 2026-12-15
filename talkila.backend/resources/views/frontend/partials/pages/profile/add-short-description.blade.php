@@ -40,7 +40,7 @@
                         </div>
                     </form>
                     <div class="flex-content-right">
-                        <button class="btn warning submit-button" id="bioSubmit">{{ __('SAVE') }}</button>
+                        <button class="btn warning submit-button" id="bio-submit">{{ __('SAVE') }}</button>
                     </div>
                 </div>
             </div>

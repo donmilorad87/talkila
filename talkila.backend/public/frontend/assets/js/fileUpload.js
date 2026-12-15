@@ -1,4 +1,9 @@
 window.cropper = []
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024 // keep in sync with UserApiController::PROFILE_PHOTO_MAX_BYTES and nginx client_max_body_size
+// Not getPoTranslate's own arguments: it mangles a placeholder that ends the sentence ("10MBb").
+function fileTooBigMessage() {
+    return getPoTranslate('FILE_IS_TO_BIG').replace(':max_mb', '10 MB')
+}
 var fileInput
 let uploadValidationMessage = document.getElementById('uploadValidationMessage')
 if (document.getElementsByClassName("drop-area")[0]) {
@@ -279,7 +284,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                                     crop(event) {
                                                         hideLoading()
                                                         let kr = croppero.getCroppedCanvas()
-                                                        initialAvatarURL = kr.toDataURL()
+                                                        initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
 
                                                         fetch(initialAvatarURL)
                                                             .then(res => res.blob())
@@ -324,7 +329,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                                 crop(event) {
                                                     hideLoading()
                                                     let kr = croppero.getCroppedCanvas()
-                                                    initialAvatarURL = kr.toDataURL()
+                                                    initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
 
                                                     fetch(initialAvatarURL)
                                                         .then(res => res.blob())
@@ -441,13 +446,9 @@ if (document.getElementsByClassName("drop-area")[0]) {
     function uploadFile(file, pointer, jtcObj = false) {
 
 
-        let fileSize = Math.round(((file.size / 1024) / 1024) / 8)
-
-
-
         showLoading()
-        if (fileSize > 30) {
-            showValidationError(getPoTranslate('FILE_IS_TO_BIG', { 'max_mb': '30MB' }))
+        if (file.size > MAX_UPLOAD_BYTES) {
+            toastify(fileTooBigMessage())
             hideLoading()
         } else {
 
@@ -540,13 +541,18 @@ if (document.getElementsByClassName("drop-area")[0]) {
                 hideLoading()
             } else if (xhr.readyState == 4 && xhr.status != 200) {
                 // Error. Inform the user
-                uploadPictureHelper(0)
+                if (xhr.status == 413) {
+                    toastify(fileTooBigMessage())
+                    uploadFormReset()
+                } else {
+                    uploadPictureHelper(0)
+                }
                 hideLoading()
             }
         })
 
         xhr.onerror = function () {
-            Sentry.captureException(new AcountVerificationSubmitError(errorMessage + ' url: ' + location.href));
+            Sentry.captureException(new AcountVerificationSubmitError('upload failed, status: ' + xhr.status + ' url: ' + location.href));
         }
 
         formData.append('file', file)

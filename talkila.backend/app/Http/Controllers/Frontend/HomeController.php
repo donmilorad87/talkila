@@ -177,6 +177,7 @@ class HomeController extends Controller
             return [
                 'html'    => view('frontend.partials.pages.profile.courses_profile', [
                     'userPrivateTalks'     => $userPrivateTalks['data'] ?? [],
+                    'userData'             => $userData['data'] ?? [],
                 ])->render(),
                 'htmlMobile'    => view('frontend.partials.pages.profile.course_mobile_overview', [
                     'userPrivateTalks'  => $userPrivateTalks['data'] ?? [],
@@ -279,20 +280,50 @@ class HomeController extends Controller
             'userAvailability'      => $userAvailability['data'] ?? [],
 
             'page_name'             => __('HOME'),
-            'calendrsData'          => $calendarsData['data'] ?? []
+            'calendarsData'         => $calendarsData['data'] ?? []
         ]);
     }
 
+    /**
+     * "Add calendar": without ?provider it shows the Google / Outlook / Yahoo choice, with one it starts that provider's
+     * consent screen. $from remembers which page to come back to. A user can repeat this to connect several calendars.
+     */
     public function add_jtc_calendar(Request $request, $from)
     {
+        session()->forget(['addCalendarFromJtc', 'addCalendarFromHome']);
 
-        if ($from === 'addCalendarFromJtc') {
-            session()->put('addCalendarFromJtc', 1);
-        } else if ($from === 'addCalendarFromHome') {
-            session()->put('addCalendarFromHome', 1);
+        if (in_array($from, ['addCalendarFromJtc', 'addCalendarFromHome'], true)) {
+            session()->put($from, 1);
         }
 
-        return redirect('https://accounts.google.com/o/oauth2/v2/auth?scope=https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.app.created&access_type=offline&include_granted_scopes=true&response_type=code&state=state_parameter_passthrough_value&redirect_uri=' . config('services.google.calendar_redirect') . '&client_id=' . config('services.google.client_id'));
+        switch ($request->query('provider')) {
+            case 'google':
+            return redirect('https://accounts.google.com/o/oauth2/v2/auth?scope=https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/calendar.app.created&access_type=offline&include_granted_scopes=true&response_type=code&state=state_parameter_passthrough_value&redirect_uri=' . config('services.google.calendar_redirect') . '&client_id=' . config('services.google.client_id'));
+            case 'outlook':
+                $state = \Illuminate\Support\Str::random(40);
+                session()->put('calendar_oauth_state', $state);
+
+                return redirect(\App\Services\OutlookCalendar::authUrl($state));
+            default:
+                return view('frontend.pages.add_calendar', ['from' => $from]);
+        }
+    }
+
+    /** Yahoo has no consent screen: the user types their Yahoo e-mail and an app password into our own form. */
+    public function add_yahoo_calendar(Request $request)
+    {
+        $request->merge(['provider' => 'yahoo']);
+        $result = (new CalendarController())->connect($request)->getData(true);
+
+        if (empty($result['success'])) {
+            Session::flash('alert-danger', __('YAHOO_CALENDAR_FAILED'));
+
+            return back()->withInput($request->only('email'));
+        }
+
+        Session::flash('alert-success', __('SUCCESSFULLY_ADDED_CALENDAR'));
+
+        return redirect()->route($request->input('from') === 'addCalendarFromHome' ? 'home' : 'settings_profile');
     }
 
     public function getUserAvailability(Request $request, $userId = null)
@@ -623,6 +654,10 @@ class HomeController extends Controller
 
     public function guzzleRegister(Request $request)
     {
+        if (!$this->passesRecaptcha($request)) {
+            return ['success' => false, 'message' => __('CAPTCHA_FAILED')];
+        }
+
         $contentObject = new AuthController();
         $content       = $contentObject->register($request)->getData(true);
 
@@ -648,6 +683,45 @@ class HomeController extends Controller
                 "message" => $message,
             ];
         }
+    }
+
+    /**
+     * Verifies the signup reCAPTCHA token with Google. Fails closed: without configured keys nobody can register.
+     * Works for v2 keys (success only) and v3 keys (success plus a 0..1 score).
+     */
+    private function passesRecaptcha(Request $request): bool
+    {
+        $secret = config('services.google.recaptcha_secret');
+
+        if (!config('services.google.recaptcha_sitekey') || !$secret) {
+            \Illuminate\Support\Facades\Log::error('Signup refused: GOOGLE_RECAPTCHA_SITE_KEY / GOOGLE_RECAPTCHA_SECRET_KEY are not set');
+
+            return false;
+        }
+
+        $token = $request->input('g-recaptcha-response');
+
+        if (!is_string($token) || $token === '') {
+            return false;
+        }
+
+        try {
+            $result = \Illuminate\Support\Facades\Http::asForm()->timeout(10)
+                ->post('https://www.google.com/recaptcha/api/siteverify', ['secret' => $secret, 'response' => $token, 'remoteip' => $request->ip()])
+                ->json();
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('reCAPTCHA verification request failed: ' . $e->getMessage());
+
+            return false;
+        }
+
+        $passed = !empty($result['success']) && (!isset($result['score']) || $result['score'] >= 0.5);
+
+        if (!$passed) {
+            \Illuminate\Support\Facades\Log::warning('reCAPTCHA rejected a signup', ['result' => $result]);
+        }
+
+        return $passed;
     }
 
     public function forgotPassword(Request $request)

@@ -2,14 +2,14 @@
     <div class="posrelative">
         @auth
             @if ($userData['id'] !== $user->id)
-                <div class="bwhite posOptons r1rem">
+                <div class="bwhite profile-info__options r1rem">
                     {{-- @include('frontend.partials.components.notifications') --}}
                     <div class="optionButton" data-opened="0">
                         {{-- @include('frontend.partials.svg.icons.v-dots') --}}
                         @include('frontend.partials.svg.icons.three_dots')
                         <ul>
-                            <li class="noselect userBlcok cp"
-                                @if ($userData['blocked']) onclick="userUnblock(this)" @else onclick="userBlock(this)" @endif
+                            <li class="noselect profile-info__block-user cp"
+                                data-blocked="{{ $userData['blocked'] ? '1' : '0' }}"
                                 data-user-id="{{ $userData['id'] }}">
                                 @if ($userData['blocked'])
                                     {{ __('UNBLOCK') }}
@@ -26,11 +26,11 @@
             @endif
 
         @endauth
-        <div class="imageOfProfile m1dot5rem">
+        <div class="profile-info__image m1dot5rem">
             <img src="{{ $userData['profile_picture'] }}" alt="{{ $userData['username'] }}" />
         </div>
         @if (!empty($userData['youtube_video']))
-            <div class="playButtonProfile">
+            <div class="profile-info__play">
                 @include('frontend.partials.svg.icons.play_button')
                 @include('frontend.partials.pages.profile.video_popup')
             </div>
@@ -40,14 +40,14 @@
     <div class="posrelative">
         @auth
         @if ($userData['id'] !== $user->id)
-            <div class="bwhite posOptons r1rem">
+            <div class="bwhite profile-info__options r1rem">
                 {{-- @include('frontend.partials.components.notifications') --}}
                 <div class="optionButton" data-opened="0">
                     {{-- @include('frontend.partials.svg.icons.v-dots') --}}
                     @include('frontend.partials.svg.icons.three_dots')
                     <ul>
-                        <li class="noselect userBlcok cp"
-                            @if ($userData['blocked']) onclick="userUnblock(this)" @else onclick="userBlock(this)" @endif
+                        <li class="noselect profile-info__block-user cp"
+                            data-blocked="{{ $userData['blocked'] ? '1' : '0' }}"
                             data-user-id="{{ $userData['id'] }}">
                             @if ($userData['blocked'])
                                 {{ __('UNBLOCK') }}
@@ -64,11 +64,11 @@
         @endif
 
     @endauth
-        <div class="imageOfProfile">
+        <div class="profile-info__image">
             @include('frontend.partials.svg.icons.no_profile_bigger')
         </div>
         @if (!empty($userData['youtube_video']))
-            <div class="playButtonProfile">
+            <div class="profile-info__play">
                 @include('frontend.partials.svg.icons.play_button')
                 @include('frontend.partials.pages.profile.video_popup')
             </div>
@@ -81,7 +81,7 @@
 <div class="m1dot5rem">
 
     <div class="df aic">
-        <h4 class="m0 mr8 usernameProfile">
+        <h4 class="m0 mr8 profile-info__username">
             {{ $userData['name'] }}
         </h4>
         @include('frontend.partials.svg.icons.blue_checkmark')

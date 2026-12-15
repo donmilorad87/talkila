@@ -594,7 +594,7 @@ function declineCall() {
 
 function getCancelationReasons() {
 
-    jQuery.ajax({
+    ajax({
         type: 'GET',
         headers: {
             "Accept": 'application/json',

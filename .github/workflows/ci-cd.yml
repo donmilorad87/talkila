@@ -5,6 +5,8 @@ name: CI/CD
 #   Release check: tag == "v" + package.json version, higher than every earlier release, commit already on master.
 # A merged pull request IS a push to master, so "push to master" covers both "pushed" and "PR merged".
 # Manual run (Actions → Run workflow): on a branch = checks only; on a tag = checks + redeploy of that release.
+# Deploy-only flag: `[deploy-only]` in the release commit's message, or the "Deploy only" box of a manual run on a tag,
+#   skips every test job: the release is only checked (🏷️), built and deployed.
 run-name: >-
   ${{ startsWith(github.ref, 'refs/tags/')
       && format('🚀 Release {0}', github.ref_name)
@@ -22,6 +24,11 @@ on:
     branches: [master]
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+    inputs:
+      deploy_only:
+        description: 'Deploy only: skip the tests (same as [deploy-only] in the release commit message)'
+        type: boolean
+        default: false
 
 concurrency:
   group: ci-cd-${{ github.ref }}
@@ -36,13 +43,15 @@ defaults:
     shell: bash # implies `-eo pipefail`, so `cmd | tee log` still fails when cmd fails
 
 env:
-  NODE_VERSION: 22
+  NODE_VERSION: 26
   FORCE_COLOR: 1
   LARAVEL_IMAGE: talkila-laravel:ci
 
 jobs:
   lint:
     name: 🔍 Lint (report-only)
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -89,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The PHP 8.5 image takes minutes to compile: build it once per Dockerfile/composer change, then every test job
+      # The PHP 8.6 image takes minutes to compile: build it once per Dockerfile/composer change, then every test job
       # restores it from this cache (.github/actions/start-stack).
       - name: Restore cached Laravel image
         id: image-cache
@@ -98,7 +107,7 @@ jobs:
           path: /tmp/laravel-image.tar
           key: laravel-image-${{ hashFiles('Docker/Laravel/**', 'talkila.backend/composer.json', 'talkila.backend/composer.lock') }}
 
-      - name: Build Laravel image (PHP 8.5)
+      - name: Build Laravel image (PHP 8.6)
         if: steps.image-cache.outputs.cache-hit != 'true'
         run: |
           docker build -f Docker/Laravel/Dockerfile -t "$LARAVEL_IMAGE" .
@@ -114,10 +123,12 @@ jobs:
       - name: Summary
         run: |
           state="${{ steps.image-cache.outputs.cache-hit == 'true' && 'reused from cache' || 'built' }}"
-          echo "## 🐳 Docker image: $state (PHP 8.5)" >> "$GITHUB_STEP_SUMMARY"
+          echo "## 🐳 Docker image: $state (PHP 8.6)" >> "$GITHUB_STEP_SUMMARY"
 
   api:
     name: 🧪 PHPUnit — API
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
     needs: image
     runs-on: ubuntu-24.04
     steps:
@@ -140,6 +151,8 @@ jobs:
 
   web:
     name: 🌐 PHPUnit — web routes
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
     needs: image
     runs-on: ubuntu-24.04
     steps:
@@ -162,6 +175,8 @@ jobs:
 
   e2e:
     name: 🎭 E2E (Playwright)
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
     needs: image
     runs-on: ubuntu-24.04
     steps:
@@ -222,8 +237,9 @@ jobs:
 
   bundle:
     name: 📦 Release bundle
-    needs: [api, web, e2e]
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: [image, api, web, e2e]
+    # Skipped tests (deploy-only flag) must not stop it; a failed or cancelled job still does.
+    if: ${{ !cancelled() && !failure() && startsWith(github.ref, 'refs/tags/') && needs.image.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
@@ -268,7 +284,8 @@ jobs:
   deploy:
     name: 🚀 Deploy to talkila.blazingsun.space
     needs: [lint, bundle, release]
-    if: startsWith(github.ref, 'refs/tags/')
+    # Skipped tests (deploy-only flag) must not stop it; a failed or cancelled job still does.
+    if: ${{ !cancelled() && !failure() && startsWith(github.ref, 'refs/tags/') && needs.bundle.result == 'success' && needs.release.result == 'success' }}
     runs-on: ubuntu-24.04
     environment:
       name: production

@@ -145,6 +145,10 @@
                     </fieldset>
                 </div>
 
+                <a class="btn hollow w-100 db mb16" href="{{ route('booking_details', $item['booking_id']) }}">
+                    {{ __('BOOKING_DETAILS') }}
+                </a>
+
                 @if ($booking_status['badgePointer'] === 1)
                     <hr>
 

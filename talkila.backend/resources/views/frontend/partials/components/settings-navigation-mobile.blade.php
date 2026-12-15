@@ -15,6 +15,7 @@
         @endif --}}
 
 
+        <li><a href="{{ route('settings_faq') }}">{{ __('MY_FAQ') }}</a></li>
         <li><a href="{{ route('billing_ingormations') }}">{{ __('BILLING_INFORMATION') }}</a></li>
 
         {{-- @if ($user->state)

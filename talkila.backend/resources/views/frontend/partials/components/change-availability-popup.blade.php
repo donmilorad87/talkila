@@ -29,8 +29,9 @@
 
                         </div>
 
-                        @include('frontend.partials.components.add_calendar')
+                        {{-- Same order as the Settings "Connected calendar" popup: accounts first, then the add button. --}}
                         @include('frontend.partials.components.calendar_list')
+                        @include('frontend.partials.components.add_calendar')
                     @endif
 
 
@@ -45,4 +46,6 @@
         <span class="closeSpanPopup">×</span>
     </div>
 </div>
-
+@once
+    @include('frontend.partials.pages.settings.calendar_popup')
+@endonce

@@ -41,10 +41,18 @@
                         </div>
                     </div>
                     <div>
-                        <div class="df aic fdc">
-                            <b>{{ $user->metric->received_followers }}</b>
-                            <h6> {{ __('FOLLOWERS') }} </h6>
-                        </div>
+                        {{-- with followers, the stat links to the page listing who follows you and who you follow --}}
+                        @if ($user->metric->received_followers > 0)
+                            <a class="df aic fdc" href="{{ route('settings_following') }}">
+                                <b>{{ $user->metric->received_followers }}</b>
+                                <h6> {{ __('FOLLOWERS') }} </h6>
+                            </a>
+                        @else
+                            <div class="df aic fdc">
+                                <b>{{ $user->metric->received_followers }}</b>
+                                <h6> {{ __('FOLLOWERS') }} </h6>
+                            </div>
+                        @endif
                     </div>
                 </div>
 

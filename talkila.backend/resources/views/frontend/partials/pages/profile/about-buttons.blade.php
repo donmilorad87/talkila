@@ -1,11 +1,11 @@
-<div class="fav-buttons fr fabButCont">
+<div class="fav-buttons fr profile-about__favorite">
 
     @if ($follow)
-        <button class="btn extended expanded mb0 unfollow_user" data-device="desktop" data-user="{{ $user_id }}">@include('frontend.partials.svg.icons.check-white')
+        <button class="btn extended expanded mb0 profile-follow__unfollow" data-device="desktop" data-user="{{ $user_id }}">@include('frontend.partials.svg.icons.check-white')
                 {{ __('FOLLOWING') }}
         </button>
     @else
-        <button class="btn extended expanded secondary mb0 follow_user" data-user="{{ $user_id }}">
+        <button class="btn extended expanded secondary mb0 profile-follow__follow" data-user="{{ $user_id }}">
                 {{ __('FOLLOW') }}
         </button>
     @endif

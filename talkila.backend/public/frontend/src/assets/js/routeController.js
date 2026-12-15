@@ -26,13 +26,15 @@ import {
 } from './talks.js';
 
 import {
-    loggedOutHome,
-    showMoreTalks
+    loggedOutHome
 } from './loggedOut.js';
 
 import {
     getTalkData
 } from './comunicationControler.js';
+import { Carousel } from './lib/Carousel.js'
+import { PAGES } from './pages/index.js'
+import { ajax } from './lib/ajax.js'
 
 
 
@@ -43,16 +45,16 @@ function logged_inF() {
     pauseTalks();
 
     //intersectionObserveer for scrolling header
-    const target = document.getElementById('buttonConta');
+    const target = document.getElementById('profile-social-box');
 
     function handleIntersection(entries) {
         entries.map((entry) => {
             if (entry.isIntersecting) {
 
-                document.getElementById('intersectTester').style.top = '-100px'
+                document.getElementById('profile-sticky-name').style.top = '-100px'
             } else {
 
-                document.getElementById('intersectTester').style.top = '0px'
+                document.getElementById('profile-sticky-name').style.top = '0px'
 
             }
         });
@@ -128,301 +130,6 @@ function faqF() {
     loadScript('/frontend/assets/js/accordion.js' + version, function () {
 
     });
-}
-
-function profileF() {
-
-    loadScript('/frontend/assets/js/accordion.js' + version, function () {
-
-    });
-
-    followUnfollowUserOptions();
-    showMoreTalks();
-
-    if (document.getElementsByClassName('playButtonProfile')[0]) {
-        document.getElementsByClassName('playButtonProfile')[0].addEventListener('click', function () {
-            showLoading()
-
-
-
-            let helpDiv = document.createElement('div')
-            helpDiv.innerHTML = document.getElementById('youTubeIframe').value
-
-            let srcs = helpDiv.getElementsByTagName('iframe')[0].src
-            helpDiv.getElementsByTagName('iframe')[0].src = srcs.split('?')[0].split('&')[0].split('#')[0]
-
-
-            document.getElementById('innerVideoContainer').innerHTML = helpDiv.innerHTML
-            setTimeout(function () {
-                openPopup('videoPopup')
-                setTimeout(function () {
-                    hideLoading()
-                })
-            }, 510)
-
-        })
-    }
-    if (document.getElementsByClassName('closinger')[0]) {
-        document.getElementsByClassName('closinger')[0].addEventListener('click', function () {
-            closePopup('videoPopup');
-            document.getElementById('innerVideoContainer').innerHTML = '';
-        });
-    }
-
-    if (document.getElementsByClassName('userBlcok')[0]) {
-
-        let userBlocks = document.getElementsByClassName('userBlcok')
-
-
-        window.userUnblock = function (e) {
-
-
-            showLoading()
-            let xhr = new XMLHttpRequest()
-            let url = envAppBackendUrl + '/user-unblock'
-
-            let params = {
-                '_token': token,
-                'teacher_id': e.dataset.userId
-            }
-
-
-            xhr.onreadystatechange = function () {
-
-                if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response)
-
-                    if (response.success === true) {
-                        for (let j = 0; j < userBlocks.length; j++) {
-                            userBlocks[j].textContent = getPoTranslate('BLOCK')
-                            userBlocks[j].removeEventListener('click', userUnblock)
-                            userBlocks[j].setAttribute('onClick', 'userBlock(this)')
-                        }
-
-                        document.getElementsByClassName('thisUserIsBlocked')[0].classList.add('dn')
-
-
-                        toastify(response.message)
-
-
-                    } else if (response.success === false) {
-                        toastify(response.message)
-                    }
-
-
-                    hideLoading()
-                }
-            }
-
-            xhr.onloadend = function () {
-
-                hideLoading()
-            }
-
-            xhr.onerror = function (error) {
-                hideLoading()
-                toastify(this.statusText)
-                Sentry.captureException(new SubmitRemovePrivateFallowing(error + 'status: ' + this
-                    .statusText +
-                    '|| response: ' + this.statusText + ' || url: ' + location.href));
-            }
-
-            xhr.open('POST', url, true)
-
-            xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8')
-            xhr.setRequestHeader('Authorization', bearerToken)
-            xhr.setRequestHeader('X-CSRF-TOKEN', token)
-
-            xhr.setRequestHeader('Time-Zone-Offset-UTC', getCookie('timezone'))
-
-            xhr.send(JSON.stringify(params))
-        }
-
-        window.userBlock = function (e) {
-
-            showLoading()
-            let xhr = new XMLHttpRequest()
-            let url = envAppBackendUrl + '/user-block'
-
-            let params = {
-                '_token': token,
-                'teacher_id': e.dataset.userId
-            }
-
-
-            xhr.onreadystatechange = function () {
-
-                if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response)
-
-                    if (response.success === true) {
-                        for (let j = 0; j < userBlocks.length; j++) {
-                            userBlocks[j].textContent = getPoTranslate('UNBLOCK')
-                            userBlocks[j].removeEventListener('click', userBlock)
-                            userBlocks[j].setAttribute('onClick', 'userUnblock(this)')
-                        }
-
-                        document.getElementsByClassName('thisUserIsBlocked')[0].classList.remove('dn')
-
-
-
-                        toastify(response.message)
-
-
-                    } else if (response.success === false) {
-                        toastify(response.message)
-                    }
-
-
-                    hideLoading()
-                }
-            }
-
-            xhr.onloadend = function () {
-
-                hideLoading()
-            }
-
-            xhr.onerror = function (error) {
-                hideLoading()
-                toastify(this.statusText)
-                Sentry.captureException(new SubmitRemovePrivateFallowing(error + 'status: ' + this
-                    .statusText +
-                    '|| response: ' + this.statusText + ' || url: ' + location.href));
-            }
-
-            xhr.open('POST', url, true)
-
-            xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8')
-            xhr.setRequestHeader('Authorization', bearerToken)
-            xhr.setRequestHeader('X-CSRF-TOKEN', token)
-
-            xhr.setRequestHeader('Time-Zone-Offset-UTC', getCookie('timezone'))
-
-            xhr.send(JSON.stringify(params))
-        }
-
-
-
-        class SubmitRemovePrivateFallowing extends Error {
-            constructor(message) {
-                super(message)
-                this.name = "SubmitRemovePrivateFallowing"
-            }
-        }
-
-
-    }
-
-
-    if (document.getElementsByClassName('openShareForTeacher')[0]) {
-        let openShareForTeacher = document.getElementsByClassName('openShareForTeacher')
-        for (let i = 0; i < openShareForTeacher.length; i++) {
-
-            openShareForTeacher[i].addEventListener('click', function () {
-                window.sharePopupTakl = 1
-                openPopup('shareProfilePopUpEr')
-                let hiddenElements = document.getElementById('shareProfilePopUpEr').getElementsByClassName('k1ff')
-                for (let i = 0; i < hiddenElements.length; i++) {
-                    hiddenElements[i].classList.remove('dn')
-
-                }
-            })
-
-        }
-
-    }
-
-    // block unblock flow
-    if (document.getElementsByClassName('cancelRequest')[0]) {
-
-        let cancelRequest = document.getElementsByClassName('cancelRequest')
-
-        for (let i = 0; i < cancelRequest.length; i++) {
-
-            cancelRequest[i].addEventListener('click', function (e) {
-                e.preventDefault()
-                showLoading()
-                let xhr = new XMLHttpRequest()
-                let url = envAppBackendUrl + '/cancel-follow-request/' + e.currentTarget.dataset.user
-
-                let params = {
-                    '_token': token
-                }
-
-                xhr.onreadystatechange = function () {
-
-                    if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
-
-                        if (response.success === true) {
-
-                            let followingPendingButtons = document.getElementsByClassName('followingPending')
-                            for (let i = (followingPendingButtons.length - 1); i >= 0; i--) {
-                                let newFollowButton = document.createElement('button')
-                                newFollowButton.dataset.user = followingPendingButtons[i].dataset.user
-                                newFollowButton.dataset.private = followingPendingButtons[i].dataset.private
-                                newFollowButton.className = 'hollow btn w-100 secondary follow_user mb0'
-                                newFollowButton.textContent = getPoTranslate('FOLLOW')
-                                newFollowButton.addEventListener('click', followFunction)
-                                followingPendingButtons[i].parentElement.insertBefore(newFollowButton, followingPendingButtons[i])
-                                followingPendingButtons[i].remove()
-                            }
-                            closePopup('privatePopupCancel')
-                            toastify(response.message)
-
-
-
-                        } else if (response.success === false) {
-                            toastify(response.message)
-                        }
-
-
-                        hideLoading()
-                    }
-                }
-
-                xhr.onloadend = function () {
-                    hideLoading()
-                }
-
-                xhr.onerror = function (error) {
-                    hideLoading()
-                    toastify(this.statusText)
-                    Sentry.captureException(new SubmitRemovePrivateFallowing(error + 'status: ' + this
-                        .statusText +
-                        '|| response: ' + this.statusText + ' || url: ' + location.href));
-                }
-
-                xhr.open('POST', url, true)
-                xhr.setRequestHeader('Accept', 'application/json');
-                xhr.setRequestHeader('Authorization', bearerToken)
-                xhr.setRequestHeader('X-CSRF-TOKEN', token)
-
-                xhr.setRequestHeader('Time-Zone-Offset-UTC', getCookie('timezone'))
-                xhr.setRequestHeader('Content-Type', 'application/json')
-
-
-
-
-                xhr.send(JSON.stringify(params))
-
-
-
-
-            })
-
-        }
-
-
-
-        class SubmitRemovePrivateFallowing extends Error {
-            constructor(message) {
-                super(message)
-                this.name = "SubmitRemovePrivateFallowing"
-            }
-        }
-    }
 }
 
 function privacyPolicyF() { }
@@ -1157,9 +864,7 @@ function talksAndAvailabilityF() {
 
                         for (let i = 0; i < owls.length; i++) {
 
-                            let owl1 = jQuery(owls[i])
-
-                            owl1.owlCarousel({
+                            let owl1 = new Carousel(owls[i], {
                                 margin: 10,
                                 dots: true,
                                 nav: false,
@@ -1235,8 +940,8 @@ function talksAndAvailabilityF() {
                         })
                     }
 
-                    if (document.getElementsByClassName('teacherDescOpenBios')[0]) {
-                        document.getElementsByClassName('teacherDescOpenBios')[0].addEventListener('click', function () {
+                    if (document.getElementsByClassName('profile-bio--editable')[0]) {
+                        document.getElementsByClassName('profile-bio--editable')[0].addEventListener('click', function () {
                             openPopup('addShortDescription')
                             document.getElementById('addShortDescription').style.zIndex = '214743643'
                         })
@@ -1335,7 +1040,7 @@ function book_slotF() {
             if (this.readyState == 4 && this.status == 200) {
 
 
-                document.getElementById('reviewWrap').innerHTML = this.response
+                document.getElementById('profile-reviews').innerHTML = this.response
                 document.getElementById('funnelReviewWrap').style.opacity = '1'
                 feedbackComments()
 
@@ -1397,11 +1102,11 @@ function feedbackComments() {
         buttons[i].addEventListener('click', function () {
             if (buttons[i].dataset.pointer === "pc") {
 
-                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresReceived').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
             } else if (buttons[i].dataset.pointer === "gc") {
 
-                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresGiven').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-given').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
             }
         })
@@ -1460,9 +1165,9 @@ function feedbackComments() {
 
         }
 
-        if (document.getElementsByClassName('seeMores')[0]) {
+        if (document.getElementsByClassName('profile-reviews__more')[0]) {
 
-            let seeMores = document.getElementsByClassName('seeMores')
+            let seeMores = document.getElementsByClassName('profile-reviews__more')
             for (let i = 0; i < seeMores.length; i++) {
 
                 if (typeof seeMores[i].dataset.eventLoaded === 'undefined') {
@@ -1518,17 +1223,17 @@ function feedbackComments() {
                             toastify(response.message)
                             if (pointer === '1') {
 
-                                document.getElementById('showMoresReceived').closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
-                                document.getElementById('recievedComentsFalback').innerHTML = '';
-                                document.getElementById('showMoresReceived').classList.add('dn')
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresReceived').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviews-more-received').closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
+                                document.getElementById('reviews-list-received').innerHTML = '';
+                                document.getElementById('reviews-more-received').classList.add('dn')
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
                             } else if (pointer === '2') {
 
-                                document.getElementById('showMoresGiven').closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
-                                document.getElementById('givenComentsFalback').innerHTML = '';
-                                document.getElementById('showMoresGiven').classList.add('dn')
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresGiven').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviews-more-given').closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
+                                document.getElementById('reviews-list-given').innerHTML = '';
+                                document.getElementById('reviews-more-given').classList.add('dn')
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-given').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
                             }
                         }
@@ -1537,17 +1242,17 @@ function feedbackComments() {
 
                             if (pointer == 1) {
 
-                                document.getElementById('bookingNoFoundRecieved').classList.remove('dn');
-                                document.getElementById('recievedComentsFalback').innerHTML = '';
-                                document.getElementById('showMoresReceived').classList.add('dn')
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresReceived').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviews-empty-received').classList.remove('dn');
+                                document.getElementById('reviews-list-received').innerHTML = '';
+                                document.getElementById('reviews-more-received').classList.add('dn')
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
                             } else if (pointer == 2) {
 
-                                document.getElementById('bookingNoFoundGiven').classList.remove('dn');
-                                document.getElementById('givenComentsFalback').innerHTML = '';
-                                document.getElementById('showMoresGiven').classList.add('dn')
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresGiven').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviews-empty-given').classList.remove('dn');
+                                document.getElementById('reviews-list-given').innerHTML = '';
+                                document.getElementById('reviews-more-given').classList.add('dn')
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-given').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
                             }
 
@@ -1556,44 +1261,44 @@ function feedbackComments() {
                             if (pointer == 1) {
 
                                 if (sourcePointer) {
-                                    document.getElementById('recievedComentsFalback').innerHTML += response.html;
+                                    document.getElementById('reviews-list-received').innerHTML += response.html;
                                 } else {
-                                    document.getElementById('recievedComentsFalback').innerHTML = response.html;
+                                    document.getElementById('reviews-list-received').innerHTML = response.html;
                                 }
 
-                                document.getElementById('bookingNoFoundRecieved').classList.add('dn')
+                                document.getElementById('reviews-empty-received').classList.add('dn')
 
-                                let commentsPresent = document.getElementById('recievedComentsFalback').getElementsByClassName('each-review').length
+                                let commentsPresent = document.getElementById('reviews-list-received').getElementsByClassName('each-review').length
                                 if (response.stars_total > commentsPresent) {
 
-                                    document.getElementById('showMoresReceived').classList.remove('dn')
+                                    document.getElementById('reviews-more-received').classList.remove('dn')
                                 } else if (response.stars_total <= commentsPresent) {
 
-                                    document.getElementById('showMoresReceived').classList.add('dn')
+                                    document.getElementById('reviews-more-received').classList.add('dn')
                                 }
 
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresReceived').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
 
                             } else if (pointer == 2) {
 
                                 if (sourcePointer) {
-                                    document.getElementById('givenComentsFalback').innerHTML += response.html;
+                                    document.getElementById('reviews-list-given').innerHTML += response.html;
                                 } else {
-                                    document.getElementById('givenComentsFalback').innerHTML = response.html;
+                                    document.getElementById('reviews-list-given').innerHTML = response.html;
                                 }
 
-                                document.getElementById('bookingNoFoundGiven').classList.add('dn');
+                                document.getElementById('reviews-empty-given').classList.add('dn');
 
-                                let commentsPresent = document.getElementById('givenComentsFalback').getElementsByClassName('each-review').length
+                                let commentsPresent = document.getElementById('reviews-list-given').getElementsByClassName('each-review').length
 
                                 if (response.stars_total > commentsPresent) {
-                                    document.getElementById('showMoresGiven').classList.remove('dn')
+                                    document.getElementById('reviews-more-given').classList.remove('dn')
                                 } else if (response.stars_total <= commentsPresent) {
-                                    document.getElementById('showMoresGiven').classList.add('dn')
+                                    document.getElementById('reviews-more-given').classList.add('dn')
                                 }
 
-                                document.getElementById('reviewHeighter').style.height = (document.getElementById('showMoresGiven').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
+                                document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-given').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
                             }
 
@@ -1651,8 +1356,8 @@ function feedbackComments() {
                         //document.getElementById('totalFeedbackCount').value = progresStars[i].dataset.total;
                         star = progresStars[i].dataset.id;
 
-                        progresStars[i].closest('.inner-review').getElementsByClassName('seeMores')[0].dataset.type = "2"
-                        progresStars[i].closest('.inner-review').getElementsByClassName('seeMores')[0].dataset.star = star
+                        progresStars[i].closest('.inner-review').getElementsByClassName('profile-reviews__more')[0].dataset.type = "2"
+                        progresStars[i].closest('.inner-review').getElementsByClassName('profile-reviews__more')[0].dataset.star = star
 
                         getFeedbackComments(star, 0, this.dataset.rating)
 
@@ -1673,9 +1378,9 @@ function feedbackComments() {
 
     }
 
-    if (document.getElementsByClassName('allRating')[0]) {
+    if (document.getElementsByClassName('profile-rating__total')[0]) {
 
-        let allRatingS = document.getElementsByClassName('allRating');
+        let allRatingS = document.getElementsByClassName('profile-rating__total');
 
         for (let i = 0; i < allRatingS.length; i++) {
             allRatingS[i].addEventListener('click', function () {
@@ -1711,10 +1416,10 @@ function feedbackComments() {
                                 if (response.noData === true) {
                                     if (pointer === '1') {
                                         allRatingS[i].closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
-                                        document.getElementById('showMoresReceived').classList.add('dn')
+                                        document.getElementById('reviews-more-received').classList.add('dn')
                                     } else if (pointer === '2') {
                                         allRatingS[i].closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
-                                        document.getElementById('showMoresGiven').classList.add('dn')
+                                        document.getElementById('reviews-more-given').classList.add('dn')
                                     }
                                     toastify(response.message)
                                 }
@@ -1723,13 +1428,13 @@ function feedbackComments() {
 
                                     document.getElementsByClassName('ratingS')[0].innerHTML = response.reviewBars
                                     document.getElementsByClassName('feedback-comments')[0].innerHTML = response.feedbackComments
-                                    document.getElementById('ratingBigReceived').textContent = Number((response.teacherAverageRating).toFixed(1))
-                                    document.getElementById('totalRatingsRecieved').textContent = response.totalRatings
-                                    document.getElementById('totalReviewsRecieved').textContent = response.totalReviews
-                                    document.getElementById('showMoresReceived').dataset.type = "1"
+                                    document.getElementById('rating-average-received').textContent = Number((response.teacherAverageRating).toFixed(1))
+                                    document.getElementById('ratings-total-received').textContent = response.totalRatings
+                                    document.getElementById('reviews-total-received').textContent = response.totalReviews
+                                    document.getElementById('reviews-more-received').dataset.type = "1"
                                     allRatingS[i].closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.add('dn')
                                     if (response.numberOfComments >= 2) {
-                                        document.getElementById('showMoresReceived').classList.remove('dn')
+                                        document.getElementById('reviews-more-received').classList.remove('dn')
                                     }
 
 
@@ -1738,13 +1443,13 @@ function feedbackComments() {
 
                                     document.getElementsByClassName('ratingS')[1].innerHTML = response.reviewBars
                                     document.getElementsByClassName('feedback-comments')[1].innerHTML = response.feedbackComments
-                                    document.getElementById('ratingBigGiven').textContent = Number((response.teacherAverageRating).toFixed(1))
-                                    document.getElementById('totalRatingsGiven').textContent = response.totalRatings
-                                    document.getElementById('totalReviewsGiven').textContent = response.totalReviews
-                                    document.getElementById('showMoresGiven').dataset.type = "1"
+                                    document.getElementById('rating-average-given').textContent = Number((response.teacherAverageRating).toFixed(1))
+                                    document.getElementById('ratings-total-given').textContent = response.totalRatings
+                                    document.getElementById('reviews-total-given').textContent = response.totalReviews
+                                    document.getElementById('reviews-more-given').dataset.type = "1"
                                     allRatingS[i].closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.add('dn')
                                     if (response.numberOfComments >= 2) {
-                                        document.getElementById('showMoresGiven').classList.remove('dn')
+                                        document.getElementById('reviews-more-given').classList.remove('dn')
                                     }
                                 }
                             }
@@ -1804,7 +1509,7 @@ function videoConferenceF() {
 
                                 function submitValidationForm(popupPointer) {
 
-                                    jQuery.ajax({
+                                    ajax({
                                         type: 'POST',
                                         headers: {
                                             'Accept': 'application/json',
@@ -2327,7 +2032,7 @@ function about_meF() {
 
 
 function talkDetailFunction() {
-    let follow_user = document.getElementsByClassName('follow_user');
+    let follow_user = document.getElementsByClassName('profile-follow__follow');
     for (let i = 0; i < follow_user.length; i++) {
         follow_user[i].addEventListener('click', function () {
             followFunction(this, false);
@@ -2743,6 +2448,14 @@ export function routeController() {
 
     let pageName = document.body.className
 
+    // Pages already moved to their own class are fetched on demand; the rest are still handled below.
+    if (PAGES[pageName]) {
+        PAGES[pageName]()
+            .then((module) => new module.default().init())
+            .catch((error) => console.error(`Page script for "${pageName}" failed`, error))
+        return
+    }
+
     switch (pageName) {
 
         case 'header-fixed sidebar-fixed aside-menu-fixed aside-menu-hidden login-page password_reset':
@@ -2785,9 +2498,6 @@ export function routeController() {
             break;
         case 'talk_details':
             talkDetailFunction();
-            break;
-        case 'profile':
-            profileF();
             break;
         case 'privacy-policy':
             privacyPolicyF();

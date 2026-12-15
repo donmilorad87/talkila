@@ -1,6 +1,8 @@
 <div class="course-item privateCourseItem">
 
-    <a data-talk-id="{{ $userTalks['id'] }}" class="dataTalkId jcfs" href="{{ route('book_slot', [$userTalks['id']]) }}">
+    {{-- owners cannot book their own talk: send them to the talk page instead of the booking summary --}}
+    <a data-talk-id="{{ $userTalks['id'] }}" class="dataTalkId jcfs"
+        href="{{ !empty($userData['is_me']) ? route('talk_details', [$userData['username'], $userTalks['id']]) : route('book_slot', [$userTalks['id']]) }}">
 
         <div class="df aic">
             <div class="df aic jcc divPrivTalk mr16 duration{{ $userTalks['duration'] }}">
@@ -19,7 +21,7 @@
             <div class="profileTalksHeadline">
                 <h6 class="mb0 pb0">{{ $userTalks['headline'] }}</h6>
                 <div class="social-box">
-                    <ul class="df lstn listItemTalksProfile">
+                    <ul class="df lstn profile-talk__details">
 
 
                         @if ($userTalks['call_type'] === CallTypes::ONE_TO_ONE)

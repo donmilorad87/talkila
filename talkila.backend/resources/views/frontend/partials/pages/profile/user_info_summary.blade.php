@@ -1,6 +1,6 @@
 <div class="profile-overview w-100 fl bookingSummaryHDmobile p24 border1 mt16 profileHeaderSumary white-box">
     <div class="icon-sn book-sn-icon box-resize cp fl" data-popup="appStorePupUp">
-        <a href="{{ route('profile', $username) }}" class="profPict shaddowDiver">
+        <a href="{{ route('profile', $username) }}" class="profPict profile-summary__picture">
             @if (!empty($imageUrl))
                 <div class="firstDivInnerDiv t03s">
                     <img class="firstDivH5" src="{{ $imageUrl }}" alt={{$username}} title="{{$aboutName}}">

@@ -104,8 +104,8 @@ To allow merging only green PRs: **Settings → Branches → Add rule for `maste
 | Job | Runs on | Steps | Shown in the run summary |
 |---|---|---|---|
 | 🔍 **Lint (report-only)** | everything | ESLint and Stylelint over `talkila.backend/public`; tests of the release rules (`tests/ci/check-release.test.sh`). Lint findings never fail the build | Problem counts per linter, with output |
-| 🐳 **Build Docker image** | everything | Builds the PHP 8.5 image from `Docker/Laravel/Dockerfile`, or reuses it from the cache when nothing changed | Built or reused |
-| 🧪 **PHPUnit — API** | everything | Starts the Docker stack (nginx, Laravel, MariaDB 11.8, Redis), migrates + seeds, runs `tests/Feature/Api` | ✅/❌ with output |
+| 🐳 **Build Docker image** | everything | Builds the PHP 8.6 image from `Docker/Laravel/Dockerfile`, or reuses it from the cache when nothing changed | Built or reused |
+| 🧪 **PHPUnit — API** | everything | Starts the Docker stack (nginx, Laravel, MariaDB 12.3), migrates + seeds, runs `tests/Feature/Api` | ✅/❌ with output |
 | 🌐 **PHPUnit — web routes** | everything | Same stack, runs `tests/Feature/Web` | ✅/❌ with output |
 | 🎭 **E2E (Playwright)** | everything | Same stack, Chromium desktop and mobile, runs `tests/e2e` | Results plus the `playwright-report` artifact |
 | 🏷️ **Release check** | tags only | `scripts/ci/check-release.sh`: tag is `vX.Y.Z`, equals `package.json` version, is higher than every earlier release, and its commit is on `master` | Release notes (commits since the previous tag), or why the tag was rejected |
@@ -329,7 +329,7 @@ docker compose exec -u www-data laravel php artisan migrate:rollback # check dow
 docker compose exec -u www-data laravel php artisan migrate          # and up() again
 ```
 
-Commit it, merge, release. The CI tests run every migration on a fresh MariaDB 11.8 (the production engine), so a migration that cannot run fails the build before it can reach production.
+Commit it, merge, release. The CI tests run every migration on a fresh MariaDB 12.3 (production runs 11.8), so a migration that cannot run fails the build before it can reach production.
 
 ### Rules
 

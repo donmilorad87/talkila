@@ -1,6 +1,8 @@
+@if ($googleTagManagerId = \App\Models\SiteSetting::get('google_tag_manager_id'))
 <!-- Google Tag Manager (noscript) -->
 <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W98BPR2" height="0" width="0" style="display:none;visibility:hidden">
+    <iframe src="https://www.googletagmanager.com/ns.html?id={{ $googleTagManagerId }}" height="0" width="0" style="display:none;visibility:hidden">
     </iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
+@endif

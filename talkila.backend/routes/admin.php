@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\ProfilCvController;
 use App\Http\Controllers\Admin\ProfileVerificationController;
 use App\Http\Controllers\Admin\RolesController;
 use App\Http\Controllers\Admin\SearchesController;
+use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\SocketCallsProtocolController;
 use App\Http\Controllers\Admin\SocketParticipantController;
 use App\Http\Controllers\Admin\SocketRoomController;
@@ -54,6 +55,8 @@ use App\Http\Controllers\Admin\VATController;
  */
 Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::get('/adminIndex', [HomeController::class, 'index'])->name('home');
+    Route::get('configuration/site-settings', [SiteSettingsController::class, 'edit'])->name('site-settings.edit');
+    Route::put('configuration/site-settings', [SiteSettingsController::class, 'update'])->name('site-settings.update');
     // Permissions
     Route::delete('permissions/destroy', [PermissionsController::class, 'massDestroy'])->name('permissions.massDestroy');
     Route::post('permissions/parse-csv-import', [PermissionsController::class, 'parseCsvImport'])->name('permissions.parseCsvImport');

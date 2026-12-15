@@ -18,7 +18,10 @@ Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('r
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('handle_google_callback');
 Route::get('/auth/facebook', [AuthController::class, 'redirectToFacebook'])->name('redirect_to_facebook');
 Route::get('/auth/facebook/callback', [AuthController::class, 'handleFacebookCallback'])->name('handle_facebook_callback');
+Route::get('/auth/{provider}', [AuthController::class, 'redirectToProvider'])->whereIn('provider', ['github', 'linkedin', 'microsoft', 'x', 'yahoo', 'instagram']);
+Route::get('/auth/{provider}/callback', [AuthController::class, 'handleProviderCallback'])->whereIn('provider', ['github', 'linkedin', 'microsoft', 'x', 'yahoo', 'instagram']);
 Route::get('/auth/google/calendar', [AuthController::class, 'handleGoogleCalendarCallback']);
+Route::get('/auth/microsoft/calendar', [AuthController::class, 'handleMicrosoftCalendarCallback'])->middleware('auth');
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('login-admin');
 Route::post('/account/login', [LoginController::class, 'login'])->name('login-user');
 Route::get('login/{driver}', [LoginController::class, 'redirectToSocial']);

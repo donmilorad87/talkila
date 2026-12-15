@@ -40,6 +40,7 @@
                                 </a>
                             </div>
                         </div>
+                        @include('frontend.partials.components.social_login_buttons', ['signUp' => true])
                         <div class="medium-12  small-12 orReg">
                             <div class="or-mange-wrap">
                                 <p class="text-center"> <span>{{ __('OR') }}</span></p>
@@ -102,7 +103,7 @@
                                 href="#"
 
                                 data-sitekey="{{config('services.google.recaptcha_sitekey')}}"
-                                data-callback='onSubmit'
+                                data-callback='onSignupCaptcha'
                                 data-action='submit'
 
                                 >{{ __('CRATE_ACCOUNT') }}</button>

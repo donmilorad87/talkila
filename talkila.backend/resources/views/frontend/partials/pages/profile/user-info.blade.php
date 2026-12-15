@@ -75,7 +75,7 @@
                         <p class="di fl w-100"> {{ $user->username }} </p>
 
 
-                        <div class="social-box fl" id="buttonConta">
+                        <div class="social-box fl" id="profile-social-box">
 
                             <ul class="df lsn m0">
                                 @if ($user->reviews > 0)
@@ -88,7 +88,7 @@
 
                                 @if ($user->followers->count() > 0)
                                     <li class="fs12">
-                                        <strong class="folowerS">
+                                        <strong class="profile-follow__count">
                                             {{ $user->followers->count() }}
                                         </strong>
                                         {{ $user->followers->count() === 1 ? __('FOLLOWER') : __('FOLLOWERS') }}
@@ -117,7 +117,7 @@
                 </div>
             </div>
         </div>
-        <div class="tac" id="intersectTester">{{ $user->name }} <div
+        <div class="tac" id="profile-sticky-name">{{ $user->name }} <div
                 class="centerVH height100 posabsolute right1rem cp supikar" data-popup="shareProfilePopUp2">
 
                 @include('frontend.partials.svg.icons.share')
@@ -166,7 +166,7 @@
                 @if (!$user->pendingProfileVerificationRequest)
 
                     <div class="small-12">
-                        <div class="bwhite buttonUserInfo mr4 verifyGreen">
+                        <div class="bwhite buttonUserInfo mr4 profile-info__verify">
                             <a class="w-100 df jcc" href="{{ route('jtc2_verify_account') }}">
                                 <h6 class="talignc w-100 mr4p14">{{ __('PLEASE_VERIFY_ACCOUNT') }}</h6>
                             </a>

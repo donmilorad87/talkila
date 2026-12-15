@@ -1,8 +1,8 @@
-<h2 class="profileSubTitle mt60"> {{ __('HOW_TALKILA_WORKS') }} </h2>
+<h2 class="profile-how__title mt60"> {{ __('HOW_TALKILA_WORKS') }} </h2>
 
 <div class="df aic jcc">
     <div class="posrelative l10">
-        <div class="fristSmallerDivProfile">
+        <div class="profile-how__step--1">
 
             <div>
                 @include('frontend.partials.svg.icons.talkila_logo_text')
@@ -15,7 +15,7 @@
             </p>
 
         </div>
-        <div class="secondSmallerDivProfile">
+        <div class="profile-how__step--2">
 
             <div>
                 @include('frontend.partials.svg.icons.talkila_logo_text')
@@ -29,7 +29,7 @@
 
         </div>
 
-        <div class="thirdSmallerDivProfile">
+        <div class="profile-how__step--3">
 
 
             <p>
@@ -38,7 +38,7 @@
 
         </div>
 
-        <div class="fourthSmallerDivProfile">
+        <div class="profile-how__step--4">
 
 
             <p class="tac w-100 mb8 fs12">
@@ -57,7 +57,7 @@
 
         </div>
 
-        <div class="fifthSmallerDivProfile">
+        <div class="profile-how__step--5">
 
 
             <p class="tac w-100 mb8 fs12">
@@ -66,7 +66,7 @@
 
         </div>
 
-        <div class="sixthSmallerDivProfile">
+        <div class="profile-how__step--6">
 
             <p class="tac w-100 mb8 fs12">
                 {{$userData['name']}}

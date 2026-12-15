@@ -30,7 +30,6 @@ use App\ModelsApi\UserFollowed;
 use App\ModelsApi\UserImagesApi;
 use App\Notifications\ChooseNewPasswordNotification;
 use Exception;
-use Google\Cloud\Vision\V1\ImageAnnotatorClient;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -58,6 +57,9 @@ use Intervention\Image\Laravel\Facades\Image;
  */
 class UserApiController extends Controller
 {
+    /** Keep in sync with MAX_UPLOAD_BYTES in public/frontend/assets/js/fileUpload.js. */
+    public const PROFILE_PHOTO_MAX_BYTES = 10 * 1024 * 1024;
+
     /**
      * @param  Request  $request
      *
@@ -355,6 +357,12 @@ class UserApiController extends Controller
 
                 return $response;
             }
+            if ($file->getSize() > self::PROFILE_PHOTO_MAX_BYTES) {
+                $message = __('FILE_IS_TO_BIG', ['max_mb' => '10MB']);
+
+                return response()->json(['errors' => ['file' => $message], 'message' => $message, 'success' => false], 200);
+            }
+
             DB::beginTransaction();
             $validateImage = UserApiController::detectImageSafeSearch($file->getRealPath())->getData('true');
 
@@ -374,7 +382,7 @@ class UserApiController extends Controller
                     mkdir($imagePathPublic, 0777, true);
                 }
 
-                Image::read($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+                Image::decode($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
 
                 $userImage          = new UserImagesApi;
                 $userImage->user_id = $user->id;
@@ -466,60 +474,6 @@ class UserApiController extends Controller
             //  Set always to return positive validation because google is not a proper validator
             $response = response()->json([
                 'data'    => true,
-                'message' => 'Image for upload',
-                'success' => true,
-            ], 200);
-
-            Log::notice("\n\n" . '::UserApiController::detectImageSafeSearch::$response');
-            Log::notice($response);
-
-            return $response;
-
-            Log::notice("\n\n" . '::UserApiController::detectImageSafeSearch::$path');
-            Log::notice($path);
-
-            $imageAnnotator = new ImageAnnotatorClient([
-                'credentials' => storage_path('app/google/TalkilaVision-cc7330bb68fb.json'),
-            ]);
-//            $path       = self::DIRECTORY_USER_IMAGES . '59023/nude3.jpg';
-
-            # annotate the image
-            $image    = file_get_contents($path);
-            $response = $imageAnnotator->safeSearchDetection($image);
-            $safe     = $response->getSafeSearchAnnotation();
-
-            $adult    = $safe->getAdult();
-            $medical  = $safe->getMedical();
-            $spoof    = $safe->getSpoof();
-            $violence = $safe->getViolence();
-            $racy     = $safe->getRacy();
-
-            # names of likelihood from google.cloud.vision.enums
-            $likelihoodName = [
-                'UNKNOWN',
-                'VERY_UNLIKELY',
-                'UNLIKELY',
-                'POSSIBLE',
-                'LIKELY',
-                'VERY_LIKELY',
-            ];
-
-            $resultData = [
-                'adult'    => $likelihoodName[$adult],
-                'medical'  => $likelihoodName[$medical],
-                'spoof'    => $likelihoodName[$spoof],
-                'violence' => $likelihoodName[$violence],
-                'racy'     => $likelihoodName[$racy],
-            ];
-
-            $imageAnnotator->close();
-
-            $unwantedData = ['POSSIBLE', 'LIKELY', 'VERY_LIKELY'];
-
-            $unwantedDataCheck = array_intersect($resultData, $unwantedData);
-
-            $response = response()->json([
-                'data'    => empty($unwantedDataCheck) ? true : false,
                 'message' => 'Image for upload',
                 'success' => true,
             ], 200);

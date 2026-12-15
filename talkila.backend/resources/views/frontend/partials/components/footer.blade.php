@@ -7,6 +7,7 @@
         Route::current()->getName() === 'billing_ingormations' ||
         Route::current()->getName() === 'settings_widgets' ||
         Route::current()->getName() === 'settings_profile' ||
+        Route::current()->getName() === 'settings_faq' ||
         Route::current()->getName() === 'favorites_users' ||
         Route::current()->getName() === 'favorites_talks' ||
         Route::current()->getName() === 'booking' ||

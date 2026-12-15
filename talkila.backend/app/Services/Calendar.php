@@ -105,6 +105,26 @@ class Calendar
         return $this;
     }
 
+    /** Same call CalendarController always made; named so Outlook and Yahoo can offer the same method. */
+    public function eventsBetween(string $calendar_id, string $start_time, string $end_time)
+    {
+        return $this->calendar(urlencode($calendar_id))->event()->get([
+            'singleEvents' => 'true',
+            'timeMin'      => Carbon::parse($start_time)->toDateTimeLocalString() . '-00:00',
+            'timeMax'      => Carbon::parse($end_time)->toDateTimeLocalString() . '-00:00',
+            'timeZone'     => 'UTC',
+        ]);
+    }
+
+    public function createCalendar(string $name, ?string $timezone)
+    {
+        return $this->calendar()->insert([
+            'summary'     => $name,
+            'description' => 'Displays dates of all Talkila Bookings.',
+            'timeZone'    => $timezone,
+        ]);
+    }
+
     public function watch()
     {
         $this->api_endpoint = "{$this->api_endpoint}/watch";

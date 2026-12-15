@@ -47,7 +47,7 @@ function initForgotValidation() {
 
             if (emailStatus.isOk) {
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     headers: {
                         "Accept": 'application/json',

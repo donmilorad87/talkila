@@ -70,7 +70,7 @@ function initStep3Validation() {
 
             function submitValidationForm(formData) {
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     url: '/frontend/api/join-the-club-availability',
                     headers: {

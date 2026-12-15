@@ -33,6 +33,7 @@
                             <a href="{{route('legal_pages',['slug' => 'terms-and-conditions'])}}" target="_blank">
                                 {{ __('TERMS_AND_CONDITIONS') }}
                             </a>
+                            <a href="{{ route('faq') }}">{{ __('FAQ') }}</a>
                         </div>
                     </div>
                 </div>

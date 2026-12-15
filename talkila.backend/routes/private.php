@@ -22,6 +22,10 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/settings/cv', [SettingsController::class, 'cv_function'])->name('cv');
     Route::get('/settings/following', [SettingsController::class, 'settings_following'])->name('settings_following');
     Route::get('/settings/blocked-profiles', [SettingsController::class, 'settings_blocked_profiles'])->name('settings_blocked_profiles');
+    Route::get('/settings/faq', [SettingsController::class, 'settings_faq'])->name('settings_faq');
+    Route::post('/settings/faq', [SettingsController::class, 'storeFaq'])->name('settings_faq.store');
+    Route::put('/settings/faq/{faq}', [SettingsController::class, 'updateFaq'])->whereNumber('faq')->name('settings_faq.update');
+    Route::delete('/settings/faq/{faq}', [SettingsController::class, 'deleteFaq'])->whereNumber('faq')->name('settings_faq.delete');
     Route::get('/settings/reviews', [ReviewController::class, 'settingsReviews'])->name('settings_reviews');
     Route::get('/settings/reviews-partial', [ReviewController::class, 'settingsReviewsPartial'])->name('settings_reviews');
     Route::get('/settings/feedback/comments', [ReviewController::class, 'getFeedbackComments'])->name('get_feedback_comments');
@@ -58,6 +62,10 @@ Route::group(['namespace' => 'Frontend'], function () {
 
     Route::get('/jtc/create-your-first-talk', [Jtc2Controller::class, 'add_your_first_talk'])->name('jtc2_add_your_first_talk')->middleware('validationJTC');
     Route::get('/jtc/set-availabilities', [Jtc2Controller::class, 'set_availabilities'])->name('jtc2_set_availabilities')->middleware('validationJTC');
+    Route::get('/identity/confirm/{provider}', [\App\Http\Controllers\Frontend\IdentityController::class, 'start'])->whereIn('provider', array_keys(\App\Http\Controllers\Frontend\IdentityController::NETWORKS))->name('identity_start');
+    Route::post('/identity/remove/{provider}', [\App\Http\Controllers\Frontend\IdentityController::class, 'remove'])->whereIn('provider', array_keys(\App\Http\Controllers\Frontend\IdentityController::NETWORKS))->name('identity_remove');
+    Route::post('/identity/choose', [\App\Http\Controllers\Frontend\IdentityController::class, 'choose'])->name('identity_choose');
+    Route::post('/jtc/add/calendar/yahoo', [HomeController::class, 'add_yahoo_calendar'])->middleware('throttle:10,10')->name('add_yahoo_calendar');
     Route::get('/jtc/add/calendar/{from}', [HomeController::class, 'add_jtc_calendar'])->name('add_jtc_calendar');
     Route::get('/jtc/delete-availability/{id}', [HomeController::class, 'deleteAvailability'])->name('delete-availability');
     Route::get('/jtc/verify-account', [Jtc2Controller::class, 'verify_account'])->name('jtc2_verify_account');

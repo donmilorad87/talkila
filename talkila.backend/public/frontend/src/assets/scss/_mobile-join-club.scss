@@ -777,6 +777,17 @@
     li.is-active:hover {
         pointer-events: none;
     }
+
+    // Every tab reserves the 2px underline, so hover and the open page only colour it: no layout jump,
+    // and no per-page body-class list to keep in sync (settings_faq was missing from it).
+    li.tabs-title {
+        border-bottom: 2px solid transparent;
+    }
+
+    li.tabs-title:hover,
+    li.tabs-title.is-active {
+        border-bottom: 2px solid #ffb805;
+    }
 }
 .favorites_talks, .favorites_users
 .mainHeaderSettings {

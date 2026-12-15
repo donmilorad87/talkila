@@ -166,8 +166,12 @@ class ProfileController extends Controller
         }
 
 
+        $user->seedFaqs();
+
         return view('frontend.pages.profile', [
             'userData'         => $userData['data'] ?? [],
+            'faqs'             => $user->faqs,
+            'verifiedSocials'  => $user->verifiedSocialProviders()->whereNotNull('profile_url')->orderBy('social_providers')->get(),
             'loggedUserData'   => $loggedUser['data'] ?? [],
             /*  'takenTime'               => $takenTime,
              'userAvailability'        => $userAvailability,

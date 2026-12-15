@@ -383,9 +383,8 @@ function next() {
     showCalendar(currentMonth, currentYear);
 
     document.getElementById('sevenDaysCalendarCont').dataset.startDate = new Date(currentYear, currentMonth).toISOString()
-    let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
 
-    reInitSevenDaysCalendar(sevenDaysCalendar)
+    reInitSevenDaysCalendar()
 
 }
 
@@ -399,9 +398,8 @@ function previous() {
     showCalendar(currentMonth, currentYear);
 
     document.getElementById('sevenDaysCalendarCont').dataset.startDate = new Date(currentYear, currentMonth).toISOString()
-    let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
 
-    reInitSevenDaysCalendar(sevenDaysCalendar)
+    reInitSevenDaysCalendar()
 
 }
 
@@ -585,8 +583,7 @@ function showCalendar(month, year) {
                         window.dateActivated = fullDate
 
                         document.getElementById('sevenDaysCalendarCont').dataset.startDate = fullDate
-                        let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
-                        reInitSevenDaysCalendar(sevenDaysCalendar)
+                        reInitSevenDaysCalendar()
                         currentTarget.classList.add("selected");
                         overlapingSlots = {}
                         createOverlapingSlotsObject(JSON.parse(document.getElementById('newTeacherAvailabilityDatesTime').value.trim()), fullDate)
@@ -613,9 +610,8 @@ function showCalendar(month, year) {
 
                         document.getElementById('sevenDaysCalendarCont').dataset.startDate = fullDate
 
-                        let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
 
-                        reInitSevenDaysCalendar(sevenDaysCalendar)
+                        reInitSevenDaysCalendar()
 
                         showLoading()
 
@@ -651,7 +647,7 @@ function cancelationReasonsAjax() {
         })
 
         function getCancelationReasons(bookingId, openPopupin) {
-            jQuery.ajax({
+            ajax({
                 type: 'GET',
                 headers: {
                     "Accept": 'application/json',
@@ -1289,15 +1285,15 @@ function renderSevenDaysCalendar(x) {
 
 }
 
-function reInitSevenDaysCalendar(x) {
+function reInitSevenDaysCalendar() {
 
     let dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate.split(" ")[0])
 
+    Carousel.get('#sevenDaysCalendar')?.destroy()
     document.getElementById('sevenDaysCalendar').innerHTML = ''
-    x.owlCarousel('destroy')
 
     renderSevenDaysCalendar(dd.toISOString())
-    x.owlCarousel({
+    new Carousel('#sevenDaysCalendar', {
 
         // autoplay: true,
 
@@ -1324,8 +1320,7 @@ function setBookingStateToDefault(obj) {
         }
         /*  document.getElementsByClassName('bookingDateToShow')[0].textContent = getDateWithMonthName(Object.keys(obj)[0]) */
         document.getElementById('sevenDaysCalendarCont').dataset.startDate = newTeacherAvailabilityDatesTime.availabilities[0].date
-        let sevenDaysCalendar = jQuery("#sevenDaysCalendar")
-        reInitSevenDaysCalendar(sevenDaysCalendar)
+        reInitSevenDaysCalendar()
 
         if (obj) {
 
@@ -1336,8 +1331,7 @@ function setBookingStateToDefault(obj) {
 
         window.dateActivated = obj
         document.getElementById('sevenDaysCalendarCont').dataset.startDate = obj
-        let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
-        reInitSevenDaysCalendar(sevenDaysCalendar)
+        reInitSevenDaysCalendar()
     }
 
 
@@ -1436,9 +1430,7 @@ function gotToBookings(button) {
 
 (function () {
 
-    let sevenDaysCalendar = jQuery("#sevenDaysCalendar");
-
-    sevenDaysCalendar.owlCarousel({
+    let sevenDaysCalendar = new Carousel("#sevenDaysCalendar", {
         margin: 38,
         startPosition: 1,
         loop: false,
@@ -1447,23 +1439,23 @@ function gotToBookings(button) {
         items: 1
     });
 
-    sevenDaysCalendar.on('changed.owl.carousel', function (event) {
+    sevenDaysCalendar.on('changed', function (event) {
 
         setTimeout(function () {
-            if (event.relatedTarget['_drag']['direction'] === 'left') {
+            if (event.direction === 'left') {
                 reInitSevenDaysCalendar(sevenDaysCalendar)
-            } else if (event.relatedTarget['_drag']['direction'] === 'right') {
+            } else if (event.direction === 'right') {
                 reInitSevenDaysCalendar(sevenDaysCalendar)
             }
         }, 300)
 
     })
 
-    sevenDaysCalendar.on('change.owl.carousel', function (event) {
+    sevenDaysCalendar.on('change', function (event) {
 
         setTimeout(function () {
 
-            if (event.relatedTarget['_drag']['direction'] === 'left') {
+            if (event.direction === 'left') {
 
                 window.rightDrager = 0
 
@@ -1477,7 +1469,7 @@ function gotToBookings(button) {
 
                 calendarJump(dd.getFullYear(), dd.getMonth())
 
-            } else if (event.relatedTarget['_drag']['direction'] === 'right') {
+            } else if (event.direction === 'right') {
 
                 window.rightDrager = 0
                 let dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)

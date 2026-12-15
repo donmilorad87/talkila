@@ -494,7 +494,7 @@ function connectToRoom(data) {
         function checkIfThereExtendSlotsAvailable() {
 
 
-            jQuery.ajax({
+            ajax({
                 type: 'POST',
                 headers: {
                     'Accept': 'application/json',

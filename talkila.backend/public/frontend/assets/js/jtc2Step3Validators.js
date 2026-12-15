@@ -109,7 +109,7 @@ function initStep3Validation() {
 
                 }
 
-                jQuery.ajax({
+                ajax({
                     type: 'POST',
                     url: '/frontend/api/join-the-club-availability',
                     headers: {
