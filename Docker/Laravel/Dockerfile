@@ -1,5 +1,8 @@
 FROM php:8.6-fpm
 
+# A package mirror that drops one connection must not fail the whole build (it did in CI): retry each download.
+RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/80-retries
+
 # System dependencies
 RUN apt-get update && apt-get install -y \
     git \

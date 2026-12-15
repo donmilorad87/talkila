@@ -110,7 +110,13 @@ jobs:
       - name: Build Laravel image (PHP 8.6)
         if: steps.image-cache.outputs.cache-hit != 'true'
         run: |
-          docker build -f Docker/Laravel/Dockerfile -t "$LARAVEL_IMAGE" .
+          # Downloads (Debian, NodeSource, Packagist) fail now and then: up to 3 attempts; finished layers are reused.
+          for attempt in 1 2 3; do
+            if docker build -f Docker/Laravel/Dockerfile -t "$LARAVEL_IMAGE" .; then break; fi
+            if [ "$attempt" = 3 ]; then echo "::error::Docker image build failed 3 times"; exit 1; fi
+            echo "::warning::Docker image build failed (attempt $attempt of 3), retrying in 30 s"
+            sleep 30
+          done
           docker save "$LARAVEL_IMAGE" -o /tmp/laravel-image.tar
 
       - name: Save Laravel image for the test jobs
