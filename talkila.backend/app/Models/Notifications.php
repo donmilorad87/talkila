@@ -70,6 +70,7 @@ class Notifications extends Model
         'offer_your_talks'          => 401,
         'account_verified'          => 403,
         'account_not_verified'      => 404,
+        'image_verified'            => 405,
         'new_talk'                  => 501,
         'talk_unpaused'             => 502,
         'talk_deleted'              => 503,

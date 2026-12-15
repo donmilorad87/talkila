@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Api\V1\Admin\NotificationsApiController;
+use App\Jobs\NotifyUserImageApproved;
 use App\Jobs\NotifyUserImageDeclined;
+use App\Models\Notifications;
 use App\Models\User;
 use App\Models\UserImages;
 use Gate;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Intervention\Image\Laravel\Facades\Image;
 
@@ -33,21 +37,31 @@ class UserImageVerificationController extends Controller
     public function approve(Request $request)
     {
         try {
-          UserImages::query()->find($request->input('id'))->update(['state' => 1]);
-
             $verification = UserImages::query()->find($request->input('id'));
+            $user         = $verification ? User::query()->find($verification->user_id) : null;
 
+            if (! $verification || ! $user) {
+                Log::warning('Image approval: image or its user not found', ['id' => $request->input('id')]);
 
-            User::query()->find($verification->user_id)->update(['profile_picture' => $verification->image]);
-            session()->flash('message', 'Image successfully approved.');
+                return redirect()->route('admin.user-image-verification.index')->with('error', 'Something went wrong, please try again.');
+            }
+
+            $verification->update(['state' => 1]);
+            $user->update(['profile_picture' => $verification->image]);
+
+            // Same two notifications as an approved account verification: the in-app one and the push.
+            NotificationsApiController::sendNotification($request, [
+                'user_id' => $user->id,
+                'type'    => 'custom',
+                'value'   => Notifications::VALUE['image_verified'],
+            ]);
+            NotifyUserImageApproved::dispatch($user->id);
 
             return redirect()->route('admin.user-image-verification.index')->with('message', __('Image successfully approved.'));
-
         } catch (\Exception $exception) {
+            Log::error('Image approval failed: ' . $exception->getMessage(), ['exception' => $exception]);
 
-            session()->flash('error', 'Something went wrong, please try again.');
-
-            return redirect()->route('admin.user-image-verification.index');
+            return redirect()->route('admin.user-image-verification.index')->with('error', 'Something went wrong, please try again.');
         }
     }
 
