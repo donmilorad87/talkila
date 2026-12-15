@@ -22,3 +22,5 @@ runs:
         docker compose exec -T laravel chown -R www-data:www-data storage bootstrap/cache
         # As www-data (php-fpm's user): files it creates (logs, compiled views) must stay writable for the site.
         docker compose exec -T -u www-data laravel php artisan migrate --force --seed
+        # API token signing keys (storage/oauth-*.key are not in git): without them every test that logs a user in fails.
+        docker compose exec -T -u www-data laravel php artisan passport:keys
