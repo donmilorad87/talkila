@@ -3,7 +3,7 @@
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
-         cacheDirectory=".phpunit.cache">
+         cacheDirectory="/tmp/phpunit-cache">
     <testsuites>
         <!-- CI runs Api and Web (see .github/workflows/ci-cd.yml). -->
         <testsuite name="Api">
