@@ -19,7 +19,9 @@ runs:
         scripts/ci/prepare-env.sh
         docker compose up -d --wait # no --build: reuse the loaded Laravel image (nginx builds if missing)
         docker compose exec -T laravel composer install --no-interaction --no-progress
-        docker compose exec -T laravel chown -R www-data:www-data storage bootstrap/cache
+        # public/assets/images/user = user uploads (not in git), written by php-fpm like storage/.
+        docker compose exec -T laravel mkdir -p public/assets/images/user
+        docker compose exec -T laravel chown -R www-data:www-data storage bootstrap/cache public/assets/images/user
         # As www-data (php-fpm's user): files it creates (logs, compiled views) must stay writable for the site.
         docker compose exec -T -u www-data laravel php artisan migrate --force --seed
         # API token signing keys (storage/oauth-*.key are not in git): without them every test that logs a user in fails.
