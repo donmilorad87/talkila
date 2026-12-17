@@ -103,7 +103,7 @@ To allow merging only green PRs: **Settings → Branches → Add rule for `maste
 
 | Job | Runs on | Steps | Shown in the run summary |
 |---|---|---|---|
-| 🔍 **Lint (report-only)** | everything | ESLint and Stylelint over `talkila.backend/public`; tests of the release rules (`tests/ci/check-release.test.sh`). Lint findings never fail the build | Problem counts per linter, with output |
+| 🔍 **Lint (report-only)** | everything | ESLint and Stylelint over `talkila.backend/public`; tests of the release rules (`tests/ci/check-release.test.sh`); every test file is in a test group (`scripts/test-groups.mjs --check`); JS unit tests (`node --test`). Lint findings never fail the build | Problem counts per linter, with output |
 | 🐳 **Build Docker image** | everything | Builds the PHP 8.6 image from `Docker/Laravel/Dockerfile`, or reuses it from the cache when nothing changed | Built or reused |
 | 🧪 **PHPUnit — API** | everything | Starts the Docker stack (nginx, Laravel, MariaDB 12.3), migrates + seeds, runs `tests/Feature/Api` | ✅/❌ with output |
 | 🌐 **PHPUnit — web routes** | everything | Same stack, runs `tests/Feature/Web` | ✅/❌ with output |
@@ -111,6 +111,10 @@ To allow merging only green PRs: **Settings → Branches → Add rule for `maste
 | 🏷️ **Release check** | tags only | `scripts/ci/check-release.sh`: tag is `vX.Y.Z`, equals `package.json` version, is higher than every earlier release, and its commit is on `master` | Release notes (commits since the previous tag), or why the tag was rejected |
 | 📦 **Release bundle** | tags only | Git-tracked files + `composer install --no-dev`, built with the **same image** the tests passed in | File count and size |
 | 🚀 **Deploy** | tags only | Maintenance page on, rsync of only the changed files over SSH, migrations, caches, maintenance off, smoke test | Files sent/deleted, health result |
+
+**Test groups**: a manual run (Actions → Run workflow) has a **Test groups** field: `all` (default) or a comma-separated
+list from `tests/groups.json`, e.g. `gdpr,calls`. Each test job then runs only those groups' files, and a job with no
+files skips its test step. Push, PR and tag runs always test `all`.
 
 The three test jobs run **in parallel**, each in its own box. Deploys never overlap. Outdated PR runs are cancelled. Deploys appear under **Environments → production**.
 

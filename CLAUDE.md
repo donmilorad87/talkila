@@ -34,6 +34,8 @@ docker compose exec laravel composer <command>
 docker compose exec -u www-data laravel vendor/bin/phpunit --testsuite Api,Web
 npx playwright test                     # E2E against the running stack
 npm run lint                            # ESLint + Stylelint on talkila.backend/public (report-only in CI)
+npm run test:groups -- gdpr,calls       # test groups (tests/groups.json): all kinds of those groups; `all`, --kind=php|e2e|unit, --list
+node scripts/test-groups.mjs --check    # every test file must be in a group (CI lint job); manual CI runs take "Test groups"
 
 # Migrations
 docker compose exec -u www-data laravel php artisan migrate

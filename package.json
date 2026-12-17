@@ -10,6 +10,7 @@
     "lint:js": "eslint talkila.backend/public",
     "lint:css": "stylelint \"talkila.backend/public/**/*.{css,scss}\"",
     "test:e2e": "playwright test",
+    "test:groups": "node scripts/test-groups.mjs",
     "docker:up": "docker compose up -d --build --wait",
     "docker:down": "docker compose down"
   },

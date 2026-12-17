@@ -284,6 +284,10 @@ npm run lint                                                                    
 
 - **PHPUnit** (`talkila.backend/tests/Feature/Api`, `tests/Feature/Web`) runs against the separate `talkila_test` database. `tests/TestCase.php` refuses to run against any database not named `*_test`, because `RefreshDatabase` drops every table.
 - **Playwright** (`tests/e2e`) opens `https://local.talkila.com` in Chromium (desktop + mobile) and maps the name straight to the stack's `127.0.0.8`, so no hosts entry is needed.
+- **Test groups** (`tests/groups.json`: auth, calls, bookings, profiles, gdpr, admin, site, architecture, tooling) run
+  one feature's tests of every kind: `npm run test:groups -- gdpr,calls` (`all` = everything, `--kind=php|e2e|unit`,
+  `--list`, `--check` = every test file is in a group). A new test file goes into at least one group; CI's lint job
+  fails otherwise. A manual CI run (Actions → Run workflow) takes the same list in **Test groups**.
 - **Lint** covers our own JS/CSS in `public/` (vendored libraries and compiled bundles are skipped). It is **report-only** in CI for now.
 
 ---

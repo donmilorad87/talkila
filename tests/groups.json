@@ -1,0 +1,77 @@
+{
+  "groups": {
+    "auth": {
+      "description": "Sign-up (captcha, consent), social login, identity confirmation, first steps of a new student",
+      "php": [
+        "talkila.backend/tests/Feature/Web/Signup*Test.php",
+        "talkila.backend/tests/Feature/Web/SocialLoginTest.php",
+        "talkila.backend/tests/Feature/Web/IdentityConfirmationTest.php",
+        "talkila.backend/tests/Feature/Web/JoinTheClubTest.php"
+      ]
+    },
+    "calls": {
+      "description": "Video calls: Twilio room events, /talk/incall, next talk",
+      "php": [
+        "talkila.backend/tests/Feature/Api/TwilioRoomEventTest.php",
+        "talkila.backend/tests/Feature/Api/NextTalkTest.php",
+        "talkila.backend/tests/Feature/Web/CurrentCallRoomTest.php",
+        "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php"
+      ]
+    },
+    "bookings": {
+      "description": "Talks, search, bookings, booking e-mails, calendar providers",
+      "php": [
+        "talkila.backend/tests/Feature/Web/BookingEmailsTest.php",
+        "talkila.backend/tests/Feature/Web/SearchHidesOwnTalksTest.php",
+        "talkila.backend/tests/Feature/Api/CalendarProvidersTest.php",
+        "talkila.backend/tests/Feature/Api/NextTalkTest.php"
+      ]
+    },
+    "profiles": {
+      "description": "User profile and settings: FAQ, images, confirmed social accounts",
+      "php": [
+        "talkila.backend/tests/Feature/Web/UserFaqTest.php",
+        "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
+        "talkila.backend/tests/Feature/Web/IdentityConfirmationTest.php"
+      ]
+    },
+    "gdpr": {
+      "description": "GDPR package: cookie banner and consent, privacy area, export/erasure, legal policies",
+      "php": [
+        "talkila.backend/tests/Feature/Web/Gdpr*Test.php",
+        "talkila.backend/tests/Feature/Web/CookieBannerTest.php",
+        "talkila.backend/tests/Feature/Web/LegalPoliciesTest.php",
+        "talkila.backend/tests/Feature/Web/SignupConsentTest.php",
+        "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
+        "talkila.backend/tests/Feature/Architecture/AccountDeletionGoesThroughGdprTest.php"
+      ],
+      "e2e": ["tests/e2e/gdpr.spec.js"],
+      "unit": ["talkila.backend/public/frontend/tests/consentCleanup.test.js"]
+    },
+    "admin": {
+      "description": "Admin area: site settings, image approval, GDPR admin",
+      "php": [
+        "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
+        "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
+        "talkila.backend/tests/Feature/Web/GdprPagesTest.php"
+      ]
+    },
+    "site": {
+      "description": "Public pages, landing-page carousels, frontend libraries, health check",
+      "php": [
+        "talkila.backend/tests/Feature/Web/HomePageTest.php",
+        "talkila.backend/tests/Feature/Api/HealthTest.php"
+      ],
+      "e2e": ["tests/e2e/home.spec.js", "tests/e2e/carousel.spec.js"],
+      "unit": ["talkila.backend/public/frontend/tests/lib.test.js"]
+    },
+    "architecture": {
+      "description": "Code rules: MariaDB-only SQL, config() not env(), Carbon diffs, request merge, GDPR deletion",
+      "php": ["talkila.backend/tests/Feature/Architecture/*Test.php"]
+    },
+    "tooling": {
+      "description": "CI tooling: the test-group runner",
+      "unit": ["tests/unit/*.test.mjs"]
+    }
+  }
+}
