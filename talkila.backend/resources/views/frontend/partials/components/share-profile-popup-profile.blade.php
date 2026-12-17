@@ -149,10 +149,10 @@
                             </div>
 
                             <div class="text-center title-by-heading">{{ __('SHARE_PROFILE_BY_SIGNING_TEXT') }}
-                                <span class="di"> <a href="/legal/terms-and-conditions"
+                                <span class="di"> <a href="{{ route('gdpr.policy.show', 'terms') }}"
                                         target="_blank">{{ __('TERMS_AND_CONDITIONS') }} </a> </span>
                                 {{ __('AND') }}
-                                <span class="di"> <a href="/legal/privacy-policy"
+                                <span class="di"> <a href="{{ route('gdpr.policy.show', 'privacy') }}"
                                         target="_blank">{{ __('FOOTER_LINK_PRIVACY_POLICE') }}. </a> </span>
                             </div>
 

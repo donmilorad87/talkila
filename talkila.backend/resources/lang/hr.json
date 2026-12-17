@@ -1562,5 +1562,6 @@
     "YOU_WILL_BE_ABLE_TO_EXTEND": "",
     "YOU_WORK_EXPERIENCE": "Radno iskustvo",
     "ZIP_CODE": "Poštanski broj",
-    "you_decide": ""
+    "you_decide": "",
+    "Please confirm that you are at least :age years old.": "Molimo potvrdite da imate najmanje :age godina."
 }

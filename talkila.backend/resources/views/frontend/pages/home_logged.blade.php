@@ -21,9 +21,11 @@
                     $user->pendingProfileVerificationRequest->status == \App\Models\UserVerificationRequests::STATE['approved']
             )
                 @if ($user->partner)
-                    @php
-                        setcookie('promotionShow', 'true', time() + 30 * 24 * 3600 * 30, '/');
-                    @endphp
+                    @gdprAllowed('promotion')
+                        @php
+                            setcookie('promotionShow', 'true', time() + 30 * 24 * 3600 * 30, '/');
+                        @endphp
+                    @endgdprAllowed
 
                     @include('frontend.partials.components.share-profile-popup-partner')
                 @endif

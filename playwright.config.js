@@ -8,6 +8,7 @@ const STACK_IP = process.env.E2E_STACK_IP || '127.0.0.8';
 
 export default defineConfig( {
 	testDir: 'tests/e2e',
+	globalSetup: './tests/e2e/global-setup.js',
 	fullyParallel: true,
 	forbidOnly: isCI,
 	retries: isCI ? 1 : 0,
@@ -17,6 +18,7 @@ export default defineConfig( {
 	use: {
 		baseURL: `https://${ HOST }`,
 		ignoreHTTPSErrors: true, // local self-signed certificate
+		storageState: 'test-results/.consent-state.json', // GDPR banner already accepted (global-setup.js)
 		launchOptions: { args: [ `--host-resolver-rules=MAP ${ HOST } ${ STACK_IP }` ] },
 		trace: 'retain-on-failure',
 		screenshot: 'only-on-failure',

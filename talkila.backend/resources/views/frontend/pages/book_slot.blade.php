@@ -33,9 +33,9 @@
                                         {{ __('TALK') }}</b></div>
                                 <div class="title-code"><strong>{{ priceFormater($talkData['price']) }} €</strong></div>
                             </div>
-                            <p>{{ __('CALENDAR_CONFIRM_TEXT') }} <a href="/legal/terms-and-conditions"
+                            <p>{{ __('CALENDAR_CONFIRM_TEXT') }} <a href="{{ route('gdpr.policy.show', 'terms') }}"
                                     target="_blank">{{ __('TERMS_AND_CONDITIONS') }} </a> {{ __('AND') }}
-                                <a href="/legal/privacy-policy" target="_blank">{{ __('FOOTER_LINK_PRIVACY_POLICE') }}.</a>
+                                <a href="{{ route('gdpr.policy.show', 'privacy') }}" target="_blank">{{ __('FOOTER_LINK_PRIVACY_POLICE') }}.</a>
                             </p>
                             <hr>
                             <div class="w-100 fl dn" id="booking-submit-time">

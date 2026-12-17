@@ -284,7 +284,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/legal/terms-and-conditions" target="_blank">
+                            <a href="{{ route('gdpr.policy.show', 'terms') }}" target="_blank">
                                 <span>
                                     <div class="spacerDivSettings">
                                         @include('frontend.partials.svg.icons.settings-terms')
@@ -295,7 +295,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/legal/privacy-policy" target="_blank">
+                            <a href="{{ route('gdpr.policy.show', 'privacy') }}" target="_blank">
                                 <span>
                                     <div class="spacerDivSettings">
                                         @include('frontend.partials.svg.icons.settings-privacy')

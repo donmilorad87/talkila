@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Passport\Passport;
@@ -29,5 +30,8 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+
+        // GDPR package (config/gdpr.php): admin area at /admin/gdpr; admins cannot delete themselves in /privacy.
+        Gate::define('admin', fn (User $user) => $user->is_admin);
     }
 }

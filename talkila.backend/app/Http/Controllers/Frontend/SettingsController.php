@@ -15,12 +15,12 @@ use App\Http\Controllers\Api\V1\Admin\UserFollowedApiController;
 use App\Http\Controllers\Api\V1\Admin\VATController;
 use App\Http\Controllers\Api\V1\Admin\WalletController;
 use App\Http\Controllers\Controller;
-use App\Mail\AccountDeleted;
 use App\Models\Country;
 use App\Models\UserFaq;
+use BlazingSun\Gdpr\Facades\Gdpr;
 use Illuminate\Http\Request;
 
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Log;
 
@@ -144,16 +144,22 @@ class SettingsController extends Controller
         );
     }
 
+    /** Full GDPR erasure (Talkila's data sources, then User::deactivate(), which also sends the AccountDeleted mail). */
     public function deleteProfile(Request $request)
     {
         try {
-            $user_email = $request->user()->email;
-            $request->user()->deactivate();
-            Mail::to($user_email)->queue(new AccountDeleted($user_email));
-            return redirect()->route('login');
-        } catch (\Exception $exception) {
-            Log::error(var_export($exception));
+            Gdpr::erase($request->user());
+        } catch (\Throwable $exception) {
+            Log::error('Account deletion failed for user ' . $request->user()->id . ': ' . $exception->getMessage());
+
+            return back()->with('alert-danger', __('SOMETHING_WENT_WRONG'));
         }
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 
     public function settings_wallets(Request $request)

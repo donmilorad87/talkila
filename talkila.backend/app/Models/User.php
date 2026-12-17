@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -1148,74 +1149,22 @@ class User extends Authenticatable
     {
         $email = $this->email;
 
-        if ($this->facebook_details) {
-            $facebook_access_token = config('socials.facebook.client_id') . '|' . config('socials.facebook.client_secret');
+        $this->revokeSocialLoginsAfterCommit();
 
-            $response = Http::delete("https://graph.facebook.com/{$this->facebook_token}/permissions", [
-                'access_token' => $facebook_access_token,
-            ]);
+        foreach ($this->calendarAccounts as $calendar_account) {
+            foreach ($calendar_account->calendars as $calendar) {
+                $calendar->delete();
 
-            Log::notice('Revoke Facebook token: ' . json_encode($response->status()));
-        }
-
-        if ($this->google_details) {
-            $details = json_decode($this->google_details);
-
-            $response = Http::asForm()->post("https://oauth2.googleapis.com/revoke", [
-                'token' => $details->token,
-            ]);
-
-            Log::notice('Revoke Google token: ' . json_encode($response->status()));
-        }
-
-        if ($this->apple_details) {
-            $details = json_decode($this->apple_details);
-
-            $response = Http::asForm()->post("https://appleid.apple.com/auth/revoke", [
-                'client_id'       => config('socials.apple.client_id'),
-                'client_secret'   => config('socials.apple.client_secret'),
-                'token'           => $details->refresh_token ?? '',
-                'token_type_hint' => 'refresh_token',
-            ]);
-
-            Log::notice('Revoke Apple Refresh token: ' . json_encode($response->status()));
-
-            $response = Http::asForm()->post("https://appleid.apple.com/auth/revoke", [
-                'client_id'       => config('socials.apple.client_id'),
-                'client_secret'   => config('socials.apple.client_secret'),
-                'token'           => $details->access_token ?? '',
-                'token_type_hint' => 'access_token',
-            ]);
-
-            Log::notice('Revoke Apple Access token: ' . json_encode($response->status()));
-        }
-
-        if ($this->calendarAccounts->isNotEmpty()) {
-            foreach ($this->calendarAccounts as $calendar_account) {
-                // Outlook tokens and Yahoo credentials must never be sent to Google; neither provider has a revoke call.
-                if ((int) $calendar_account->calendar_provider === CalendarAccount::GOOGLE) {
-                    $response = Http::asForm()->post("https://oauth2.googleapis.com/revoke", [
-                        'token' => $calendar_account->access_token,
-                    ]);
-                }
-
-                foreach ($calendar_account->calendars as $calendar) {
-                    $calendar->delete();
-
-                    Log::notice('Removed calendar ' . $calendar_account->calendar_id);
-                }
-
-                $calendar_account->delete();
-
-                Log::notice('Revoke Google Calendar token for calendar ID ' . $calendar_account->id);
+                Log::notice('Removed calendar ' . $calendar_account->calendar_id);
             }
+
+            $this->eraseCalendarAccount($calendar_account);
+
+            Log::notice('Revoke Google Calendar token for calendar ID ' . $calendar_account->id);
         }
 
-        $calendar_accounts = CalendarAccount::where('email', $email)->get();
-
-        foreach ($calendar_accounts as $calendar_account) {
-            $calendar_account->delete();
-            // Mail.
+        foreach (CalendarAccount::where('email', $email)->get() as $calendar_account) {
+            $this->eraseCalendarAccount($calendar_account);
         }
 
         $billings = $this->billings()->update([
@@ -1225,6 +1174,8 @@ class User extends Authenticatable
             'zipcode'             => $this->setGDPRColumn(),
             'city'                => $this->setGDPRColumn(),
             'iban_recipient_name' => $this->setGDPRColumn(),
+            'tel_number'          => null,
+            'tax_number'          => null,
         ]);
         Log::notice("GDPR-ed {$billings} number of entries from Billings table for user {$email}.");
 
@@ -1250,6 +1201,7 @@ class User extends Authenticatable
 
         $socket_participants = $this->socketParticipants()->update([
             'name_of_user'        => $this->setGDPRColumn(),
+            'user_image'          => null,
             'twilio_access_token' => $this->setGDPRColumn(),
             'firebase_id'         => $this->setGDPRColumn(),
             'is_active'           => ParticipantStates::DIDNT_SHOW,
@@ -1344,7 +1296,9 @@ class User extends Authenticatable
         //
         // Log::notice("GDPR-ed {$protocols_client} number of Supplier entries from Booking Protocols table for user {$email}.");
 
-        File::deleteDirectory(public_path('assets/images/user/' . $this->id));
+        // Files only once the erase transaction commits: a rollback must not leave rows without their images.
+        $images = public_path('assets/images/user/' . $this->id);
+        DB::afterCommit(fn () => File::deleteDirectory($images));
 
         Mail::to($this->email)->queue(new AccountDeleted($this));
 
@@ -1379,6 +1333,58 @@ class User extends Authenticatable
         Log::notice("GDPR-ed {$user} number of entries from Users table for user {$email}.");
 
         $this->delete();
+    }
+
+    /**
+     * Facebook, Google and Apple are told to forget their login tokens once the erasure is committed (immediately when
+     * no transaction is open). A provider that fails is logged; the account is deleted either way.
+     */
+    private function revokeSocialLoginsAfterCommit(): void
+    {
+        $facebook = $this->facebook_details ? $this->facebook_token : null;
+        $google   = $this->google_details ? (json_decode($this->google_details)->token ?? null) : null;
+        $apple    = $this->apple_details ? json_decode($this->apple_details) : null;
+
+        DB::afterCommit(function () use ($facebook, $google, $apple) {
+            if ($facebook) {
+                $this->revokeToken('Facebook', fn () => Http::delete("https://graph.facebook.com/{$facebook}/permissions", [
+                    'access_token' => config('socials.facebook.client_id') . '|' . config('socials.facebook.client_secret'),
+                ]));
+            }
+            if ($google) {
+                $this->revokeToken('Google', fn () => Http::asForm()->post('https://oauth2.googleapis.com/revoke', ['token' => $google]));
+            }
+            foreach ($apple ? ['refresh_token', 'access_token'] : [] as $type) {
+                $this->revokeToken("Apple {$type}", fn () => Http::asForm()->post('https://appleid.apple.com/auth/revoke', [
+                    'client_id'       => config('socials.apple.client_id'),
+                    'client_secret'   => config('socials.apple.client_secret'),
+                    'token'           => $apple->{$type} ?? '',
+                    'token_type_hint' => $type,
+                ]));
+            }
+        });
+    }
+
+    /** Clears the calendar tokens and address now; Google is asked to revoke the token after the commit. */
+    private function eraseCalendarAccount(CalendarAccount $calendar_account): void
+    {
+        // Outlook tokens and Yahoo credentials must never be sent to Google; neither provider has a revoke call.
+        if ((int) $calendar_account->calendar_provider === CalendarAccount::GOOGLE && $calendar_account->access_token) {
+            $token = $calendar_account->access_token;
+            DB::afterCommit(fn () => $this->revokeToken('Google Calendar', fn () => Http::asForm()->post('https://oauth2.googleapis.com/revoke', ['token' => $token])));
+        }
+
+        $calendar_account->forceFill(['access_token' => null, 'refresh_token' => null, 'email' => $this->setGDPRColumn()])->save();
+        $calendar_account->delete();
+    }
+
+    private function revokeToken(string $provider, callable $request): void
+    {
+        try {
+            Log::notice("Revoke {$provider} token: " . $request()->status());
+        } catch (\Throwable $exception) {
+            Log::error("Revoking the {$provider} token of deleted user {$this->id} failed: " . $exception->getMessage());
+        }
     }
 
     /**

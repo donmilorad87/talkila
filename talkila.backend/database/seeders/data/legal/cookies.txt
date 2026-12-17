@@ -1,0 +1,11 @@
+Cookie Policy
+
+Talkila uses cookies and similar technologies (browser storage) to run the platform and, only with your consent, to remember your preferences, measure how the site is used and credit affiliate partners.
+
+Necessary cookies keep you signed in, protect forms, carry a booking through payment and remember your cookie choices. Security and payment services (Google reCAPTCHA on sign-up, PayPal, Adyen and Stripe on payment pages) and the call services (Pusher, Twilio) are part of the service you ask for and load without consent.
+
+Preferences, statistics (Google Analytics) and marketing (Google Tag Manager, affiliate referral) cookies are set only after you allow them. Nothing optional is stored before you choose.
+
+The cookie banner lists every cookie with its provider, purpose and duration. You can change or withdraw your choice at any time with the cookie button at the bottom of every page or the "Cookie settings" link in the footer; withdrawn cookies are deleted.
+
+More about how we process personal data is in our Privacy Policy.

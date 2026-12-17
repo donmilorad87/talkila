@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use BlazingSun\Gdpr\Facades\Gdpr;
 use Closure;
 use Log;
 use Str;
@@ -66,7 +67,9 @@ class SetLocale
             }
         }
 
-        setcookie("activeLang", $language, time() + (24 * 3600 * 30), "/");
+        // Page scripts read it (necessary); kept 30 days only with consent to "Remember my language" (config/gdpr.php).
+        $expires = Gdpr::consent()->has('language') ? time() + (24 * 3600 * 30) : 0;
+        setcookie("activeLang", $language, $expires, "/");
 
         return $next($request);
     }

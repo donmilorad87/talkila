@@ -1,6 +1,5 @@
 
 import * as scrollToTop from './scroll-to-top.js'
-import * as cookieNotice from './cookieNotice.js'
 
 import * as comunicationControler from './comunicationControler.js'
 import { Carousel } from './lib/Carousel.js'
@@ -2089,10 +2088,6 @@ export function isPresent() {
         loadScript('/frontend/assets/js/optionButton.js' + version, function () {
             optionButton2()
         })
-    }
-
-    if (document.getElementById('cookieCont')) {
-        cookieNotice.cookieButtons()
     }
 
     if (document.getElementById('scroller')) {

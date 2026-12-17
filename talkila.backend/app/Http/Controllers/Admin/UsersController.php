@@ -36,6 +36,7 @@ use App\Models\User;
 use App\Models\UserFollowed;
 use App\Models\UserImages;
 use App\ModelsApi\Booking;
+use BlazingSun\Gdpr\Facades\Gdpr;
 use Carbon\Carbon;
 use Gate;
 use Illuminate\Http\Request;
@@ -382,7 +383,7 @@ class UsersController extends Controller
                 $rows = User::query()->where('id', $user['id'])->forceDelete();
                 Log::notice("Deleted {$rows} rows for User Model for user {$user['email']}");
             } else {
-                $user->deactivate();
+                Gdpr::erase($user);
             }
         });
 

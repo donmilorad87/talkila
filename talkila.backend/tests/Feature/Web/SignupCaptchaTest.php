@@ -20,7 +20,7 @@ class SignupCaptchaTest extends TestCase
 
     private const SITEVERIFY = 'https://www.google.com/recaptcha/api/siteverify';
 
-    private const FORM = ['name' => 'Pat Example', 'email' => 'pat@example.com', 'password' => 'Str0ng!Passw0rd'];
+    private const FORM = ['name' => 'Pat Example', 'email' => 'pat@example.com', 'password' => 'Str0ng!Passw0rd', 'gdpr_terms' => '1', 'gdpr_age' => '1'];
 
     protected function setUp(): void
     {

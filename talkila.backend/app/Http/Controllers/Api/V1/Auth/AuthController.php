@@ -119,7 +119,7 @@ class AuthController extends Controller
                 }
 
                 Log::notice('::AuthController::register::$request');
-                Log::notice($request->all());
+                Log::notice($request->except(['password', 'password_confirmation']));
 
                 $validatedEmailResponse = HelperModel::validateEmail($request->email)->getData(true);
 
@@ -1292,7 +1292,7 @@ class AuthController extends Controller
     {
         try {
             Log::notice("\n\n" . '::AuthController::resetLink::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(['password', 'password_confirmation', 'token']));
 
             $input     = $request->only('email', 'token', 'password', 'password_confirmation');
             $validator = Validator::make($input, [

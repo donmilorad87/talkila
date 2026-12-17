@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 
 use App\Entity\CallTypes;
-use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Api\V1\Admin\BillingAddressApiController;
 use App\Http\Controllers\Api\V1\Admin\CalendarController;
@@ -28,6 +27,7 @@ use App\Models\SocketRoom;
 
 use App\ModelsApi\Talk;
 use App\ModelsApi\User;
+use BlazingSun\Gdpr\Facades\Gdpr;
 use Curl\Curl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -405,7 +405,8 @@ class HomeController extends Controller
     {
         $loggedUser = $request->user();
 
-        if (!isset($_COOKIE['affiliateRefereeHash']) && empty($_COOKIE['affiliateRefereeHash']) && !isset($loggedUser->id)) {
+        // Affiliate attribution is marketing: only with consent (config/gdpr.php "affiliate").
+        if (Gdpr::consent()->has('affiliate') && !isset($_COOKIE['affiliateRefereeHash']) && !isset($loggedUser->id)) {
             setcookie("affiliateRefereeHash", $affiliateRefereeHash, time() + (24 * 3600 * 30), "/lp");
             setcookie("affiliateRefereeHash", $affiliateRefereeHash, time() + (24 * 3600 * 30), "/account/signup");
             setcookie("affiliateRefereeHash", $affiliateRefereeHash, time() + (24 * 3600 * 30), "/account/login");
@@ -616,24 +617,6 @@ class HomeController extends Controller
         ]);
     }
 
-    public function legal(Request $request, $slug)
-    {
-        if (empty($request->input('language'))) {
-            $request->merge(['lang' => App::getLocale()]);
-        }
-
-        $contentObject = new PageController();
-        $content       = $contentObject->dynamic_page($request, $slug)->getData(true);
-
-        if (empty($content['content']['page'])) {
-            throw new NotFoundHttpException();
-        }
-
-        $content = $content['content']['page'];
-
-        return view('frontend.pages.dynamic-page', compact('content'));
-    }
-
     public function login()
     {
         $loggedUser = auth()->user();
@@ -658,10 +641,16 @@ class HomeController extends Controller
             return ['success' => false, 'message' => __('CAPTCHA_FAILED')];
         }
 
+        if ($consentError = $this->signupConsentError($request)) {
+            return ['success' => false, 'message' => $consentError];
+        }
+
         $contentObject = new AuthController();
         $content       = $contentObject->register($request)->getData(true);
 
         if ($content['success']) {
+            $this->recordSignupConsents($request);
+
             $message = 'User successfully registered, please verify on received email.';
 
             // Set Verification Message cookie, so it can be caught and displayed on frontend.
@@ -682,6 +671,27 @@ class HomeController extends Controller
                 "success" => false,
                 "message" => $message,
             ];
+        }
+    }
+
+    /** Terms + privacy policy and the minimum age must be accepted (GDPR package, Art. 7 and 8); marketing is optional. */
+    private function signupConsentError(Request $request): ?string
+    {
+        $validator = validator($request->all(), Gdpr::registrationRules(), [
+            'gdpr_terms.accepted' => __('YOU_MUST_AGREE_TERMS'),
+            'gdpr_age.accepted'   => __('Please confirm that you are at least :age years old.', ['age' => app(\BlazingSun\Gdpr\Settings::class)->retention()['minimum_age']]),
+        ]);
+
+        return $validator->fails() ? $validator->errors()->first() : null;
+    }
+
+    /** Stores which terms/privacy versions the new user accepted. The account exists already: a failure is logged, not shown. */
+    private function recordSignupConsents(Request $request): void
+    {
+        try {
+            Gdpr::recordRegistration(\App\Models\User::where('email', $request->input('email'))->firstOrFail(), $request);
+        } catch (\Throwable $exception) {
+            \Illuminate\Support\Facades\Log::error('Signup consents could not be recorded: ' . $exception->getMessage());
         }
     }
 

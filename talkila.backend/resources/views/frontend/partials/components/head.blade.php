@@ -2,7 +2,7 @@
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-@if (config('app.top_server') || Route::current()->getName() === 'legal_pages')
+@if (config('app.top_server') || Route::currentRouteName() === 'gdpr.policy.show')
     <meta name="robots" content="noindex,nofollow" />
 @endif
 
@@ -36,6 +36,7 @@
 
 @if ($isApple['isIOSDevice'])<meta name="apple-itunes-app" content="app-id={{ config('app.ios_store_app_id') }}@if (isset($requestParams) && isset($pratnerData)) , app-argument={{ config('app.appUrl') }}/f/{{ isset($pratnerData) ? (isset($pratnerData->slug) ? $pratnerData->slug : '') : '' }}?te={{ $requestParams->te }}{{ isset($requestParams->tu) ? '&tu=' . $requestParams->tu : '' }}{{ isset($requestParams->td) ? '&td=' . $requestParams->td : '' }}{{ isset($requestParams->ti) ? '&ti=' . $requestParams->ti : '' }}@endif">@endif
 <link rel="stylesheet" href="{{ asset('frontend/assets/css/app.css?v=') . Config::get('app.version') }}">
+<link rel="stylesheet" href="{{ asset('frontend/assets/css/gdpr.css?v=') . Config::get('app.version') }}">
 <meta name="csrf-token" content="{{ csrf_token() }}" />
 <meta name="app_language" content="{{ session('language') }}" />
 <meta name="access_token" content="{{ session('access_token') ?: '' }}" />
@@ -78,73 +79,6 @@
 
 @include('frontend.partials.components.head-scripts')
 
-@if (isset($_COOKIE['allow_cookies']) && !empty($_COOKIE['allow_cookies']))
-
-    @php
-        $cookieObject = json_decode($_COOKIE['allow_cookies'], true);
-    @endphp
-
-    @if (isset($cookieObject['cookieConsentManager']))
-        {{--    <script>
-            console.log('cookieConsentManager enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['stripeSDK']))
-        {{--  <script>
-            console.log('stripeSDK enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['payPalSDK']))
-        {{--    <script>
-            console.log('payPalSDK enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['bingAds']))
-        {{--    <script>
-            console.log('bingAds enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['googleAds']))
-        {{--   <script>
-            console.log('googleAds enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['googleDoubleClick']))
-        {{--   <script>
-            console.log('googleDoubleClick enabled');
-        </script> --}}
-    @endif
-
-    {{-- The consent cookie stores true/false per tracker: check the value, not just that the key exists. --}}
-    @if (!empty($cookieObject['googleTagManager']))
-        @include('frontend.partials.components.google_tag_manager_head')
-    @endif
-
-    @if (!empty($cookieObject['googleAnalytics']))
-        @include('frontend.partials.components.google_analytics_head')
-    @endif
-
-    @if (isset($cookieObject['hotjarBehaviorAnalyrics']))
-        {{-- <script>
-            console.log('hotjarBehaviorAnalyrics enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['googleReCaptcha']))
-        {{-- <script>
-            console.log('googleReCaptcha enabled');
-        </script> --}}
-    @endif
-
-    @if (isset($cookieObject['googleFonts']))
-        {{--       <script>
-            console.log('googleFonts enabled');
-        </script> --}}
-    @endif
-
-@endif
+{{-- Google tags are printed inert and run only after consent (GDPR package; services in config/gdpr.php). --}}
+@include('frontend.partials.components.google_tag_manager_head')
+@include('frontend.partials.components.google_analytics_head')

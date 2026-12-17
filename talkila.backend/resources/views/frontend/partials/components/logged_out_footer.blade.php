@@ -6,7 +6,7 @@
                     <div class="heading-title-fr">
                         <h5>{{ __('FOOTER_COMMUNITY') }}</h5>
                         <div class="vertical menu">
-                            <a href="{{route('legal_pages', ['slug' => 'privacy-policy'])}}" target="_blank">
+                            <a href="{{route('gdpr.policy.show', 'privacy')}}" target="_blank">
 
                                     {{ __('FOOTER_LINK_PRIVACY_POLICE') }}
 
@@ -30,10 +30,14 @@
                     <div class="heading-title-fr">
                         <h5>{{ __('FOOTER_HEADLINE_USEFUL') }}</h5>
                         <div class="vertical menu">
-                            <a href="{{route('legal_pages',['slug' => 'terms-and-conditions'])}}" target="_blank">
+                            <a href="{{route('gdpr.policy.show', 'terms')}}" target="_blank">
                                 {{ __('TERMS_AND_CONDITIONS') }}
                             </a>
                             <a href="{{ route('faq') }}">{{ __('FAQ') }}</a>
+                            <a href="{{ route('gdpr.policy.show', 'cookies') }}">{{ __('Cookie policy') }}</a>
+                            {{-- Opens the cookie dialog (GDPR package); without JavaScript it shows the cookie policy. --}}
+                            <a href="{{ route('gdpr.policy.show', 'cookies') }}" data-gdpr-consent-open>{{ __('Cookie settings') }}</a>
+                            <a href="{{ route('gdpr.request.create') }}">{{ __('Privacy request') }}</a>
                         </div>
                     </div>
                 </div>
@@ -44,10 +48,10 @@
                         <h5>{{ __('INPUT_SMS_NUMBER_HEADLINE') }}</h5>
                         <p class="title-footer-bt footerTerms">
                             {{ __('FOOTER_TEXT_1') }}
-                            <a href="{{route('legal_pages', ['slug' => 'terms-and-conditions'])}}" target="_blank">
+                            <a href="{{route('gdpr.policy.show', 'terms')}}" target="_blank">
                                 {{ __('TERMS_AND_CONDITIONS') }}</a>
                             {{ __('FOOTER_TEXT_2') }}
-                            <a href="{{route('legal_pages', ['slug' => 'privacy-policy'])}}" target="_blank">{{ __('FOOTER_LINK_DATA_PRIVACY') }}</a>
+                            <a href="{{route('gdpr.policy.show', 'privacy')}}" target="_blank">{{ __('FOOTER_LINK_DATA_PRIVACY') }}</a>
                         </P>
                     </div>
                 </div>

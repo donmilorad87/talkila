@@ -235,9 +235,9 @@
 
         <div class="w-100 tac mt16 termsandconditons">
             <p class="tac">{{ __('CALENDAR_CONFIRM_TEXT') }}
-                <a href="/legal/terms-and-conditions" target="_blank">{{ __('TERMS_AND_CONDITIONS') }}
+                <a href="{{ route('gdpr.policy.show', 'terms') }}" target="_blank">{{ __('TERMS_AND_CONDITIONS') }}
                 </a> @lang('AND')
-                <a href="/legal/privacy-policy" target="_blank">{{ __('FOOTER_LINK_PRIVACY_POLICE') }}.</a>
+                <a href="{{ route('gdpr.policy.show', 'privacy') }}" target="_blank">{{ __('FOOTER_LINK_PRIVACY_POLICE') }}.</a>
             </p>
         </div>
 

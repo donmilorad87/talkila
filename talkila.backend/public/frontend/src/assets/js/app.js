@@ -1,3 +1,8 @@
+// GDPR package (blazingsun/laravel-gdpr, installed by Composer): consent banner, privacy area, admin GDPR pages.
+// First: it sets window.gdprConsent, which ConsentCleanup below reads.
+import '../../../../../vendor/blazingsun/laravel-gdpr/resources/js/gdpr.js'
+import '../../../../../vendor/blazingsun/laravel-gdpr/resources/js/gdpr-admin.js'
+import { ConsentCleanup } from './lib/ConsentCleanup.js'
 import Toastify from 'toastify-js'
 import { ajax } from './lib/ajax.js'
 import { Carousel } from './lib/Carousel.js'
@@ -89,6 +94,8 @@ class CheckCache {
 
 
 window.Toastify = Toastify
+
+new ConsentCleanup()
 
 // Used by the scripts in assets/js that are loaded on demand and are not part of this bundle.
 window.ajax = ajax

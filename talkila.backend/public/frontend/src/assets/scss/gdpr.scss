@@ -1,0 +1,20 @@
+// GDPR package styles (blazingsun/laravel-gdpr, installed by Composer): consent banner and dialog, privacy area,
+// policy pages, admin GDPR pages. Built separately from app.scss: npm run css:gdpr -> assets/css/gdpr.css.
+@use '../../../../../vendor/blazingsun/laravel-gdpr/resources/scss/gdpr';
+@use '../../../../../vendor/blazingsun/laravel-gdpr/resources/scss/gdpr-admin';
+
+:root {
+    --gdpr-accent: #313131; // Talkila buttons ($primary-color)
+    --gdpr-accent-fg: #fff;
+}
+
+// Talkila's global `label { color: white }` (_custom.scss) would hide the package's labels on light panels.
+[data-gdpr-root],
+.gdpr-page,
+.gdpr-zone,
+.gdpr-admin,
+.gdpr-consents {
+    label {
+        color: inherit;
+    }
+}

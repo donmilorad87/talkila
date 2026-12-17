@@ -119,13 +119,9 @@
                             </div>
                         </div>
                         <div class="small-12 mb16">
+                            {{-- Terms + privacy policy (current versions), minimum age, optional marketing (GDPR package). --}}
                             <div class="check-filed-wrap">
-                                <div class="checkbox-inner align-items-none">
-                                    <input id="checkbox1" class="df aic jcc" type="checkbox">
-                                    <label for="checkbox1">{{ __('NOTICE_CONFIRMATION_WITH_TERMS_PART_1') }}
-                                        <a href="/legal/terms-and-conditions" target="_blank"> {{ __('TERMS_AND_CONDITIONS') }} </a> {{ __('NOTICE_CONFIRMATION_WITH_TERMS_PART_2') }}r <a href="/legal/privacy-policy" target="_blank"> {{ __('FOOTER_LINK_PRIVACY_POLICE') }} </a>
-                                    </label>
-                                </div>
+                                <x-gdpr::registration-consents />
                             </div>
                         </div>
                         <div class="small-12 gta">

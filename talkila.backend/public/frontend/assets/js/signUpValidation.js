@@ -154,8 +154,10 @@ function initSignUpValidation() {
                 password: passwordInput.value,
                 token: token.value
             }
-            if (document.getElementById('checkbox1')) {
-                if (document.getElementById('checkbox1').checked) {
+            // GDPR consents (<x-gdpr::registration-consents />): terms + privacy and the minimum age are required.
+            const consent = (name) => document.getElementById(name)?.checked === true
+            if (document.getElementById('gdpr_terms')) {
+                if (consent('gdpr_terms') && consent('gdpr_age')) {
                     if (nameStatus.isOk && emailStatus.isOk && passwordStatus.isOk) {
 
 
@@ -179,7 +181,10 @@ function initSignUpValidation() {
                                 'email': postData.email,
                                 'password': postData.password,
                                 'g-recaptcha-response': captchaToken || '',
-                                'affiliateRefereeHash': affiliateRefereeHash
+                                'affiliateRefereeHash': affiliateRefereeHash,
+                                'gdpr_terms': 1,
+                                'gdpr_age': 1,
+                                'gdpr_marketing': consent('gdpr_marketing') ? 1 : 0
                             },
                             beforeSend: function () {
                                 showLoading()

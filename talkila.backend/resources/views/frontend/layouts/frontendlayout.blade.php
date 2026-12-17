@@ -2,6 +2,7 @@
 <html class="no-js {{ session('language') }}" lang="{{ session('language') }}">
 
 <head>
+    <x-gdpr::consent-mode />
     @include('frontend.partials.components.head')
 </head>
 
@@ -20,7 +21,6 @@
         @endforeach
     </div>
 
-    @include('frontend.partials.components.google_tag_manager_body_top')
 
 
 
@@ -55,6 +55,7 @@
 
     </footer>
 
+    <x-gdpr::banner />
 </body>
 
 </html>

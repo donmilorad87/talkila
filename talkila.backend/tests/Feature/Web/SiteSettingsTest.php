@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-/** Google Analytics / Tag Manager IDs are set in Admin → Site settings, and load only with cookie consent. */
+/** Google Analytics / Tag Manager IDs are set in Admin → Site settings, and load only with cookie consent (GDPR package). */
 class SiteSettingsTest extends TestCase
 {
     use RefreshDatabase;
@@ -23,17 +23,6 @@ class SiteSettingsTest extends TestCase
         DB::table('role_user')->insert(['user_id' => $admin->id, 'role_id' => DB::table('roles')->where('title', 'Admin')->value('id')]);
 
         return $admin;
-    }
-
-    /** The views read the consent cookie straight from $_COOKIE (the banner's JS writes it, not Laravel). */
-    private function getWithConsent(string $consent)
-    {
-        $_COOKIE['allow_cookies'] = $consent;
-        try {
-            return $this->get('/');
-        } finally {
-            unset($_COOKIE['allow_cookies']);
-        }
     }
 
     public function test_admin_saves_valid_ids_and_rejects_malformed_ones(): void
@@ -53,23 +42,21 @@ class SiteSettingsTest extends TestCase
 
     }
 
-    public function test_trackers_load_only_when_configured_and_consented(): void
+    /** Printed only when configured, and inert until the visitor allows them in the GDPR banner (CookieBannerTest). */
+    public function test_trackers_are_printed_only_when_configured_and_wait_for_consent(): void
     {
         Cache::flush();
         $this->seed([RolesTableSeeder::class, CountriesTableSeeder::class]);
 
-        $consentAll = json_encode(['googleTagManager' => true, 'googleAnalytics' => true]);
-        $this->getWithConsent($consentAll)->assertDontSee('googletagmanager.com', false);
+        $this->get('/')->assertDontSee('googletagmanager.com', false);
 
         SiteSetting::set('google_analytics_id', 'G-ABC123XYZ9');
         SiteSetting::set('google_tag_manager_id', 'GTM-ABC1234');
 
-        $html = $this->getWithConsent($consentAll)->getContent();
-        $this->assertStringContainsString('gtag/js?id=G-ABC123XYZ9', $html);
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString('data-gdpr-src="https://www.googletagmanager.com/gtag/js?id=G-ABC123XYZ9"', $html);
         $this->assertStringContainsString('"GTM-ABC1234"', $html);
+        $this->assertStringContainsString('data-gdpr-consent="google_tag_manager"', $html);
         $this->assertStringNotContainsString('GTM-W98BPR2', $html, 'old hard-coded container is gone');
-
-        $declined = json_encode(['googleTagManager' => false, 'googleAnalytics' => false]);
-        $this->getWithConsent($declined)->assertDontSee('googletagmanager.com', false);
     }
 }

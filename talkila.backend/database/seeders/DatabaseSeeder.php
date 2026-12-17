@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             ReportReasonsTableSeeder::class,
             TalkSubCategoriesOther::class,
             PageSeeder::class,
+            LegalSeeder::class, // after PageSeeder: reads the privacy policy and terms from the pages
             CountriesVATSeeder::class,
             PartnerSeeder::class,
         ]);

@@ -29,6 +29,7 @@ use App\ModelsApi\UserDontShowAgain;
 use App\ModelsApi\UserFollowed;
 use App\ModelsApi\UserImagesApi;
 use App\Notifications\ChooseNewPasswordNotification;
+use BlazingSun\Gdpr\Facades\Gdpr;
 use Exception;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Database\Eloquent\Builder;
@@ -2950,12 +2951,13 @@ class UserApiController extends Controller
     {
         DB::beginTransaction();
         try {
-            $request->user()->deactivate();
+            Gdpr::erase($request->user());
             DB::commit();
 
             return response()->success(__('SUCCESSFULLY_DELETED_USER_ACCOUNT'));
         } catch (\Exception $exception) {
             DB::rollBack();
+            Log::error('Account deletion failed for user ' . $request->user()->id . ': ' . $exception->getMessage());
 
             return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4025, 500);
         }

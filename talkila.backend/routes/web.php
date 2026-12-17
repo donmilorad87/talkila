@@ -84,7 +84,9 @@ Route::group(['namespace' => 'Admin'], function () {
     Route::get('static/{slug}', [PageController::class, 'dynamic_page']);
 });
 
-// Dynamic created pages (need to be last in file)
-Route::group(['namespace' => 'Frontend'], function () {
-    Route::get('legal/{slug}', [FrontendHomeController::class, 'legal'])->name('legal_pages');
-});
+// The privacy policy and terms are versioned GDPR policies now (blazingsun/laravel-gdpr, /legal/{privacy|terms|cookies},
+// database/seeders/LegalSeeder.php). Old addresses of the "pages" table keep working.
+Route::permanentRedirect('legal/privacy-policy', '/legal/privacy');
+foreach (['terms-of-use', 'terms-and-conditions', 'agb'] as $oldTermsSlug) {
+    Route::permanentRedirect("legal/{$oldTermsSlug}", '/legal/terms');
+}
