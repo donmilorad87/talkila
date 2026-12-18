@@ -4,11 +4,10 @@ export function scrollToTop() {
 
     document.body.addEventListener('scroll', function() {
 
-        if (document.body.scrollTop > 400) {
-            document.getElementById('scroller').style.opacity = 1
-        } else {
-            document.getElementById('scroller').style.opacity = 0
-        }
+        const visible = document.body.scrollTop > 400
+
+        document.getElementById('scroller').style.opacity = visible ? 1 : 0
+        document.getElementById('scroller').style.pointerEvents = visible ? 'auto' : 'none'
     })
 
     document.getElementById('scroller').addEventListener('click',function(){

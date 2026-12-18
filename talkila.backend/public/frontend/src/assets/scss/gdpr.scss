@@ -6,6 +6,7 @@
 :root {
     --gdpr-accent: #313131; // Talkila buttons ($primary-color)
     --gdpr-accent-fg: #fff;
+    --gdpr-z: 10300; // the consent banner sits above Talkila's fixed widgets (#scroller is 10200)
 }
 
 // Talkila's global `label { color: white }` (_custom.scss) would hide the package's labels on light panels.

@@ -1,6 +1,7 @@
 #scroller {
     border-radius: 50%;
     opacity: 0;
+    pointer-events: none; // invisible until scrolled; must not catch taps meant for what lies under it
     transition: 0.6s;
     display: none;
     color: white;

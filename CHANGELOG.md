@@ -15,6 +15,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - Teachers are never paid for a booking with an open or approved refund request; a rejected request leaves the booking to be completed and paid as usual. The monthly payout run, which failed on every run, works again, and the daily completion run no longer skips bookings.
 - Every string of the site, the e-mails, the cookie and privacy pages and the form error messages is translated in English, German, Croatian and Polish; hundreds were empty or still English, and some showed a placeholder or a wrong number.
 - The Croatian cookie and privacy texts were in Serbian and are now Croatian.
+- The refund request screens and e-mails are translated in every language.
+- On phones the cookie banner's buttons could not be tapped: the invisible scroll-to-top button lay over them.
 - An unknown language in the address (?hl=) falls back to German instead of breaking database lists.
 ### Removed
 - The old app endpoint that refunded a cancelled call to the wallet directly.
