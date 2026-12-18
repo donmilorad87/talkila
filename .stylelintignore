@@ -8,3 +8,10 @@ talkila.backend/public/frontend/assets/css/**
 talkila.backend/public/assets/js/tinymce/**
 **/libs/**
 **/*.min.css
+# Laravel Mix output of resources/sass (see mix-manifest.json)
+talkila.backend/public/css/app.css
+# The "Plab" Bootstrap admin template (styles/responsive .scss and their compiled .css), LineIcons and ApexCharts styles
+talkila.backend/public/assets/css/styles.*
+talkila.backend/public/assets/css/responsive.*
+talkila.backend/public/assets/css/LineIcons.css
+talkila.backend/public/assets/css/apexcharts.css

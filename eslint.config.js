@@ -20,8 +20,9 @@ export default [
             `${ PUBLIC }/vendor/`,
             `${ PUBLIC }/build/`,
             `${ PUBLIC }/**/*.min.js`,
-            `${ PUBLIC }/**/lib/`,
+            `${ PUBLIC }/frontend/assets/js/lib/`, // cookieconsent, cropper, qrcode (frontend/src/assets/js/lib is ours and linted)
             `${ PUBLIC }/**/libs/`,
+            `${ PUBLIC }/frontend/assets/js/iban.js`, // iban.js library (UMD)
             `${ PUBLIC }/assets/js/tinymce/`,
             `${ PUBLIC }/assets/js/moment-with-locales.js`,
             `${ PUBLIC }/frontend/assets/js/jquery.dataTables.js`,
@@ -33,6 +34,7 @@ export default [
             `${ PUBLIC }/sockeBundle.js`,
             `${ PUBLIC }/frontend/assets/js/app.js`,
             `${ PUBLIC }/frontend/assets/js/talk/socketBundle.js`,
+            `${ PUBLIC }/frontend/assets/js/chunks/`, // vite build output of frontend/src
         ],
     },
     js.configs.recommended,
