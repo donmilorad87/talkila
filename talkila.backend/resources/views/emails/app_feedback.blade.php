@@ -1,9 +1,9 @@
 @component('mail::message')
     {!! __('APP_LEFT_REVIEW', [
-       'username' => $username,
+       'username' => e($username),
        'created'  => $created,
        'rating'   => $rating,
-       'comment'  => $comment,
+       'comment'  => e($comment),
     ])!!}
     {{ config('app.name') }}
 @endcomponent

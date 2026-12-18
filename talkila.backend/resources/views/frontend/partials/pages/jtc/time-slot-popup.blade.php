@@ -50,7 +50,7 @@
 
 
                         <label class="switch-paddle" for="availability-IDD">
-                            <span class="show-for-sr">DOWNLOAD_KITTENS</span>
+                            <span class="show-for-sr">{{ __('DOWNLOAD_KITTENS') }}</span>
                         </label>
                     </div>
                     <span class="availability-delete availabilityIdss" data-id="IDD">

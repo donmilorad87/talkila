@@ -18,6 +18,15 @@ class TranslationsCompleteTest extends TestCase
 
     private const PHP_FILES = ['auth', 'pagination', 'passwords', 'validation'];
 
+    /** Where translation keys are used: PHP, Blade and the hand-written JS (getPoTranslate reads window.i18n = en.json). */
+    private const SOURCE_DIRS = ['app', 'resources/views', 'resources/js', 'routes', 'public/frontend/src/assets/js', 'public/frontend/assets/js'];
+
+    /** Built bundles and third-party scripts in those folders. */
+    private const SKIPPED_SOURCES = '#/(chunks|lib)/|\\.min\\.js$|socketBundle\\.js$|jquery|moment#';
+
+    /** A literal first argument of __(), trans(), trans_choice(), @lang(), Lang::get() or getPoTranslate(). */
+    private const KEY_CALL = '/(?:\\b__|\\btrans|\\btrans_choice|@lang|Lang::get|getPoTranslate)\\(\\s*([\'"])((?:(?!\\1).)+)\\1\\s*[,)]/';
+
     public function test_every_app_json_key_is_translated_in_every_locale(): void
     {
         $files = array_map(fn (string $locale) => $this->json($this->lang("$locale.json")), array_combine(self::LOCALES, self::LOCALES));
@@ -27,6 +36,16 @@ class TranslationsCompleteTest extends TestCase
         foreach ($files as $locale => $strings) {
             $this->assertSame([], $this->untranslated($keys, $strings), "$locale.json");
         }
+    }
+
+    public function test_every_key_used_in_code_exists_in_en_json(): void
+    {
+        $english = $this->json($this->lang('en.json'));
+        $used = $this->keysUsedInCode();
+        $this->assertNotEmpty($used);
+
+        $missing = array_values(array_filter($used, fn (string $key) => ! array_key_exists($key, $english) && ! $this->isPhpFileKey($key)));
+        $this->assertSame([], $missing, 'keys used in code but missing from en.json (the page would show the raw key)');
     }
 
     public function test_translations_keep_the_english_placeholders(): void
@@ -77,6 +96,41 @@ class TranslationsCompleteTest extends TestCase
             $this->assertNotEmpty($menu[$locale]['name'] ?? null, "menu_languages: $locale");
             $this->assertArrayHasKey($locale, StaticProfession::DATABASE_LANGUAGE);
         }
+    }
+
+    /** @return list<string> every literal translation key in the source folders, sorted and unique */
+    private function keysUsedInCode(): array
+    {
+        $root = dirname(__DIR__, 3);
+        $keys = [];
+        foreach (self::SOURCE_DIRS as $dir) {
+            $this->assertDirectoryExists("$root/$dir");
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/$dir", \FilesystemIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                $path = $file->getPathname();
+                if (! preg_match('/\\.(php|js)$/', $path) || preg_match(self::SKIPPED_SOURCES, $path)) {
+                    continue;
+                }
+                preg_match_all(self::KEY_CALL, (string) file_get_contents($path), $matches);
+                array_push($keys, ...$matches[2]);
+            }
+        }
+        // Interpolated keys ("{$x}", "$x") are dynamic; package keys (gdpr::) live in the package.
+        $keys = array_filter(array_unique($keys), fn (string $key) => ! preg_match('/[$]|::/', $key));
+        sort($keys);
+
+        return $keys;
+    }
+
+    /** "validation.required" style keys resolve in resources/lang/en/<file>.php. */
+    private function isPhpFileKey(string $key): bool
+    {
+        if (! preg_match('/^([a-z]+)\\.[\\w.-]+$/', $key, $match)) {
+            return false;
+        }
+        $path = $this->lang("en/{$match[1]}.php");
+
+        return is_file($path) && Arr::has(require $path, substr($key, strlen($match[1]) + 1));
     }
 
     /** @return list<string> keys that are missing or blank */

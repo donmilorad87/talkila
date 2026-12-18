@@ -123,7 +123,6 @@
                 {{ __('NO_DESCRIPTION') }}
             @endif
         </p>
-        {{-- <a href="#" class="btn hollow expanded">{{ __('CHANGE_SELECTED_COURSE') }}</a> --}}
     </div>
     <div id="funnelReviewWrapTotal">
         <div class="cell small-12 fl" id="funnelReviewWrap">

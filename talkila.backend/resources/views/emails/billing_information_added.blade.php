@@ -25,27 +25,23 @@ background:#d9d9d9;
 <tbody>
 <tr>
 <td class="padding-5">{!! __('NAME') !!}</td>
-<td class="tac padding-5"><strong>{!! $original_full_name !!}</strong></td>
+<td class="tac padding-5"><strong>{{ $original_full_name }}</strong></td>
 </tr>
 <tr>
 <td class="padding-5">{!! __('ADDRESS') !!}</td>
-<td class="tac padding-5"><strong>{!! $original_address !!}</strong></td>
+<td class="tac padding-5"><strong>{{ $original_address }}</strong></td>
 </tr>
 <tr>
 <td class="padding-5">{!! __('CITY') !!}</td>
-<td class="tac padding-5"><strong>{!! $original_city!!}</strong></td>
+<td class="tac padding-5"><strong>{{ $original_city }}</strong></td>
 </tr>
 <tr>
 <td class="padding-5">{!! __('ZIP_CODE') !!}</td>
-<td class="tac padding-5"><strong>{!! $original_zip_code !!}</strong></td>
+<td class="tac padding-5"><strong>{{ $original_zip_code }}</strong></td>
 </tr>
-{{--<tr>--}}
-{{--<td class="padding-5">{!! __('BILLING_ADDED_TAX_ID') !!}</td>--}}
-{{--<td class="tac padding-5"><strong>{!! $original_tax_id !!}</strong></td>--}}
-{{--</tr>--}}
 <tr>
 <td class="padding-5">{!! __('COUNTRY') !!}</td>
-<td class="tac padding-5"><strong>{!! $original_country !!}</strong></td>
+<td class="tac padding-5"><strong>{{ $original_country }}</strong></td>
 </tr>
 </tbody>
 </table>

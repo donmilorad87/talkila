@@ -43,6 +43,8 @@ return [
         'title' => 'Users',
         'title_singular' => 'User',
         'fields' => [
+            'follower' => 'Followers',
+            'bookings' => 'Bookings',
             'id' => 'ID',
             'id_helper' => '',
             'name' => 'Name',
@@ -505,6 +507,7 @@ return [
             'german_helper' => '',
             'croatian' => 'Croatian',
             'croatian_helper' => '',
+            'polish' => 'Polish',
         ],
     ],
     'cms' => [
@@ -654,10 +657,18 @@ return [
             'deleted_at_helper' => '',
         ],
     ],
+    'autocompleteTag' => [
+        'title' => 'Autocomplete tags',
+    ],
+    'staticCommission' => [
+        'commission' => 'Commission',
+    ],
     'userBookmarkedTalks' => [
         'title' => 'User Bookmarked Talks',
         'title_singular' => 'User Bookmarked Talk',
         'fields' => [
+            'name' => 'Talk',
+            'short_code' => 'Short code',
             'id' => 'ID',
             'id_helper' => '',
             'user_id' => 'User Id',
@@ -827,6 +838,7 @@ return [
         'title' => 'Billing Address',
         'title_singular' => 'Billing Address',
         'fields' => [
+            'lastname' => 'Last name',
             'id' => 'ID',
             'id_helper' => '',
             'street' => 'Street',
@@ -865,6 +877,8 @@ return [
         'extensions' => 'Extensions',
         'billing' => 'Billing',
         'fields' => [
+            'extension' => 'Extension',
+            'type' => 'Type',
             'id' => 'ID',
             'id_helper' => '',
             'state' => 'State',

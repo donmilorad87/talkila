@@ -2,7 +2,7 @@
     <div class='cell medium-12 large-8'>
         <div class="setting-inner">
             <div class="form-wrapper">
-                <h6>{{ __('PROFILE_SETTINGS') }}s</h6>
+                <h6>{{ __('PROFILE_SETTINGS') }}</h6>
                 <p>{{ __('JTC_STEP_1') }}</p>
                 <div class="small-12">
                     <div class="media-object meida-mg">

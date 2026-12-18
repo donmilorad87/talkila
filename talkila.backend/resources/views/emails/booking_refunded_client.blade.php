@@ -2,7 +2,7 @@
 @component('mail::message')
 
 {!! __('BOOKING_REFUNDED_CLIENT_MESSAGE', [
-   'username_mentor' => $username_mentor,
+   'username_mentor' => e($username_mentor),
    'appName' => config('app.name')
 ])!!}
 <br>

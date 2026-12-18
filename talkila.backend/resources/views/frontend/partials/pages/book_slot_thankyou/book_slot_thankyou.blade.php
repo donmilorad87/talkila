@@ -87,7 +87,6 @@
                         <h5>{{ __('BOOK_SLOT_SAFE_1') }}!</h5>
                         <p>
                             {{ __('BOOK_SLOT_SAFE_2') }}
-{{--                            <br> {{ __('BOOK_SLOT_SAFE_3') }}--}}
                         </p>
                     </li>
                 </ul>

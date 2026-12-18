@@ -185,7 +185,7 @@
                                             {{ __('FIND_YOUR_TALK') }}
                                         </h6>
                                         <p class="cblack fs14 lh20">
-                                            {!! __('OFFER_SEVERAL_TALKS', ['username' => $userData['name']]) !!}
+                                            {!! __('OFFER_SEVERAL_TALKS', ['username' => e($userData['name'])]) !!}
                                         </p>
                                     </div>
 
@@ -252,7 +252,7 @@
                                         </h6>
 
                                         <p class="cblack fs14 lh20">
-                                            {!! __('HAS_SET_AVAILABILITES', ['username' => $userData['name']]) !!}
+                                            {!! __('HAS_SET_AVAILABILITES', ['username' => e($userData['name'])]) !!}
                                         </p>
                                     </div>
 
@@ -305,7 +305,7 @@
                                         </h6>
                                         <p class="cblack fs14 lh20">
 
-                                            {!! __('WILL_BE_CREATED', ['username' => $userData['name']]) !!}
+                                            {!! __('WILL_BE_CREATED', ['username' => e($userData['name'])]) !!}
 
                                         </p>
                                     </div>
