@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Web;
 
+use App\Models\Booking;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
@@ -159,7 +160,7 @@ class TalkJoinLinkTest extends TestCase
     public function test_a_canceled_booking_does_not_open_the_link(): void
     {
         [, $student] = $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
-        \App\Models\Booking::query()->update(['state' => \App\Models\Booking::STATE['canceled']]);
+        Booking::query()->update(['state' => Booking::STATE['canceled']]);
 
         $this->join($student->talk_token);
 
