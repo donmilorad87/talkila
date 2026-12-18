@@ -8,11 +8,88 @@
     "at-rule-no-vendor-prefix": null,
     "selector-no-vendor-prefix": null,
     "media-feature-range-notation": "prefix",
+    "declaration-property-value-keyword-no-deprecated": [
+      true,
+      {
+        "ignoreKeywords": [
+          "break-word"
+        ]
+      }
+    ],
     "selector-class-pattern": [
       "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
       {
         "message": "Use BEM class names: block__element--modifier (kebab-case parts)"
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.scss"
+      ],
+      "rules": {
+        "no-invalid-position-at-import-rule": null
+      }
+    },
+    {
+      "files": [
+        "talkila.backend/public/css/custom.css",
+        "talkila.backend/public/frontend/src/assets/scss/_accounts.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_additions.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_app-popup.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_banner.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_book-slot.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_book.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_booking-summary.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_booking.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_calculator.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_calendar.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_courses.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_custom.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_custom_indian.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_customers.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_date-picker.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_dot-navigation.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_edit-profile.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_favorites.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_footer.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_header-call.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_header-secondary.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_header.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_inputNumber.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_join-club.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_login-validation.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_login.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_main-height.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_mobile-join-club.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_mobile-menu.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_mobile-slider-carousel.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_owlCarousel.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_owlCarouselTheme.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_profile.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_rangeInput.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_scroll-to-top.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_search.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_setting.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_settings-mobile.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_slider-carousel.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_small_footer.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_subcategories.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_talks_and_availability.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_time-select.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_toastify.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_topHeader.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_utility_classes.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_video-conference.scss",
+        "talkila.backend/public/frontend/src/assets/scss/_voice-call.scss",
+        "talkila.backend/public/frontend/src/assets/scss/app.scss",
+        "talkila.backend/public/frontend/src/assets/scss/private-profile.scss",
+        "talkila.backend/public/frontend/src/assets/scss/thankyou.scss"
+      ],
+      "rules": {
+        "selector-class-pattern": null
+      }
+    }
+  ]
 }

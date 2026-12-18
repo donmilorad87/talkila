@@ -15,3 +15,5 @@ talkila.backend/public/assets/css/styles.*
 talkila.backend/public/assets/css/responsive.*
 talkila.backend/public/assets/css/LineIcons.css
 talkila.backend/public/assets/css/apexcharts.css
+# Minified, no source in the repo
+talkila.backend/public/assets/css/calendar.css
