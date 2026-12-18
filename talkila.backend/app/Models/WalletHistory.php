@@ -80,12 +80,6 @@ class WalletHistory extends Model
         'PAYOUT' => 'Payout',
     ];
 
-    const ISDELETE = [
-        'CHARGEABLE' => '0',
-        'NON_CHARGEABLE' => '1',
-        'REFUNDABLE' => '2',
-    ];
-
     const TIME = [
         'Hrs24' => 86400,
     ];
@@ -187,19 +181,6 @@ class WalletHistory extends Model
             ->get();
 
         return $data;
-    }
-
-    public function getCancelTransactionByBookingId($bookingId)
-    {
-        // return DB::select('select * from wallet_ledgers where booking_id = ? AND status = ?', array($bookingId, 2));
-        return WalletHistory::where('booking_id', $bookingId)
-            ->where('status', 2)
-            ->get();
-    }
-
-    public function updateCancelCallFlag($flag, $status, $bookingId)
-    {
-        return DB::update('update wallet_ledgers set is_delete = ?, status = ? where booking_id = ? AND status = 2', [$flag, $status, $bookingId]);
     }
 
     public function getPricePerminute($amount, $totalTime, $actualTime)

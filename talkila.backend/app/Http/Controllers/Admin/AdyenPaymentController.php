@@ -192,32 +192,6 @@ class AdyenPaymentController
         }
     }
 
-    public function adyenCancelOrRefundPayment($bookingId)
-    {
-        try {
-            $client = $this->initializeAdyen();
-            $service = new Modification($client);
-
-            $bookingPaymentDetailsData = $this->getBookingPaymentDetailsDataForAdyen($bookingId);
-
-            $params = [
-                'merchantAccount' => config('talkila.adyen.merchant_account'),
-                'originalReference' => $bookingPaymentDetailsData->payment_reference,
-            ];
-            Log::notice('::adyenCancelOrRefundPayment::');
-            Log::notice($params);
-
-            $result = $service->cancelOrRefund($params);
-
-            Log::notice($result);
-
-            return $result;
-        } catch (AdyenException $exception) {
-            Log::notice('::adyenCancelOrRefundPayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5004, self::class, __FUNCTION__, [$bookingId]);
-        }
-    }
-
     public function adyenRefundPayment($bookingId)
     {
         try {

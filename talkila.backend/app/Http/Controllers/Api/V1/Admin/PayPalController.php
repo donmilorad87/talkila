@@ -235,37 +235,6 @@ class PayPalController extends Controller
         }
     }
 
-    public function paypalRefundPayment($paymentId)
-    {
-        try {
-            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentId');
-            Log::notice($paymentId);
-
-            $paypalHelper = new PayPalHelper;
-            $paypalResponse = $paypalHelper->paymentRefund($paymentId);
-            //            $paypalResponse = $paypalHelper->paymentRefund($data['order_id']);
-
-            Log::notice($paypalResponse);
-            if (! isset($paypalResponse['data'])) {
-                return response()->error(__('SOMETHING_WENT_WRONG'));
-            }
-
-            return response()->json($paypalResponse, 200);
-        } catch (\Exception $exception) {
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-
-            app(Handler::class)->report(
-                $exception,
-                Handler::PRIORITY['PAYMENT'],
-                Handler::TYPE_EXCEPTION_10005,
-                self::class,
-                __FUNCTION__
-            );
-
-            return response()->error('Error: '.Handler::TYPE_EXCEPTION_10005, 500);
-        }
-    }
-
     /**
      * Attempt to connect the user via authorization code for Payout.
      *

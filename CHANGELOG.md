@@ -6,6 +6,10 @@ versions: [SemVer](https://semver.org/). Newest first.
 ## [Unreleased]
 ### Security
 - The call join link works only for that booking's teacher and student, from 10 minutes before the call until 10 minutes after its scheduled end, and never replaces a login of someone else; it stays reusable for rejoining. Expired links open the login page with a message.
+### Changed
+- Refunds are never automatic. A student asks for a refund on the booking page with a reason (once per booking, up to 14 days after the talk); cancelling in time, a teacher no-show or a closed account opens such a request instead of paying back. Admins review the queue (booking, amount, how it was paid, reason) and either approve it, back to the card, PayPal or Adyen payment or to the wallet, which e-mails both sides, or reject it with a reason the student receives by e-mail.
+### Removed
+- The old app endpoint that refunded a cancelled call to the wallet directly.
 
 ## [1.1.8] - 2026-12-18
 ### Security

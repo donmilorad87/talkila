@@ -367,7 +367,6 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::patch('payment-methods/update', [PaymentMethodController::class, 'update']);
     Route::delete('payment-methods/delete', [PaymentMethodController::class, 'destroy']);
 
-    Route::post('cancel-call', [WalletController::class, 'cancelCall']);
     // Marko New Payment logic
     //    Route::post('charge-customer', [PaymentController::class, 'chargeCustomer']);
 
