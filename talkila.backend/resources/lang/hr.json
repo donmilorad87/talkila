@@ -1979,5 +1979,6 @@
     "Mark paid": "Označi kao isplaćeno",
     "Reason (what you checked in PayPal)": "Razlog (što si provjerio u PayPalu)",
     "Resolve": "Riješi",
-    "Resolve by hand": "Riješi ručno"
+    "Resolve by hand": "Riješi ručno",
+    "Check this payout in PayPal first. Nothing is sent: marking it failed returns the amount to the teacher, marking it paid closes it.": "Prvo provjerite ovu isplatu u PayPalu. Ništa se ne šalje: označavanje kao neuspjele vraća iznos nastavniku, označavanje kao plaćene je zatvara."
 }

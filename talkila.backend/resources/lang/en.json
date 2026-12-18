@@ -1979,5 +1979,6 @@
     "Mark paid": "Mark paid",
     "Reason (what you checked in PayPal)": "Reason (what you checked in PayPal)",
     "Resolve": "Resolve",
-    "Resolve by hand": "Resolve by hand"
+    "Resolve by hand": "Resolve by hand",
+    "Check this payout in PayPal first. Nothing is sent: marking it failed returns the amount to the teacher, marking it paid closes it.": "Check this payout in PayPal first. Nothing is sent: marking it failed returns the amount to the teacher, marking it paid closes it."
 }

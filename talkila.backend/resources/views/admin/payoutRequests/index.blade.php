@@ -51,7 +51,7 @@
                                                 <summary>{{ __('Resolve by hand') }}</summary>
                                                 <form method="POST" action="{{ route('admin.payout-requests.resolve', $payout->id) }}">
                                                     @csrf
-                                                    <p><small>{{ __('Check this payout in PayPal first. Nothing is sent: marking it failed puts the amount back on the teacher\'s balance, marking it paid closes it.') }}</small></p>
+                                                    <p><small>{{ __('Check this payout in PayPal first. Nothing is sent: marking it failed returns the amount to the teacher, marking it paid closes it.') }}</small></p>
                                                     <label for="resolve-status-{{ $payout->id }}">{{ __('Status') }}</label>
                                                     <select id="resolve-status-{{ $payout->id }}" name="status" class="form-control form-control-sm" required>
                                                         <option value="paid">{{ __('Mark paid') }}</option>

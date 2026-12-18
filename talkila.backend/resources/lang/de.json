@@ -1979,5 +1979,6 @@
     "Mark paid": "Als bezahlt markieren",
     "Reason (what you checked in PayPal)": "Grund (was du in PayPal geprüft hast)",
     "Resolve": "Erledigen",
-    "Resolve by hand": "Manuell erledigen"
+    "Resolve by hand": "Manuell erledigen",
+    "Check this payout in PayPal first. Nothing is sent: marking it failed returns the amount to the teacher, marking it paid closes it.": "Prüfe diese Auszahlung zuerst in PayPal. Es wird nichts gesendet: Als fehlgeschlagen markiert, geht der Betrag an die Lehrkraft zurück; als bezahlt markiert, wird sie abgeschlossen."
 }
