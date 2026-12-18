@@ -6,13 +6,15 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "scripts": {
-    "lint": "npm run lint:js; npm run lint:css",
-    "lint:js": "eslint talkila.backend/public",
+    "lint": "e=0; npm run lint:js || e=1; npm run lint:css || e=1; npm run lint:php || e=1; exit $e",
+    "lint:js": "eslint talkila.backend/public tests scripts \"*.config.js\"",
     "lint:css": "stylelint \"talkila.backend/public/**/*.{css,scss}\"",
+    "lint:php": "cd talkila.backend && vendor/bin/pint --test",
     "test:e2e": "playwright test",
     "test:groups": "node scripts/test-groups.mjs",
     "docker:up": "docker compose up -d --build --wait",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "lint:fix": "eslint --fix talkila.backend/public tests scripts \"*.config.js\"; cd talkila.backend && vendor/bin/pint"
   },
   "engines": {
     "node": ">=22"

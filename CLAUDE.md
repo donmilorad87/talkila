@@ -33,7 +33,7 @@ docker compose exec laravel composer <command>
 # Run tests (PHPUnit uses the talkila_test database; TestCase refuses any DB not named *_test)
 docker compose exec -u www-data laravel vendor/bin/phpunit --testsuite Api,Web
 npx playwright test                     # E2E against the running stack
-npm run lint                            # ESLint + Stylelint on talkila.backend/public (report-only in CI)
+npm run lint                            # ESLint + Stylelint + Pint (report-only in CI)
 npm run test:groups -- gdpr,calls       # test groups (tests/groups.json): all kinds of those groups; `all`, --kind=php|e2e|unit, --list
 node scripts/test-groups.mjs --check    # every test file must be in a group (CI lint job); manual CI runs take "Test groups"
 
@@ -75,7 +75,10 @@ docker compose exec laravel php artisan queue:work database
 
 ### Code Style
 
-StyleCI with Laravel preset (`.styleci.yml`). No local linter configured.
+Blazing Sun unified standard (see the blazing-sun-ecosystem skill): `.editorconfig` (UTF-8, LF, 4 spaces; YAML/JSON/MD 2),
+PHP via **Pint** (`talkila.backend/pint.json`, `laravel` preset), JS via ESLint (`eslint.config.js`), SCSS/CSS via Stylelint
+(`.stylelintrc.json`, BEM class names). `npm run lint` runs all three (report-only in CI); `npm run lint:fix` applies the
+autofixes.
 
 ## Architecture
 

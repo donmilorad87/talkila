@@ -5,7 +5,7 @@ import { ConsentCleanup } from '../src/assets/js/lib/ConsentCleanup.js'
 /** A document stand-in that records every cookie write and the "gdpr:consent" listener. */
 function fakeDocument() {
     const doc = { writes: [], listeners: {} }
-    Object.defineProperty(doc, 'cookie', { set: (value) => doc.writes.push(value), get: () => '' })
+    Object.defineProperty(doc, 'cookie', { set: (value) => { doc.writes.push(value) }, get: () => '' })
     doc.addEventListener = (name, listener) => { doc.listeners[name] = listener }
     return doc
 }

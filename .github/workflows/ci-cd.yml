@@ -78,17 +78,17 @@ jobs:
           if [ "${#files[@]}" -eq 0 ]; then echo "No unit tests in: $TEST_GROUPS"; exit 0; fi
           node --test "${files[@]}"
 
-      # Report-only for now: findings are listed in the summary but never fail the build.
-      # To make lint blocking later, remove `continue-on-error` from the two steps below.
-      - name: ESLint (JavaScript in talkila.backend/public)
-        id: eslint
-        continue-on-error: true
-        run: npx eslint talkila.backend/public | tee eslint.ci.log
+      # Pint comes from composer.lock; the runner's own PHP and Composer only need to unpack it (no app autoload).
+      - name: Install PHP dev tools (Pint)
+        working-directory: talkila.backend
+        run: composer install --no-interaction --no-progress --no-scripts --no-autoloader --ignore-platform-reqs
 
-      - name: Stylelint (CSS/SCSS in talkila.backend/public)
-        id: stylelint
+      # Report-only for now: findings are listed in the summary but never fail the build.
+      # To make lint blocking later, remove `continue-on-error` from the step below.
+      - name: Lint (npm run lint = ESLint + Stylelint + Pint)
+        id: lint
         continue-on-error: true
-        run: npx stylelint "talkila.backend/public/**/*.{css,scss}" | tee stylelint.ci.log
+        run: npm run lint | tee lint.ci.log
 
       - name: Release-rules tests (check-release.sh)
         id: release-rules
@@ -100,11 +100,9 @@ jobs:
         run: |
           {
             echo "## 🔍 Lint (report-only — does not fail the build)"
-            echo "- ESLint: **$(grep -oE '[0-9]+ problems?' eslint.ci.log | tail -1 || echo 'no problems')**"
-            echo "- Stylelint: **$(grep -cE '^\s+[0-9]+:[0-9]+' stylelint.ci.log || true) problems**"
+            echo "- ESLint: **$(grep -oE '[0-9]+ problems? \([0-9]+ errors?' lint.ci.log | tail -1 || echo 'no problems')**"
           } >> "$GITHUB_STEP_SUMMARY"
-          scripts/ci/summary.sh "ESLint" "${{ steps.eslint.outcome }}" eslint.ci.log
-          scripts/ci/summary.sh "Stylelint" "${{ steps.stylelint.outcome }}" stylelint.ci.log
+          scripts/ci/summary.sh "Lint" "${{ steps.lint.outcome }}" lint.ci.log
           scripts/ci/summary.sh "Release rules" "${{ steps.release-rules.outcome }}" release-rules.ci.log
 
   image:
