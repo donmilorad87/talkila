@@ -8,7 +8,12 @@ versions: [SemVer](https://semver.org/). Newest first.
 - Passwords, tokens and full request data are no longer written to the logs.
 - The frontend API requires a login for every endpoint.
 - Cancelling a booking needs a form submission with a CSRF token, so another site cannot trigger it with a link.
+- Search results can no longer be filtered through another user's blocked and followed lists.
 ### Fixed
+- E-mails (verification, bookings, no-shows) are sent from the configured sender address; the mail server refused the old one.
+- Booking from the wallet or with PayPal works when the card payment script cannot load, and pages with payments no longer throw when card payments are not configured.
+- The booking page opens for teachers without statistics yet and for visitors whose time zone is not known yet.
+- The bookings calendar pages from the month it shows, so the first "next" click no longer repeats the month.
 - Teacher and student no-shows are detected and mailed in the recipient's language; the join time was read in the wrong unit, so a no-show was never caught.
 - Adyen and websocket webhooks are processed again (every call failed), and Adyen payment events other than a successful authorisation update the booking.
 - Every admin page opens; 18 of them failed with a server error, including the payout pages.
@@ -20,7 +25,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - Deploys create the public storage link in a way the live host allows, so they no longer log an error each time.
 ### Changed
 - Lint is blocking in CI: ESLint, Stylelint and Pint must pass. Existing stylesheets keep their class names; new ones use BEM.
-- New tests for sign-up and login, bookings, payments, calls, and every user and admin page.
+- New tests for sign-up and login, bookings, payments, calls, and every user and admin page, plus browser tests that book and pay a talk, page the teacher calendar, open the call page, the admin area and sign-up.
+- Browser scripts compare with `===` everywhere (with explicit conversions where data from the page meets data from the server).
 - CI runs only the test groups named in a `[test: …]` flag in the commit message or pull request title; without a flag, and on release tags, every group runs.
 ### Removed
 - Unused scripts, stylesheets, admin template demos and routes without a page.
