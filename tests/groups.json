@@ -15,12 +15,13 @@
       ]
     },
     "calls": {
-      "description": "Video calls: rooms opened by start:newroom, no-shows and the every-minute commands, Twilio room events, /talk/incall, next talk",
+      "description": "Video calls: rooms opened by start:newroom, no-shows and the every-minute commands, Twilio room events, /talk/incall, the reusable /talk/join link, next talk",
       "php": [
         "talkila.backend/tests/Feature/Api/TwilioRoomEventTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
         "talkila.backend/tests/Feature/Web/CurrentCallRoomTest.php",
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",
+        "talkila.backend/tests/Feature/Web/TalkJoinLinkTest.php",
         "talkila.backend/tests/Feature/Console/NotifyCallDurationTest.php",
         "talkila.backend/tests/Feature/Console/CallRoomsTest.php"
       ],
