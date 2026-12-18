@@ -86,6 +86,17 @@ class UserPagesTest extends TestCase
         $this->assertSame([], $this->brokenPages($pages, $teacher), 'teacher');
     }
 
+    public function test_the_talk_and_booking_pages_render_for_a_teacher_without_metrics(): void
+    {
+        $teacher = $this->makeUser('teacher', 'Teacher');
+        $talk = $this->makeTalk($teacher);
+        $student = $this->makeUser('student');
+
+        $this->actingAs($student)->get("/teacher/talk/{$talk->id}")->assertOk();
+        $response = $this->actingAs($student)->get("/booking-summary/{$talk->id}");
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->exception?->getMessage());
+    }
+
     public function test_private_pages_send_a_guest_to_the_login(): void
     {
         $served = array_filter($this->pages(private: true), fn (string $uri) => ! $this->get($uri)->isRedirect());

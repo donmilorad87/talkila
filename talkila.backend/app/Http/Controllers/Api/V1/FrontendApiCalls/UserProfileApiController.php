@@ -194,8 +194,9 @@ class UserProfileApiController extends Controller
                 received_followers as total_followers'
                 )
                 ->where('user_id', $userId)
-                ->first()
-                ->toArray();
+                ->first()?->toArray()
+                // no metrics row until the teacher verifies the e-mail: zeros instead of a crashed booking page
+                ?? ['teacher_booked_hours' => 0, 'teacher_booked_talks' => 0, 'teacher_booked_bookings' => 0, 'teacher_booked_review_count' => 0, 'total_followers' => 0];
 
             // Get count of unique students on logged in user talks
             $teacherBookingData = optional(

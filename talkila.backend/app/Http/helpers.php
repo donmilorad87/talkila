@@ -8,9 +8,11 @@ const day = 'd';
 const hourMinuteWithAMPM = 'g:i A';
 const weekMonthDay = 'l, F jS';
 
-function getLocalTimeZone()
+// The browser's UTC offset in minutes (the "timezone" cookie set by the page scripts), else the user's, else UTC.
+// Pages pass it to the API controllers as the Time-Zone-Offset-UTC header, which they divide: never an empty string.
+function getLocalTimeZone(): string
 {
-    return isset($_COOKIE['timezone']) ? $_COOKIE['timezone'] : '';
+    return (string) (int) ($_COOKIE['timezone'] ?? request()->user()?->timezone ?? 0);
 }
 
 // $timezone: UTC offset in minutes. Queued e-mails have no logged-in user, so they pass the recipient's offset.
