@@ -227,4 +227,42 @@ class TeacherPayoutPagesTest extends TestCase
 
         $this->postJson("/v1/payouts/{$payout->id}/send-payout-summary")->assertForbidden();
     }
+
+    public function test_admin_destination_changes_get_the_same_hold_and_notice_as_the_teachers_own(): void
+    {
+        $this->freezeSecond();
+        $this->earn($this->teacher);
+        $old = ProfilPayoutMethod::query()->where('user_id', $this->teacher->id)->sole();
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->put("/profile-payout-methods/{$old->id}", ['user_id' => $this->other->id, 'method' => 2,
+            'value' => 'admin.set@example.com', 'state' => 1, 'created_at' => '2000-01-01 00:00:00'])->assertRedirect();
+        $this->actingAs($admin)->post('/profile-payout-methods', ['user_id' => $this->teacher->id, 'method' => 2,
+            'value' => 'admin.new@example.com', 'state' => 1, 'created_at' => '2000-01-01 00:00:00'])->assertRedirect();
+
+        $this->assertSame('teacher.pp@example.com', $old->fresh()->value, 'the old row is never rewritten in place');
+        $this->assertSame(0, ProfilPayoutMethod::query()->where('user_id', $this->other->id)->count(), 'never moved to another user');
+        $current = app(PayoutService::class)->destination($this->teacher);
+        $this->assertSame('admin.new@example.com', $current->value);
+        $this->assertTrue(app(PayoutService::class)->holdUntil($current)->eq(now()->addHours(48)));
+        Mail::assertQueued(PayoutDestinationChanged::class, 2);
+        $this->actingAs($this->teacher)->post('/settings/payout/request', ['amount' => '5'])->assertSessionHasErrors('amount');
+        $this->assertSame(0, PayoutRequest::query()->count());
+    }
+
+    public function test_admins_cannot_reactivate_an_old_destination_or_save_an_invalid_one(): void
+    {
+        $this->earn($this->teacher);
+        $old = ProfilPayoutMethod::query()->where('user_id', $this->teacher->id)->sole();
+        $old->forceFill(['state' => ProfilPayoutMethod::STATE['not_valid']])->save();
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->put("/profile-payout-methods/{$old->id}", ['user_id' => $this->teacher->id, 'method' => 2,
+            'value' => 'not-an-email', 'state' => 1])->assertSessionHasErrors('value');
+        $this->actingAs($admin)->put("/profile-payout-methods/{$old->id}", ['user_id' => $this->teacher->id, 'method' => 2,
+            'value' => 'teacher.pp@example.com', 'state' => 1])->assertSessionHasNoErrors();
+
+        $this->assertSame(ProfilPayoutMethod::STATE['not_valid'], (string) $old->fresh()->state);
+        $this->assertTrue(app(PayoutService::class)->holdUntil(app(PayoutService::class)->destination($this->teacher))->isFuture());
+    }
 }

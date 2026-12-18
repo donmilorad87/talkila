@@ -6,6 +6,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 ## [Unreleased]
 ### Security
 - Changing the payout destination (PayPal e-mail or IBAN) needs the current password, sends an e-mail notice, and payouts wait 48 hours after a change. Destinations are stored encrypted and shown masked. Payout requests and destination changes are limited to 5 an hour, and the older ways of changing a destination without these checks were removed.
+- A payout destination saved or edited by an admin gets the same checks as the teacher's own: it is validated, saved as a new destination with the 48-hour payout wait, and the teacher gets the e-mail notice. An admin can no longer move a destination to another user or reactivate an old one without the wait.
 - Connections to PayPal verify the server certificate.
 - A teacher can e-mail only their own payout statements, and the app endpoint that created payout statements was removed.
 ### Added

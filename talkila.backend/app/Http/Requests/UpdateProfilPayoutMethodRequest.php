@@ -3,17 +3,11 @@
 namespace App\Http\Requests;
 
 use Gate;
-use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Class UpdateProfilPayoutMethodRequest
- */
-class UpdateProfilPayoutMethodRequest extends FormRequest
+/** Admin edit: the same checks as a new destination; the owner never changes (user_id is ignored). */
+class UpdateProfilPayoutMethodRequest extends StoreProfilPayoutMethodRequest
 {
-    /**
-     * @return bool
-     */
     public function authorize()
     {
         abort_if(Gate::denies('profil_payout_method_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
@@ -21,30 +15,8 @@ class UpdateProfilPayoutMethodRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return string[][]
-     */
     public function rules()
     {
-        return [
-            'user_id' => [
-                'required',
-                'integer',
-            ],
-            'method' => [
-                'nullable',
-                'integer',
-                'max:99',
-            ],
-            'value' => [
-                'nullable',
-                'max:45',
-            ],
-            'state' => [
-                'nullable',
-                'integer',
-                'max:9',
-            ],
-        ];
+        return array_diff_key(parent::rules(), ['user_id' => true]);
     }
 }

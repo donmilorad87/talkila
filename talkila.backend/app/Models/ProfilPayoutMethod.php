@@ -33,15 +33,8 @@ class ProfilPayoutMethod extends Model
         'deleted_at',
     ];
 
-    protected $fillable = [
-        'user_id',
-        'method',
-        'value',
-        'state',
-        'created_at',
-        'updated_at',
-        'deleted_at',
-    ];
+    /** Written only by PayoutService (and its admin form), with forceFill: no mass assignment of owner or dates. */
+    protected $guarded = ['*'];
 
     const METHOD = [
         'iban' => '1',

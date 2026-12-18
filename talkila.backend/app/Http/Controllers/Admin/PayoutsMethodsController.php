@@ -9,6 +9,7 @@ use App\Http\Requests\StoreProfilPayoutMethodRequest;
 use App\Http\Requests\UpdateProfilPayoutMethodRequest;
 use App\Models\ProfilPayoutMethod;
 use App\Models\User;
+use App\Services\PayoutService;
 use Gate;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -84,9 +85,11 @@ class PayoutsMethodsController extends Controller
         return view('admin.payoutsMethods.create', compact('users'));
     }
 
-    public function store(StoreProfilPayoutMethodRequest $request)
+    /** Admin-entered destinations go through PayoutService like the teacher's own: a new row, the 48 h hold, the e-mail. */
+    public function store(StoreProfilPayoutMethodRequest $request, PayoutService $payouts)
     {
-        $profilPayoutMethod = ProfilPayoutMethod::create($request->all());
+        $payouts->changeDestination(User::query()->findOrFail($request->integer('user_id')), (string) $request->input('method'),
+            $request->destinationValue(), null);
 
         return redirect()->route('admin.profile-payout-methods.index');
     }
@@ -102,9 +105,15 @@ class PayoutsMethodsController extends Controller
         return view('admin.payoutsMethods.edit', compact('users', 'profilPayoutMethod'));
     }
 
-    public function update(UpdateProfilPayoutMethodRequest $request, ProfilPayoutMethod $profilPayoutMethod)
+    /** Disabling edits the row; anything else saves a new destination (never rewritten in place, so the hold applies). */
+    public function update(UpdateProfilPayoutMethodRequest $request, ProfilPayoutMethod $profilPayoutMethod, PayoutService $payouts)
     {
-        $profilPayoutMethod->update($request->all());
+        if ((string) $request->input('state') === ProfilPayoutMethod::STATE['not_valid']) {
+            $profilPayoutMethod->forceFill(['state' => ProfilPayoutMethod::STATE['not_valid']])->save();
+        } else {
+            $payouts->changeDestination(User::withTrashed()->findOrFail($profilPayoutMethod->user_id), (string) $request->input('method'),
+                $request->destinationValue(), null);
+        }
 
         return redirect()->route('admin.profile-payout-methods.index');
     }
@@ -120,6 +129,7 @@ class PayoutsMethodsController extends Controller
 
     public function userPayoutMethod(Request $request, $id)
     {
+        abort_if(Gate::denies('profil_payout_method_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         if ($request->ajax()) {
             $query = ProfilPayoutMethod::with(['user'])->where('user_id', $id)->get();
 

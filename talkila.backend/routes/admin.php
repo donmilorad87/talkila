@@ -159,7 +159,7 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::delete('profile-payout-methods/destroy', [PayoutsMethodsController::class, 'massDestroy'])->name('profile-payout-methods.massDestroy');
     Route::post('profile-payout-methods/parse-csv-import', [PayoutsMethodsController::class, 'parseCsvImport'])->name('profile-payout-methods.parseCsvImport');
     Route::post('profile-payout-methods/process-csv-import', [PayoutsMethodsController::class, 'processCsvImport'])->name('profile-payout-methods.processCsvImport');
-    Route::resource('profile-payout-methods', PayoutsMethodsController::class);
+    Route::resource('profile-payout-methods', PayoutsMethodsController::class)->parameters(['profile-payout-methods' => 'profilPayoutMethod']);
     Route::get('user-payout-methods/{id}', [PayoutsMethodsController::class, 'userPayoutMethod'])->name('user-payout-methods.userPayoutMethod');
 
     Route::get('adyen-payment-methods', [AdyenPaymentController::class, 'adyenPaymentMethods'])->name('adyen-payment-methods');
