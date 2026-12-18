@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.12] - 2026-12-18
 ### Security
 - Live-call updates (call end, extensions, raised hands, screen share, kicks) reach only the people in that call: each user's and each room's channel is private and signed for its own user or the room's participants. Mobile apps must subscribe to `private-user.{id}` / `private-room.{id}` and sign at `/api/broadcasting/auth` with their API token (see the README).
 - Names, messages, reviews and billing addresses that users typed are escaped in e-mails and on profile pages, so nobody can put HTML into another person's e-mail or page.
@@ -157,7 +159,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.11...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.12...HEAD
+[1.1.12]: https://github.com/donmilorad87/talkila/compare/v1.1.11...v1.1.12
 [1.1.11]: https://github.com/donmilorad87/talkila/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/donmilorad87/talkila/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/donmilorad87/talkila/compare/v1.1.8...v1.1.9
