@@ -1972,5 +1972,7 @@
     "VERIFY_NEW_SUPPLIER_HEADLINE": "Novi korisnik :name",
     "VERIFY_NEW_SUPPLIER_SUBJECT": "Novi nastavnik :name (korisničko ime :username) čeka potvrdu",
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Tvoj račun (:username) je blokiran. Razlog: :block_reason",
-    "YOU_HEADLINE": "Ti"
+    "YOU_HEADLINE": "Ti",
+    "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Ručno se može riješiti samo isplata koja se više ne šalje automatski: nakon posljednjeg pokušaja, netaknuta :minutes minuta.",
+    "Payout marked as :status.": "Isplata je označena kao: :status."
 }

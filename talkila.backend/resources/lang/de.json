@@ -1972,5 +1972,7 @@
     "VERIFY_NEW_SUPPLIER_HEADLINE": "Neuer Anbieter :name",
     "VERIFY_NEW_SUPPLIER_SUBJECT": "Neuer Anbieter zu verifizieren: :name (:username)",
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Dein Konto (:username) wurde gesperrt. Grund: :block_reason",
-    "YOU_HEADLINE": "Du"
+    "YOU_HEADLINE": "Du",
+    "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Nur eine Auszahlung, die nicht mehr automatisch gesendet wird, kann manuell erledigt werden: nach dem letzten Versuch, :minutes Minuten unverändert.",
+    "Payout marked as :status.": "Auszahlung markiert als: :status."
 }

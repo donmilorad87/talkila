@@ -1972,5 +1972,7 @@
     "VERIFY_NEW_SUPPLIER_HEADLINE": "New supplier :name",
     "VERIFY_NEW_SUPPLIER_SUBJECT": "New teacher to verify: :name (:username)",
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Your account (:username) has been blocked. Reason: :block_reason",
-    "YOU_HEADLINE": "You"
+    "YOU_HEADLINE": "You",
+    "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.",
+    "Payout marked as :status.": "Payout marked as :status."
 }

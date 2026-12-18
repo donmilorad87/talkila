@@ -1972,5 +1972,7 @@
     "VERIFY_NEW_SUPPLIER_HEADLINE": "Nowy dostawca :name",
     "VERIFY_NEW_SUPPLIER_SUBJECT": "Nowy nauczyciel do weryfikacji: :name (:username)",
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Twoje konto (:username) zostało zablokowane. Powód: :block_reason",
-    "YOU_HEADLINE": "Ty"
+    "YOU_HEADLINE": "Ty",
+    "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Ręcznie można rozstrzygnąć tylko wypłatę, która nie jest już wysyłana automatycznie: po ostatniej próbie, nietkniętą przez :minutes min.",
+    "Payout marked as :status.": "Wypłata oznaczona jako: :status."
 }
