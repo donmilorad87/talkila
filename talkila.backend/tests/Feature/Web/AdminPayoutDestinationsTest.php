@@ -11,6 +11,7 @@ use App\Models\User;
 use Database\Seeders\PermissionRoleTableSeeder;
 use Database\Seeders\PermissionsTableSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Tests\Concerns\MakesTalkilaData;
 use Tests\TestCase;
@@ -151,5 +152,45 @@ class AdminPayoutDestinationsTest extends TestCase
         DB::table('payouts')->where('id', $payout->id)->update(['payout_date' => '2026-11-30 00:00:00']);
 
         return $payout->fresh();
+    }
+
+    private function auditRow(string $subjectType, string $properties): int
+    {
+        return DB::table('audit_logs')->insertGetId(['description' => 'created', 'subject_id' => 1, 'subject_type' => $subjectType,
+            'user_id' => $this->admin->id, 'properties' => $properties, 'host' => '127.0.0.1', 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    /** Card #16: older audit rows of payout destinations hold the plain value; the command masks only that, once. */
+    public function test_old_audit_rows_get_their_payout_destination_masked_once_and_nothing_else(): void
+    {
+        $paypal = $this->auditRow(ProfilPayoutMethod::class, json_encode(['id' => 7, 'method' => '2', 'value' => self::EMAIL, 'state' => '1']));
+        $iban = $this->auditRow(ProfilPayoutMethod::class, json_encode(['id' => 8, 'method' => '1', 'value' => self::IBAN]));
+        $masked = $this->auditRow(ProfilPayoutMethod::class, json_encode(['id' => 9, 'method' => '2', 'state' => '1']));
+        $other = $this->auditRow(User::class, json_encode(['id' => 3, 'value' => self::EMAIL]));
+        $broken = $this->auditRow(ProfilPayoutMethod::class, '{not json '.self::IBAN);
+        $untouched = fn () => DB::table('audit_logs')->whereIn('id', [$masked, $other, $broken])->orderBy('id')->pluck('properties')->all();
+        $before = $untouched();
+
+        $this->assertSame(0, Artisan::call('audit-logs:mask-payout-destinations', ['--dry-run' => true]));
+        $this->assertStringContainsString('2 audit rows', Artisan::output());
+        $this->assertStringContainsString(self::EMAIL, (string) DB::table('audit_logs')->where('id', $paypal)->value('properties'), 'dry run changes nothing');
+
+        $this->assertSame(0, Artisan::call('audit-logs:mask-payout-destinations'));
+        $this->assertSame(['id' => 7, 'method' => '2', 'value' => 't***@example.com', 'state' => '1'],
+            json_decode((string) DB::table('audit_logs')->where('id', $paypal)->value('properties'), true));
+        $this->assertSame('DE89 **** 3000', json_decode((string) DB::table('audit_logs')->where('id', $iban)->value('properties'), true)['value']);
+        $this->assertSame($before, $untouched());
+
+        $this->assertSame(0, Artisan::call('audit-logs:mask-payout-destinations'));
+        $this->assertStringContainsString('0 audit rows', Artisan::output(), 'idempotent');
+    }
+
+    public function test_the_deploy_migration_masks_old_audit_rows(): void
+    {
+        $paypal = $this->auditRow(ProfilPayoutMethod::class, json_encode(['method' => '2', 'value' => self::EMAIL]));
+
+        (require database_path('migrations/2026_12_19_000002_mask_payout_destinations_in_audit_logs.php'))->up();
+
+        $this->assertStringNotContainsString(self::EMAIL, (string) DB::table('audit_logs')->where('id', $paypal)->value('properties'));
     }
 }
