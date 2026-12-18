@@ -42,6 +42,8 @@ class Kernel extends ConsoleKernel
         $this->artisan($schedule, 'update:users_inactive')->dailyAt('00:15');
         $this->artisan($schedule, 'remove:not_verified_users')->everyThirtyMinutes();
         $this->artisan($schedule, 'calendars:sync')->dailyAt('00:00');
+        // Teacher no-shows only open refund requests for admin review; it never moves money.
+        $this->artisan($schedule, 'bookings:refund')->everyTenMinutes()->withoutOverlapping(10);
 
         foreach (['check_talk_start_time_one_minute', 'check_talk_start_time_ten_minutes', 'calendars:fetch',
             'notify:duration', 'start:newroom'] as $command) {

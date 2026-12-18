@@ -64,6 +64,14 @@ class ScheduleRunsInProcessTest extends TestCase
             'calendars:sync' => '0 0 * * *',
             'notify:duration' => '* * * * *',
             'start:newroom' => '* * * * *',
+            'bookings:refund' => '*/10 * * * *',
         ], $timing);
+    }
+
+    public function test_no_show_refund_requests_never_run_twice_at_once(): void
+    {
+        $event = collect($this->appEvents())->sole(fn ($event) => $event->description === 'bookings:refund');
+
+        $this->assertTrue($event->withoutOverlapping);
     }
 }

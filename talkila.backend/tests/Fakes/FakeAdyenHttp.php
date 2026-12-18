@@ -7,6 +7,7 @@ namespace Tests\Fakes;
 use Adyen\Client;
 use Adyen\HttpClient\ClientInterface;
 use Adyen\Service;
+use Illuminate\Contracts\Container\Container;
 
 /**
  * Adyen without the network: records every request (URL and JSON body) and answers with one canned response.
@@ -19,7 +20,7 @@ class FakeAdyenHttp implements ClientInterface
 
     public function __construct(private array $response) {}
 
-    public static function install(\Illuminate\Contracts\Container\Container $app, array $response): self
+    public static function install(Container $app, array $response): self
     {
         $fake = new self($response);
         $client = new Client;
