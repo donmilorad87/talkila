@@ -54,7 +54,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Str;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -784,10 +783,6 @@ class BookingsApiController extends Controller
                 }
 
                 $this->updateDefaultPaymentMethod($request);
-
-                if ($talk['call_type'] == CallTypes::GROUP) {
-                    $this->setTalkTokens((int) $participantUserId, (int) $talk['teacher_user_id']);
-                }
 
                 $billing = $request->user()->billing;
                 $vat_id = $vat_id ?? $billing->countries_id;
@@ -3274,28 +3269,5 @@ class BookingsApiController extends Controller
                 $newBooking->vat
             )
         );
-    }
-
-    /**
-     * Set Talk Token for Supplier and the Client which will be used when redirecting from the Mobile App to the Web app.
-     *
-     * @param  int  $clientId  Booking Client ID.
-     * @param  int  $supplierId  Booking Supplier ID.
-     */
-    protected function setTalkTokens(int $clientId, int $supplierId): void
-    {
-        User::query()
-            ->find($clientId)
-            ->update([
-                'talk_token' => Str::random(40),
-                'talk_token_used_at' => null,
-            ]);
-
-        User::query()
-            ->find($supplierId)
-            ->update([
-                'talk_token' => Str::random(40),
-                'talk_token_used_at' => null,
-            ]);
     }
 }

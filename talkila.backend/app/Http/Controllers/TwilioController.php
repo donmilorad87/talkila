@@ -28,6 +28,7 @@ use App\Events\SupplierAcceptRaisedHand;
 use App\Events\SupplierRejectRaisedHand;
 use App\Exceptions\Handler;
 use App\Models\Booking;
+use App\Models\BookingJoinToken;
 use App\Models\HelperModel;
 use App\Models\Notifications;
 use App\Models\SocketCallsProtocol;
@@ -1112,7 +1113,7 @@ class TwilioController extends Controller
                 $socketParticipant->talk_start_time = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
                 $socketParticipant->user_image = $socketParticipant->user_image ?: '/assets/images/avatar.svg';
                 $response['room'] = $socketParticipant;
-                $redirectUrl = config('app.frontend_url')."/talk/join?token={$socketParticipant->user->talk_token}";
+                $redirectUrl = config('app.frontend_url').'/talk/join?token='.BookingJoinToken::for((int) $socketParticipant->booking_id, (int) $user_id);
                 $response['room']['redirect_url'] = SocketRoom::find($response['room']['room_id'])->call_type === CallTypes::GROUP ? $redirectUrl : null;
                 $waitingForSupplier = (int) (SocketRoom::find($response['room']['room_id'])->duration <= 15 ? config('duration.room.short') : config('duration.room.long'));
                 $response['room']['waiting_for_supplier_until'] = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($waitingForSupplier)->toDateTimeString();

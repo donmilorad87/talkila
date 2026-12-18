@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ApiRequests\UpdateTalkRequest;
 use App\Models\Booking;
+use App\Models\BookingJoinToken;
 use App\Models\SocketRoom;
 use App\ModelsApi\Talk;
 use App\ModelsApi\User;
@@ -506,15 +507,16 @@ class HomeController extends Controller
     private const JOIN_LINK_MARGIN_MINUTES = 10;
 
     /**
-     * The reusable call link (rejoin after a drop): only for a participant of a booking that is on now, give or
-     * take the margin. Never switches a session that belongs to someone else.
+     * The reusable call link (rejoin after a drop): one token per participant of one booking, valid only while that
+     * booking is on, give or take the margin. Never switches a session that belongs to someone else.
      */
     public function joinVideoViaToken(Request $request): RedirectResponse
     {
         $token = (string) $request->query('token', '');
-        $user = $token === '' ? null : (new User)->findViaToken($token);
+        $joinToken = $token === '' ? null : BookingJoinToken::query()->where('token', $token)->first();
+        $user = $joinToken?->user;
 
-        if (! $user || ! $this->hasBookingOnNow($user->id)) {
+        if (! $user || ! $this->isBookingOnNow($joinToken->booking_id, $user->id)) {
             return redirect()->route('login')
                 ->with('alert-danger', __('This call link has expired or is not valid. Please log in to join your call.'));
         }
@@ -527,7 +529,6 @@ class HomeController extends Controller
             auth()->loginUsingId($user->id); // regenerates the session id
         }
 
-        $user->update(['talk_token_used_at' => now()]);
         $token = $user->createToken('Personal Access Token')->accessToken;
         session()->put('access_token', 'Bearer '.$token);
 
@@ -536,12 +537,13 @@ class HomeController extends Controller
         ]);
     }
 
-    /** Is the user the student or the teacher of a paid booking within its call window (UTC) right now? */
-    private function hasBookingOnNow(int $userId): bool
+    /** Is the booking paid, the user its student or teacher, and now within its call window (UTC)? */
+    private function isBookingOnNow(int $bookingId, int $userId): bool
     {
         $now = now('UTC');
 
         return Booking::query()
+            ->whereKey($bookingId)
             ->where('state', Booking::STATE['paid'])
             ->where(fn ($query) => $query->where('participant_user_id', $userId)->orWhere('teacher_user_id', $userId))
             ->where('start_call', '<=', $now->copy()->addMinutes(self::JOIN_LINK_MARGIN_MINUTES)->format('Y-m-d H:i:s'))

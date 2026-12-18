@@ -1701,18 +1701,6 @@ class User extends Authenticatable
         return $this->availabilities()->exists();
     }
 
-    /**
-     * Find the User via 'talk_token'.
-     *
-     * @param  string  $token  Join Talk token.
-     */
-    public function findViaToken(string $token): ?User
-    {
-        return $this->where('talk_token', $token)
-            // ->whereNull('talk_token_used_at')
-            ->first();
-    }
-
     /* Accessors/Mutators
        ============================== */
 

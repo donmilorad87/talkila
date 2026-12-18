@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
 ### Fixed
 - The teacher's 80 % share and the requested payout amount are computed in whole cents without floating-point maths, rounded half up to the cent.
 
