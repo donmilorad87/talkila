@@ -6,6 +6,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 ## [Unreleased]
 ### Security
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
+### Changed
+- Payouts are PayPal-only for now: a bank account (IBAN) can no longer be added as a payout destination, by a teacher or an admin. A teacher whose destination is still an IBAN is asked to add a PayPal account; the old IBAN stays stored, unused, and an admin can still disable it.
 ### Fixed
 - The teacher's 80 % share and the requested payout amount are computed in whole cents without floating-point maths, rounded half up to the cent.
 
