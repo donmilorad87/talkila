@@ -674,9 +674,7 @@ function findParticipantToMute(x, y, z) {
 
 function showHideStudents(callType) {
 
-    if (callType === 1) {
-
-    } else {
+    if (callType !== 1) {
         if (document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox').length === 0) {
             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.remove('small-8')
             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.add('small-12')
@@ -759,7 +757,7 @@ function getCancelationReasonsFunction(booking_id) {
                             }
                         },
                         error: function (errorMessage) {
-                            Sentry.captureException(new GetExtendCallItemListError(errorMessage));
+                            Sentry.captureException(new Error('GetExtendCallItemListError: ' + errorMessage));
                         }
                     })
 
@@ -971,9 +969,7 @@ function showHideParticipants() {
 
                     } else if (call.user_type == UserTypes.PROVIDER) {
 
-                        if (document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox').length < 1) {
-
-                        } else {
+                        if (!(document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox').length < 1)) {
                             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.remove('small-12')
                             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.add('small-8')
 

@@ -121,8 +121,6 @@ function checkForMutedUsers(data) {
                     }, 610)
 
 
-                } else if (activeUsers[i].video_status === 31) {
-
                 }
 
             }
@@ -172,8 +170,6 @@ function checkForMutedUsers(data) {
                             participantVideoFrame.getElementsByClassName('turnOfVideo')[0].style.transform = 'scale(1)'
                         }, 320)
 
-
-                    } else if (activeUsers[i].video_status === 31) {
 
                     }
 

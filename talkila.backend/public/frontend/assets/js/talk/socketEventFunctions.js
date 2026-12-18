@@ -26,7 +26,7 @@ function SUPPLIER_SET_CLIENT_VIDEO_ON_Send_Event_Function(call, participant_iden
     }, call)
 }
 
-function KICK_PARTICIPANT_Send_Event_Function(call, participant_identity, reason) {
+function KICK_PARTICIPANT_Send_Event_Function(call, participant_identity) {
     sendEvents(Events.KICK_PARTICIPANT, {
         user_id: parseInt(participant_identity),
         // TODO: Pass the reason here

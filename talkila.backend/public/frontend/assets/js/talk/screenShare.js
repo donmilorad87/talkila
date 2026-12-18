@@ -123,11 +123,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 
 
 
-        if (data.user_id == userObj.id) {
-
-
-
-        } else {
+        if (data.user_id != userObj.id) {
 
 
 
@@ -156,9 +152,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 function ScreenShareOff_Socket_Listen_Function(call, userObj) {
     window.Echo.channel("room." + call.socket_room_id).listen("ScreenShareOff", function (data) {
 
-        if (data.user_id == userObj.id) {
-
-        } else {
+        if (data.user_id != userObj.id) {
 
             if (localStorage.getItem('arrayForScreenShare') !== null) {
 

@@ -1,7 +1,7 @@
 /**
  * append the track to div - on video sets width 100 - can be removed once fixed via css
  */
-function trackSubscribed(div, track, trackName) {
+function trackSubscribed(div, track) {
 
     const element = track.attach()
 

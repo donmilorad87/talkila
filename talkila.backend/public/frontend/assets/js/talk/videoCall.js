@@ -227,7 +227,7 @@ function connectToSocket(connectFun, createLocalTracksFun, createLocalVideoTrack
         fromAppObj = document.getElementById('fromAppObj').value
         history.pushState({}, document.title, location.origin + location.pathname)
 
-    } catch (error) {
+    } catch {
         fromAppObj = false
 
     }
@@ -465,20 +465,10 @@ function connectToRoom(data) {
             })
         }
 
-    } else if (call.call_type === CallTypes.ONE_TO_ONE) {
-
     }
 
 
 
-    //get supplier id
-    let client_profile_picture
-    for (let i = 0; i < others.length; i++) {
-        if (others[i].user_id != call.provider_id) {
-            client_profile_picture = others[i].user_image
-        }
-
-    }
 
 
     // Display or hide extension button
@@ -655,12 +645,6 @@ function connectToRoom(data) {
 
 function connectToTwillioRoom(data, pointerForRecconection) {
 
-    let audio = true
-
-    if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
-        audio = false
-    }
-
     connect(call.access_token, {
         audio: false,
         video: false,
@@ -740,7 +724,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
 
             //onunload occurs when the user navigates away from the page
             //disconect from socket server
-            window.onunload = function (event) {
+            window.onunload = function () {
                 window.Echo.disconnect()
                 if (call.user_type == UserTypes.CLIENT) {
                     clearInterval(checkForExtendionInterval)
@@ -773,9 +757,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
             // if the page is shown, play the video
 
             function handleVisibilityChange() {
-                if (document[hidden]) {
-
-                } else {
+                if (!document[hidden]) {
                     console.log(twilioRoom.state)
                     //location.reload()
                 }
@@ -1259,7 +1241,7 @@ function teacherEnteringRoom(participant) {
 
                 }
             } else {
-                turnOnVideo.style.cssText = 'display: none; opacity: 1; transform: scale(1);'
+                teacherBox.style.cssText = 'display: none; opacity: 1; transform: scale(1);'
                 turnOfVideo.style.cssText = 'display: flex; opacity: 1; transform: scale(1);'
             }
 
@@ -1290,10 +1272,10 @@ function teacherEnteringRoom(participant) {
  * @param participant - participant object
  */
 
-function studentEnteringRoom(participant, call, others, studentUsername, userObj) {
+function studentEnteringRoom(participant, call, others, studentUsername) {
 
     const username = participant.identity
-    let entering = username
+    let entering
 
     if (participant.identity == call.user_id) {
         entering = studentUsername.name_of_user
@@ -1316,7 +1298,7 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
         videoBoxCreated = createVideoBox(username, 'private', participant, entering, studentUsername)
 
-        document.getElementById('privateTalkStudentHelder').insertBefore(videoBoxCreated, privateTalkStudentHelder.firstChild)
+        document.getElementById('privateTalkStudentHelder').insertBefore(videoBoxCreated, document.getElementById('privateTalkStudentHelder').firstChild)
 
         showParticipant(videoBoxCreated)
 
@@ -1342,7 +1324,6 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
         const noPinnedStudentsFrame = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
 
-        const calculateHeightHelper = document.getElementById('rowOne').getElementsByClassName('videoBox')
 
         if (noPinnedStudentsFrame.length < 2) {
 
@@ -1398,14 +1379,6 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
             calculateHeightOfVideoBoxes(noPinnedStudentsFrame, 8)
         }
 
-        let name_of_user
-
-        if (call.user_id != username) {
-            name_of_user = others.filter(user => user.user_id == username)[0].name_of_user
-        } else {
-            name_of_user = 'You'
-        }
-
         const user_picture = others.filter(user => user.user_id == username)[0].user_image
 
         Toastify({
@@ -1425,7 +1398,6 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
         addParticipantToParticipantsList(participant, entering, dataObj.active_users, 1)
 
-        const timingBoxRight = document.getElementById('timingBoxRight' + participant.identity)
 
         // on participants network quality changed
         participant.on("networkQualityLevelChanged", function () {
@@ -1460,9 +1432,7 @@ function studentExitingRoom(username, call, others) {
     })
     const videoBoxes = document.getElementsByClassName('videoBox')
 
-    if (call.call_type === CallTypes.ONE_TO_ONE) {
-
-    } else {
+    if (call.call_type !== CallTypes.ONE_TO_ONE) {
         for (let i = 0; i < videoBoxes.length; i++) {
             if (videoBoxes[i].dataset.username === username) {
                 videoBoxes[i].style.opacity = '0'
@@ -1590,7 +1560,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
                 //document.getElementById('audio-track-' + participant.identity).getElementsByTagName('audio')[0].pause()
 
             } else {
-                const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
+                const videoBoxOptionButtonSpans = dropdown_menu_field.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
 
                 videoBoxOptionButtonSpans[1].textContent = 'Muted by student'
                 // if  client mute this client for me
@@ -1686,9 +1656,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
         }
     })
 
-    if (pointer === "private") {
-
-    } else if (pointer === "group") {
+    if (pointer === "group") {
         const pinStudent = document.createElement('li')
         pinStudent.innerHTML = ' <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.00883 0.485054C4.19755 0.2964 4.42905 0.156121 4.68363 0.0761506C4.93821 -0.00381949 5.20834 -0.0211147 5.47104 0.0257364C5.73374 0.0725874 5.98124 0.182198 6.19248 0.345245C6.40372 0.508291 6.57245 0.719949 6.68432 0.962212L7.26467 2.21854C7.44968 2.61975 7.72341 2.97369 8.06519 3.25364C8.40698 3.5336 8.8079 3.73226 9.23768 3.83463L11.561 4.38752C12.822 4.68764 13.2651 6.2545 12.3487 7.17094L10.2611 9.25756L13.783 12.7794C13.8508 12.845 13.9048 12.9234 13.942 13.01C13.9792 13.0966 13.9987 13.1898 13.9995 13.2841C14.0003 13.3784 13.9823 13.4719 13.9465 13.5591C13.9108 13.6464 13.858 13.7256 13.7913 13.7923C13.7246 13.8589 13.6453 13.9116 13.558 13.9473C13.4707 13.9829 13.3772 14.0008 13.283 14C13.1887 13.9991 13.0955 13.9795 13.0089 13.9422C12.9223 13.905 12.844 13.8508 12.7785 13.783L9.25756 10.2611L7.17094 12.3487C6.2545 13.2651 4.68764 12.822 4.38752 11.561L3.83463 9.23768C3.73226 8.8079 3.5336 8.40698 3.25364 8.06519C2.97369 7.72341 2.61975 7.44968 2.21854 7.26467L0.962212 6.68432C0.719948 6.57245 0.508291 6.40372 0.345245 6.19248C0.182198 5.98124 0.0725874 5.73374 0.0257364 5.47104C-0.0211147 5.20834 -0.00381949 4.93821 0.0761506 4.68363C0.156121 4.42905 0.2964 4.19755 0.485054 4.00883L4.00883 0.485054ZM5.39486 1.55677C5.37889 1.52211 5.35478 1.49182 5.32458 1.4685C5.29438 1.44517 5.25899 1.42949 5.22142 1.42279C5.18385 1.4161 5.14522 1.41859 5.10882 1.43004C5.07242 1.4415 5.03933 1.46159 5.01237 1.4886L1.4886 5.01237C1.46159 5.03933 1.4415 5.07242 1.43004 5.10882C1.41859 5.14522 1.4161 5.18385 1.42279 5.22142C1.42949 5.25899 1.44517 5.29438 1.4685 5.32458C1.49182 5.35478 1.52211 5.37889 1.55677 5.39486L2.81404 5.97521C3.41 6.25043 3.93573 6.65731 4.35162 7.16519C4.76751 7.67308 5.06271 8.26873 5.21498 8.90727L5.76787 11.2306C5.77748 11.2716 5.79788 11.3094 5.82697 11.3399C5.85605 11.3704 5.89277 11.3926 5.93331 11.4042C5.97385 11.4158 6.01675 11.4163 6.05757 11.4058C6.09839 11.3952 6.13566 11.374 6.1655 11.3442L11.3442 6.1655C11.374 6.13566 11.3952 6.09839 11.4058 6.05757C11.4163 6.01675 11.4158 5.97385 11.4042 5.93331C11.3926 5.89277 11.3704 5.85605 11.3399 5.82697C11.3094 5.79788 11.2716 5.77748 11.2306 5.76787L8.90727 5.21498C8.26844 5.0628 7.67251 4.76754 7.16444 4.35147C6.65636 3.9354 6.2494 3.40938 5.97426 2.81309L5.39486 1.55677Z" fill="#172B4D"></path></svg>  </span><span> Pin User </span>'
         pinStudent.setAttribute('data-pinned', '0')
@@ -1858,7 +1826,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
         } else if (track.kind == "audio") {
 
             // add it to audio div
-            let audioHolder = null
+            let audioHolder
 
             if (document.getElementById('audio-track-' + participant.identity)) {
 
@@ -2060,7 +2028,7 @@ function ensureMediaPermissions(options) {
 
 async function checkPermissionsAndPublishTracks() {
     console.log('desnuo sam se');
-    let bothAllowed = false
+    let bothAllowed
 
     if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
         bothAllowed = true
@@ -2077,7 +2045,7 @@ async function checkPermissionsAndPublishTracks() {
         await Promise.all(
             permissionTypes.map(async permissionName => {
                 try {
-                    permission = await navigator.permissions.query({
+                    const permission = await navigator.permissions.query({
                         name: permissionName
                     })
                     permissions.push({
@@ -2679,9 +2647,7 @@ async function applyAudioInputDeviceChange(event) {
         event.stopPropagation()
     }
 
-    if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
-
-    } else {
+    if (!(call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
         localAudioTrack = await applyInputDeviceSelection(deviceSelections.audioinput.value, localAudioTrack, 'audio')
         maybeEnableConnectButton()
         return localAudioTrack
@@ -2699,9 +2665,7 @@ async function applyVideoInputDeviceChange(event) {
         const videoNotAvailable = document.getElementById('video-not-available');
         videoNotAvailable.style.display = 'none'
     }
-    if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
-
-    } else {
+    if (!(call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
         const video = document.querySelector('video#videoinputpreview');
         localVideoTrack = await applyInputDeviceSelection(deviceSelections.videoinput.value, localVideoTrack, 'video');
         localVideoTrack.attach(video);

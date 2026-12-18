@@ -5,7 +5,7 @@ function submitReview(){
     try {
         submitReviewXMLHttpRequestFunction()
     } catch (err) {
-        Sentry.captureException(new TryCatchSubmitReviewXMLHttpRequestFunction(err));
+        Sentry.captureException(new Error('TryCatchSubmitReviewXMLHttpRequestFunction: ' + err));
     }
 }
 
@@ -136,7 +136,7 @@ function submitReviewXMLHttpRequestFunction() {
     }
 
     xhr.onerror = function(error) {
-        Sentry.captureException(new FeedbackSubmitError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+        Sentry.captureException(new Error('FeedbackSubmitError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
     }
 
     xhr.open("POST", "/frontend/api/feedback", true)
@@ -251,7 +251,7 @@ async function setReviewPopupups(){
 
             }
 
-            const owl1 = new Carousel("#reviewCarousel", {
+            new Carousel("#reviewCarousel", {
                 onChanged: callback,
                 items: 1,
                 dots: true,

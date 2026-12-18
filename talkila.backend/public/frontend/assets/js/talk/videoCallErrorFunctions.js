@@ -71,7 +71,7 @@ function connectToSocketCatchError(error) {
                     }
                 },
                 error: function (errorMessage) {
-                    Sentry.captureException(new GettingFirstUpcomingBookingError(errorMessage));
+                    Sentry.captureException(new Error('GettingFirstUpcomingBookingError: ' + errorMessage));
                 }
             });
         }

@@ -1,8 +1,8 @@
 function ReconnectToRoom_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.socket_room_id).listen("ReconnectToRoom", function (data) {
+    window.Echo.channel("user." + call.socket_room_id).listen("ReconnectToRoom", function () {
 
         if (twilioRoom) {
-            if (twilioRoom.hasOwnProperty('state')) {
+            if (Object.prototype.hasOwnProperty.call(twilioRoom, 'state')) {
                 if (twilioRoom.state !== 'connected') {
 
 
@@ -205,8 +205,6 @@ function SingleUserNotify_Socket_Listen_Function(call) {
         document.getElementById('talkDuration').textContent = parseInt(data.total_duration)
         document.getElementById('timeGone').textContent = parseInt(data.total_duration) - parseInt(data.message)
 
-        const call_type = call.call_type == CallTypes.ONE_TO_ONE ? 'ONE TO ONE' : 'GROUP'
-        const talk_type = call.talk_type == 1 ? 'VOICE' : 'VIDEO'
 
         /* let start = new Date(data.start_time)
         let end = new Date( data.end_time)
@@ -399,7 +397,6 @@ function addMuteStudentVideo(data) {
                     if (call.user_type == UserTypes.PROVIDER) {
 
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].dataset.video = '0'
-                        const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
                         if (window.isProffessor !== 1) {
 
                             //videoBoxOptionButtonSpans[1].textContent = 'Video muted by student'

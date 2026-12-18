@@ -1,13 +1,14 @@
-var roomTimeOut = null
-var audio
+let roomTimeOut = null
+let audio
 
 roomTimeOut = setInterval(() => {
     checkRooms()
 }, 60000)
 
-var booking_id
-var response
-var call
+let booking_id
+let response
+// call is shared as window.call with videoCall.js, so it stays a property of window (what "var call" did)
+if (!('call' in window)) window.call = undefined
 function checkRooms() {
 
 
@@ -155,7 +156,7 @@ function checkRooms() {
 
                             }
 
-                            function rejectTalkExtension(e) {
+                            function rejectTalkExtension() {
                                 showLoading()
                                 getCancelationReasons()
 
@@ -431,7 +432,7 @@ function checkRooms() {
 
     xhr.onerror = function (error) {
 
-        Sentry.captureException(new SoketUserRoomsError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
+        Sentry.captureException(new Error('SoketUserRoomsError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
 
     }
 
@@ -543,7 +544,7 @@ function declineCall() {
 
             }
 
-            function rejectTalkExtension(e) {
+            function rejectTalkExtension() {
 
 
                 document.getElementById('hangupReasonsContainer').innerHTML = ''
@@ -648,7 +649,7 @@ function getCancelationReasons() {
             }
         },
         error: function (errorMessage) {
-            Sentry.captureException(new GetExtendCallItemListError(errorMessage));
+            Sentry.captureException(new Error('GetExtendCallItemListError: ' + errorMessage));
         }
     })
 
