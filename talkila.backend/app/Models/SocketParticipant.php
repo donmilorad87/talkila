@@ -28,6 +28,12 @@ class SocketParticipant extends Model
         'room_end',
     ];
 
+    /** Call credentials and device push ids: each participant gets only their own (makeVisible), never in room lists. */
+    protected $hidden = [
+        'twilio_access_token',
+        'firebase_id',
+    ];
+
     public function room()
     {
         return $this->belongsTo(SocketRoom::class);

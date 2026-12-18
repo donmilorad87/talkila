@@ -16,8 +16,6 @@ class NewRoomStarted implements ShouldBroadcast
 
     public $socket_room_id;
 
-    public $access_token;
-
     public $user_type;
 
     public $start_time;
@@ -39,7 +37,6 @@ class NewRoomStarted implements ShouldBroadcast
     {
         $this->user_id = $participant->user_id;
         $this->socket_room_id = $room->socket_room_id;
-        $this->access_token = $participant->twilio_access_token;
         $this->user_type = $participant->user_type;
         $this->start_time = $room->talk_start_time;
         $this->end_time = $room->talk_end_time;

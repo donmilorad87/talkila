@@ -536,7 +536,7 @@ class TwilioController extends Controller
     private function kickUser($payload)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($payload);
+        Log::notice($payload->except(Controller::SECRET_INPUT));
         DB::beginTransaction();
 
         try {
@@ -621,7 +621,7 @@ class TwilioController extends Controller
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice('payload: ');
-        Log::notice($payload);
+        Log::notice($payload->except(Controller::SECRET_INPUT));
         Log::notice('participantState: ');
         Log::notice($participantState);
         DB::beginTransaction();
@@ -709,7 +709,7 @@ class TwilioController extends Controller
     private function declineTheCall(Request $payload)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$payload');
-        Log::notice(json_encode($payload->all()));
+        Log::notice($payload->except(Controller::SECRET_INPUT));
 
         DB::beginTransaction();
 
@@ -756,7 +756,7 @@ class TwilioController extends Controller
     private function hangUpCall($payload)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($payload);
+        Log::notice($payload->except(Controller::SECRET_INPUT));
         DB::beginTransaction();
 
         try {
@@ -812,7 +812,7 @@ class TwilioController extends Controller
     public function extendCallSuccess($payload)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($payload);
+        Log::notice($payload->except(Controller::SECRET_INPUT));
         DB::beginTransaction();
 
         try {
@@ -1067,7 +1067,7 @@ class TwilioController extends Controller
     public function userRooms(Request $payload)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($payload);
+        Log::notice($payload->except(Controller::SECRET_INPUT));
 
         try {
             $user_id = $payload->user()->id ?? 0;
@@ -1112,7 +1112,7 @@ class TwilioController extends Controller
                 $socketParticipant->talk_end_time = Carbon::parse($socketParticipant->talk_end_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
                 $socketParticipant->talk_start_time = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
                 $socketParticipant->user_image = $socketParticipant->user_image ?: '/assets/images/avatar.svg';
-                $response['room'] = $socketParticipant;
+                $response['room'] = $socketParticipant->makeVisible('twilio_access_token');
                 $redirectUrl = config('app.frontend_url').'/talk/join?token='.BookingJoinToken::for((int) $socketParticipant->booking_id, (int) $user_id);
                 $response['room']['redirect_url'] = SocketRoom::find($response['room']['room_id'])->call_type === CallTypes::GROUP ? $redirectUrl : null;
                 $waitingForSupplier = (int) (SocketRoom::find($response['room']['room_id'])->duration <= 15 ? config('duration.room.short') : config('duration.room.long'));

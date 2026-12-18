@@ -7,6 +7,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 ### Security
 - Names, messages, reviews and billing addresses that users typed are escaped in e-mails and on profile pages, so nobody can put HTML into another person's e-mail or page.
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
+- On a call, each participant's app receives only their own call credentials and device data; about the other participants it gets only what the call screen shows (name, picture, audio/video state). Call request details are written to the log without sign-in data.
 - The payout ledger (every teacher's balance history) is protected in the database itself: its rows cannot be changed or deleted, only added.
 - Older audit log entries of payout destinations show the PayPal e-mail or IBAN masked, like everywhere else; this runs once at the next deploy (`php artisan audit-logs:mask-payout-destinations --dry-run` counts first).
 ### Added
