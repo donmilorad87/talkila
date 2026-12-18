@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyPayoutRequest;
 use App\Http\Requests\PayoutPaymentRequest;
 use App\Http\Requests\StorePayoutRequest;
@@ -25,8 +24,6 @@ use Yajra\DataTables\DataTables;
 
 class PayoutsController extends Controller
 {
-    use CsvImportTrait;
-
     /**
      * @var User A User model.
      */

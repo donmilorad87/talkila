@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Controllers\Traits\MediaUploadingTrait;
 use App\Http\Requests\MassDestroyFeedbackRequest;
 use App\Http\Requests\StoreFeedbackRequest;
@@ -27,7 +26,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class FeedbackController extends Controller
 {
-    use CsvImportTrait, MediaUploadingTrait;
+    use MediaUploadingTrait;
 
     public function index(Request $request)
     {

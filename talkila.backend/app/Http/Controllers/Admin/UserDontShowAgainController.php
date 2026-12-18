@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyUserDontShowAgainRequest;
 use App\Http\Requests\StoreUserDontShowAgainRequest;
 use App\Http\Requests\UpdateUserDontShowAgainRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserDontShowAgainController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_dont_show_again_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

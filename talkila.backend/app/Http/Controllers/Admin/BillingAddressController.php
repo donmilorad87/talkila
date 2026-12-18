@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyBillingAddressRequest;
 use App\Http\Requests\StoreBillingAddressRequest;
 use App\Http\Requests\UpdateBillingAddressRequest;
@@ -19,8 +18,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class BillingAddressController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('billing_address_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

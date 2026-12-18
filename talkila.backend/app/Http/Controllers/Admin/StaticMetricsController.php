@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyStaticMetricRequest;
 use App\Http\Requests\StoreStaticMetricRequest;
 use App\Http\Requests\UpdateStaticMetricRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class StaticMetricsController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('static_metric_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

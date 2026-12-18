@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Entity\CallTypes;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Controllers\Traits\MediaUploadingTrait;
 use App\Http\Requests\MassDestroyTalkRequest;
 use App\Http\Requests\StoreTalkRequest;
@@ -22,7 +21,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TalkController extends Controller
 {
-    use CsvImportTrait, MediaUploadingTrait;
+    use MediaUploadingTrait;
 
     public function index(Request $request)
     {

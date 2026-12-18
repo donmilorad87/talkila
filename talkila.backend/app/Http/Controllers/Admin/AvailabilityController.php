@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyAvailabilityRequest;
 use App\Http\Requests\StoreAvailabilityRequest;
 use App\Http\Requests\UpdateAvailabilityRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class AvailabilityController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('availability_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

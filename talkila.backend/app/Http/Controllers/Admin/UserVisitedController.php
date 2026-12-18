@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyUserVisitedRequest;
 use App\Http\Requests\StoreUserVisitedRequest;
 use App\Http\Requests\UpdateUserVisitedRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserVisitedController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_visited_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

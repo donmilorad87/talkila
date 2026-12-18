@@ -6,10 +6,6 @@
             <a class="btn btn-success" href="{{ route('admin.system-logins.create') }}">
                 {{ trans('global.add') }} {{ trans('cruds.systemLogin.title_singular') }}
             </a>
-            <button class="btn btn-warning" data-toggle="modal" data-target="#csvImportModal">
-                {{ trans('global.app_csvImport') }}
-            </button>
-            @include('csvImport.modal', ['model' => 'SystemLogin', 'route' => 'admin.system-logins.parseCsvImport'])
         </div>
     </div>
 @endcan

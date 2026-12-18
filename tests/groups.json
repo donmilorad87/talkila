@@ -93,6 +93,7 @@
         "talkila.backend/tests/Feature/Web/LegalPoliciesTest.php",
         "talkila.backend/tests/Feature/Web/SignupConsentTest.php",
         "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
+        "talkila.backend/tests/Feature/Web/AdminCsvImportRemovedTest.php",
         "talkila.backend/tests/Feature/Architecture/AccountDeletionGoesThroughGdprTest.php"
       ],
       "e2e": [
@@ -106,6 +107,7 @@
       "description": "Admin area: every admin page and its data renders, access control, site settings, image approval, GDPR admin",
       "php": [
         "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
+        "talkila.backend/tests/Feature/Web/AdminCsvImportRemovedTest.php",
         "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
         "talkila.backend/tests/Feature/Web/GdprPagesTest.php",
         "talkila.backend/tests/Feature/Web/AdminPagesTest.php",

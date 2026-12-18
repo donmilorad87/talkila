@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroySystemLoginRequest;
 use App\Http\Requests\StoreSystemLoginRequest;
 use App\Http\Requests\UpdateSystemLoginRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class SystemLoginController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('system_login_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

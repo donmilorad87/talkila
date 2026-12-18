@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyUserFollowedRequest;
 use App\Http\Requests\StoreUserFollowedRequest;
 use App\Http\Requests\UpdateUserFollowedRequest;
@@ -16,8 +15,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserFollowedController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_followed_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

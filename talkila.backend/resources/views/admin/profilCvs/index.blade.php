@@ -6,10 +6,6 @@
             <a class="btn btn-success" href="{{ route('admin.profile-cvs.create') }}">
                 {{ trans('global.add') }} {{ trans('cruds.profilCv.title_singular') }}
             </a>
-            <button class="btn btn-warning" data-toggle="modal" data-target="#csvImportModal">
-                {{ trans('global.app_csvImport') }}
-            </button>
-            @include('csvImport.modal', ['model' => 'ProfilCv', 'route' => 'admin.profile-cvs.parseCsvImport'])
         </div>
     </div>
 @endcan

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyProfilPayoutMethodRequest;
 use App\Http\Requests\StoreProfilPayoutMethodRequest;
 use App\Http\Requests\UpdateProfilPayoutMethodRequest;
@@ -17,8 +16,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class PayoutsMethodsController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('profil_payout_method_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

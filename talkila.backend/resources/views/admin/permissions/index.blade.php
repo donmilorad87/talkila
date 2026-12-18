@@ -6,10 +6,6 @@
             <a class="btn btn-success mt-2 mr-2" href="{{ route('admin.permissions.create') }}">
                 {{ trans('global.add') }} {{ trans('cruds.permission.title_singular') }}
             </a>
-            <button class="btn btn-warning mt-2 mr-2" data-toggle="modal" data-target="#csvImportModal">
-                {{ trans('global.app_csvImport') }}
-            </button>
-            @include('csvImport.modal', ['model' => 'Permission', 'route' => 'admin.permissions.parseCsvImport'])
         </div>
     </div>
 @endcan

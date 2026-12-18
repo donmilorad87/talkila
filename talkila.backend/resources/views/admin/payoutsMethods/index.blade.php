@@ -6,10 +6,6 @@
             <a class="btn btn-success" href="{{ route('admin.profile-payout-methods.create') }}">
                 {{ trans('global.add') }} {{ trans('cruds.profilPayoutMethod.title_singular') }}
             </a>
-            <button class="btn btn-warning" data-toggle="modal" data-target="#csvImportModal">
-                {{ trans('global.app_csvImport') }}
-            </button>
-            @include('csvImport.modal', ['model' => 'ProfilPayoutMethod', 'route' => 'admin.profile-payout-methods.parseCsvImport'])
 {{--            <button id="checkout-button">Checkout</button>--}}
 
             <a href="{{ route('admin.adyen-payment-methods') }}" id="adyen-button"> Klikni za adyen payment </a>

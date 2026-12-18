@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyBookingsPayoutRequest;
 use App\Http\Requests\StoreBookingsPayoutRequest;
 use App\Http\Requests\UpdateBookingsPayoutRequest;
@@ -18,8 +17,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class BookingsPayoutsController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('bookings_payout_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

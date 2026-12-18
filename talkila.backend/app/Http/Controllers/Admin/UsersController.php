@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Entity\UserInactivityUpdate;
 use App\Http\Controllers\Api\V1\Admin\UserApiController;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyUserRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
@@ -57,8 +56,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UsersController extends Controller
 {
-    use CsvImportTrait;
-
     const DIRECTORY_USER_IMAGES = 'assets/images/user/';
 
     public function index(Request $request)

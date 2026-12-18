@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyStaticBlockedUserRequest;
 use App\Http\Requests\StoreStaticBlockedUserRequest;
 use App\Http\Requests\UpdateStaticBlockedUserRequest;
@@ -15,8 +14,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class StaticBlockedUserController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('static_blocked_user_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

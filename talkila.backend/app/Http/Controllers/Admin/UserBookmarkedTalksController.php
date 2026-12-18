@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyUserBookmarkedTalksRequest;
 use App\Http\Requests\StoreUserBookmarkedTalksRequest;
 use App\Http\Requests\UpdateUserBookmarkedTalksRequest;
@@ -15,8 +14,6 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserBookmarkedTalksController extends Controller
 {
-    use CsvImportTrait;
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_bookmarked_talks_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');

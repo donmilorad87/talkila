@@ -6,10 +6,6 @@
             <a class="btn btn-success" href="{{ route('admin.user-dont-show-against.create') }}">
                 {{ trans('global.add') }} {{ trans('cruds.userDontShowAgain.title_singular') }}
             </a>
-            <button class="btn btn-warning" data-toggle="modal" data-target="#csvImportModal">
-                {{ trans('global.app_csvImport') }}
-            </button>
-            @include('csvImport.modal', ['model' => 'UserDontShowAgain', 'route' => 'admin.user-dont-show-against.parseCsvImport'])
         </div>
     </div>
 @endcan
