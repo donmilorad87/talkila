@@ -70,5 +70,10 @@ return [
                         </g> </g>
                     </svg>',
         ],
+        'sr' => [
+            'name' => 'Serbian',
+            // The civil flag (tricolour without the coat of arms).
+            'flag' => '<svg xmlns="http://www.w3.org/2000/svg" width="27" height="18" viewBox="0 0 27 18"><rect width="27" height="6" fill="#C6363C"></rect><rect y="6" width="27" height="6" fill="#0C4076"></rect><rect y="12" width="27" height="6" fill="#FFFFFF"></rect></svg>',
+        ],
     ],
 ];

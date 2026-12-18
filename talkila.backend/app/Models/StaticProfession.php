@@ -73,6 +73,8 @@ class StaticProfession extends Model
         'en' => 'english',
         'hr' => 'croatian',
         'pl' => 'polish',
+        // shortcut: no serbian columns yet, Serbian reads the (close) Croatian content; add serbian columns to upgrade.
+        'sr' => 'croatian',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

@@ -121,6 +121,7 @@ class Language extends Model
             case 'de':
                 return $this->german;
             case 'hr':
+            case 'sr': // Croatian content until a serbian column exists (StaticProfession::DATABASE_LANGUAGE)
                 return $this->croatian;
             default:
                 return $this->english;

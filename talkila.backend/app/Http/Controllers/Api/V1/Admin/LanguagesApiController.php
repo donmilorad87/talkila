@@ -56,6 +56,8 @@ class LanguagesApiController extends Controller
 
     const POLISH = 127;
 
+    const SERBIAN = 148;
+
     /**
      * @return JsonResponse
      */
@@ -71,6 +73,7 @@ class LanguagesApiController extends Controller
                 'en' => self::ENGLISH,
                 'hr' => self::CROATIAN,
                 'pl' => self::POLISH,
+                'sr' => self::SERBIAN,
             ];
 
             $selected_language = $app_languages[$request->header('Application-Language')] ?? self::GERMAN;

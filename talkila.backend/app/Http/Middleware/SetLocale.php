@@ -36,22 +36,13 @@ class SetLocale
             $language = 'de';
         }
 
-        switch ($language) {
-            case 'en':
-                session()->put('language', 'en');
-                break;
-            case 'pl':
-                session()->put('language', 'pl');
-                break;
-            case 'hr':
-                session()->put('language', 'hr');
-                break;
-            default:
-                session()->put('language', 'de');
-                break;
+        // Only a site language (config/menu_languages.php) may reach the locale, the cookie and last_language.
+        if (! array_key_exists($language, config('menu_languages.menuLanguages'))) {
+            $language = 'de';
         }
 
-        app()->setLocale(Str::lower($language));
+        session()->put('language', $language);
+        app()->setLocale($language);
 
         if ($request->user()) {
             $request->user()->update([

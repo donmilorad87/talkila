@@ -963,6 +963,9 @@ window.getLanguageId = function () {
         case 'pl':
             return 127;
 
+        case 'sr':
+            return 148;
+
     }
 }
 
@@ -980,6 +983,9 @@ window.getCategoryLanguageId = function () {
 
         case 'pl':
             return 17;
+
+        case 'sr': // no Serbian subcategory under Languages: "Other"
+            return 18;
 
     }
 }

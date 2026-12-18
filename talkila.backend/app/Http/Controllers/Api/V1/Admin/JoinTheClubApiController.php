@@ -988,6 +988,7 @@ class JoinTheClubApiController extends Controller
             case 'en_GB':
                 return 'english';
             case 'hr':
+            case 'sr': // Croatian content until a serbian column exists (StaticProfession::DATABASE_LANGUAGE)
                 return 'croatian';
             case 'pl':
                 return 'polish';
