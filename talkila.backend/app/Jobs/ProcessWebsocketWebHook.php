@@ -4,7 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Booking;
 use Illuminate\Support\Facades\Log;
-use Spatie\WebhookClient\ProcessWebhookJob as SpatieProcessWebhookJob;
+use Spatie\WebhookClient\Jobs\ProcessWebhookJob as SpatieProcessWebhookJob;
 
 /**
  * Class ProcessWebsocketWebHook

@@ -17,7 +17,6 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         'webhook-receiving-url',
         'websocket-webhook-receiving-url',
-        'adyen-refund-payment-tmp',
         'adyen-additional-details',
         'stripe/*',
     ];

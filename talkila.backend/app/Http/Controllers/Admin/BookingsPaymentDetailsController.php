@@ -24,8 +24,8 @@ use App\ModelsApi\StaticMetric;
 use App\ModelsApi\Talk;
 use Gate;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use RuntimeException;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -95,7 +95,6 @@ class BookingsPaymentDetailsController extends Controller
     {
         BookingsPaymentDetails::create($requestBookingPayment);
         $bookingState = null;
-        $exception = false;
 
         if ($requestBookingPayment['event_code'] == 'AUTHORISATION' && $requestBookingPayment['status'] == 1) {
             // MARK BOOKING AS PAID
@@ -207,52 +206,8 @@ class BookingsPaymentDetailsController extends Controller
 
             StaticMetric::query()->where('user_id', $booking->teacher_user_id)->increment('received_emails');
             StaticMetric::query()->where('user_id', $booking->participant_user_id)->increment('received_emails');
-        } elseif ($requestBookingPayment['event_code'] == 'AUTHORISATION' && $requestBookingPayment['status'] == 0) {
-            // MARK BOOKING AS REJECTED
-            $bookingState = Booking::STATE['rejected'];
-
-            Log::notice('::adyenCapturePayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5006, self::class, __FUNCTION__, [$requestBookingPayment['booking_id']]);
-        } elseif ($requestBookingPayment['event_code'] == 'CAPTURE' && $requestBookingPayment['event_code'] == 1) {
-            // MARK BOOKING AS CAPTURED
-            $bookingState = Booking::STATE['captured'];
-        } elseif ($requestBookingPayment['event_code'] == 'CAPTURE' && $requestBookingPayment['event_code'] == 0) {
-            // MARK BOOKING AS FAILED TO CAPTURE AND SEND MAIL TO JURE
-            $bookingState = Booking::STATE['rejected_capture'];
-
-            Log::notice('::adyenCapturePayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5007, self::class, __FUNCTION__, [$requestBookingPayment['booking_id']]);
-        } elseif ($requestBookingPayment['event_code'] == 'CANCELLATION' && $requestBookingPayment['event_code'] == 1) {
-            // MARK BOOKING AS CANCELED
-            $bookingState = Booking::STATE['canceled'];
-        } elseif ($requestBookingPayment['event_code'] == 'CANCELLATION' && $requestBookingPayment['event_code'] == 0) {
-            // MARK BOOKING AS FAILED TO CANCEL AND SEND MAIL TO JURE
-            $bookingState = Booking::STATE['rejected_cancellation'];
-
-            Log::notice('::adyenCapturePayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5008, self::class, __FUNCTION__, [$requestBookingPayment['booking_id']]);
-        } elseif ($requestBookingPayment['event_code'] == 'CANCEL_OR_REFUND' && $requestBookingPayment['event_code'] == 1) {
-            // MARK BOOKING AS CANCEL_OR_REFUND
-            if ($requestBookingPayment['additionalData']['modification.action'] == 'refund') {
-                $bookingState = Booking::STATE['refunded'];
-            } else {
-                $bookingState = Booking::STATE['canceled'];
-            }
-        } elseif ($requestBookingPayment['event_code'] == 'CANCEL_OR_REFUND' && $requestBookingPayment['event_code'] == 0) {
-            // MARK BOOKING AS FAILED TO CANCEL_OR_REFUND AND SEND MAIL TO JURE
-            $bookingState = Booking::STATE['rejected_cancellation_or_refund'];
-
-            Log::notice('::adyenCapturePayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5009, self::class, __FUNCTION__, [$requestBookingPayment['booking_id']]);
-        } elseif (($requestBookingPayment['event_code'] == 'REFUND' || $requestBookingPayment['event_code'] == 'REFUND_WITH_DATA') && $requestBookingPayment['event_code'] == 1) {
-            // MARK BOOKING AS REFUNDED
-            $bookingState = Booking::STATE['refunded'];
-        } elseif (($requestBookingPayment['event_code'] == 'REFUND' || $requestBookingPayment['event_code'] == 'REFUND_WITH_DATA') && $requestBookingPayment['event_code'] == 0) {
-            // MARK BOOKING AS FAILED TO REFUND AND SEND MAIL TO JURE
-            $bookingState = Booking::STATE['rejected_refund'];
-
-            Log::notice('::adyenCapturePayment (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5010, self::class, __FUNCTION__, [$requestBookingPayment['booking_id']]);
+        } else {
+            $bookingState = $this->stateAfterAdyenEvent($requestBookingPayment);
         }
 
         if (! empty($bookingState)) {
@@ -260,6 +215,33 @@ class BookingsPaymentDetailsController extends Controller
 
             Booking::query()->find($requestBookingPayment['booking_id'])->update(['state' => $bookingState]);
         }
+    }
+
+    /** Adyen event codes => the Handler code reported when that event failed. */
+    private const ADYEN_FAILURE_CODES = ['AUTHORISATION' => Handler::TYPE_EXCEPTION_5006, 'CAPTURE' => Handler::TYPE_EXCEPTION_5007,
+        'CANCELLATION' => Handler::TYPE_EXCEPTION_5008, 'CANCEL_OR_REFUND' => Handler::TYPE_EXCEPTION_5009,
+        'REFUND' => Handler::TYPE_EXCEPTION_5010, 'REFUND_WITH_DATA' => Handler::TYPE_EXCEPTION_5010];
+
+    /** The booking state an Adyen notification (other than a successful authorisation) leads to; a failure is also reported. */
+    private function stateAfterAdyenEvent(array $payment): ?string
+    {
+        $succeeded = (int) $payment['status'] === 1;
+        $refunded = (json_decode($payment['payload'], true)['additionalData']['modification.action'] ?? null) === 'refund';
+        $state = match ($payment['event_code']) {
+            'AUTHORISATION' => $succeeded ? null : 'rejected',
+            'CAPTURE' => $succeeded ? 'captured' : 'rejected_capture',
+            'CANCELLATION' => $succeeded ? 'canceled' : 'rejected_cancellation',
+            'CANCEL_OR_REFUND' => $succeeded ? ($refunded ? 'refunded' : 'canceled') : 'rejected_cancellation_or_refund',
+            'REFUND', 'REFUND_WITH_DATA' => $succeeded ? 'refunded' : 'rejected_refund',
+            default => null,
+        };
+
+        if (! $succeeded && $state !== null) {
+            app(Handler::class)->report(new RuntimeException("Adyen {$payment['event_code']} failed"), Handler::PRIORITY['PAYMENT'],
+                self::ADYEN_FAILURE_CODES[$payment['event_code']], self::class, __FUNCTION__, [$payment['booking_id']]);
+        }
+
+        return $state === null ? null : Booking::STATE[$state];
     }
 
     public function edit(BookingsPayout $bookingsPayout)
