@@ -27,12 +27,21 @@
       ]
     },
     "bookings": {
-      "description": "Talks, search, bookings, booking e-mails, calendar providers",
+      "description": "Talks, search, booking a talk (wallet, slots, group limits), booking e-mails, calendar providers",
       "php": [
         "talkila.backend/tests/Feature/Web/BookingEmailsTest.php",
         "talkila.backend/tests/Feature/Web/SearchHidesOwnTalksTest.php",
         "talkila.backend/tests/Feature/Api/CalendarProvidersTest.php",
-        "talkila.backend/tests/Feature/Api/NextTalkTest.php"
+        "talkila.backend/tests/Feature/Api/NextTalkTest.php",
+        "talkila.backend/tests/Feature/Web/BookTalkTest.php"
+      ]
+    },
+    "payments": {
+      "description": "Paying with a card (Stripe fake), PayPal (fake) and the wallet; Adyen webhooks",
+      "php": [
+        "talkila.backend/tests/Feature/Web/PaymentsTest.php",
+        "talkila.backend/tests/Feature/Web/AdyenWebhookTest.php",
+        "talkila.backend/tests/Feature/Web/BookTalkTest.php"
       ]
     },
     "profiles": {
@@ -53,8 +62,12 @@
         "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
         "talkila.backend/tests/Feature/Architecture/AccountDeletionGoesThroughGdprTest.php"
       ],
-      "e2e": ["tests/e2e/gdpr.spec.js"],
-      "unit": ["talkila.backend/public/frontend/tests/consentCleanup.test.js"]
+      "e2e": [
+        "tests/e2e/gdpr.spec.js"
+      ],
+      "unit": [
+        "talkila.backend/public/frontend/tests/consentCleanup.test.js"
+      ]
     },
     "admin": {
       "description": "Admin area: site settings, image approval, GDPR admin",
@@ -70,16 +83,25 @@
         "talkila.backend/tests/Feature/Web/HomePageTest.php",
         "talkila.backend/tests/Feature/Api/HealthTest.php"
       ],
-      "e2e": ["tests/e2e/home.spec.js", "tests/e2e/carousel.spec.js"],
-      "unit": ["talkila.backend/public/frontend/tests/lib.test.js"]
+      "e2e": [
+        "tests/e2e/home.spec.js",
+        "tests/e2e/carousel.spec.js"
+      ],
+      "unit": [
+        "talkila.backend/public/frontend/tests/lib.test.js"
+      ]
     },
     "architecture": {
       "description": "Code rules: MariaDB-only SQL, config() not env(), Carbon diffs, request merge, GDPR deletion",
-      "php": ["talkila.backend/tests/Feature/Architecture/*Test.php"]
+      "php": [
+        "talkila.backend/tests/Feature/Architecture/*Test.php"
+      ]
     },
     "tooling": {
       "description": "CI tooling: the test-group runner",
-      "unit": ["tests/unit/*.test.mjs"]
+      "unit": [
+        "tests/unit/*.test.mjs"
+      ]
     }
   }
 }

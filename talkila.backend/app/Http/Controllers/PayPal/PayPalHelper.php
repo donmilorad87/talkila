@@ -2,14 +2,9 @@
 
 namespace App\Http\Controllers\PayPal;
 
-// session_start();
-// include_once('HttpHelper.php');
-
 /**
  *    PayPal helper class for REST API requests.
  */
-session_start();
-
 class PayPalHelper
 {
     private $_http = null;
@@ -23,7 +18,7 @@ class PayPalHelper
      */
     public function __construct()
     {
-        $this->_http = new HttpHelper;
+        $this->_http = app(HttpHelper::class); // a container binding, so tests can fake PayPal
         $this->_apiUrl = config('talkila.paypal.endpoints');
     }
 
@@ -141,52 +136,6 @@ class PayPalHelper
         $this->_http->addHeader('Authorization: Bearer '.$this->_token);
         $this->_http->setUrl($this->_createApiUrl('checkout/orders'));
         $this->_http->setBody($postData);
-
-        return $this->_http->sendRequest();
-    }
-
-    /**
-     *    Actual call to curl helper to get a payment using PayPal REST APIs.
-     *
-     *    Reset curl helper.
-     *    Set default PayPal headers.
-     *    Set API call specific headers.
-     *    Set curl url.
-     *
-     * @param  array  $postData  Url to be called using curl
-     * @return array PayPal REST execute response
-     */
-    private function _getOrderDetails()
-    {
-        $this->_http->resetHelper();
-        $this->_setDefaultHeaders();
-        $this->_http->addHeader('Content-Type: application/json');
-        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
-        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$_SESSION['order_id']));
-
-        return $this->_http->sendRequest();
-    }
-
-    /**
-     *    Actual call to curl helper to execute a payment using PayPal REST APIs.
-     *
-     *    Reset curl helper.
-     *    Set default PayPal headers.
-     *    Set API call specific headers.
-     *    Set curl url.
-     *    Set curl body.
-     *
-     * @param  array  $postData  Url to be called using curl
-     * @return array PayPal REST execute response
-     */
-    private function _patchOrder($postData)
-    {
-        $this->_http->resetHelper();
-        $this->_setDefaultHeaders();
-        $this->_http->addHeader('Content-Type: application/json');
-        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
-        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$_SESSION['order_id']));
-        $this->_http->setPatchBody($postData);
 
         return $this->_http->sendRequest();
     }
@@ -351,7 +300,6 @@ class PayPalHelper
             $this->_getToken();
         }
         $returnData = $this->_createOrder($postData);
-        $_SESSION['order_id'] = $returnData['id'];
 
         return [
             'ack' => true,
@@ -359,50 +307,6 @@ class PayPalHelper
                 'id' => $returnData['id'],
                 'approval_link' => $returnData['links'][1]['href'],
             ],
-        ];
-    }
-
-    /**
-     *    Call private payment get class function to forward curl request to helper.
-     *
-     *    Check for bearer token.
-     *    Call internal REST get order details function.
-     *
-     * @param  array  $postData  Url to be called using curl
-     * @return array Formatted API response
-     */
-    public function orderGet()
-    {
-        if ($this->_token === null) {
-            $this->_getToken();
-        }
-        $returnData = $this->_getOrderDetails();
-
-        return [
-            'ack' => true,
-            'data' => $returnData,
-        ];
-    }
-
-    /**
-     *    Call private patch order class function to forward curl request to helper.
-     *
-     *    Check for bearer token.
-     *    Call internal REST patch order function.
-     *
-     * @param  array  $postData  Url to be called using curl
-     * @return array Formatted API response
-     */
-    public function orderPatch($postData)
-    {
-        if ($this->_token === null) {
-            $this->_getToken();
-        }
-        $returnData = $this->_patchOrder($postData);
-
-        return [
-            'ack' => true,
-            'data' => $returnData,
         ];
     }
 
@@ -422,7 +326,7 @@ class PayPalHelper
         }
 
         if (empty($orderId)) {
-            $orderId = $_SESSION['order_id'];
+            throw new \InvalidArgumentException('PayPal order id is missing');
         }
 
         $returnData = $this->_authorizeOrder($orderId);
@@ -449,7 +353,7 @@ class PayPalHelper
         }
 
         if (empty($orderId)) {
-            $orderId = $_SESSION['order_id'];
+            throw new \InvalidArgumentException('PayPal order id is missing');
         }
 
         $returnData = $this->_captureOrder($orderId);
@@ -476,7 +380,7 @@ class PayPalHelper
         }
 
         if (empty($orderId)) {
-            $orderId = $_SESSION['order_id'];
+            throw new \InvalidArgumentException('PayPal order id is missing');
         }
 
         $returnData = $this->_captureAuthorizedOrder($orderId);
@@ -503,7 +407,7 @@ class PayPalHelper
         }
 
         if (empty($orderId)) {
-            $orderId = $_SESSION['order_id'];
+            throw new \InvalidArgumentException('PayPal order id is missing');
         }
 
         $returnData = $this->_cancelOrder($orderId);
@@ -530,7 +434,7 @@ class PayPalHelper
         }
 
         if (empty($orderId)) {
-            $orderId = $_SESSION['order_id'];
+            throw new \InvalidArgumentException('PayPal order id is missing');
         }
 
         $returnData = $this->_refundPayment($orderId);
