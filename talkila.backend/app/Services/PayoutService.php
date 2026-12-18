@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use LogicException;
 
 /**
  * Teacher earnings and payouts (decision 2026-12-18): a finished talk credits the teacher's share to their balance; it
@@ -27,8 +28,8 @@ use Illuminate\Support\Str;
  */
 class PayoutService
 {
-    /** The teacher's share of the booking price (Talkila keeps 20 %). */
-    const TEACHER_SHARE = 0.80;
+    /** The teacher's share of the booking price in percent (Talkila keeps 20 %). */
+    const TEACHER_SHARE_PERCENT = 80;
 
     /** A new payout destination is used only after this hold (account takeover protection). */
     const HOLD_HOURS = 48;
@@ -49,7 +50,8 @@ class PayoutService
             ->orderBy('bookings.id')->limit(self::CREDITS_PER_RUN)->get();
 
         foreach ($bookings as $booking) {
-            $share = (int) round((float) $booking->price * self::TEACHER_SHARE * 100);
+            $priceCents = self::cents((string) $booking->price) ?? throw new LogicException("Booking #{$booking->id} has no valid price.");
+            $share = self::shareCents($priceCents);
             DB::transaction(function () use ($booking, $share) {
                 $this->lock((int) $booking->teacher_user_id);
                 $this->record((int) $booking->teacher_user_id, 'earning', $share, ['booking_id' => $booking->id,
@@ -59,6 +61,25 @@ class PayoutService
         }
 
         return $bookings->count();
+    }
+
+    /** "12", "12.3", "12,34" → cents with integer math only; null for anything else (signs, exponents, a third decimal). */
+    public static function cents(string $amount): ?int
+    {
+        if (preg_match('/^(\d{1,8})(?:[.,](\d{1,2}))?$/', $amount, $parts) !== 1) {
+            return null;
+        }
+
+        return (int) $parts[1] * 100 + (int) str_pad($parts[2] ?? '', 2, '0');
+    }
+
+    /** The teacher's share of a price, rounded half up to the cent. */
+    public static function shareCents(int $priceCents): int
+    {
+        assert($priceCents >= 0);
+        assert(PHP_INT_SIZE === 8);
+
+        return intdiv($priceCents * self::TEACHER_SHARE_PERCENT + 50, 100);
     }
 
     /** @return array{available: int, pending: int} cents; available may be negative after a reversed earning */

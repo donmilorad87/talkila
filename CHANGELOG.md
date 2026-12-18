@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Fixed
+- The teacher's 80 % share and the requested payout amount are computed in whole cents without floating-point maths, rounded half up to the cent.
 
 ## [1.1.11] - 2026-12-18
 ### Security

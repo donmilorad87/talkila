@@ -116,6 +116,27 @@ class TeacherPayoutsTest extends TestCase
         $this->assertSame(['available' => 1200, 'pending' => 0], $this->payouts->balance($this->teacher));
     }
 
+    /** Card #22: the 80 % share is integer math on cents (half up), never a float. */
+    public function test_the_teacher_share_is_computed_in_integer_cents(): void
+    {
+        $cases = ['15.00' => 1200, '0.00' => 0, '0.01' => 1, '0.03' => 2, '0.07' => 6, '0.29' => 23, '1.15' => 92,
+            '10.01' => 801, '19.99' => 1599, '33.33' => 2666, '99999999.99' => 7999999999];
+        foreach ($cases as $price => $share) {
+            $this->assertSame($share, PayoutService::shareCents(PayoutService::cents((string) $price)), "price $price");
+        }
+        $this->finished(20, Booking::STATE['completed'], null, ['price' => '10.01']);
+        Artisan::call('complete:bookings');
+        $this->assertSame(801, PayoutLedgerEntry::query()->value('amount_cents'));
+    }
+
+    public function test_decimal_amounts_are_parsed_to_cents_without_floats(): void
+    {
+        foreach (['12' => 1200, '12.3' => 1230, '12,34' => 1234, '0.29' => 29, '0,1' => 10, '1.005' => null, '' => null,
+            '-1' => null, '1e3' => null, ' 1' => null, '12.34.5' => null, '99999999.99' => 9999999999] as $amount => $cents) {
+            $this->assertSame($cents, PayoutService::cents((string) $amount), "amount '$amount'");
+        }
+    }
+
     public function test_only_finished_unrefunded_bookings_are_credited(): void
     {
         $this->finished(20, Booking::STATE['canceled_without_refund']);

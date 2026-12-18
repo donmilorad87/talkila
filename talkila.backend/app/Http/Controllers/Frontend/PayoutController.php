@@ -41,7 +41,7 @@ class PayoutController extends Controller
     {
         // Only the amount is read; cents are derived here, never trusted from the browser.
         $amount = $request->validate(['amount' => ['required', 'regex:/^\d{1,7}([.,]\d{1,2})?$/']])['amount'];
-        $cents = (int) round((float) str_replace(',', '.', $amount) * 100);
+        $cents = PayoutService::cents($amount) ?? 0; // the regex above already matched: 0 is refused by the service
         try {
             $payouts->request($request->user(), $cents);
         } catch (PayoutRefused $refused) {
