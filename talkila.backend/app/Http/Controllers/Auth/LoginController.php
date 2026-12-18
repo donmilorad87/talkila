@@ -212,10 +212,7 @@ class LoginController extends Controller
             return $validatedEmailResponse;
         }
 
-        $credentials = request(['email', 'password']);
-
-        Log::notice("\n\n".'::AuthController::login::$credentials');
-        Log::notice($credentials);
+        $credentials = request(['email', 'password']); // never logged: it holds the password
 
         if (! Auth::attempt($credentials)) {
             $response = response()->json([
@@ -229,16 +226,13 @@ class LoginController extends Controller
             return $response;
         }
 
-        // In case the user is not verified,
-        if (Auth::attempt($credentials)) {
-            if (! auth()->user()->verified) {
-                auth()->logout();
+        if (! auth()->user()->verified) {
+            auth()->logout();
 
-                return response()->json([
-                    'success' => false,
-                    'message' => __('UNVERIFIED_MESSAGE'),
-                ]);
-            }
+            return response()->json([
+                'success' => false,
+                'message' => __('UNVERIFIED_MESSAGE'),
+            ]);
         }
 
         $this->validateLogin($request);

@@ -37,7 +37,7 @@ trait MakesTalkilaData
             'approved' => 1, 'wallet_balance' => 0]);
         $billingId = DB::table('billing_addresses')->insertGetId(['user_id' => $user->id, 'countries_id' => 1]);
         $user->forceFill(['billing_address_id' => $billingId])->save();
-        $user->roles()->attach(DB::table('roles')->where('title', $role)->value('id'));
+        $user->roles()->sync([DB::table('roles')->where('title', $role)->value('id')]); // replaces the default role given on create
 
         return $user->fresh();
     }

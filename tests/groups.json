@@ -1,12 +1,13 @@
 {
   "groups": {
     "auth": {
-      "description": "Sign-up (captcha, consent), social login, identity confirmation, first steps of a new student",
+      "description": "Sign-up (captcha, consent), e-mail verification, log-in and where each role lands, social login, identity confirmation, first steps of a new student",
       "php": [
         "talkila.backend/tests/Feature/Web/Signup*Test.php",
         "talkila.backend/tests/Feature/Web/SocialLoginTest.php",
         "talkila.backend/tests/Feature/Web/IdentityConfirmationTest.php",
-        "talkila.backend/tests/Feature/Web/JoinTheClubTest.php"
+        "talkila.backend/tests/Feature/Web/JoinTheClubTest.php",
+        "talkila.backend/tests/Feature/Web/LoginAndVerificationTest.php"
       ]
     },
     "calls": {
