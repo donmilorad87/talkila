@@ -154,13 +154,6 @@ header {
     position: relative;
 }
 
-    @media screen and #{breakpoint(xlarge up)} {
-        &.right {
-            padding-left: 30px;
-            border-left: 1px solid #f1f1f1;
-            height: 100%;
-        }
-    }
 
     .clearfix {
         clear: both;

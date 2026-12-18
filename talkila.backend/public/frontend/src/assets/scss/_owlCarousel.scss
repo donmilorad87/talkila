@@ -155,10 +155,10 @@
 }
 
 .owl-carousel .fadeOut {
-    animation-name: fadeOut;
+    animation-name: fade-out;
 }
 
-@keyframes fadeOut {
+@keyframes fade-out {
     0% {
         opacity: 1;
     }

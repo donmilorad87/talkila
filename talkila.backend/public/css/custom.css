@@ -191,7 +191,7 @@ b {
 
   display: inline-block;
   font-size: var(--star-size);
-  font-family: Times;
+  font-family: Times, serif;
   line-height: 1;
 }
 

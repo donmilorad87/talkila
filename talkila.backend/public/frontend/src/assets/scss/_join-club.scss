@@ -754,11 +754,9 @@ tbody tr {
             display: -webkit-flex;
             display: -ms-flexbox;
             display: flex;
-            align-items: center;
             -webkit-align-items: center;
             -ms-flex-align: center;
             align-items: center;
-            -webkit-box-pack: center;
             -webkit-justify-content: center;
             -ms-flex-pack: center;
             justify-content: center;
@@ -777,7 +775,6 @@ tbody tr {
             display: -webkit-flex;
             display: -ms-flexbox;
             display: flex;
-            -webkit-box-pack: justify;
             -webkit-justify-content: space-between;
             -ms-flex-pack: justify;
             justify-content: space-between;

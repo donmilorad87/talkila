@@ -352,7 +352,6 @@
 // four-three-scss
 .add-slot {
     flex:1;
-    border-style: dashed;
     display: flex;
     align-items: center;
     padding: 0.25rem;
@@ -373,7 +372,6 @@
     }
 
     .add-slot {
-        border-style: dashed;
         display: flex;
         align-items: center;
         border: 2px dashed rgb(23 43 77 / 50%);
@@ -633,7 +631,6 @@
     display: -webkit-flex;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-pack: center;
     -webkit-justify-content: center;
     -ms-flex-pack: center;
     justify-content: center;
@@ -642,11 +639,9 @@
 
     select {
         width: 60px;
-        -webkit-box-pack: center;
         -webkit-justify-content: center;
         -ms-flex-pack: center;
         justify-content: center;
-        align-items: center;
         -webkit-align-items: center;
         -ms-flex-align: center;
         align-items: center;
@@ -982,5 +977,4 @@ input:checked ~ .switch-paddle::after {
 
 // step-six-scss
 
-@media screen and #{breakpoint(small down)} {
-}
+

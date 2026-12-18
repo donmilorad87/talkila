@@ -463,6 +463,7 @@
     background: white !important;
     margin: 0;
     border: 0;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties -- !important wins over other rules */
     margin-top: 0 !important;
     padding: 1rem !important;
 }

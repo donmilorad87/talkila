@@ -775,15 +775,8 @@ option {
 #filterLanguage {
     overflow: hidden;
     top: 36px;
-    border-width: 1px;
-    border-style: solid;
-    border-top-color: initial;
-    border-right-color: initial;
-    border-left-color: initial;
-    border-image: initial;
     background: rgb(244 249 255);
     border-radius: 8px;
-    border-bottom-color: rgb(6 4 3 / 10%);
     width: 100%;
     text-align: center;
     box-shadow: rgb(175 190 240 / 67%) 0 0 0 1px inset;
@@ -1152,15 +1145,12 @@ select {
                 text-decoration: underline;
             }
 
-            small {
-            }
         }
     }
 }
 
 .hedingTalksSearch {
     font-size: 16px;
-    margin-bottom: 15px;
     background: white;
     padding: 0 1rem;
     margin: 0;
@@ -1379,7 +1369,6 @@ body {
 .Classes-group-b1 {
     list-style: none;
     margin: 0;
-    margin-bottom: 0;
 
     li {
         display: flex;
@@ -2098,7 +2087,6 @@ body.billing_ingormations {
 #timeRangeMessage{
     color: red;
 
-
 }
 
 .groupTalkings{
@@ -2173,7 +2161,6 @@ body.billing_ingormations {
             }
         }
     }
-
 
     #profile-social-box {
         font-size: 14px;
@@ -2566,7 +2553,6 @@ body.billing_ingormations {
                     }
 
                     .optionButton {
-                        margin-left: 0;
                         height: 24px;
                         width: 24px;
                         cursor: pointer;
@@ -3883,7 +3869,6 @@ body {
                     }
 
                     .optionButton {
-                        margin-left: 0;
                         height: 24px;
                         width: 24px;
                         cursor: pointer;

@@ -531,9 +531,6 @@
     }
 }
 
-@media (min-width: 530px) {
-}
-
 .et_section_regular {
     z-index: 1;
 }
@@ -660,9 +657,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-@media (min-width: 850px) {
 }
 
 @media (min-width: 980px) {
@@ -1170,8 +1164,6 @@ a:hover {
     transition: all 0s ease;
 }
 
-
-
 .logoAboutText {
     position: relative
 }
@@ -1182,8 +1174,6 @@ a:hover {
     padding-bottom: 2px;
 
 }
-
-
 
 .logo_container a:before {
     content: '';
@@ -1219,8 +1209,6 @@ a:hover {
     background: transparent;
     transition: all 0s ease;
 }
-
-
 
 .logo_container a{
   cursor:pointer;
@@ -1472,9 +1460,6 @@ ul.et_pb_side_nav .side_nav_item a.active::before {
     text-align: right;
 }
 
-.fancybox__backdrop {
-    opacirty: 0.5;
-}
 
 .f2 {
     flex: 2;
@@ -1774,7 +1759,7 @@ footer .logoAboutText {
 }
 
 .propperPaddings b {
-    font-family: Poppins;
+    font-family: Poppins, sans-serif;
     font-size: 18px;
     font-weight: 700;
     line-height: 32px;
@@ -1783,7 +1768,7 @@ footer .logoAboutText {
 }
 
 .propperPaddings i {
-    font-family: Poppins;
+    font-family: Poppins, sans-serif;
     font-size: 18px;
     font-style: italic;
     font-weight: 500;
@@ -1793,7 +1778,7 @@ footer .logoAboutText {
 }
 
 .propperPaddings p.cBlack {
-    font-family: Poppins;
+    font-family: Poppins, sans-serif;
     font-size: 18px;
     font-weight: 500;
     line-height: 32px;
@@ -1814,9 +1799,6 @@ footer .logoAboutText {
     max-width: 80%;
 }
 
-.mb4 {
-    margin-botom: 4rem;
-}
 
 .privacies h1 {
     font-size: 52px;

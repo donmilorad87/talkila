@@ -378,7 +378,7 @@ body.video_conference {
         }
 
         .Stars {
-            font-family: Times;
+            font-family: Times, serif;
             line-height: 1;
             display: flex;
             justify-content: center;
@@ -747,7 +747,6 @@ body.video_conference {
 
 #extendLessonDuration {
     position: relative;
-    transition-delay: 0.1s;
     transition: 0.3s;
 }
 
@@ -786,16 +785,13 @@ video {
     display: -ms-flexbox;
     display: -webkit-flex;
     display: flex;
-    -webkit-box-pack: center;
     -ms-flex-pack: center;
     -webkit-justify-content: center;
     justify-content: center;
-    align-items: center;
     -ms-flex-align: center;
     -webkit-align-items: center;
     align-items: center;
     -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
     -ms-flex-direction: column;
     -webkit-flex-direction: column;
     flex-direction: column;
@@ -1818,7 +1814,6 @@ form.form-field {
             }
         }
 
-
         .mute-all-video {
             svg {
                 margin-bottom: 8px;
@@ -2706,18 +2701,8 @@ form.form-field {
                 z-index: 100;
                 height: auto;
 
-                .position-span {}
-
-                .innerVideoBox {
-                    video {}
-                }
             }
 
-            .position-span {}
-
-            .innerVideoBox {
-                video {}
-            }
         }
 
         .confefence-video-inner {
@@ -2973,8 +2958,6 @@ form.form-field {
                 z-index: 100;
                 top: 0;
                 left: 15px;
-
-                .turnOnVideo {}
 
                 video {
                     width: 100%;

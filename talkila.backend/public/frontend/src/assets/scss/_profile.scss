@@ -695,7 +695,6 @@ body.favorites_talks {
             h6 {
                 font-size: 24px;
                 text-align: left;
-                margin-bottom: 0;
                 line-height: 1;
                 margin: 0;
 
@@ -1222,7 +1221,6 @@ body.favorites_talks {
     object-fit: cover;
 }
 
-
 .logged_in {
     .groupC {
         padding-left: 16px;
@@ -1284,8 +1282,6 @@ body.favorites_talks {
         }
     }
 }
-
-
 
 .profile {
     .bMySlotsButtonsCont {
@@ -1421,7 +1417,6 @@ body.talk_details {
         }
     }
 
-
 }
 
 .about_me,
@@ -1456,9 +1451,6 @@ body.talk_details {
 
 .profile {
     .gropings {
-        .coursesBlock {
-        }
-
         .inner-box-book {
             h5 {
                 margin-top: 24px;
@@ -1848,7 +1840,6 @@ body.talk_details {
     }
 
     .m0d {
-        margin-bottom: 6px;
         margin: 0 auto;
         text-align: center;
     }
@@ -1996,7 +1987,6 @@ body.talk_details {
             }
         }
     }
-
 
     .fButtonCont {
         right: 8px;
@@ -2175,7 +2165,6 @@ body.talk_details {
         position: relative;
     }
 
-
     .logged_in {
         .bMySlotsButtons {
             border-bottom: 0 solid #f2f2f3;
@@ -2191,7 +2180,6 @@ body.talk_details {
         bottom: -1px;
         left: 0;
     }
-
 
     .logged_in {
         .buttonLine {
@@ -2371,8 +2359,6 @@ body.talk_details {
     }
 }
 
-
-
 @media (min-width: 360px) {
     .social-wrap-group {
         ul {
@@ -2402,8 +2388,6 @@ body.talk_details {
             font-size: 12px;
         }
     }
-
-
 
     .mobileAboutHeader {
         p {
@@ -2440,7 +2424,6 @@ body.talk_details {
             font-size: 14px;
         }
     }
-
 
 }
 
@@ -2939,8 +2922,6 @@ body.talk_details {
     .profile .bMySlotsButtons {
         display: none;
     }
-
-
 
     .tableSection {
         margin-bottom: 0;
@@ -3516,7 +3497,6 @@ body.talk_details {
         }
     }
 
-
     .logged_in {
         .dataTalkId {
             .aic.tal {
@@ -4059,8 +4039,6 @@ body.talk_details {
         bottom: 0;
     }
 
-
-
     .revi .buttonLine {
         height: 36px;
     }
@@ -4185,14 +4163,11 @@ body.talk_details {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    align-items: center;
     -ms-flex-align: center;
     align-items: center;
     -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
     -ms-flex-direction: column;
     flex-direction: column;
 }
@@ -4250,8 +4225,6 @@ body.talk_details {
         }
     }
 }
-
-
 
 .sharbut {
     height: 48px;
@@ -4409,7 +4382,6 @@ body.talk_details {
         font-weight: 400;
         line-height: 20px;
         letter-spacing: 0;
-        margin-bottom: 24px;
         margin: 0 auto;
         text-align: center;
     }
@@ -5391,6 +5363,7 @@ textarea {
     margin-left: 10px;
     color: #172b4d;
     opacity: 0.7;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties -- !important wins over other rules */
     margin-top: 0 !important;
 }
 

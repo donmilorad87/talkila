@@ -9,7 +9,6 @@ input[type="range"] {
     cursor: pointer;
 }
 
-
 /* Chrome thumb */
 
 input[type="range"]::-webkit-slider-thumb {
@@ -26,7 +25,6 @@ input[type="range"]::-webkit-slider-thumb {
     border: 0;
 }
 
-
 /* Mozilla thumb */
 
 input[type="range"]::-moz-range-thumb {
@@ -40,7 +38,6 @@ input[type="range"]::-moz-range-thumb {
     background: #1d293f;
     border: 0;
 }
-
 
 /* IE & Edge input */
 
@@ -60,7 +57,6 @@ input[type="range"]::-ms-track {
 
 }
 
-
 /* IE & Edge thumb */
 
 input[type="range"]::-ms-thumb {
@@ -75,14 +71,12 @@ input[type="range"]::-ms-thumb {
     border: 0;
 }
 
-
 /* IE & Edge left side */
 
 input[type="range"]::-ms-fill-lower {
     background: white;
     border-radius: 2px;
 }
-
 
 /* IE & Edge right side */
 
@@ -91,13 +85,11 @@ input[type="range"]::-ms-fill-upper {
     border-radius: 2px;
 }
 
-
 /* IE disable tooltip */
 
 input[type="range"]::-ms-tooltip {
     display: none;
 }
-
 
 #valut {
     color: white;
@@ -151,10 +143,6 @@ input[type="range"]::-ms-tooltip {
     }
 }
 
-@media (min-width:400px) {}
-
-@media (min-width:440px) {}
-
 @media (min-width:640px) {
     .verticalAlignMiddle .heading-tile-calulator {
         line-height: 48px;
@@ -177,8 +165,6 @@ input[type="range"]::-ms-tooltip {
     .verticalAlignMiddle .heading-tile-calulator {
         line-height: 48px;
     }
-
-
 
 }
 
