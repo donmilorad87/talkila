@@ -62,13 +62,6 @@ Route::group(['namespace' => 'Frontend'], function () {
 
 Route::post('/frontend/api/joinTheClubAvailability', [ApiUserController::class, 'talks'])->name('joinTheClubAvailability');
 
-// Twilio room test tool (migrated from twiliobackend)
-Route::get('/twilio-test', function () {
-    return view('twilio-test');
-});
-Route::get('/twilio-test-ali', function () {
-    return view('twilio-test');
-});
 
 // User profile
 Route::group(['namespace' => 'Frontend'], function () {

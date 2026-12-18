@@ -59,9 +59,8 @@ docker compose up --build -d
 ## Common Commands
 
 ```bash
-# Frontend assets
-docker compose exec laravel npm run dev
-docker compose exec laravel npm run build
+# Frontend assets (Vite + Sass in public/frontend; the built files are committed)
+cd talkila.backend/public/frontend && npm run build && npm run css
 
 # Swagger API docs
 docker compose exec laravel php artisan l5-swagger:generate
@@ -199,9 +198,7 @@ Pattern: **Event → Job → Mail**
 
 ## PSR-4 Warnings
 
-Several files in `app/Virtual/Resources/` have typos in filenames (`Rersource.php` instead of `Resource.php`). Also:
-- `app/Http/TokenController.php` — misplaced (should be in Controllers/)
-- `app/Http/Controllers/Admin/NotificationsController.php.php` — double `.php` extension
+Several files in `app/Virtual/Resources/` have typos in filenames (`Rersource.php` instead of `Resource.php`).
 
 ## Stripe Webhooks (local)
 

@@ -115,7 +115,7 @@ Notes:
 ```bash
 docker compose exec laravel php artisan <command>   # artisan
 docker compose exec laravel composer <command>      # composer
-docker compose exec laravel npm run build           # frontend assets
+(cd talkila.backend/public/frontend && npm run build) # frontend assets (Vite)
 docker compose exec laravel vendor/bin/phpunit      # tests
 docker compose exec laravel php artisan optimize:clear
 docker compose logs -f laravel                      # app + supervisor logs
@@ -405,7 +405,7 @@ git checkout v1.0.0                    # look at a release's code (read-only; go
 
 ## Known issues
 
-- A few files do not follow PSR-4 naming (`app/Virtual/Resources/*Rersource.php`, `app/Http/TokenController.php`).
+- A few files do not follow PSR-4 naming (`app/Virtual/Resources/*Rersource.php`).
 
 ---
 
