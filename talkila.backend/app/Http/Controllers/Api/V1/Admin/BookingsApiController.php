@@ -725,7 +725,7 @@ class BookingsApiController extends Controller
                 /* Call Type Change */
                 // if ($talk['talk_type'] == Talk::TALK_TYPE['group']) {
                 if ($talk['call_type'] == CallTypes::GROUP) {
-                    $bookedTalksCount = Booking::query()->where('talk_id', $talk)->whereDate('start_date', $newBookingData['start_date'])->get()->count();
+                    $bookedTalksCount = Booking::query()->where('talk_id', $talk['id'])->whereDate('start_date', $newBookingData['start_date'])->count();
                     $copiedBookingBooked = $copiedBookingBooked->where('participant_user_id', $participantUserId)->exists();
 
                     if ($copiedBookingBooked) {
