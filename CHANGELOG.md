@@ -1,0 +1,102 @@
+# Changelog
+
+All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+versions: [SemVer](https://semver.org/). Newest first.
+
+## [Unreleased]
+### Security
+- Passwords, tokens and full request data are no longer written to the logs.
+- The frontend API requires a login for every endpoint.
+- Cancelling a booking needs a form submission with a CSRF token, so another site cannot trigger it with a link.
+### Fixed
+- Teacher and student no-shows are detected and mailed in the recipient's language; the join time was read in the wrong unit, so a no-show was never caught.
+- Adyen and websocket webhooks are processed again (every call failed), and Adyen payment events other than a successful authorisation update the booking.
+- Every admin page opens; 18 of them failed with a server error, including the payout pages.
+- User pages that failed for some users or without their data open again, and links to pages that no longer exist were removed.
+- Creating a user no longer runs its setup once per user loaded earlier, which also stops queue workers from growing.
+- The search day filter no longer selects the next day too, and many browser error handlers report the real error instead of failing themselves.
+- The mobile menu no longer throws when it closes on scroll, and the video call's mute and video menus work.
+- PayPal no longer starts a second session cookie.
+- Deploys create the public storage link in a way the live host allows, so they no longer log an error each time.
+### Changed
+- Lint is blocking in CI: ESLint, Stylelint and Pint must pass. Existing stylesheets keep their class names; new ones use BEM.
+- New tests for sign-up and login, bookings, payments, calls, and every user and admin page.
+- CI runs only the test groups named in a `[test: …]` flag in the commit message or pull request title; without a flag, and on release tags, every group runs.
+### Removed
+- Unused scripts, stylesheets, admin template demos and routes without a page.
+
+## [1.1.7] - 2026-12-18
+### Security
+- Closed the holes found in the 2026-12-18 security audit, each with a regression test: account access, payment webhooks, bookings, wallet, feedback, talks, profile photos and availability now act only for the signed-in user and the people a booking belongs to, and admin text is escaped.
+- Login, sign-up and password reset are limited to 10 tries a minute per address.
+- Dependencies updated: `composer audit` reports no advisories.
+### Fixed
+- Scheduled tasks run on the live host; they never ran there, and two calendar sync tasks had the wrong name and never ran anywhere.
+- Call timing handles every live room at once, not only the first, and one room's error no longer stops the others.
+- Deploys seed the legal policies, so the legal pages exist on the live site.
+- GDPR package v1.0.2: the retention task runs on the live host, plus consent and mail fixes.
+### Changed
+- Database indexes for the every-minute room checks and wallet lookups.
+- Coding standard: `.editorconfig`, Pint, ESLint and Stylelint (BEM) through `npm run lint` in CI.
+### Removed
+- Unused controllers, views, test pages and files.
+
+## [1.1.6] - 2026-12-18
+### Added
+- GDPR through `blazingsun/laravel-gdpr`: consent banner (Google Analytics and Tag Manager wait for consent), data export and erasure, versioned privacy policy and terms, and sign-up records the accepted versions, minimum age and marketing choice. Old policy addresses redirect.
+### Changed
+- Tests are split into feature groups that can run alone, locally and in CI.
+
+## [1.1.5] - 2026-12-15
+### Fixed
+- Deploys retry the SSH connection up to 3 times.
+
+## [1.1.4] - 2026-12-15
+### Changed
+- User images store their full address, and users are notified when an image is approved.
+
+## [1.1.3] - 2026-12-15
+### Fixed
+- CI creates the API sign-in keys before running the tests.
+
+## [1.1.2] - 2026-12-15
+### Fixed
+- Tests keep their cache where CI can write it.
+
+## [1.1.1] - 2026-12-15
+### Changed
+- CI retries package downloads and the Docker image build.
+- Licensed under PolyForm Noncommercial 1.0.0.
+
+## [1.1.0] - 2026-12-15
+### Added
+- Identity confirmation for users.
+- Outgoing e-mail over SMTP.
+### Changed
+- Upgraded to Laravel 13 on PHP 8.6 and MariaDB 12.3, without Redis; the front end is built with Vite and vanilla JavaScript.
+
+## [1.0.2] - 2026-11-26
+### Fixed
+- Call endpoints use the right address, error reporting has a fallback, and settings are read through the app's configuration.
+
+## [1.0.1] - 2026-11-26
+### Changed
+- CI runs the test suites as separate jobs; release and deployment guides added.
+
+## [1.0.0] - 2026-11-26
+### Added
+- First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
+- Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
+
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.7...HEAD
+[1.1.7]: https://github.com/donmilorad87/talkila/compare/v1.1.6...v1.1.7
+[1.1.6]: https://github.com/donmilorad87/talkila/compare/v1.1.5...v1.1.6
+[1.1.5]: https://github.com/donmilorad87/talkila/compare/v1.1.4...v1.1.5
+[1.1.4]: https://github.com/donmilorad87/talkila/compare/v1.1.3...v1.1.4
+[1.1.3]: https://github.com/donmilorad87/talkila/compare/v1.1.2...v1.1.3
+[1.1.2]: https://github.com/donmilorad87/talkila/compare/v1.1.1...v1.1.2
+[1.1.1]: https://github.com/donmilorad87/talkila/compare/v1.1.0...v1.1.1
+[1.1.0]: https://github.com/donmilorad87/talkila/compare/v1.0.2...v1.1.0
+[1.0.2]: https://github.com/donmilorad87/talkila/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/donmilorad87/talkila/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/donmilorad87/talkila/releases/tag/v1.0.0
