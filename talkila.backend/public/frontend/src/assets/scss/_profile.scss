@@ -17,21 +17,26 @@
         text-align: center;
     }
 }
+
 .gap8px{
     gap: 8px;
 }
+
 .billingDropdown {
     transition: 0.3s;
 }
+
 .fdrr {
     flex-direction: row-reverse;
 }
+
 .book_slot_payment {
     .form-option {
         padding: 0;
         padding-top: 2rem;
     }
 }
+
 .divPrivTalk {
     text-align: center;
     display: flex;
@@ -43,9 +48,11 @@
     height: 4rem;
     padding: 0;
 }
+
 .r1rem {
     right: 1rem !important;
 }
+
 .grayText {
     color: #7c8087;
     text-align: left;
@@ -68,7 +75,7 @@
 }
 
 .shadowSVG {
-    box-shadow: 0px 0px 10px -2px #dcdfe4;
+    box-shadow: 0 0 10px -2px #dcdfe4;
     border-radius: 50%;
     margin-right: 16px;
 }
@@ -132,18 +139,20 @@
 
     .menuIcon {
         position: relative;
-        right: 0rem;
+        right: 0;
         transition: all 0s ease 0s;
         display: block;
         padding: 0;
         margin: 0;
     }
 }
+
 .settings_reviews {
     .coursesBlock {
         padding: 1rem !important;
     }
 }
+
 .fw300 {
     font-weight: 300 !important;
 }
@@ -164,6 +173,7 @@
     &:focus{
         color: #172b4d!important;
     }
+
     &:hover{
         color: #172b4d!important;
     }
@@ -175,6 +185,7 @@
         width: 100%;
         margin: 0 auto;
         padding-top: 12px;
+
         &.headlineAva {
             text-align: left;
         }
@@ -185,11 +196,12 @@
     .tac.fw {
         position: absolute;
         top: 14px;
-        left: 0px;
+        left: 0;
+
         &.languages {
             position: relative;
-            top: 0px;
-            left: 0px;
+            top: 0;
+            left: 0;
         }
     }
 
@@ -201,17 +213,19 @@
         z-index: 9999;
     }
 }
+
 .settings_profile {
     .settingsHeaderMobile {
         .steperko {
             .tac.fw {
                 position: absolute;
                 top: 0;
-                left: 0px;
+                left: 0;
+
                 &.languages {
                     position: relative;
-                    top: 0px;
-                    left: 0px;
+                    top: 0;
+                    left: 0;
                 }
             }
 
@@ -231,7 +245,7 @@
         .tac.fw {
             position: absolute;
             top: 22px;
-            left: 0px;
+            left: 0;
         }
 
         .small-2.bwhite {
@@ -247,7 +261,7 @@
         position: relative;
 
         svg {
-            box-shadow: 0 0 8px -1px rgba(6, 4, 3, 0.1);
+            box-shadow: 0 0 8px -1px rgb(6 4 3 / 10%);
             border-radius: 50%;
             width: 100%;
             height: 100%;
@@ -258,7 +272,7 @@
         position: relative;
 
         svg {
-            box-shadow: 0 0 8px -1px rgba(6, 4, 3, 0.1);
+            box-shadow: 0 0 8px -1px rgb(6 4 3 / 10%);
             border-radius: 50%;
             width: 100%;
             height: 100%;
@@ -299,7 +313,7 @@
                 align-items: center;
                 justify-content: center;
                 border-radius: 12px;
-                box-shadow: 0 0 13px rgba(0, 0, 0, 0.16);
+                box-shadow: 0 0 13px rgb(0 0 0 / 16%);
             }
         }
     }
@@ -336,10 +350,12 @@
         color: #2684ff;
     }
 }
+
 .redb {
     background: #cd1212;
     width: 100%;
 }
+
 // Share-your-profile-model
 
 .heading-slider {
@@ -350,7 +366,7 @@
         font-size: 0.875rem;
         display: flex;
         justify-content: space-between;
-        margin-bottom: 0px;
+        margin-bottom: 0;
 
         span {
             font-size: 13px;
@@ -365,9 +381,10 @@
         margin: 0;
         flex-wrap: wrap;
         align-items: center;
+
         li {
             .star-icon {
-                color: #ffcc00;
+                color: #fc0;
             }
 
             .gray-star {
@@ -381,7 +398,7 @@
     }
 
     .social-box {
-        margin-top: 0px;
+        margin-top: 0;
 
         ul {
             li {
@@ -420,7 +437,7 @@
 .whiteSugBox {
     margin: 0 16px;
     background: white;
-    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 16%);
     border-radius: 12px;
     padding: 15px;
     -webkit-transition: 0.3s;
@@ -428,7 +445,7 @@
     height: 100%;
     position: relative;
     bottom: 0%;
-    border: 1px solid rgba(6, 4, 3, 0.15);
+    border: 1px solid rgb(6 4 3 / 15%);
 
     img {
         height: 80px;
@@ -479,9 +496,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 64px;
         height: 64px;
-        box-shadow: 0 6px 40px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 6px 40px rgb(0 0 0 / 15%);
         border-radius: 12px;
         width: 64px;
         min-width: 62px;
@@ -515,7 +531,7 @@
     }
 
     .button.warning {
-        color: #ffffff;
+        color: #fff;
         background-color: #258aff;
     }
 }
@@ -533,7 +549,7 @@
 }
 
 header {
-    background-color: #ffffff;
+    background-color: #fff;
 }
 
 .course-item {
@@ -542,20 +558,22 @@ header {
         justify-content: flex-start;
     }
 }
+
 .dataTalkId {
     text-align: left;
     justify-content: flex-start;
+
     h6 {
         justify-content: flex-start;
     }
 }
+
 body.favorites_talks {
     overflow-x: hidden;
 }
 
 .footer-tabs {
     .tabs-title > a {
-        display: block;
         padding: 0;
         margin-top: 0;
         margin-bottom: 0;
@@ -568,7 +586,7 @@ body.favorites_talks {
 .slimHeader {
     height: 75px;
     min-height: 58px;
-    border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+    border-bottom: 1px solid rgb(6 4 3 / 10%);
 
     .headerArea {
         margin: 0;
@@ -588,16 +606,15 @@ body.favorites_talks {
 
 .right {
     padding: 1rem;
-
     height: 100%;
 }
 
 .bookingSlotCalendarHolder {
-    background-color: #ffffff;
-
+    background-color: #fff;
     border-radius: 10px;
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    border: 1px solid rgb(6 4 3 / 10%);
 }
+
 .clearfix {
     clear: both;
 }
@@ -605,6 +622,7 @@ body.favorites_talks {
 .heading-title-book {
     font-size: 1.25rem;
 }
+
 .cpointer {
     cursor: pointer;
 }
@@ -612,7 +630,6 @@ body.favorites_talks {
 .course-item {
     display: block;
     background: white;
-
     border-radius: 10px;
     margin-bottom: 16px;
 
@@ -701,6 +718,7 @@ body.favorites_talks {
         }
     }
 }
+
 .socialContar {
     display: grid;
     grid-template-areas: "head head head";
@@ -714,12 +732,15 @@ body.favorites_talks {
 .pt26 {
     padding-top: 26px !important;
 }
+
 .h22 {
     height: 22px;
 }
+
 .lh1 {
     line-height: 1;
 }
+
 .profile-others__title {
     font-size: 35px;
     line-height: 24px;
@@ -729,7 +750,7 @@ body.favorites_talks {
 #other-teachers-carousel {
     .bookingSummaryHDmobile {
         min-height: 164px;
-        box-shadow: inset 0px 0px 12px -8px #000000;
+        box-shadow: inset 0 0 12px -8px #000;
     }
 
     span.step1name {
@@ -747,7 +768,7 @@ body.favorites_talks {
             margin-bottom: 0;
 
             &:hover {
-                box-shadow: inset 0px 7px 12px -13px, inset 0px -7px 12px -13px;
+                box-shadow: inset 0 7px 12px -13px, inset 0 -7px 12px -13px;
             }
         }
     }
@@ -787,14 +808,14 @@ body.favorites_talks {
                 color: #313131;
 
                 strong {
-                    margin: 0 4px 0;
+                    margin: 0 4px;
                 }
             }
         }
     }
 
     .shadow {
-        box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
+        box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
     }
 }
 
@@ -855,7 +876,7 @@ body.favorites_talks {
 
                     p {
                         font-size: 14px;
-                        margin-bottom: 0px;
+                        margin-bottom: 0;
                     }
                 }
             }
@@ -900,7 +921,7 @@ body.favorites_talks {
                 left: -6px;
                 background: white;
                 border-radius: 50%;
-                top: 0px;
+                top: 0;
                 box-shadow: inset 0 0 0 2px #bac0ca;
             }
 
@@ -932,6 +953,7 @@ body.favorites_talks {
                     width: 2px;
                     height: 80%;
                     background: #bac0ca;
+
                     /* border-right: 2px dashed white; */
                     top: 18px;
                     left: 0;
@@ -1044,7 +1066,6 @@ body.favorites_talks {
 
 .whiteBackground {
     background: white;
-    border-radius: 16px;
     margin-bottom: 0;
     border-radius: 10px;
 }
@@ -1146,7 +1167,6 @@ body.favorites_talks {
 .profile-overview h6 img,
 #profile-img {
     border-radius: 50%;
-
     max-width: 72px;
     max-height: 72px;
 }
@@ -1156,7 +1176,6 @@ body.favorites_talks {
     #profile-img,
     .profile-overview h6 svg {
         border-radius: 50%;
-
         max-width: 94px;
         max-height: 94px;
     }
@@ -1178,7 +1197,6 @@ body.favorites_talks {
 
 #profile-img {
     border-radius: 50%;
-
     max-width: 72px;
     max-height: 72px;
 }
@@ -1284,7 +1302,7 @@ body.favorites_talks {
     svg {
         border-radius: 50%;
         border: 2px solid white;
-        box-shadow: 0 0 5px 0 rgba(49, 49, 49, 0.5);
+        box-shadow: 0 0 5px 0 rgb(49 49 49 / 50%);
     }
 }
 
@@ -1307,18 +1325,17 @@ body.favorites_talks {
         .tabs {
             margin: 0;
             margin-top: 16px;
-            background-color: #ffffff;
+            background-color: #fff;
             padding: 0;
             border: 0;
         }
     }
 
     .filter {
-        background-color: #ffffff;
+        background-color: #fff;
         padding: 16px;
-        border: 1px solid #f1f1f1;
         border-radius: 10px;
-        border: 1px solid rgba(6, 4, 3, 0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
     }
 }
 
@@ -1354,7 +1371,7 @@ body.talk_details {
 }
 
 .steperko {
-    padding: 0px 16px;
+    padding: 0 16px;
     background-color: #f4f5f9;
 }
 
@@ -1428,7 +1445,7 @@ body.talk_details {
     .sharbut div.centerVH.height100.posrelative.cp {
         border-radius: 6px;
         background: white;
-        border: 1px solid rgba(6, 4, 3, 0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
     }
 
     .sharbut div.centerVH.height100.posrelative.cp:hover {
@@ -1453,21 +1470,20 @@ body.talk_details {
 .profile {
     .profile__mobile-header {
         background: #f4f5f9;
-        padding-top: 0px;
+        padding-top: 0;
     }
 }
 
 .svgBell {
     position: absolute;
-    right: 0px;
+    right: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 4px;
-    top: 0px;
+    top: 0;
 
     svg {
         margin: 0 !important;
@@ -1490,7 +1506,6 @@ body.talk_details {
 
 .greenAffiliateDiscountText {
     color: #22b14c;
-
     font-weight: 600;
 }
 
@@ -1498,14 +1513,17 @@ body.talk_details {
 .mobileNav {
     display: block;
 }
+
 .bannerBoutonGroup {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1rem;
     padding: 2rem 0;
+
     a {
         display: flex;
+
         svg {
             width: auto;
             height: 54px;
@@ -1513,9 +1531,11 @@ body.talk_details {
         }
     }
 }
+
 .right1rem {
     right: 1rem;
 }
+
 #profile-sticky-name {
     position: fixed;
     background: #f4f5f9;
@@ -1531,6 +1551,7 @@ body.talk_details {
     font-weight: 600;
     color: #172b4d;
 }
+
 .footer-tabs {
     .tabs-title > a {
         font-size: 11px;
@@ -1542,17 +1563,22 @@ body.talk_details {
         background: white;
         border-radius: 8px;
     }
+
     .df-show-for-medium2 {
         display: none;
     }
+
     .talk_details {
         main {
             & > div.container {
                 height: 100%;
+
                 .grid-x.white-box {
                     height: calc(100% - 80px);
+
                     .small-12 {
                         height: 100%;
+
                         .credit-modal.pe22em.w-100 {
                             float: left;
                             overflow: hidden;
@@ -1565,11 +1591,13 @@ body.talk_details {
             }
         }
     }
+
     .home {
         .deskUl {
             display: none;
         }
     }
+
     .mt16mob {
         margin-top: 16px;
     }
@@ -1581,6 +1609,7 @@ body.talk_details {
     .w200px {
         width: 100%;
     }
+
     .weekly-time {
         button {
             &.activee {
@@ -1592,11 +1621,13 @@ body.talk_details {
                 display: none;
             }
         }
+
         #booking-payment {
             line-height: 24px;
             font-size: 14px;
         }
     }
+
     .bookingSlotCalendarHolder {
         margin-bottom: 1rem;
     }
@@ -1604,11 +1635,11 @@ body.talk_details {
     .about_me,
     .profile {
         .sharbut div.centerVH.height100.posrelative.cp {
-            margin-left: 0px;
+            margin-left: 0;
         }
 
         .sharbut div.centerVH.height100.posrelative.cp:hover {
-            margin-left: 0px;
+            margin-left: 0;
         }
     }
 
@@ -1728,11 +1759,11 @@ body.talk_details {
     .about_me {
         .whiteBackground {
             display: none;
-            margin-right: 0px;
+            margin-right: 0;
         }
 
         .p24px {
-            padding-right: 0px;
+            padding-right: 0;
         }
     }
 
@@ -1776,7 +1807,7 @@ body.talk_details {
         bottom: 0;
         width: 100vw;
         padding: 16px;
-        box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 -4px 6px rgb(0 0 0 / 40%);
         z-index: 999;
     }
 
@@ -1812,7 +1843,7 @@ body.talk_details {
     }
 
     .seccondContainerTalks {
-        border-top: 1px solid rgba(6, 4, 3, 0.1);
+        border-top: 1px solid rgb(6 4 3 / 10%);
         padding-top: 12px;
     }
 
@@ -1845,7 +1876,7 @@ body.talk_details {
 
     .lh39 {
         line-height: 39px;
-        border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+        border-bottom: 1px solid rgb(6 4 3 / 10%);
         font-weight: 600;
         color: #313131;
 
@@ -1885,14 +1916,14 @@ body.talk_details {
         }
 
         .book-page {
-            padding-top: 0px;
+            padding-top: 0;
             padding-bottom: 1rem;
         }
     }
 
-    //.book-page {
+    // .book-page {
     //    padding-top: 0.1px;
-    //}
+    // }
 
     .date_range_header span.selection {
         font-size: 12px;
@@ -1919,7 +1950,7 @@ body.talk_details {
     }
 
     .mobileAboutContainer .bwhite {
-        border: 1px solid rgba(6, 4, 3, 0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
         background: white;
     }
 
@@ -1948,7 +1979,7 @@ body.talk_details {
             margin-bottom: 0;
 
             svg {
-                margin-left: 0px;
+                margin-left: 0;
             }
         }
     }
@@ -1980,14 +2011,13 @@ body.talk_details {
         }
 
         position: fixed;
-        left: 0;
         background: transparent;
         transition: 0.2s;
         z-index: 999;
         left: -1250px;
         height: auto;
-        padding: 0em;
-        border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+        padding: 0;
+        border-bottom: 1px solid rgb(6 4 3 / 10%);
 
         .accordion-title {
             svg {
@@ -2020,7 +2050,7 @@ body.talk_details {
                 background: #37b24d;
                 content: "";
                 border-radius: 100%;
-                right: 0px;
+                right: 0;
                 top: 10px;
                 border: 3px solid #fff;
                 float: right;
@@ -2036,7 +2066,7 @@ body.talk_details {
                 background: #cd1212;
                 content: "";
                 border-radius: 100%;
-                right: 0px;
+                right: 0;
                 top: 10px;
                 border: 3px solid #fff;
                 float: right;
@@ -2148,7 +2178,7 @@ body.talk_details {
 
     .logged_in {
         .bMySlotsButtons {
-            border-bottom: 0px solid #f2f2f3;
+            border-bottom: 0 solid #f2f2f3;
         }
     }
 
@@ -2166,17 +2196,14 @@ body.talk_details {
     .logged_in {
         .buttonLine {
             width: 50%;
-            height: 1px;
             -webkit-transition: 0.3s;
             transition: 0.3s;
             position: absolute;
             bottom: -1px;
             left: 0;
+            margin-left: 0;
             background: white;
-            margin-left: 0px;
-            border-radius: 10px;
-            background: white;
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
             border-radius: 10px;
             height: 38px;
         }
@@ -2198,14 +2225,13 @@ body.talk_details {
         width: 50%;
         font-size: 18px;
         font-weight: 600;
-
         text-align: center;
         position: relative;
         z-index: 99;
 
         p {
             cursor: pointer;
-            margin-bottom: 0px;
+            margin-bottom: 0;
             padding-bottom: 8px;
             padding-top: 8px;
             transition: 0.3s;
@@ -2243,18 +2269,17 @@ body.talk_details {
             .icon-sn {
                 width: 72px;
                 margin-left: 0;
-                margin-right: 0px;
+                margin-right: 0;
 
             }
 
             p {
-                margin-bottom: 0px;
+                margin-bottom: 0;
                 font-size: 14px;
             }
 
             .mobName {
                 font-size: 22px;
-
                 position: relative;
 
                 /*         &::after {
@@ -2270,7 +2295,7 @@ body.talk_details {
             }
 
             svg {
-                margin-top: 0px;
+                margin-top: 0;
                 font-size: 16px;
                 margin-right: 4px;
                 border-radius: 50%;
@@ -2285,24 +2310,19 @@ body.talk_details {
             ul {
                 display: flex;
                 gap: 1rem;
-
                 list-style: none;
                 float: left;
-
                 margin-left: 0;
                 margin-bottom: 0;
             }
 
             li {
-                display: flex;
-                align-items: center;
                 justify-content: center;
-                gap: 0rem;
+                gap: 0;
                 float: left;
                 font-size: 11px;
                 font-weight: 600;
                 display: flex;
-
                 height: 26px;
                 line-height: 26px;
                 align-items: center;
@@ -2328,12 +2348,15 @@ body.talk_details {
         }
     }
 }
+
 .pb6{
     padding-bottom: 6px;
 }
+
 .pt6{
     padding-top: 6px;
 }
+
 .about_me {
     .mjtc {
         .profileBio {
@@ -2407,6 +2430,7 @@ body.talk_details {
             font-size: 12px;
         }
     }
+
     #time-slot-popup {
         .date_range_header span.selection {
             font-size: 14px;
@@ -2436,12 +2460,14 @@ body.talk_details {
         }
     }
 }
+
 @media (min-width: 550px) {
     .footer-tabs {
         .tabs-title > a {
             font-size: 12px;
         }
     }
+
     .mobileAboutHeader {
         display: block;
 
@@ -2457,14 +2483,13 @@ body.talk_details {
     .profile {
         .mobileAboutHeader {
             .flexBoxCont {
-                margin-top: 0px;
+                margin-top: 0;
             }
         }
     }
 
     .mobileHeaderText {
         float: left;
-
         margin-left: 1%;
     }
 }
@@ -2482,10 +2507,9 @@ body.talk_details {
 
 .profile__mobile-header {
     .profile-follow__follow {
-        border: 0 !important;
         color: #313131;
         font-weight: 600;
-        border: 1px solid rgba(6, 4, 3, 0.1) !important;
+        border: 1px solid rgb(6 4 3 / 10%) !important;
     }
 }
 
@@ -2500,7 +2524,7 @@ body.talk_details {
 }
 
 .group-courses-inner {
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    border: 1px solid rgb(6 4 3 / 10%);
 }
 
 .white-box {
@@ -2534,9 +2558,11 @@ body.talk_details {
         min-width: 104px;
     }
 }
+
 .steperko33 {
     padding: 0 16px !important;
 }
+
 #profile-go-back {
     position: absolute;
     left: 16px;
@@ -2548,13 +2574,16 @@ body.talk_details {
     .df-show-for-medium2 {
         display: flex;
     }
+
     .settings_profile {
         .third_header {
             .logoCont {
                 width: 26%;
             }
+
             display: block;
             padding: 0 1rem;
+
             ul {
                 li {
                     a {
@@ -2563,6 +2592,7 @@ body.talk_details {
                 }
             }
         }
+
         main {
             margin-top: 1rem;
         }
@@ -2573,12 +2603,15 @@ body.talk_details {
             font-size: 15px;
         }
     }
+
     .cNumber {
         font-size: 14px;
     }
+
     .w200px {
         width: 200px;
     }
+
     .weekly-time {
         button {
             &.activee {
@@ -2589,21 +2622,25 @@ body.talk_details {
                 display: block;
             }
         }
+
         #booking-payment {
             font-size: 16px;
         }
     }
+
     .p1rem640only {
         padding: 0 1rem;
     }
+
     .profile {
         .white-box {
             overflow: hidden;
             margin: 0 1rem;
             width: calc(100% - 2rem);
-            border: 1px solid rgba(6, 4, 1, 0.2);
+            border: 1px solid rgb(6 4 1 / 20%);
         }
     }
+
     .bannerBoutonGroup {
         a {
             svg {
@@ -2612,6 +2649,7 @@ body.talk_details {
             }
         }
     }
+
     .about_me,
     .profile {
         .footerSection {
@@ -2625,15 +2663,15 @@ body.talk_details {
     }
 
     .white-box {
-        background-color: #ffffff;
+        background-color: #fff;
         padding: 0 16px;
         border-radius: 10px;
-        border: 1px solid rgba(6, 4, 3, 0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
     }
 
     .talk_details {
         .white-box {
-            padding: 0px;
+            padding: 0;
         }
     }
 
@@ -2657,7 +2695,7 @@ body.talk_details {
         .mobileAboutContainer {
             padding: 16px;
             background: white;
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
             border-radius: 10px;
         }
     }
@@ -2712,7 +2750,7 @@ body.talk_details {
     }
 
     .pl24d {
-        padding-left: 0px;
+        padding-left: 0;
     }
 
     .m0d {
@@ -2722,7 +2760,7 @@ body.talk_details {
     }
 
     .sugTitle {
-        padding-left: 0px;
+        padding-left: 0;
     }
 
     .textareaMobileCorrection {
@@ -2744,7 +2782,7 @@ body.talk_details {
             padding-left: 8px;
 
             &:focus {
-                border: 1px solid #666666;
+                border: 1px solid #666;
             }
         }
     }
@@ -2763,10 +2801,10 @@ body.talk_details {
         }
     }
 
-    //.book-page {
+    // .book-page {
     //    padding-top: 0.1px;
     //    padding-bottom: 32px;
-    //}
+    // }
 
     .showFor640andAbove {
         display: block;
@@ -2865,7 +2903,7 @@ body.talk_details {
     .whiteBackground {
         margin: 24px;
         margin-bottom: 0;
-        margin-left: 0px;
+        margin-left: 0;
     }
 
     .bwhite {
@@ -2927,8 +2965,7 @@ body.talk_details {
 
     .coursesBlock {
         h5 {
-            margin-top: 0px;
-
+            margin-top: 0;
             display: inline-block;
         }
     }
@@ -2981,9 +3018,11 @@ body.talk_details {
         top: -12px;
     }
 }
+
 .mr6 {
     margin-right: 6px;
 }
+
 .subatitle {
     width: 100vw;
     position: absolute;
@@ -2993,9 +3032,11 @@ body.talk_details {
     font-weight: 300;
     color: blue;
 }
+
 .g4px {
     gap: 4px;
 }
+
 .mainTitties {
     width: 100vw;
     position: absolute;
@@ -3004,12 +3045,12 @@ body.talk_details {
     font-weight: 600;
     font-size: 1em;
     color: #172b4d;
-    margin: 0px;
+    margin: 0;
 }
 
 .tabs-menu-footer {
     .is-active {
-        border-bottom: 0px solid #ffb805 !important;
+        border-bottom: 0 solid #ffb805 !important;
         border-radius: 0 !important;
     }
 }
@@ -3026,7 +3067,7 @@ body.talk_details {
     right: 16px;
     font-size: 33px;
     color: #1d293f;
-    top: 0px;
+    top: 0;
     height: 94px;
 }
 
@@ -3038,8 +3079,8 @@ body.talk_details {
     width: 415px;
     max-width: 80%;
     height: 309px;
-    border: 1px solid rgba(6, 4, 3, 0.1);
-    box-shadow: 0px 16px 36px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgb(6 4 3 / 10%);
+    box-shadow: 0 16px 36px rgb(0 0 0 / 8%);
     margin: 0 auto;
     border-radius: 12px;
     margin-top: 48px;
@@ -3105,14 +3146,13 @@ body.talk_details {
         margin-right: 8px;
         font-size: 25px;
         line-height: 39px;
+
         /* or 156% */
 
         display: flex;
         align-items: center;
         text-align: center;
-
         color: #172b4d;
-
         opacity: 0.5;
 
         &:last-child {
@@ -3124,11 +3164,9 @@ body.talk_details {
         margin-right: 8px;
         font-size: 45px;
         line-height: 39px;
-
         display: flex;
         align-items: center;
         text-align: center;
-
         color: #172b4d;
     }
 }
@@ -3224,7 +3262,7 @@ body.talk_details {
 
     .choose-payment-box .tabs-panel {
         padding: 0;
-        margin-top: 0px;
+        margin-top: 0;
     }
 }
 
@@ -3246,15 +3284,18 @@ body.talk_details {
 @media (min-width: 768px) {
     .bwhiteBr{
         background: white;
-        border-radius: 0px 0px 8px 8px;
+        border-radius: 0 0 8px 8px;
     }
+
     .maxwidth250res{
         max-width: 250px;
     }
+
     .settings_profile {
         .third_header {
             display: block;
             padding: 0 1rem;
+
             ul {
                 li {
                     a {
@@ -3263,8 +3304,9 @@ body.talk_details {
                 }
             }
         }
+
         main {
-            margin-top: 0rem;
+            margin-top: 0;
         }
     }
 
@@ -3272,9 +3314,11 @@ body.talk_details {
         main {
             & > div.container {
                 height: auto;
+
                 .grid-x.white-box {
                     overflow: hidden;
                     height: auto;
+
                     .small-12 {
                         height: auto;
 
@@ -3282,7 +3326,7 @@ body.talk_details {
                             float: left;
                             overflow: hidden;
                             padding-bottom: 0;
-                            margin-bottom: 0px;
+                            margin-bottom: 0;
                             height: auto;
                         }
                     }
@@ -3290,20 +3334,25 @@ body.talk_details {
             }
         }
     }
+
     .home {
         .deskUl {
             display: block;
         }
     }
+
     .mt16mob {
-        margin-top: 0px;
+        margin-top: 0;
     }
+
     .mb16mob {
-        margin-bottom: 0px;
+        margin-bottom: 0;
     }
+
     .mt16-768x10204 {
         margin-top: 16px;
     }
+
     .profile-talks--app-links {
         .profile-talks__app-text {
             font-size: 12px;
@@ -3311,15 +3360,18 @@ body.talk_details {
 
         a {
             display: flex;
+
             svg {
                 max-height: 26px;
                 width: auto;
             }
         }
     }
+
     .profile-talks__title {
         font-size: 18px;
     }
+
     .bannerBoutonGroup {
         a {
             svg {
@@ -3333,9 +3385,9 @@ body.talk_details {
     .profile {
         .butcontmob {
             .fallowFavCont {
-                margin-top: 0px;
+                margin-top: 0;
                 padding-right: 8px;
-                margin-bottom: 0px;
+                margin-bottom: 0;
             }
         }
 
@@ -3449,7 +3501,7 @@ body.talk_details {
         .profile-steps__card {
             .profile-steps__talk-type {
                 line-height: 1;
-                margin-bottom: 0px;
+                margin-bottom: 0;
 
                 p {
                     font-size: 13px;
@@ -3468,10 +3520,10 @@ body.talk_details {
     .logged_in {
         .dataTalkId {
             .aic.tal {
-                border: 1px solid rgba(6, 4, 3, 0);
+                border: 1px solid rgb(6 4 3 / 0%);
 
                 .borderRad {
-                    border: 1px solid rgba(6, 4, 3, 0);
+                    border: 1px solid rgb(6 4 3 / 0%);
                 }
             }
 
@@ -3479,6 +3531,7 @@ body.talk_details {
                 /* background: #f4f5f9;
                 border-radius: 12px;
                 box-shadow: inset 0 0 0 1px rgba(6, 4, 3, 0.1); */
+
                 /*       margin-left: 4px;
                 margin-right: -4px; */
 
@@ -3489,8 +3542,8 @@ body.talk_details {
 
                 .aic.tal {
                     .borderRad {
-                        border: 1px solid rgba(6, 4, 3, 0.1);
-                        box-shadow: 1px 3px 8px -2px rgba(6, 4, 3, 0.2);
+                        border: 1px solid rgb(6 4 3 / 10%);
+                        box-shadow: 1px 3px 8px -2px rgb(6 4 3 / 20%);
                     }
 
                     .w-80.fl.pl24 {
@@ -3498,7 +3551,6 @@ body.talk_details {
                             text-decoration: underline;
                             color: #313131;
                             font-weight: 600;
-
                             letter-spacing: 1.15px;
                         }
                     }
@@ -3521,7 +3573,7 @@ body.talk_details {
     }
 
     .p0105px {
-        padding: 48px 105px 48px 105px;
+        padding: 48px 105px;
         max-width: 100%;
     }
 
@@ -3541,7 +3593,6 @@ body.talk_details {
         #profile-img,
         .profile-overview h6 svg {
             border-radius: 50%;
-
             max-width: 72px;
             max-height: 72px;
         }
@@ -3611,7 +3662,7 @@ body.talk_details {
     }
 
     .steperko {
-        padding: 0px 16px;
+        padding: 0 16px;
         background-color: #f4f5f9;
     }
 
@@ -3662,7 +3713,7 @@ body.talk_details {
         }
 
         .pe22em {
-            border-radius: 0px;
+            border-radius: 0;
         }
     }
 
@@ -3687,19 +3738,19 @@ body.talk_details {
     }
 
     .seccondContainerTalks {
-        border-left: 1px solid rgba(6, 4, 3, 0.1);
-        border-top: 0px;
+        border-left: 1px solid rgb(6 4 3 / 10%);
+        border-top: 0;
         padding-top: 0;
     }
 
     .seccondContainerTalks {
         padding-left: 16px;
         padding-top: 16px;
-        padding-right: 0px;
+        padding-right: 0;
     }
 
     #filter-form {
-        padding: 0em;
+        padding: 0;
     }
 
     .home {
@@ -3730,7 +3781,7 @@ body.talk_details {
         transition: 0.4s;
         z-index: 99;
         height: 100%;
-        padding: 0em;
+        padding: 0;
 
         .accordion-title {
             svg {
@@ -3739,9 +3790,11 @@ body.talk_details {
         }
     }
 }
+
 .mt4rem {
     margin-top: 4rem;
 }
+
 @media (min-width: 900px) {
     .breadcrumpsers {
         display: block;
@@ -3750,11 +3803,13 @@ body.talk_details {
 
 @media (min-width: 1024px) {
     .mt16-768x10204 {
-        margin-top: 0px;
+        margin-top: 0;
     }
+
     .profile-talks__title {
         font-size: 28px;
     }
+
     .bannerBoutonGroup {
         a {
             svg {
@@ -3763,23 +3818,28 @@ body.talk_details {
             }
         }
     }
+
     .profile {
         .white-box {
             overflow: hidden;
-            margin: 0rem;
+            margin: 0;
             width: 100%;
         }
     }
+
     .bannerBoutonGroup {
         width: 100%;
         justify-content: flex-start;
     }
+
     .bookingSlotCalendarHolder {
         margin-bottom: 0;
     }
+
     .plrrescatSubcat {
         padding: 0 1rem;
     }
+
     .specClassForStars {
         margin-right: 8px;
     }
@@ -3857,7 +3917,7 @@ body.talk_details {
     .book_slot_payment {
         .book-page.slot {
             .grid-container {
-                padding-top: 0rem;
+                padding-top: 0;
             }
         }
     }
@@ -3954,7 +4014,7 @@ body.talk_details {
             .mobileHomAbout {
                 overflow: hidden;
                 width: calc(100% - 152px);
-                padding-left: 0px;
+                padding-left: 0;
             }
         }
     }
@@ -3992,11 +4052,11 @@ body.talk_details {
     }
 
     .fav-buttons {
-        margin-top: 0rem;
+        margin-top: 0;
     }
 
     .butcontmob {
-        bottom: 0px;
+        bottom: 0;
     }
 
 
@@ -4035,7 +4095,7 @@ body.talk_details {
 
     .profile-overview ul li {
         font-size: 12px !important;
-        color: rgba(23, 43, 77, 0.75) !important;
+        color: rgb(23 43 77 / 75%) !important;
         font-weight: 600;
 
         strong {
@@ -4057,7 +4117,7 @@ body.talk_details {
     }
 
     .mobileAboutHeader .flexBoxCont {
-        margin-top: 0px;
+        margin-top: 0;
     }
 
     .profile .mobileAboutHeader ul {
@@ -4096,11 +4156,13 @@ body.talk_details {
     .profile-talks__title {
         font-size: 35px;
     }
+
     .p1rem640only {
-        padding: 0rem;
+        padding: 0;
     }
+
     .plrrescatSubcat {
-        padding: 0rem;
+        padding: 0;
     }
 }
 
@@ -4116,7 +4178,6 @@ body.talk_details {
 
 .mobileAboutContainer {
     overflow: hidden;
-
     margin-bottom: 1px;
 }
 
@@ -4127,7 +4188,7 @@ body.talk_details {
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    -webkit-box-align: center;
+    align-items: center;
     -ms-flex-align: center;
     align-items: center;
     -webkit-box-orient: vertical;
@@ -4135,20 +4196,25 @@ body.talk_details {
     -ms-flex-direction: column;
     flex-direction: column;
 }
+
 .settings_profile {
     .coinsAdder {
         height: 52px;
     }
 }
+
 .height100 {
     height: 100%;
 }
+
 .p4p2 {
     padding: 4px 2px;
 }
+
 .p3p2 {
     padding: 3px 2px;
 }
+
 .mobileAboutContainer {
     main {
         background: #f3f7f7;
@@ -4171,12 +4237,11 @@ body.talk_details {
         position: relative;
         right: 0;
         top: 0;
-
         background: white;
         text-align: center;
-        padding-top: 0px;
+        padding-top: 0;
         border-radius: 8px;
-        border: 1px solid rgba(6, 4, 3, 0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
     }
 
     .profileBio {
@@ -4217,13 +4282,13 @@ body.talk_details {
 .mobileAboutContainer {
     .bwhite h6 {
         font-size: 12px;
-
         margin: 0;
         width: 100%;
         display: block;
         transition: 0.3s;
         border-radius: 6px;
         cursor: pointer;
+
         /* padding: 11px; */
     }
 
@@ -4279,13 +4344,16 @@ body.talk_details {
         }
     }
 }
+
 .lh16 {
     line-height: 16px;
 }
+
 #reasonForCallEndTitle {
     color: #1d293f;
     font-size: 12px;
 }
+
 #reasonForCallEnd {
     font-weight: 600;
     color: #1d293f;
@@ -4302,6 +4370,7 @@ body.talk_details {
 .onlyForHome {
     display: none;
 }
+
 #profileSettings {
     .popuper {
         height: 100% !important;
@@ -4310,6 +4379,7 @@ body.talk_details {
         border-radius: 0 !important;
     }
 }
+
 .logged_in,
 .affiliateRefereeHash {
     .onlyForHome {
@@ -4328,7 +4398,6 @@ body.talk_details {
 
     h6 {
         font-size: 13px;
-
         line-height: 14px;
         margin: 0;
     }
@@ -4339,7 +4408,7 @@ body.talk_details {
         font-style: normal;
         font-weight: 400;
         line-height: 20px;
-        letter-spacing: 0px;
+        letter-spacing: 0;
         margin-bottom: 24px;
         margin: 0 auto;
         text-align: center;
@@ -4357,12 +4426,12 @@ body.talk_details {
     p {
         color: #172b4d;
         font-size: 11px;
-
         line-height: 16px;
         margin: auto;
         margin-bottom: 2rem;
     }
 }
+
 #permision_popup {
     .btn {
         line-height: 24px;
@@ -4397,14 +4466,12 @@ body.talk_details {
         p {
             color: #172b4d;
             font-size: 16px;
-            line-height: 32px;
             font-weight: 300;
             padding-left: 1rem;
             padding-bottom: 1rem;
             width: 100%;
             margin: auto;
             margin-bottom: 1.5rem;
-
             line-height: 40px;
         }
     }
@@ -4416,10 +4483,9 @@ body.talk_details {
 
 .abmebutton {
     background: white;
-
     height: 48px;
-    margin-left: 0px;
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    margin-left: 0;
+    border: 1px solid rgb(6 4 3 / 10%);
     padding: 0;
 
     h6 {
@@ -4429,7 +4495,7 @@ body.talk_details {
 
 .profile {
     .abmebutton {
-        border: 0px solid rgba(6, 4, 3, 0.1);
+        border: 0 solid rgb(6 4 3 / 10%);
     }
 }
 
@@ -4499,7 +4565,7 @@ body.talk_details {
     height: 84px;
 }
 
-/* group course css*/
+/* group course css */
 .group-courses-inner {
     border-radius: 10px;
     overflow: hidden;
@@ -4590,9 +4656,9 @@ body.talk_details {
     }
 }
 
-/* group course css*/
+/* group course css */
 
-//media-query-start
+// media-query-start
 @media screen and #{breakpoint(small down)} {
     .flex-box {
         align-items: flex-start;
@@ -4631,7 +4697,7 @@ body.talk_details {
             }
 
             float: left;
-            padding-left: 0px;
+            padding-left: 0;
 
             ul {
                 display: flex;
@@ -4651,7 +4717,7 @@ body.talk_details {
 
 .profile {
     main {
-        margin-bottom: 0px;
+        margin-bottom: 0;
     }
 }
 
@@ -4660,7 +4726,7 @@ textarea {
 }
 
 .borderizacija {
-    border: 1px solid rgba(6, 4, 1, 0.1) !important;
+    border: 1px solid rgb(6 4 1 / 10%) !important;
 }
 
 .profile-how__title {
@@ -4739,6 +4805,7 @@ textarea {
     border-radius: 16px;
     box-shadow: 0 0 15px -7px;
     text-align: center;
+
     p {
         color: #1d293f;
         font-size: 15px;
@@ -4786,7 +4853,6 @@ textarea {
         margin: 0;
         line-height: 19px;
         font-weight: 600;
-
         display: inline-block;
         width: 156px;
         white-space: nowrap;
@@ -4809,7 +4875,6 @@ textarea {
     align-items: center;
     justify-content: center;
     text-align: center;
-
     margin: 1rem;
 
     img {
@@ -4829,13 +4894,13 @@ textarea {
 
     &:hover {
         svg {
-            filter: drop-shadow(2px 4px 6px rgba(6, 4, 3, 0.5));
+            filter: drop-shadow(2px 4px 6px rgb(6 4 3 / 50%));
         }
     }
 }
 
 .profile-steps__icon {
-    box-shadow: 0px 8px 10px rgba(163, 163, 164, 0.2);
+    box-shadow: 0 8px 10px rgb(163 163 164 / 20%);
     border-radius: 50%;
     width: 72px;
     height: 72px;
@@ -4846,19 +4911,19 @@ textarea {
 
 .br51 {
     svg {
-        transform: translatey(1px) translatex(1px);
+        transform: translateY(1px) translateX(1px);
     }
 }
 
 .br52 {
     svg {
-        transform: translatey(4px) translatex(4px);
+        transform: translateY(4px) translateX(4px);
     }
 }
 
 .br53 {
     svg {
-        transform: translatey(4px) translatex(3px);
+        transform: translateY(4px) translateX(3px);
     }
 }
 
@@ -4902,7 +4967,7 @@ textarea {
 }
 
 .white-boxer {
-    background-color: #ffffff;
+    background-color: #fff;
     border-radius: 10px;
 }
 
@@ -4911,7 +4976,7 @@ textarea {
 }
 
 .bl1 {
-    border-left: 1px solid rgba(6, 4, 3, 0.1);
+    border-left: 1px solid rgb(6 4 3 / 10%);
 }
 
 .br0 {
@@ -4926,19 +4991,19 @@ textarea {
 
 .profile {
     .white-boxer.grid-x {
-        border-top: 1px solid rgba(6, 4, 3, 0.1);
-        border-left: 1px solid rgba(6, 4, 3, 0.1);
+        border-top: 1px solid rgb(6 4 3 / 10%);
+        border-left: 1px solid rgb(6 4 3 / 10%);
         overflow: hidden;
         border-radius: 10px;
 
         & > div {
-            border-bottom: 1px solid rgba(6, 4, 3, 0.1);
-            border-right: 1px solid rgba(6, 4, 3, 0.1);
+            border-bottom: 1px solid rgb(6 4 3 / 10%);
+            border-right: 1px solid rgb(6 4 3 / 10%);
         }
     }
 
     .profile-talks--app-links {
-        border-top: 1px solid rgba(6, 4, 3, 0.1);
+        border-top: 1px solid rgb(6 4 3 / 10%);
         height: 93px;
         background: #f9f9fa;
         display: flex;
@@ -5054,7 +5119,7 @@ textarea {
 }
 
 .duration225 {
-    background: #9966cc;
+    background: #96c;
 }
 
 .duration240 {
@@ -5124,6 +5189,7 @@ textarea {
 .duration480 {
     background: #dd7f97;
 }
+
 .g8px{
     gap: 8px;
 }
@@ -5148,10 +5214,11 @@ textarea {
 
 .profile {
     .privateCourseItem {
-        border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+        border-bottom: 1px solid rgb(6 4 3 / 10%);
         padding-bottom: 1rem;
         padding-top: 1rem;
         border-radius: 0;
+
         &:last-child {
             border-bottom: 0;
         }
@@ -5231,8 +5298,7 @@ textarea {
 
 .profile-steps__card {
     float: left;
-
-    box-shadow: 0px 10px 14px -4px rgba(163, 163, 164, 0.3);
+    box-shadow: 0 10px 14px -4px rgb(163 163 164 / 30%);
     margin: 1rem;
     border-radius: 10px;
     min-height: 322px;
@@ -5252,7 +5318,7 @@ textarea {
 
 .breadcrumpsers {
     position: relative;
-    border-top: 1px solid rgba(6, 4, 3, 0.1);
+    border-top: 1px solid rgb(6 4 3 / 10%);
     margin-top: 42px;
 }
 
@@ -5288,24 +5354,29 @@ textarea {
         animation: phonering-alo-circle-img-anim 1s infinite;
     }
 }
+
 .p0 {
     svg {
         padding: 0;
     }
 }
+
 .lsn {
     list-style: none;
 }
+
 .footer-tabs {
     .seventhSmallerDivProfile {
         position: relative;
         left: 0;
         top: 0;
+
         .faviconIco {
             padding: 0;
         }
     }
 }
+
 .profile {
     #faqSelection {
         .grid-container {
@@ -5344,7 +5415,7 @@ textarea {
 }
 
 .profile-about-link {
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    border: 1px solid rgb(6 4 3 / 10%);
     border-radius: 6px;
     height: 48px;
 }
@@ -5358,19 +5429,23 @@ textarea {
     font-size: 14px;
     line-height: 20px;
 }
+
 #loadingPopup {
     z-index: 999999999 !important;
 }
+
 .toastify {
     z-index: 9999999999;
 }
+
 .bt1 {
-    border-top: 1px solid rgba(6, 4, 3, 0.1);
+    border-top: 1px solid rgb(6 4 3 / 10%);
 }
 
 .bb0 {
     border-bottom: 0;
 }
+
 .popuper {
     & > div {
         float: left;
@@ -5382,6 +5457,7 @@ textarea {
     nav {
         width: 100%;
         float: left;
+
         li {
             width: 100%;
             float: left;
@@ -5397,23 +5473,26 @@ textarea {
 }
 
 .wbcorrection {
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    border: 1px solid rgb(6 4 3 / 10%);
 }
 
 .butcontmob {
     h6 {
         a {
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
         }
     }
 }
+
 .pl2 {
     padding-left: 2px;
 }
+
 header {
     float: left;
     width: 100%;
 }
+
 footer {
     .wrapper {
         padding: 0 1rem;

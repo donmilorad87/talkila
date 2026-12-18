@@ -3,18 +3,22 @@
     height: 34px;
     fill: white;
 }
+
 .whatsapp-icon svg {
     fill: white;
     height: 47px;
 }
+
 .google-icon svg {
     fill: white;
     height: 48px;
 }
+
 .envelope-icon svg {
     fill: white;
     height: 38px;
 }
+
 .wrraper-social {
     padding: 4.875em 0 0;
     margin: auto;
@@ -36,7 +40,7 @@
         }
 
         .whatsapp-icon {
-            background: rgba(37, 211, 102, 0.71);
+            background: rgb(37 211 102 / 71%);
             width: 97px;
             height: 97px;
             border-radius: 100%;
@@ -47,7 +51,7 @@
         }
 
         .google-icon {
-            background: rgba(252, 48, 95, 0.8);
+            background: rgb(252 48 95 / 80%);
             width: 166px;
             height: 166px;
             border-radius: 100%;
@@ -56,8 +60,9 @@
             justify-content: center;
             margin-left: -15px;
         }
+
         .envelope-icon {
-            background: rgba(38, 132, 255, 0.75);
+            background: rgb(38 132 255 / 75%);
             width: 102px;
             height: 102px;
             border-radius: 100%;
@@ -74,28 +79,32 @@
 }
 
 .boder-top {
-    border-top: 1px solid #cccccc;
+    border-top: 1px solid #ccc;
     margin-top: 2.875em;
     padding-top: 3.563em;
     padding-bottom: 3.3em;
     justify-content: center;
+
     .main-comment {
         h2 {
             font-size: 4.375em;
             font-weight: bold;
         }
+
         p {
-            margin-bottom: 0px;
+            margin-bottom: 0;
             color: #1d293f;
 
             strong {
                 color: #2684ff;
             }
         }
+
         ul {
             list-style: none;
             margin: 0;
             padding: 0;
+
             li {
                 margin-right: 4px;
             }
@@ -105,6 +114,7 @@
     .social-heading-title {
         font-size: 2em;
         line-height: 46px;
+
         span {
             color: #2684ff;
         }
@@ -131,10 +141,12 @@
                 width: 5em;
                 height: 5em;
             }
+
             .google-icon {
                 width: 7em;
                 height: 7em;
             }
+
             .envelope-icon {
                 width: 84px;
                 height: 84px;
@@ -144,10 +156,12 @@
         .headint-title-social {
             font-size: 2.5em;
             line-height: 56px;
+
             br {
                 display: none;
             }
         }
+
         p {
             br {
                 display: none;
@@ -158,15 +172,18 @@
     .main-comment {
         text-align: center;
         margin-bottom: 60px;
+
         ul {
             display: flex;
             justify-content: center;
         }
     }
+
     .boder-top .social-heading-title {
         font-size: 1.5em;
         line-height: 32px;
         text-align: center;
+
         br {
             display: none;
         }

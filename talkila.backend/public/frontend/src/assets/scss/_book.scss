@@ -54,7 +54,7 @@
             margin-right: 5px;
 
             .star-icon {
-                color: #ffcc00;
+                color: #fc0;
             }
 
             .gray-star {
@@ -77,9 +77,11 @@
                 margin-right: 10px;
                 display: flex;
                 align-items: center;
+
                 svg {
                     margin: 0 5px 0 0;
                 }
+
                 strong {
                     display: inline-block;
                     margin: 0 3px 0 0;
@@ -88,32 +90,37 @@
         }
     }
 }
+
 .profile-overview {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 1em;
 }
+
 .benefit-item {
     padding: 1em 0;
     display: flex;
     justify-content: space-between;
+
     .icon-sn {
         display: flex;
         align-items: center;
         justify-content: center;
         width: 64px;
         height: 64px;
-        box-shadow: 0 6px 40px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 6px 40px rgb(0 0 0 / 15%);
         border-radius: 12px;
     }
 
 }
+
 .sumamry-text {
     border-bottom: 1px solid #e6e6e6;
     padding-bottom: 1em;
     margin-bottom: 0.5em;
 }
+
 .flex-box {
     display: flex;
     justify-content: space-between;
@@ -131,12 +138,12 @@
 }
 
 header {
-    background-color: #ffffff;
+    background-color: #fff;
 }
 
 .white-box {
-    background-color: #ffffff;
-    padding: 0px;
+    background-color: #fff;
+    padding: 0;
     margin:0;
     border: 1px solid #f1f1f1;
     border-radius: 10px;
@@ -146,6 +153,7 @@ header {
     padding: 20px 0;
     position: relative;
 }
+
     @media screen and #{breakpoint(xlarge up)} {
         &.right {
             padding-left: 30px;
@@ -163,27 +171,32 @@ header {
     }
 
     .course-item {
-        padding: 15px 0px;
+        padding: 15px 0;
         display: block;
+
         &:nth-child(2n + 1) {
                     .icon-sn {
                         background-color: #FFF3F7;
                     }
             }
+
         &:nth-child(3n + 1) {
                     .icon-sn {
                         background-color: #FEF8DA;
                     }
             }
+
         &:nth-child(4n + 1) {
                     .icon-sn {
                         background-color: #E2F7F7;
                     }
             }
+
         a {
             display: flex;
             align-items: stretch;
             color: #172b4d;
+
             .show-more {
                 display: block;
                 text-align: center;
@@ -270,15 +283,16 @@ header {
             ul {
                 li {
                     font-size: 16px;
+
                     strong {
-                        margin: 0 4px 0;
+                        margin: 0 4px;
                     }
                 }
             }
         }
 
         .shadow {
-            box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
+            box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
         }
     }
 
@@ -341,7 +355,7 @@ header {
 
                         p {
                             font-size: 14px;
-                            margin-bottom: 0px;
+                            margin-bottom: 0;
                         }
                     }
                 }
@@ -382,7 +396,7 @@ header {
                 left: -6px;
                 background: white;
                 border-radius: 50%;
-                top: 0px;
+                top: 0;
                 box-shadow: inset 0 0 0 1px #bac0ca;
             }
 
@@ -461,8 +475,6 @@ header {
 
     .book-page {
         .white-box {
-
-
             .inner-box-book {
                 padding: 0;
 
@@ -486,7 +498,7 @@ header {
 }
 
 .coursesBlock div.course-item:last-child {
-    border-bottom: 0px;
+    border-bottom: 0;
 }
 
 .groupC,
@@ -535,12 +547,11 @@ header {
         width: 50%;
         font-size: 18px;
         font-weight: 600;
-
         text-align: center;
 
         p {
             cursor: pointer;
-            margin-bottom: 0px;
+            margin-bottom: 0;
             padding-bottom: 8px;
             padding-top: 8px;
             transition: 0.3s;
@@ -696,7 +707,6 @@ header {
     .coursesBlock {
         h5 {
             margin-top: 32px;
-
             display: inline-block;
         }
     }

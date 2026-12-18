@@ -7,6 +7,7 @@ body.no_talk {
     flex-direction: column;
     min-height: 100vh;
 }
+
 body.no_talk > main {
     flex: 1;
     display: flex;
@@ -18,33 +19,43 @@ body.no_talk > main {
 .btn.btn--github {
     background: #24292f !important;
 }
+
 .btn.btn--github:hover {
     background: #32383f !important;
 }
+
 .btn.btn--linkedin {
     background: #0a66c2 !important;
 }
+
 .btn.btn--linkedin:hover {
     background: #004182 !important;
 }
+
 .btn.btn--microsoft {
     background: #2f2f2f !important;
 }
+
 .btn.btn--microsoft:hover {
     background: #454545 !important;
 }
+
 .btn.btn--x {
-    background: #000000 !important;
+    background: #000 !important;
 }
+
 .btn.btn--x:hover {
-    background: #333333 !important;
+    background: #333 !important;
 }
+
 .btn.btn--yahoo {
     background: #6001d2 !important;
 }
+
 .btn.btn--yahoo:hover {
     background: #4a01a3 !important;
 }
+
 .btn.btn--yahoo p,
 .btn.btn--github p,
 .btn.btn--linkedin p,
@@ -57,9 +68,11 @@ body.no_talk > main {
 .add-calendar {
     padding-top: 5rem; /* clears the fixed site header */
 }
+
 .add-calendar__subtitle {
     font-size: 1.25rem;
 }
+
 .add-calendar__connected {
     display: inline-flex;
     align-items: center;
@@ -81,6 +94,7 @@ body.no_talk > main {
     margin: 0 0 0.75rem;
     list-style: none;
 }
+
 .identity__link {
     display: inline-flex;
     align-items: center;
@@ -89,26 +103,32 @@ body.no_talk > main {
     height: 2.25rem;
     border-radius: 50%;
 }
+
 .identity__link.btn--facebook,
 .btn.btn--facebook {
     background: #1877f2;
     color: #fff;
 }
+
 .identity__link.btn--github {
     background: #24292f;
 }
+
 .identity__link.btn--x {
     background: #000;
 }
+
 .identity__link:focus-visible,
 .identity__remove-button:focus-visible {
     outline: 2px solid #172b4d;
     outline-offset: 2px;
 }
+
 .identity__remove {
     margin-top: -0.75rem;
     text-align: right;
 }
+
 .identity__remove-button {
     background: none;
     border: 0;
@@ -116,10 +136,12 @@ body.no_talk > main {
     cursor: pointer;
     text-decoration: underline;
 }
+
 .identity__choices {
     border: 0;
     padding: 0;
 }
+
 .identity__choice {
     display: flex;
     gap: 0.75rem;
@@ -127,11 +149,13 @@ body.no_talk > main {
     margin-bottom: 0.75rem;
     word-break: break-all;
 }
+
 .identity__link.btn--instagram,
 .btn.btn--instagram {
     background: #c13584;
     color: #fff;
 }
+
 .identity__link.btn--linkedin {
     background: #0a66c2;
 }
@@ -141,14 +165,16 @@ body.no_talk > main {
   margin-top: 24px;
   overflow: hidden; /* contains the floats and clips the off-screen tab panel */
 }
+
 #aboutMeContaR .bMySlotsButtons {
   width: 100%;
   max-width: 320px;
   border: 0;
-  border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+  border-bottom: 1px solid rgb(6 4 3 / 10%);
   border-radius: 8px;
   background: #d6d6d6;
 }
+
 #aboutMeContaR .bMySlotsButtonsCont p {
   margin: 0;
   padding: 0;
@@ -157,15 +183,18 @@ body.no_talk > main {
   line-height: 48px;
   color: #5b6474;
 }
+
 #aboutMeContaR .bMySlotsButtonsCont.active p {
   color: #172b4d;
 }
+
 #aboutMeContaR .buttonLine {
   top: 0;
   bottom: auto;
   width: 50%;
   height: 48px;
   margin: 0;
+
   /* transparent border keeps the 4px inset while JS animates `left` between 0% and 50% */
   border: 4px solid transparent;
   border-radius: 12px;
@@ -173,38 +202,48 @@ body.no_talk > main {
   background-clip: padding-box;
   box-shadow: inset 0 -2px 0 #ffb805;
 }
+
 #aboutMeContaR .coursesBlock {
   padding: 24px 0 0;
 }
+
 #aboutMeContaR .coursesBlock.groupC {
   top: 49px;
 }
+
 #aboutMeContaR .form-wrapper .subTitle {
   width: 100%;
   margin: 4px 0 16px;
 }
+
 #aboutMeContaR .owl-item .small-12 > .df {
   flex-direction: column;
   gap: 8px;
 }
+
 #aboutMeContaR .no-found-heading {
   flex-direction: column;
   margin: 8px 0 0;
 }
+
 #aboutMeContaR .no-found-heading img {
   width: 180px;
   height: 180px;
 }
+
 .identity__menu {
     position: relative;
 }
+
 .identity__menu > summary {
     cursor: pointer;
     list-style: none;
 }
+
 .identity__menu > summary::-webkit-details-marker {
     display: none;
 }
+
 .identity__menu-list {
     position: absolute;
     z-index: 5;
@@ -217,8 +256,9 @@ body.no_talk > main {
     background: #fff;
     border: 1px solid #dfe1e6;
     border-radius: 0.5rem;
-    box-shadow: 0 4px 12px rgba(23, 43, 77, 0.15);
+    box-shadow: 0 4px 12px rgb(23 43 77 / 15%);
 }
+
 .identity__menu-list a {
     display: block;
     padding: 0.25rem 0;

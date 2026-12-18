@@ -50,21 +50,23 @@
     transition: 0.3s;
 }
 
-//owerride
+// owerride
 .align-left {
     text-align: left;
 }
 
 .name-input {
-    margin: 0 0 0 0;
+    margin: 0;
 
     &.error {
         border: 1px solid #FD2A18 !important;
     }
+
     &.error~.name-warn {
         opacity: 1;
         height: auto;
     }
+
     &.ok {
         border: 1px solid #e6e6e6 !important;
     }

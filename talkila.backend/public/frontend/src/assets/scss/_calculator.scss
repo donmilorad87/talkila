@@ -3,11 +3,12 @@
         height: 676px;
     }
 }
+
 .peopleCount{
     opacity: 0;
 }
-.boicon{
 
+.boicon{
     width: 49px;
     text-align: center;
     display: flex;
@@ -15,11 +16,13 @@
     margin-right: 12px;
 
 }
+
 .h0o0{
-    height: 0px;
+    height: 0;
     overflow: hidden;
     transition: 0.3s;
 }
+
 .calcButton {
     width: calc(50% - 5px);
     height: 48px;
@@ -30,11 +33,13 @@
     z-index: 1;
     transition: 0.3s;
 }
+
 .home{
     .calcButton {
         height: 53px;
     }
 }
+
 .verticalAlignCenter {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -42,7 +47,7 @@
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    -webkit-box-align: center;
+    align-items: center;
     -ms-flex-align: center;
     align-items: center;
     -webkit-box-orient: vertical;
@@ -102,9 +107,9 @@
     height: 560px;
     padding: 50px;
     box-shadow: 0 0 16px -10px black;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgb(255 255 255 / 18%);
     border-radius: 50%;
-    border:1px solid rgba(0,0,0,0.3);
+    border:1px solid rgb(0 0 0 / 30%);
 }
 
 .circle2 {
@@ -112,19 +117,19 @@
     height: 460px;
     padding: 50px;
     box-shadow: 0 0 16px -10px black;
-    background: rgba(255, 255, 255, 0.19);
+    background: rgb(255 255 255 / 19%);
     border-radius: 50%;
-    border:1px solid rgba(0,0,0,0.3);
+    border:1px solid rgb(0 0 0 / 30%);
 }
 
 .circle3 {
     width: 360px;
     height: 360px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgb(255 255 255 / 20%);
     box-shadow: 0 0 16px -10px black;
     border-radius: 50%;
     display: flex;
-    border:1px solid rgba(0,0,0,0.3);
+    border:1px solid rgb(0 0 0 / 30%);
 }
 
 .currencyinput {
@@ -246,7 +251,7 @@
 }
 
 .verticalAlignMiddle {
-    padding: 100px 0 0 0;
+    padding: 100px 0 0;
 
     .heading-tile-calulator {
         color: #fff;
@@ -287,7 +292,7 @@
         width: 100%;
 
         .ul-main {
-            background: rgba(61, 82, 119, 0.5);
+            background: rgb(61 82 119 / 50%);
             padding: 6px;
             border-radius: 7px;
             position: relative;
@@ -301,11 +306,11 @@
                 padding: 0;
                 margin: 0;
                 list-style: none;
+
                 li {
                     width: 50%;
                     text-align: center;
                     cursor: auto;
-
                         background: none;
                         font-size: 16px;
                         font-weight: bold;
@@ -314,10 +319,8 @@
                 }
                 li:hover{text-shadow: 0 0 5px black;}
                 li:nth-child(1) {pointer-events: none;}
+
                 li:nth-child(2) {
-
-
-
                         cursor: pointer;
                         color: #fff;;
                         font-size: 16px;
@@ -337,7 +340,7 @@
 
 @media screen and #{breakpoint(medium down)} {
     .verticalAlignMiddle {
-        padding: 4.875em 0 4.875em !important;
+        padding: 4.875em 0 !important;
 
         .heading-tile-calulator {
             font-size: 2.000em;
@@ -377,25 +380,29 @@
     .defaultCalendarSelection{
         font-size: 14px;
         font-weight: 600;
+
         .defaultCalendar{
             border: 2px solid gray;
             border-radius: 50%;
             width: 24px;
             height: 24px;
+
             svg{
                 display: none;
             }
 
         }
+
         &.active{
             .defaultCalendar{
-                border: 0px solid gray;
+                border: 0 solid gray;
                 border-radius: 50%;
                 width: 26px;
                 height: 26px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
+
                 svg{
                     display: block;
                     width: auto!important;

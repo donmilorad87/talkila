@@ -20,23 +20,27 @@
 .t03s {
     transition: 0.3s;
 }
+
 .hiddenDiv{
     display: none;
     opacity: 0;
     transform: scale(0);
 
 }
+
 .shareList{
     li{
         cursor: pointer;
     }
 }
+
 .underlineHover{
     &:hover{
         text-decoration: underline;
         color: #172b4d;
     }
 }
+
 .video_conference{
     #paymentWalletPopUp{
         .form-option{
@@ -47,20 +51,23 @@
 
 #countryNameBilling, .pencilBilling{
     cursor: pointer;
+
     &:hover{
         text-decoration: underline;
     }
 }
+
 #creditCardMesasge{
     transition: 0.3s;
 }
+
 #categoriesHolder {
     transition: 0.3s;
 }
 
 #languageCellFlag, .languageList{
     svg{
-        filter:drop-shadow(1px 2px 2px rgba(6,4,3,0.5));
+        filter:drop-shadow(1px 2px 2px rgb(6 4 3 / 50%));
     }
 }
 
@@ -81,11 +88,13 @@
 .dateDDIner{
     cursor: pointer;
 }
+
 .booking{
     #previous, #next{
         display: none;
     }
 }
+
 .fs14{
     font-size: 14px;
 }
@@ -93,19 +102,20 @@
 .mb0 {
     margin-bottom: 0 !important;
 }
+
 .lh1{
     line-height: 1;
 }
+
 #languageGg{
     position: relative;
     left:300px;
     opacity:0.4;
     transition: 0.3s;
 }
+
 .talkTypes {
-    display: block;
     font-weight: 300;
-    color: #444;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -136,13 +146,11 @@
 
 .pster {
     position: absolute;
-
     background: transparent;
     padding: 0;
     color: #2684ff;
     line-height: 16px;
     font-weight: 600;
-
     text-align: right;
 }
 
@@ -159,17 +167,20 @@
                 display: none;
             }
         }
+
         .heading-title-fr {
             position: relative;
             bottom: 0;
             width: 100%;
             margin: 0;
+
             a{
                 margin: 0;
             }
         }
 
     }
+
     .pster {
         font-size: 10px;
         font-weight: 300;
@@ -195,7 +206,7 @@
         padding: 0 4px;
 
         &:first-child {
-            padding-left: 0px;
+            padding-left: 0;
         }
     }
 }
@@ -221,7 +232,7 @@
     top: 0;
     padding: 0;
     margin: 0 !important;
-    border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+    border-bottom: 1px solid rgb(6 4 3 / 10%);
 }
 
 .talkTypes {
@@ -238,15 +249,16 @@
     top: 9px;
     font-size: 10px;
     color: white;
-    z-index: 99;
     transform: rotate(0deg);
     transition: 0.3s;
     z-index: 991021;
     cursor: pointer;
 }
+
 .ttToast {
     z-index: 9999999!important;
 }
+
 .zi1000 {
     z-index: 991050;
 }
@@ -258,15 +270,19 @@
 .zi9998 {
     z-index: 99101;
 }
+
 .mr16 {
     margin-right:16px!important;
 }
+
 .zi999 {
     z-index: 991020!important;
 }
+
 .zi998{
     z-index: 991010!important;
 }
+
 @media (min-width: 320px) {
     .pster {
         font-size: 10px;
@@ -275,6 +291,7 @@
 
 
 }
+
 .pster {
     width: 100%;
     text-align: center;
@@ -288,6 +305,7 @@
     line-height: 28px;
     position: absolute;
     right: 10px;
+
     svg{
         transition:0.3s;
         transform:scale(1,1);
@@ -295,9 +313,6 @@
 }
 
 @media (min-width: 360px) {
-
-
-
     /* .talkTypes {
         background-image: url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2260%22%20height%3D%2220%22%20fill%3D%22cornflowerblue%22%3E%3Cpath%20d%3D%22M3.573%203.83L.188%201.017C.063.898%200%20.751%200%20.592%200%20.435.062.286.18.175c.237-.232.623-.23.863-.001L4%202.58%206.964.168c.23-.226.62-.224.857.006.239.23.239.606%200%20.836L4.428%203.832C4.316%203.94%204.163%204%204%204c-.158%200-.313-.061-.427-.17z%22%20%2F%3E%3C%2Fsvg%3E);
     } */
@@ -311,7 +326,7 @@
         margin: 0;
         border: 0;
         background-color: #fff;
-        background-image: url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2260%22%20height%3D%2220%22%20fill%3D%22%23172B4D%22%3E%3Cpath%20d%3D%22M3.573%203.83L.188%201.017C.063.898%200%20.751%200%20.592%200%20.435.062.286.18.175c.237-.232.623-.23.863-.001L4%202.58%206.964.168c.23-.226.62-.224.857.006.239.23.239.606%200%20.836L4.428%203.832C4.316%203.94%204.163%204%204%204c-.158%200-.313-.061-.427-.17z%22%20%2F%3E%3C%2Fsvg%3E);
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2260%22%20height%3D%2220%22%20fill%3D%22%23172B4D%22%3E%3Cpath%20d%3D%22M3.573%203.83L.188%201.017C.063.898%200%20.751%200%20.592%200%20.435.062.286.18.175c.237-.232.623-.23.863-.001L4%202.58%206.964.168c.23-.226.62-.224.857.006.239.23.239.606%200%20.836L4.428%203.832C4.316%203.94%204.163%204%204%204c-.158%200-.313-.061-.427-.17z%22%20%2F%3E%3C%2Fsvg%3E");
         background-repeat: no-repeat, repeat;
         display: block;
         line-height: 40px;
@@ -320,48 +335,52 @@
         background-size: 5em auto, 100%;
         padding: 0 32px 0 16px;
         text-align: left;
-        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 20%);
     }
 
     .owl-stage {
-        padding: 4px 0px;
+        padding: 4px 0;
     }
 
     .owl-item {
         padding: 1px;
     }
 }
+
 .validationHeight{
     max-height: 100px;
     overflow: hidden;
     transition: 0.3s;
 }
+
 @media (min-width:640px) {
     .booking_details{
         .white-box{
-            padding: 0px;
-            border-radius: 0px;
-            border: 0px solid rgba(6, 4, 3, 0.1);
-            border-radius: 0px;
+            padding: 0;
+            border: 0 solid rgb(6 4 3 / 10%);
+            border-radius: 0;
         }
     }
 
 }
+
 @media (min-width: 768px) {
     .border1Desktop{
-        border: 1px solid rgba(6,4,3,0.1);
+        border: 1px solid rgb(6 4 3 / 10%);
     }
+
     .booking_details{
         .white-box{
             padding: 0 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
             border-radius: 12px;
         }
     }
+
     .mt16Desktop{
         margin-top: 16px;
     }
+
     .booking_thank_you {
         .wrapper-video {
             img {
@@ -369,11 +388,14 @@
                 margin: 0 auto;
             }
         }
+
         .large-order-1 {
             display: none;
         }
+
         .heading-title-fr {
             width: 60%;
+
             a{
                 margin-bottom: 1rem;
             }
@@ -381,8 +403,8 @@
 
     }
 }
-@media (min-width: 1024px) {
 
+@media (min-width: 1024px) {
     .booking_thank_you {
         .large-order-1 {
             display: block;
@@ -391,6 +413,7 @@
 
     }
 }
+
 @media (min-width: 1200px) {
     #categorySubcategoryTalksTable {
         thead {
@@ -400,19 +423,19 @@
         }
     }
 }
+
 .favorites-page {
     .searchContainerMain {
         .fav-item {
             border: 0;
-            padding: 0px;
+            padding: 0;
 
             .fav-item {
                 transition: 0.3s;
-
                 padding: 16px;
                 margin-bottom: 16px;
                 background: white;
-                border: 1px solid rgba(6, 4, 3, 0.1);
+                border: 1px solid rgb(6 4 3 / 10%);
                 border-radius: 10px;
 
                 .course-item {
@@ -432,7 +455,7 @@
 #categoryCarousel {
     .tabs-title {
         position: relative;
-        top: 0px;
+        top: 0;
         border: 0;
         border-right: 2px solid #8a94a5;
         border-radius: 0;
@@ -443,7 +466,7 @@
     span {
         line-height: 25px;
         border: 1px solid #8a94a5;
-        top: 0px;
+        top: 0;
         position: relative;
         border-radius: 50px;
     }
@@ -454,7 +477,6 @@
 
         span {
             line-height: 25px;
-
             border-radius: 50px;
         }
     }
@@ -491,7 +513,7 @@
 .talksBlock {
     display: block;
     margin: 0 auto;
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .mobFavHed {
@@ -531,6 +553,7 @@
     #categorySubcategoryTalksTable {
         thead {
             background: white;
+
             tr {
                 background: #f4f5f9;
                 font-weight: 600;
@@ -542,6 +565,7 @@
 .mt40 {
     margin-top: 40px !important;
 }
+
 #categorySubcategoryTalksTable {
     b {
         color: #172b4d;
@@ -555,18 +579,16 @@
 
         tr {
             min-height: 48px;
-
-            border: 1px solid rgba(6, 4, 3, 0.1);
-
+            border: 1px solid rgb(6 4 3 / 10%);
             margin-bottom: 0;
 
             td {
                 font-weight: normal;
                 font-size: 12px;
                 line-height: 20px;
+
                 /* identical to box height, or 167% */
                 text-align: start;
-
                 color: #5d6b82;
                 border: 0;
                 padding: 8px;
@@ -577,27 +599,28 @@
     tbody {
         tr {
             min-height: 92px;
-            border-left: 1px solid rgba(6, 4, 3, 0.1);
-            border-right: 1px solid rgba(6, 4, 3, 0.1);
+            border-left: 1px solid rgb(6 4 3 / 10%);
+            border-right: 1px solid rgb(6 4 3 / 10%);
 
             td {
                 text-align: start;
                 border: 0;
-                border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+                border-bottom: 1px solid rgb(6 4 3 / 10%);
                 padding: 8px;
             }
         }
     }
 }
+
 .breadCrumps {
     line-height: 40px;
     margin: 4px 0;
     max-height: 40px;
 }
+
 #categoryCarousel {
     .owl-item {
         line-height: 28px;
-
         transition: 0.2s;
 
         &:hover {
@@ -611,7 +634,7 @@
             .is-active {
                 color: #313131;
                 text-decoration: underline;
-                top: 0px;
+                top: 0;
             }
         }
     }
@@ -624,7 +647,7 @@
         .owl-dot {
             height: 10px;
             border: 4px solid white;
-            box-shadow: 0 0 1px 0px;
+            box-shadow: 0 0 1px 0;
 
             &:hover {
                 background: #313131;
@@ -644,7 +667,7 @@ html {
 .profile-follow__unfollow {
     color: #313131 !important;
     background: transparent !important;
-    border: 1px solid rgba(6, 4, 3, 0.1);
+    border: 1px solid rgb(6 4 3 / 10%);
 
     svg {
         path {
@@ -661,7 +684,6 @@ html {
             span {
                 text-align: center;
                 color: #8c97ac;
-
                 display: block;
                 cursor: pointer;
             }

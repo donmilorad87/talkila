@@ -18,7 +18,7 @@
     }
 }
 
-//left-side-bg
+// left-side-bg
 .logoSignUpReg {
     float: left;
     width: 100%;
@@ -140,12 +140,12 @@
     }
 }
 
-//checked-input
+// checked-input
 
-//checked-input
-//left-side-bg
+// checked-input
+// left-side-bg
 
-//input-field-scss
+// input-field-scss
 .eye-icon-mange {
     transition: 0.2s linear;
 
@@ -162,7 +162,7 @@
     left: 0;
     top: 0;
     height: 52px;
-    padding: 14px 12px 14px;
+    padding: 14px 12px;
     background: transparent;
 }
 
@@ -199,6 +199,7 @@
 .dip {
     background-color: white;
     cursor: pointer !important;
+
     /* &::placeholder {
         color: #313131;
     } */
@@ -220,7 +221,6 @@
 
 h5.tycim {
     font-size: 13px;
-
     line-height: 18px;
     margin: 0;
     width: 100%;
@@ -233,13 +233,14 @@ h5.tycim {
 
 .group {
     position: relative;
-
     padding-top: 15px;
-    margin: -15px 0 10px 0;
+    margin: -15px 0 10px;
     overflow: hidden;
+
     &.zuk{
         overflow: inherit;
     }
+
     input {
         display: block;
         width: 100%;
@@ -252,7 +253,7 @@ h5.tycim {
         font-size: 16px;
 
         &:focus {
-            border: 1px solid rgba(29, 41, 63, 0.3);
+            border: 1px solid rgb(29 41 63 / 30%);
             border-radius: 6px;
         }
 
@@ -284,10 +285,8 @@ h5.tycim {
 
     .eye-icon-mange {
         position: absolute;
-        top: 14px;
         right: 12px;
         cursor: pointer;
-
         top: 28px;
 
         svg {
@@ -313,7 +312,6 @@ h5.tycim {
         font-size: 16px;
 
         &.diper {
-            top: -14px;
             font-size: 0.875rem;
             color: #1d293f;
             background: #fff;
@@ -346,7 +344,6 @@ h5.tycim {
     textarea:focus ~ .input-label,
     input:focus ~ .input-label,
     input:valid ~ .input-label {
-        top: -14px;
         font-size: 0.875rem;
         color: #1d293f;
         background: #fff;
@@ -363,10 +360,10 @@ h5.tycim {
     /* BOTTOM BARS ================================= */
 
     /* active state */
-    textarea:focus ~ .bar:before,
-    textarea:focus ~ .bar:after,
-    input:focus ~ .bar:before,
-    input:focus ~ .bar:after {
+    textarea:focus ~ .bar::before,
+    textarea:focus ~ .bar::after,
+    input:focus ~ .bar::before,
+    input:focus ~ .bar::after {
         width: 50%;
     }
 }
@@ -386,10 +383,9 @@ h5.tycim {
     bottom: 19px;
 }
 
-//input-field-scss
+// input-field-scss
 .buttonText {
     position: relative;
-
     margin-left: 8px;
 }
 
@@ -403,38 +399,45 @@ h5.tycim {
         }
     }
 }
+
 .fs32 {
     font-size: 32px;
 }
+
 .fs28 {
     font-size: 28px;
 }
+
 .apps-inner {
     display: block;
     text-align: center;
 
     a {
-        margin: 0 6px 0px;
+        margin: 0 6px;
     }
 }
+
 .jtc2_account_created {
     .seccond-footer {
         display: block;
     }
+
     .apps-inner {
         a {
             margin: 0;
         }
     }
 }
+
 .maxw500px {
     max-width: 500px;
 }
+
 .or-mange-wrap {
     position: relative;
     margin: 15px 0 25px;
 
-    &:before {
+    &::before {
         position: absolute;
         content: "";
         width: 100%;
@@ -445,7 +448,7 @@ h5.tycim {
     }
 
     p {
-        margin: 0px;
+        margin: 0;
         position: relative;
         bottom: 2px;
 
@@ -473,7 +476,6 @@ h5.tycim {
         margin: 0;
         color: #1d293f;
         font-size: 16px;
-
         width: 100%;
         margin-bottom: 16px;
         line-height: 32px;
@@ -504,7 +506,7 @@ h5.tycim {
     }
 }
 
-//footre
+// footre
 
 .loginTitle {
     padding: 0;
@@ -555,12 +557,12 @@ h5.tycim {
             transition: 0.3s;
         }
 
-        a:before {
-            height: 0px;
+        a::before {
+            height: 0;
         }
 
-        a:after {
-            height: 0px;
+        a::after {
+            height: 0;
         }
     }
 }
@@ -584,11 +586,11 @@ h5.tycim {
         .menu-bar {
             li {
                 padding: 0 8px;
-                box-shadow: inset 0 -2px 0 -1px rgba(6, 4, 3, 0.1);
+                box-shadow: inset 0 -2px 0 -1px rgb(6 4 3 / 10%);
 
                 a {
                     .editProSpan {
-                        padding: 0px;
+                        padding: 0;
                     }
 
                     .editProSpan:hover {
@@ -604,7 +606,7 @@ h5.tycim {
                     .editProSpan {
                         transition: 0.3s;
                         line-height: 25px;
-                        padding: 0px;
+                        padding: 0;
                     }
                 }
 
@@ -612,18 +614,18 @@ h5.tycim {
                     transition: 0.3s;
                 }
 
-                a:before {
-                    height: 0px;
+                a::before {
+                    height: 0;
                 }
 
-                a:after {
-                    height: 0px;
+                a::after {
+                    height: 0;
                 }
 
                 &:hover {
                     background: #fbfbfb;
-                    -webkit-box-shadow: inset 0 0 3px rgba(6, 4, 3, 0.1);
-                    box-shadow: inset 0 0 3px rgba(6, 4, 3, 0.1);
+                    -webkit-box-shadow: inset 0 0 3px rgb(6 4 3 / 10%);
+                    box-shadow: inset 0 0 3px rgb(6 4 3 / 10%);
                     text-decoration: underline;
                     text-decoration-color: #ffb805;
                 }
@@ -659,7 +661,7 @@ h5.tycim {
         svg {
             transition: 0.3s;
             width: auto;
-            border: 0px solid white;
+            border: 0 solid white;
             height: auto;
             -webkit-box-shadow: none;
             box-shadow: none;
@@ -697,7 +699,7 @@ h5.tycim {
     .steperko .tac.fw {
         position: absolute;
         top: 2px;
-        left: 0px;
+        left: 0;
         font-size: 24px;
     }
 }
@@ -712,7 +714,6 @@ h5.tycim {
 
 .ac {
     position: relative;
-
     -webkit-transition: 0.3s;
     transition: 0.3s;
     overflow: hidden;
@@ -720,8 +721,7 @@ h5.tycim {
 
     .acceptedAnswer {
         transition: all 0.3s ease 0s;
-
-        height: 0px;
+        height: 0;
 
         p {
             color: #172b4d;
@@ -737,7 +737,7 @@ h5.tycim {
 }
 
 .acCont {
-    border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+    border-bottom: 1px solid rgb(6 4 3 / 10%);
 }
 
 .ac h4 {
@@ -770,6 +770,7 @@ h5.tycim {
     .br008px8px{
         border-radius: 8px;
     }
+
     .courses_all,
     .courses,
     .favorites_talks,
@@ -778,38 +779,46 @@ h5.tycim {
             overflow-x: hidden;
         }
     }
+
     .courses_all,
     .courses {
         .white-box {
             background: #f4f5f9;
         }
+
         #coursesBlocks {
             background: white;
             border-radius: 12px;
             padding-bottom: 1rem;
         }
     }
+
     .booking {
         .white-box {
             background: #f4f5f9;
         }
+
         .bookingMainCont {
             background: white;
             border-radius: 12px;
         }
     }
+
     .logged_in {
         .white-box {
             background: #f4f5f9;
             border-radius: 0;
         }
     }
+
     .bookingsLeft {
         padding: 1rem;
     }
+
     .wbcorrection {
         border: 0;
     }
+
     .plprres {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -842,7 +851,6 @@ h5.tycim {
         main {
             & > div {
                 overflow: auto;
-
                 padding-bottom: 1rem;
             }
         }
@@ -880,7 +888,7 @@ h5.tycim {
     }
 
     .login-right {
-        margin-top: 0px;
+        margin-top: 0;
     }
 
     .app-popup-pt {
@@ -911,26 +919,28 @@ h5.tycim {
             background: #f4f5f9;
             margin: 1rem;
             width: calc(100% - 2rem);
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
             border-radius: 12px;
         }
     }
+
     .courses_all,
     .courses {
         .white-box {
             background: white;
             border: 0;
         }
+
         #coursesBlocks {
-            border-radius: 0px;
+            border-radius: 0;
         }
     }
+
     .courses {
         main {
             background: transparent;
-            margin: 0rem;
+            margin: 0;
             width: 100%;
-
             border-radius: 12px;
         }
     }
@@ -939,16 +949,20 @@ h5.tycim {
         .headerArea {
             padding: 0 1rem;
         }
+
         .page-title {
             font-size: 12px;
         }
+
         .thirdHeadereUl {
             font-size: 12px;
         }
+
         .talkAvaDiv {
-            margin: 0rem;
+            margin: 0;
         }
     }
+
     .booking {
         .white-box {
             margin: 1rem;
@@ -963,6 +977,7 @@ h5.tycim {
             margin: 1rem;
         }
     }
+
     .wbcorrection {
         margin: 1rem;
         margin-top: 0;
@@ -995,7 +1010,7 @@ h5.tycim {
     }
 
     .top-bar-left {
-        height: 0px;
+        height: 0;
     }
 }
 
@@ -1006,6 +1021,7 @@ h5.tycim {
 .bgHeadingGray {
     background: #f4f5f9 !important;
 }
+
 .scrollToTopArrow {
     width: 16px;
     height: 16px;
@@ -1014,31 +1030,38 @@ h5.tycim {
     transform: rotate(90deg);
     display: flex;
 }
+
 .wbbw{
     word-break: break-word;
 }
-.skipInfo{
 
+.skipInfo{
     line-height: 18px;
     font-style: italic;
 
 }
+
 @media (min-width: 768px) {
     .br008px8px{
         border-radius: 0 0 8px 8px;
     }
+
     .bwhiteclearres{
     background: white!important;
   }
+
     .white-boxRes{
         border-radius: 12px;
     }
+
     .boxShadRes {
         box-shadow: 0 -1px 4px -3px;
     }
+
     .bt1res {
-        border-top: 1px solid rgba(6, 4, 3, 0.1);
+        border-top: 1px solid rgb(6 4 3 / 10%);
     }
+
     .jtc2_create_profile,
     .jtc2_email_verification,
     .jtc2_add_your_first_talk,
@@ -1051,7 +1074,6 @@ h5.tycim {
             padding-top: 1rem;
             display: flex;
             align-items: baseline;
-
             justify-content: center;
         }
     }
@@ -1063,41 +1085,46 @@ h5.tycim {
             overflow-x: visible;
         }
     }
+
     .courses {
         main {
-            margin: 0rem;
-
+            margin: 0;
             width: 100%;
             border: 0;
-            border-radius: 0px;
+            border-radius: 0;
         }
+
         .white-box {
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
         }
     }
 
     .logged_in {
         .talkAvaDiv {
-            margin: 0rem;
+            margin: 0;
         }
     }
+
     .logged_in {
         .white-box {
             margin: auto;
         }
     }
+
     .booking {
         .white-box {
             margin: auto;
             background: white;
             padding: 1rem;
         }
+
         .bookingsLeft {
-            padding: 0rem;
+            padding: 0;
         }
     }
+
     .plprres {
-        padding-left: 0px;
+        padding-left: 0;
         padding-right: 24px;
     }
 
@@ -1133,7 +1160,7 @@ h5.tycim {
             & > div {
                 overflow: initial;
                 margin-bottom: 1rem;
-                padding-bottom: 0rem;
+                padding-bottom: 0;
             }
         }
     }
@@ -1161,19 +1188,20 @@ h5.tycim {
 }
 
 @media (min-width: 1024px) {
-
     .logged_in {
         .page-title {
             font-size: 20px;
         }
+
         .thirdHeadereUl {
             font-size: 16px;
         }
     }
+
     .favorites_talks {
         #filterTalks {
             position: relative;
-            left: 0px !important;
+            left: 0 !important;
         }
     }
 
@@ -1206,7 +1234,7 @@ h5.tycim {
 
     .lleft {
         .login-left {
-            border: 1px solid rgba(6, 4, 3, 0.05);
+            border: 1px solid rgb(6 4 3 / 5%);
             border-top: 0;
             border-bottom: 0;
         }
@@ -1234,7 +1262,7 @@ h5.tycim {
         -webkit-box-pack: center;
         -ms-flex-pack: center;
         justify-content: center;
-        -webkit-box-align: center;
+        align-items: center;
         -ms-flex-align: center;
         align-items: center;
         -webkit-box-orient: vertical;
@@ -1246,7 +1274,7 @@ h5.tycim {
     .forgot_password footer,
     .signup footer,
     .login footer {
-        margin-top: 0px;
+        margin-top: 0;
     }
 
     .mb5 {
@@ -1255,15 +1283,15 @@ h5.tycim {
 
     .login-img {
         margin-left: auto;
-        margin-right: 0em;
-        margin-top: 0em;
+        margin-right: 0;
+        margin-top: 0;
         z-index: 1000;
     }
 
     .signup {
         .login-img {
-            margin-right: 0em;
-            margin-top: 0em;
+            margin-right: 0;
+            margin-top: 0;
             z-index: 1000;
             width: 120%;
             margin-left: -3.5em;
@@ -1273,8 +1301,8 @@ h5.tycim {
 
     .login {
         .login-img {
-            margin-right: 0em;
-            margin-top: 0em;
+            margin-right: 0;
+            margin-top: 0;
             z-index: 1000;
             width: 130%;
             margin-left: -4.5em;
@@ -1284,8 +1312,8 @@ h5.tycim {
 
     .forgot_password {
         .login-img {
-            margin-right: 0em;
-            margin-top: 0em;
+            margin-right: 0;
+            margin-top: 0;
             z-index: 1000;
             width: 145%;
             margin-left: -7em;
@@ -1321,7 +1349,6 @@ h5.tycim {
         .login-left {
             position: absolute;
             bottom: 0;
-
             width: 100%;
             height: 100%;
         }
@@ -1337,20 +1364,21 @@ h5.tycim {
 }
 
 @media (min-width: 1280px) {
-
     .logged_in {
         .headerArea {
-            padding: 0rem;
+            padding: 0;
         }
     }
+
     .large-order-2 {
-        padding-left: 0px;
+        padding-left: 0;
     }
 }
 
 .posrelative {
     position: relative;
 }
+
 .showPart{
     height: 40px;
     width: 40px;
@@ -1359,6 +1387,7 @@ h5.tycim {
     align-items: center;
     border-radius: 6px;
 }
+
 .alignVH {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -1366,7 +1395,7 @@ h5.tycim {
     -webkit-box-pack: center;
     -ms-flex-pack: center;
     justify-content: center;
-    -webkit-box-align: center;
+    align-items: center;
     -ms-flex-align: center;
     align-items: center;
     -webkit-box-orient: vertical;
@@ -1383,7 +1412,7 @@ h5.tycim {
 }
 
 .authCont {
-    padding: 0rem;
+    padding: 0;
     float: left;
     width: 100%;
     height: 100%;

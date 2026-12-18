@@ -10,13 +10,14 @@ input[type="range"] {
 }
 
 
-/*Chrome thumb*/
+/* Chrome thumb */
 
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     -moz-appearance: none;
     -webkit-border-radius: 50%;
-    /*16x16px adjusted to be same as 14x14px on moz*/
+
+    /* 16x16px adjusted to be same as 14x14px on moz */
     height: 28px;
     width: 28px;
     border-radius: 50%;
@@ -26,7 +27,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 
-/*Mozilla thumb*/
+/* Mozilla thumb */
 
 input[type="range"]::-moz-range-thumb {
     -webkit-appearance: none;
@@ -41,25 +42,28 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
-/*IE & Edge input*/
+/* IE & Edge input */
 
-input[type=range]::-ms-track {
+input[type="range"]::-ms-track {
     width: 100%;
     height: 6px;
-    /*remove bg colour from the track, we'll use ms-fill-lower and ms-fill-upper instead */
+
+    /* remove bg colour from the track, we'll use ms-fill-lower and ms-fill-upper instead */
     background: transparent;
-    /*leave room for the larger thumb to overflow with a transparent border */
+
+    /* leave room for the larger thumb to overflow with a transparent border */
     border-color: transparent;
     border-width: 2px 0;
-    /*remove default tick marks*/
+
+    /* remove default tick marks */
     color: transparent;
 
 }
 
 
-/*IE & Edge thumb*/
+/* IE & Edge thumb */
 
-input[type=range]::-ms-thumb {
+input[type="range"]::-ms-thumb {
     position: relative;
     top: 8px;
     height: 20px;
@@ -72,25 +76,25 @@ input[type=range]::-ms-thumb {
 }
 
 
-/*IE & Edge left side*/
+/* IE & Edge left side */
 
-input[type=range]::-ms-fill-lower {
+input[type="range"]::-ms-fill-lower {
     background: white;
     border-radius: 2px;
 }
 
 
-/*IE & Edge right side*/
+/* IE & Edge right side */
 
-input[type=range]::-ms-fill-upper {
+input[type="range"]::-ms-fill-upper {
     background: #c5c5c5;
     border-radius: 2px;
 }
 
 
-/*IE disable tooltip*/
+/* IE disable tooltip */
 
-input[type=range]::-ms-tooltip {
+input[type="range"]::-ms-tooltip {
     display: none;
 }
 
@@ -104,7 +108,7 @@ input[type=range]::-ms-tooltip {
     top: 9px;
 }
 
-.rangeInput input[type=text]+label::after {
+.rangeInput input[type="text"]+label::after {
     content: "€";
 }
 
@@ -118,15 +122,14 @@ input[type=range]::-ms-tooltip {
     }
 
     .verticalAlignMiddle .mobile-view-heading p {
-        margin-bottom: 0px;
+        margin-bottom: 0;
     }
 
     .verticalAlignMiddle .mobile-view-heading h2 {
-        margin: 16px 0 16px;
+        margin: 16px 0;
     }
 
     .verticalAlignMiddle .rangeInput label {
-
         font-size: 12px;
         line-height: 24px;
     }
@@ -134,7 +137,6 @@ input[type=range]::-ms-tooltip {
 
 @media (min-width:320px) {
     .verticalAlignMiddle .rangeInput label {
-
         font-size: 14px;
     }
 }
@@ -145,7 +147,6 @@ input[type=range]::-ms-tooltip {
     }
 
     .verticalAlignMiddle .rangeInput label {
-
         font-size: 16px;
     }
 }
@@ -160,7 +161,7 @@ input[type=range]::-ms-tooltip {
     }
 
     .verticalAlignMiddle .mobile-view-heading h2 {
-        margin: 22px 0 22px;
+        margin: 22px 0;
     }
 
     .rangeInput {

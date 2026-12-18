@@ -3,10 +3,10 @@
     .white-box {
       .pt-0 {
         .inner-box-book {
-          padding: 0px;
+          padding: 0;
 
           .pb-0 {
-            padding: 15px 0 0px;
+            padding: 15px 0 0;
           }
 
           .heading-date {
@@ -15,7 +15,7 @@
             margin: 0 0 25px;
 
             h6 {
-              margin: 0px 15px 2px;
+              margin: 0 15px 2px;
               font-weight: 400;
             }
           }
@@ -39,14 +39,14 @@
   float: left;
   padding-top: 1rem;
   padding-bottom:1rem;
+
   button {
-    padding: 0px;
+    padding: 0;
     margin-bottom:0;
   }
 }
 
 .diverClass {
-
   overflow: hidden;
   width: 100%;
   float: left;
@@ -60,10 +60,10 @@
 }
 
 .activeButtoner {
-  -webkit-box-shadow: inset 0 0 5px 0 rgba(49, 49, 49, 0.4);
-  box-shadow: inset 0 0 5px 0 rgba(49, 49, 49, 0.4);
+  -webkit-box-shadow: inset 0 0 5px 0 rgb(49 49 49 / 40%);
+  box-shadow: inset 0 0 5px 0 rgb(49 49 49 / 40%);
   border: 1px solid;
-  border-color: rgba(6, 4, 3, .1);
+  border-color: rgb(6 4 3 / 10%);
   color: white;
   font-weight: 900;
   font-size: 20px;
@@ -73,9 +73,7 @@
   #booking-payment {
     width: 49%;
     float: right;
-
     color: white;
-
     display: flex;
     align-items: center;
     justify-content: space-evenly;
@@ -98,7 +96,7 @@
 
 .biggerDate,
 .smallerDate {
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: rgb(0 0 0 / 10%);
   opacity: 0.3;
   color: white;
   pointer-events: none;
@@ -121,7 +119,7 @@
 }
 
 .choose-payment-box {
-  padding: 0rem;
+  padding: 0;
 
   .tabs-title > a {
     height: 100%;
@@ -179,7 +177,6 @@
     background: #eef6ff;
     padding: 10px;
     border-radius: 5px;
-
     margin-bottom: 16px;
 
     small {
@@ -211,7 +208,7 @@
   .beforeCheck {
     width: 20px;
     height: 20px;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px 0 rgb(0 0 0 / 20%);
     border: 1px solid #b4b4b4;
   }
 
@@ -245,7 +242,7 @@
   background: green;
 }
 
-/*checked checkbox*/
+/* checked checkbox */
 .k-checkbox:checked {
   background: red;
   color: white;
@@ -254,7 +251,7 @@
 .inner-box-book.right {
   .grid-margin-x {
     .inner-box-book {
-      padding: 0px;
+      padding: 0;
 
       #footer {
         p {
@@ -263,7 +260,7 @@
       }
 
       .slider-item {
-        padding: 0px;
+        padding: 0;
 
         .icon-re-size {
           width: 60px;
@@ -285,7 +282,7 @@
 
         ul {
           li {
-            padding-bottom: 0px;
+            padding-bottom: 0;
           }
 
           li::before {
@@ -317,26 +314,28 @@
     margin-top: 10px;
   }
 }
+
 .switch{
     height: auto;
 }
+
 .book-page {
   .grid-x.grid-margin-x {
     .inner-box-book {
       .py {
-        padding: 30px 0 30px;
+        padding: 30px 0;
       }
 
       .width-auto {
         border: none;
 
         .mb-0 {
-          margin: 0px;
+          margin: 0;
         }
 
         .shadow {
-          -webkit-box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
-          box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
+          -webkit-box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
+          box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
         }
 
         ul {
@@ -372,7 +371,7 @@
       }
 
       p {
-        margin-bottom: 0px;
+        margin-bottom: 0;
       }
     }
   }
@@ -425,7 +424,7 @@
 
 .white-manage {
   .inner-box-book {
-    padding-top: 0px;
+    padding-top: 0;
   }
 
   .media-object-section {
@@ -441,7 +440,7 @@
 
   .media-object-box {
     padding: 5px;
-    box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
+    box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
     border-radius: 8px;
     margin: 10px;
   }
@@ -456,7 +455,7 @@
   .book-page {
     .counting-box {
       width: 50% !important;
-      margin: 15px 0 15px;
+      margin: 15px 0;
     }
   }
 }
@@ -467,16 +466,14 @@
     background-color: #ffb805;
     color: white !important;
     border-color: #004492;
-
     padding: 0;
   }
 
   .activee {
     pointer-events: none;
-    background-color: rgba(196, 196, 196, 0.2) !important;
+    background-color: rgb(196 196 196 / 20%) !important;
     color: #172B4D !important;
-    border-color: rgba(6, 4, 3, 0.1);
-
+    border-color: rgb(6 4 3 / 10%);
     padding: 0;
     font-weight: 600;
   }
@@ -485,7 +482,6 @@
 .divItemTransition {
   width: 100%;
   float: left;
-
   overflow: hidden;
   margin-bottom: 1rem;
 }

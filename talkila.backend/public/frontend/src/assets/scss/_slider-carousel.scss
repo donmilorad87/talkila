@@ -5,17 +5,14 @@
 .carousel_slider {
     .heading-Talkila {
         margin-bottom: 3rem;
-
         font-size: 3.125rem;
     }
 
     .slider-item {
-
-
         .icon-sn {
             width: 85px;
             height: 85px;
-            border: 1px solid rgba(6,4,3,0.1)dddc4;
+            border: 1px solid rgb(6 4 3 / 10%)dddc4;
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -45,9 +42,9 @@
 
         &.active {
             border-radius: 10px;
-            -webkit-box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
-            box-shadow: 4px 6px 13px -3px rgba(32, 33, 36, 0.28);
-            border-color: rgba(223, 225, 229, 0);
+            -webkit-box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
+            box-shadow: 4px 6px 13px -3px rgb(32 33 36 / 28%);
+            border-color: rgb(223 225 229 / 0%);
 
             h6 {
                 color: #2684ff;
@@ -88,6 +85,7 @@
         padding-top: 4.875em;
     }
 }
+
 .de{
     .carousel_slider {
         .heading-Talkila {
@@ -96,6 +94,7 @@
         }
     }
 }
+
 @media #{breakpoint(medium up)} and #{breakpoint(large down)} {
     .carousel_slider {
         .owl-carousel {
@@ -127,19 +126,20 @@
 
     .slider-item {
         padding: 20px 23px;
-        margin-top: 0px;
+        margin-top: 0;
     }
 }
 
 @media(min-width:640px) {}
 
 @media (min-width: 768px) {
-
     .slider-item {
         display: -webkit-flex;
+
         /* Safari */
         display: flex;
         -webkit-align-items: center;
+
         /* Safari 7.0+ */
         align-items: center;
         -webkit-justify-content: center;
@@ -165,7 +165,7 @@
     .slider-item {
         padding: 16px 23px;
         margin-bottom: 8px;
-        margin-top: 0px;
+        margin-top: 0;
     }
 
     .carousel_slider {
@@ -203,41 +203,45 @@
     .slider-item {
         padding: 20px 23px;
         margin-top: 15px;
-        margin-bottom: 0px;
+        margin-bottom: 0;
     }
 }
 
 @media (min-width:950px) {
     .slider-item {
         padding: 22px 23px;
-        margin-top: 0px;
-        margin-bottom: 0px;
+        margin-top: 0;
+        margin-bottom: 0;
     }
 }
+
 .pl40{
     padding-left: 40px;
 }
+
 #connected_calendars{
     .date-wrap-content{
         padding-top: 0.25rem;
     }
+
     .switch-paddle{
         width: 45px;
         height: 1.5rem;
         min-width: 45px;
-        &::after {
 
+        &::after {
             width: 1rem;
             height: 1rem;
 
         }
     }
 }
+
 @media (min-width:1000px) {
     .slider-item {
         padding: 1.5rem 1rem;
-        margin-top: 0px;
-        margin-bottom: 0px;
+        margin-top: 0;
+        margin-bottom: 0;
     }
 }
 

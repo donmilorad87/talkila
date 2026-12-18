@@ -1,33 +1,38 @@
 .accordion-item:first-child > :first-child {
     border-radius: 0;
 }
+
 .accordion-item:last-child > :first-child {
     border-radius: 0;
 
 }
+
 :last-child:not(.is-active) > .accordion-title {
     border-radius: 0;
 
 }
+
 .o07{
     opacity: 0.7;
 }
+
 .accordion-item.is-active svg {
     transform: rotate(90deg)
 }
+
 .pb24{
     padding-bottom:24px;
 }
+
 .talkDetailsInfoBox{
     .social-secend-box{
         width: 100%;
     }
 }
+
 .book_slot{
     main{
-
         #calendar{
-
             float: left;
             width: 100%;
 
@@ -35,6 +40,7 @@
         }
     }
 }
+
 .about_me{
     .setting-page{
         &>div.step{
@@ -50,44 +56,51 @@
         }
     }
 }
-.partText{
 
+.partText{
     font-size: 12px;
     line-height: 16px;
 
 }
-.bookingParticipantImg{
 
+.bookingParticipantImg{
     width: 44px;
     border-radius: 6px;
     margin-top: 8px;
 
 }
+
 .threeDots320{
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
     width:320px;
 }
+
 .book_slot_payment{
     .zIndexPad{
         position: relative!important;
     }
+
     .bookWhiter{
-        margin-top:0px!important;
+        margin-top:0!important;
     }
 }
+
 .b0{
-    bottom:0px!important;
+    bottom:0!important;
 }
+
 .accounts-content {
     padding: 4.875em 0 0;
     border-right: none;
     border-left: none;
+
     .page-title {
         margin: auto;
         margin-bottom: 55px;
     }
+
     ul {
         li {
             a {
@@ -98,6 +111,7 @@
                 line-height: 32px;
                 font-weight: 600;
             }
+
             .accordion-content {
                 padding-left: 1em;
                 padding-top: 0;
@@ -105,6 +119,7 @@
         }
     }
 }
+
 .faq{
     .accounts-content {
         padding: 0;
@@ -116,27 +131,30 @@
 
 
 @media screen and #{breakpoint(medium down)} {
-
     .accounts-content {
         padding: 3.875em 0 0;
+
         ul {
             li {
                 a {
                     line-height: 24px;
                     padding: 1.0rem;
-                    &:before {
+
+                    &::before {
                         right: 0;
                     }
                 }
-                .accordion-content {
 
+                .accordion-content {
                     padding-top: 0;
                 }
             }
         }
+
         .page-title {
             text-align: center;
         }
+
         .learn-btn {
             text-align: center;
         }
@@ -145,15 +163,14 @@
 
 @media(min-width:280px){
     .accordion-item svg {
-
         transition: 0.3s;
 
 
     }
 }
+
 @media(min-width:640px){
     .accordion-item svg {
-
         top: 22px;
 
     }
@@ -161,7 +178,6 @@
 
 @media(min-width:640px){
     .accordion-item svg {
-
         top: 30px;
 
     }

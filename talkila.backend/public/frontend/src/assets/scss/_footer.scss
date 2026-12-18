@@ -3,7 +3,7 @@
     top: -200px;
     transition: 0.3s;
     width: 100%;
-    left: 0px;
+    left: 0;
     z-index: 10000000;
     text-align: center;
 
@@ -44,7 +44,6 @@
 }
 
 .dRed {
-
     display: flex;
     align-items: center;
 
@@ -57,7 +56,7 @@
 }
 
 .mobileStep4Form {
-    height: 0px;
+    height: 0;
     overflow: hidden;
 }
 
@@ -179,7 +178,6 @@ footer {
 
                 &:hover {
                     color: $primary-color;
-
                     text-decoration: underline;
                     text-decoration-color: #ffb805;
                 }
@@ -212,18 +210,19 @@ footer {
 }
 
 .wpad {
-    padding: 4.875em 0 4.875em;
+    padding: 4.875em 0;
 }
 
 .wpader {
     width: 100%;
     background: white;
-    border-top: 1px solid rgba(6, 4, 3, .1);
+    border-top: 1px solid rgb(6 4 3 / 10%);
     padding: 4.875em 1rem;
 }
 
 .mr4p8 {
     margin-right: 4px;
+
     /* padding: 8px; */
     padding-left: 12px;
     padding-right: 12px;
@@ -244,7 +243,7 @@ footer {
 .login,
 .faq {
     main {
-        padding: 0rem;
+        padding: 0;
     }
 }
 
@@ -284,18 +283,15 @@ footer {
 }
 
 @media (min-width: 280px) {
-
     .jtc2_create_profile,
     .jtc2_add_your_first_talk,
     .jtc2_set_availabilities,
     .jtc2_verify_account,
     .jtc2_account_created {
-
         .name-warn,
         .username-warn,
         .email-warn,
         .password-warn {
-
             margin: 0;
         }
 
@@ -313,7 +309,7 @@ footer {
             width: 100vw;
             height: 100vh !important;
             max-width: 100vw;
-            border-radius: 0px;
+            border-radius: 0;
         }
     }
 
@@ -322,7 +318,7 @@ footer {
     }
 
     tbody tr:nth-child(even) {
-        border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+        border-bottom: 1px solid rgb(6 4 3 / 10%);
         background-color: white;
     }
 
@@ -337,7 +333,6 @@ footer {
         display: flex;
         background: #d6d6d6;
         font-weight: 600;
-
         width: calc(100% - 16px);
         border-radius: 8px !important;
         margin: 8px;
@@ -366,8 +361,6 @@ footer {
     }
 
     .settings_profile {
-
-
         .footer-tabs {
             min-height: 64px;
         }
@@ -397,10 +390,8 @@ footer {
     }
 
     .seccond-footer {
-
         float: left;
         width: 100%;
-
         z-index: 100;
         position: relative;
 
@@ -430,7 +421,7 @@ footer {
     }
 
     tbody tr:nth-child(even) {
-        border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+        border-bottom: 1px solid rgb(6 4 3 / 10%);
         background-color: white;
     }
 
@@ -445,14 +436,11 @@ footer {
         display: flex;
         background: #d6d6d6;
         font-weight: 600;
-
         width: 320px;
     }
 
 
     .logged_in {
-
-
         .footer-tabs {
             min-height: 64px;
         }
@@ -480,7 +468,7 @@ footer {
     .settings_profile {
         .p1em {
             min-height: auto;
-            padding-bottom: 0px;
+            padding-bottom: 0;
         }
 
         main {
@@ -490,7 +478,6 @@ footer {
     }
 
     .seccond-footer {
-
         padding: 0;
         height: auto;
 
@@ -499,9 +486,11 @@ footer {
 
 
 }
+
 #firstHeader{
     overflow: hidden;
 }
+
 .talkCategory {
     .filterero {
         display: none;
@@ -512,8 +501,6 @@ footer {
     width: 100%;
     padding: 0;
     margin: 0;
-    margin-top: 0;
-    padding-top: 0;
 }
 
 .mainTopFooter {
@@ -537,7 +524,6 @@ footer {
 }
 
 @media(min-width:768px) {
-
     .jtc2_create_profile,
     .jtc2_add_your_first_talk,
     .jtc2_set_availabilities,
@@ -548,12 +534,12 @@ footer {
         }
 
         main {
-            padding-bottom: 0px;
+            padding-bottom: 0;
         }
     }
 
     .p16mob {
-        padding: 0rem;
+        padding: 0;
     }
 
     .mt16res {
@@ -563,8 +549,7 @@ footer {
 
     .favorites_users {
         #containerFavorites {
-
-            border: 1px solid rgba(6, 4, 3, 0.1);
+            border: 1px solid rgb(6 4 3 / 10%);
             padding-top: 1rem;
 
         }
@@ -573,7 +558,6 @@ footer {
 }
 
 .mainHeaderSettings2 {
-
     align-items: center;
     justify-content: space-between;
     display: flex;
@@ -583,7 +567,6 @@ footer {
 }
 
 @media (min-width: 1024px) {
-
     .headerArea {
         padding: 0 1rem;
     }
@@ -592,11 +575,8 @@ footer {
 }
 
 @media (min-width: 1280px) {
-
-
-
     .headerArea {
-        padding: 0rem;
+        padding: 0;
     }
 
 

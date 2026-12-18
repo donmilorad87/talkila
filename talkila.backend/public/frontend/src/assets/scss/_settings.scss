@@ -84,7 +84,7 @@ $foundation-palette: (
   primary: #313131,
   secondary: #767676,
   success: #3adb76,
-  warning: #FFCC00,
+  warning: #FC0,
   alert: #cc4b37,
 );
 $light-gray: #e6e6e6;
@@ -136,6 +136,7 @@ $breakpoint-classes: (small medium large xlarge);
 
 // 3. The Grid
 // -----------
+
 /*
 $grid-row-width: $global-width;
 $grid-column-count: 12;
@@ -153,7 +154,7 @@ $block-grid-max: 8;
 $header-font-family: $body-font-family;
 $header-font-weight: bold;
 $header-font-style: normal;
-$font-family-monospace: Consolas, 'Liberation Mono', Courier, monospace;
+$font-family-monospace: consolas, 'Liberation Mono', courier, monospace;
 $header-color: #1D293F;
 $header-lineheight: 1.22;
 $header-margin-bottom: 0.5rem;
@@ -186,12 +187,12 @@ $header-styles: (
     'h7': ('font-size': 18)
   ),
 );
-$header-text-rendering: optimizeLegibility;
+$header-text-rendering: optimizelegibility;
 $small-font-size: 80%;
 $header-small-font-color: $medium-gray;
 $paragraph-lineheight: 1.6;
 $paragraph-margin-bottom: 1rem;
-$paragraph-text-rendering: optimizeLegibility;
+$paragraph-text-rendering: optimizelegibility;
 $enable-code-inline: true;
 $anchor-color: #258aff;
 $anchor-color-hover: scale-color($anchor-color, $lightness: -14%);
@@ -222,6 +223,7 @@ $abbr-underline: 1px dotted $black;
 
 // 5. Typography Helpers
 // ---------------------
+
 /*
 $lead-font-size: $global-font-size * 1.25;
 $lead-lineheight: 1.6;
@@ -243,6 +245,7 @@ $code-padding: rem-calc(2 5 1);
 $code-block-padding: 1rem;
 $code-block-margin-bottom: 1.5rem;
 */
+
 /*
 // 6. Abide
 // --------
@@ -270,6 +273,7 @@ $accordion-content-background: $white;
 $accordion-content-border: 1px solid $light-gray;
 $accordion-content-color: $body-font-color;
 $accordion-content-padding: 1rem; */
+
 /*
 // 8. Accordion Menu
 // -----------------
@@ -400,6 +404,7 @@ $closebutton-size: (
 $closebutton-lineheight: 1;
 $closebutton-color: $dark-gray;
 $closebutton-color-hover: $black;
+
 /*
 // 16. Drilldown
 // -------------
@@ -448,10 +453,12 @@ $dropdown-menu-item-background-active: transparent;
 */
 // 19. Flexbox Utilities
 // ---------------------
+
 /*
 $flex-source-ordering-count: 6;
 $flexbox-responsive-breakpoints: true;
 */
+
 /*
 // 20. Forms
 // ---------
@@ -497,6 +504,7 @@ $form-button-radius: $global-radius;
 */
 // 21. Label
 // ---------
+
 /*
 $label-background: $primary-color;
 $label-color: $white;
@@ -513,6 +521,7 @@ $mediaobject-margin-bottom: $global-margin;
 $mediaobject-section-padding: $global-padding;
 $mediaobject-image-width-stacked: 100%;
 */
+
 /*
 // 23. Menu
 // --------
@@ -608,6 +617,7 @@ $progress-radius: $global-radius;
 
 // 29. Prototype Arrow
 // -------------------
+
 /*
 $prototype-arrow-directions: (
   down,
@@ -648,6 +658,7 @@ $prototype-display: (
   table-cell
 );
 */
+
 /*
 // 34. Prototype Font-Styling
 // --------------------------
@@ -723,6 +734,7 @@ $prototype-box-shadow: 0 2px 5px 0 rgba(0,0,0,.16),
 */
 // 41. Prototype Sizing
 // --------------------
+
 /*
 $prototype-sizing-breakpoints: $global-prototype-breakpoints;
 $prototype-sizing: (
@@ -738,12 +750,14 @@ $prototype-sizes: (
 */
 // 42. Prototype Spacing
 // ---------------------
+
 /*
 $prototype-spacing-breakpoints: $global-prototype-breakpoints;
 $prototype-spacers-count: 3;
 */
 // 43. Prototype Text-Decoration
 // -----------------------------
+
 /*
 $prototype-decoration-breakpoints: $global-prototype-breakpoints;
 $prototype-text-decoration: (
@@ -754,6 +768,7 @@ $prototype-text-decoration: (
 */
 // 44. Prototype Text-Transformation
 // ---------------------------------
+
 /*
 $prototype-transformation-breakpoints: $global-prototype-breakpoints;
 $prototype-text-transformation: (
@@ -764,18 +779,20 @@ $prototype-text-transformation: (
 */
 // 45. Prototype Text-Utilities
 // ----------------------------
+
 /*
 $prototype-utilities-breakpoints: $global-prototype-breakpoints;
 $prototype-text-overflow: ellipsis;
 */
 // 46. Responsive Embed
 // --------------------
+
 /*
 $responsive-embed-margin-bottom: rem-calc(16);
 $responsive-embed-ratios: (
   default: 4 by 3,
   widescreen: 16 by 9,
-);*/
+); */
 
 // 47. Reveal
 // ----------
@@ -791,6 +808,7 @@ $reveal-overlay-background: rgba($black, 0.45);
 
 // 48. Slider
 // ----------
+
 /*
 $slider-width-vertical: 0.5rem;
 $slider-transition: all 0.2s ease-in-out;
@@ -805,6 +823,7 @@ $slider-radius: $global-radius;
 */
 // 49. Switch
 // ----------
+
 /*
 $switch-background: $medium-gray;
 $switch-background-active: $primary-color;
@@ -861,6 +880,7 @@ $tab-content-padding: 1rem; */
 
 // 52. Thumbnail
 // -------------
+
 /*
 $thumbnail-border: 4px solid $white;
 $thumbnail-margin-bottom: $global-margin;
@@ -871,6 +891,7 @@ $thumbnail-radius: $global-radius;
 */
 // 53. Title Bar
 // -------------
+
 /*
 $titlebar-background: $black;
 $titlebar-color: $white;
@@ -880,6 +901,7 @@ $titlebar-icon-color: $white;
 $titlebar-icon-color-hover: $medium-gray;
 $titlebar-icon-spacing: 0.25rem;
 */
+
 /*
 // 54. Tooltip
 // -----------

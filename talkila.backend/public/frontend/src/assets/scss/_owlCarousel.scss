@@ -13,6 +13,7 @@
     display: none;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
+
     /* position relative and z-index fix webkit rendering fonts issue */
     position: relative;
     z-index: 1;
@@ -20,13 +21,14 @@
 
 .owl-carousel .owl-stage {
     position: relative;
-    -ms-touch-action: pan-Y;
+    -ms-touch-action: pan-y;
     touch-action: manipulation;
     -moz-backface-visibility: hidden;
+
     /* fix firefox animation glitch */
 }
 
-.owl-carousel .owl-stage:after {
+.owl-carousel .owl-stage::after {
     content: ".";
     display: block;
     clear: both;
@@ -38,8 +40,9 @@
 .owl-carousel .owl-stage-outer {
     position: relative;
     overflow: hidden;
+
     /* fix for flashing background */
-    -webkit-transform: translate3d(0px, 0px, 0px);
+    -webkit-transform: translate3d(0, 0, 0);
 }
 
 .owl-carousel .owl-wrapper,
@@ -159,6 +162,7 @@
     0% {
         opacity: 1;
     }
+
     100% {
         opacity: 0;
     }

@@ -7,25 +7,31 @@
         }
     }
 }
+
 .profilAreaLi {
     cursor: pointer;
+
     img {
         transition: 0.3s;
     }
 
 }
+
 #profile-img{
-    box-shadow: 0 0 3px 0 rgba(6, 4, 3, 0.2);
+    box-shadow: 0 0 3px 0 rgb(6 4 3 / 20%);
 }
+
 .headerArea {
     .profile-area {
         #profile-img {
         }
     }
+
     .headerMenuContainer {
         z-index: 10;
         position: relative;
     }
+
     .emailSpan {
         border: 0;
         margin: 0;
@@ -40,6 +46,7 @@
     z-index: 20;
     position: relative;
 }
+
 .closeDropDownMenu {
     position: absolute;
     right: 7px;
@@ -48,6 +55,7 @@
     color: #1d293f;
     cursor: pointer;
 }
+
 #profile-menuParent {
     display: none;
     opacity: 0;
@@ -55,7 +63,7 @@
     cursor: default;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(0 0 0 / 50%);
     position: fixed;
     left: 0;
     top: 0;
@@ -66,16 +74,20 @@
     list-style: none;
     height: 74px;
     line-height: 74px;
+
     .profilAreaLi {
         height: 74px;
         margin-left: 1rem;
     }
+
     li {
         position: relative;
+
         a {
             color: #364258;
             font-weight: normal;
             font-size: 14px;
+
             input {
                 box-shadow: none;
                 border: 0;
@@ -83,23 +95,26 @@
                 margin: 0;
             }
         }
+
         .manage-input {
-            padding: 0px;
+            padding: 0;
             display: flex;
             align-items: center;
             height: 74px;
+
             svg {
                 margin-right: 10px;
             }
         }
+
         .dropdown-box {
             font-size: 14px;
             position: absolute;
             right: calc((100% - 1200px) / 2);
             width: 310px;
             padding: 15px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-            border-radius: 0px 0px 10px 10px;
+            box-shadow: 0 0 10px rgb(0 0 0 / 20%);
+            border-radius: 0 0 10px 10px;
             top: -1000px;
             -webkit-transition: 0.2s;
             transition: 0.2s;
@@ -113,20 +128,24 @@
                 float: left;
                 width: 100%;
             }
+
             .userEmailPOptions {
                 float: left;
                 width: 100%;
                 line-height: 32px;
-                border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+                border-bottom: 1px solid rgb(6 4 3 / 10%);
                 margin-bottom: 8px;
                 padding-bottom: 8px;
             }
+
             hr {
                 margin: 10px 0;
             }
+
             ul {
                 float: left;
                 width: 100%;
+
                 li {
                     display: inherit;
                     float: left;
@@ -138,19 +157,24 @@
                     .date-wrap-content {
                         margin: 0;
                     }
+
                     a {
                         margin: 0;
                     }
+
                     &.d-flex {
                         display: flex;
+
                         .switch-paddle {
                             width: 2.5rem;
                             height: 1.5rem;
+
                             &::after {
                                 width: 1rem;
                                 height: 1rem;
                             }
                         }
+
                         input:checked ~ .switch-paddle::after {
                             left: 1.25rem;
                         }
@@ -160,12 +184,15 @@
         }
     }
 }
+
 .switch-paddle {
     height: 32px!important;
 }
+
 .thirdHeaderCont{
     overflow: hidden;
 }
+
 header span.menuIcon2 {
     cursor: pointer;
     float: right;
@@ -182,11 +209,10 @@ header span.menuIcon2 {
 }
 
 .profile-area2 {
-
     cursor: pointer;
     margin: 0;
     list-style: none;
-    border: 1px solid rgba(6,4,3,.1);
+    border: 1px solid rgb(6 4 3 / 10%);
     height: 40px;
     border-radius: 40px;
 
@@ -198,10 +224,12 @@ header span.menuIcon2 {
 
     li {
         position: relative;
+
         a {
             color: #364258;
             font-weight: normal;
             font-size: 14px;
+
             input {
                 box-shadow: none;
                 border: 0;
@@ -209,49 +237,56 @@ header span.menuIcon2 {
                 margin: 0;
             }
         }
+
         .manage-input {
-            padding: 0px;
+            padding: 0;
             display: flex;
             align-items: center;
             height: 74px;
+
             svg {
                 margin-right: 10px;
             }
         }
+
         .dropdown-box {
             font-size: 14px;
             position: absolute;
             width: 390px;
             padding: 15px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-            border-radius: 0px 0px 10px 10px;
+            box-shadow: 0 0 10px rgb(0 0 0 / 20%);
+            border-radius: 0 0 10px 10px;
             top: -1000px;
             -webkit-transition: 0.2s;
             transition: 0.2s;
             background: white;
-
             z-index: 999;
             padding-bottom: 1rem;
+
             strong {
                 color: #172b4d;
                 line-height: 32px;
                 float: left;
                 width: 100%;
             }
+
             .userEmailPOptions {
                 float: left;
                 width: 100%;
                 line-height: 32px;
-                border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+                border-bottom: 1px solid rgb(6 4 3 / 10%);
                 margin-bottom: 8px;
                 padding-bottom: 8px;
             }
+
             hr {
                 margin: 10px 0;
             }
+
             ul {
                 float: left;
                 width: 100%;
+
                 li {
                     display: inherit;
                     float: left;
@@ -260,30 +295,38 @@ header span.menuIcon2 {
                     margin: 0;
                     line-height: 28px;
                     height: 50px;
-                    border-bottom: 1px solid rgba(6, 4, 3, 0.1);
+                    border-bottom: 1px solid rgb(6 4 3 / 10%);
+
                     &:last-child{
                         border-bottom: 0;
                     }
+
                     .date-wrap-content {
                         margin: 0;
                     }
+
                     a {
                         margin: 0;
                     }
+
                     &.d-flex {
                         display: flex;
+
                         .switch-paddle {
                             width: 2.5rem;
                             height: 1.5rem;
+
                             &::after {
                                 width: 1rem;
                                 height: 1rem;
                             }
                         }
+
                         input:checked ~ .switch-paddle::after {
                             left: 1.25rem;
                         }
                     }
+
                     .editProSpan{
                         height: 50px;
                         font-weight: 600;
@@ -309,6 +352,7 @@ header span.menuIcon2 {
 .logoLink {
     float: left;
 }
+
 .top-bar {
     .top-header-manage {
         .profile-area {
@@ -320,6 +364,7 @@ header span.menuIcon2 {
                         }
                     }
                 }
+
                 img {
                     margin: 0 1rem;
                 }
@@ -331,7 +376,7 @@ header span.menuIcon2 {
 @media screen and #{breakpoint(small down)} {
     .top-bar {
         .top-header-manage {
-            margin-left: 0px;
+            margin-left: 0;
         }
     }
 }
@@ -347,6 +392,7 @@ header span.menuIcon2 {
         right: 1rem;
     }
 }
+
 @media (min-width:768){
     .courses{
         .backgroundWhite {
@@ -355,6 +401,7 @@ header span.menuIcon2 {
     }
 
 }
+
 @media (min-width:1200px){
     .dropdown-box {
         right: calc((100% - 1200px) / 2);
