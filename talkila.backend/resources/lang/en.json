@@ -1318,7 +1318,7 @@
     "SUPPLIER_DONT_HAVE_TALKS": "Supplier doesn't have created Talks",
     "SUPPLIER_ID": "Supplier ID",
     "SUPPLIER_NO_REVIEWS": "This supplier does not have any reviews.",
-    "SUPPLIER_TALK_BOOKED_BODY": "Supplier Talk booked body",
+    "SUPPLIER_TALK_BOOKED_BODY": "Congratulations! Your Talk \":talkName\" on :talkDate at :talkTime has just been booked. Please prepare well for it.",
     "SUPPLIER_TALK_BOOKED_TITLE": "Supplier Talk booked title",
     "SWIPE_TO_PAY": "Swipe to Pay",
     "TAKE_ANOTHER_PICTURE": "Take another picture",

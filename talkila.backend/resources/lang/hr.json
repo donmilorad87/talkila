@@ -1318,7 +1318,7 @@
     "SUPPLIER_DONT_HAVE_TALKS": "Učitelj nema kreirane Talks",
     "SUPPLIER_ID": "ID nastavnika",
     "SUPPLIER_NO_REVIEWS": "Ovaj nastavnik još nema recenzija.",
-    "SUPPLIER_TALK_BOOKED_BODY": "Učenik je rezervirao tvoj Talk.",
+    "SUPPLIER_TALK_BOOKED_BODY": "Čestitamo! Tvoj Talk \":talkName\" upravo je rezerviran za :talkDate u :talkTime. Dobro se pripremi za razgovor.",
     "SUPPLIER_TALK_BOOKED_TITLE": "Talk je rezerviran",
     "SWIPE_TO_PAY": "Prijeđite prstom za plaćanje",
     "TAKE_ANOTHER_PICTURE": "Odaberi drugu sliku",
