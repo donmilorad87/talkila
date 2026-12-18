@@ -33,7 +33,7 @@ docker compose exec laravel composer <command>
 # Run tests (PHPUnit uses the talkila_test database; TestCase refuses any DB not named *_test)
 docker compose exec -u www-data laravel vendor/bin/phpunit --testsuite Api,Web
 npx playwright test                     # E2E against the running stack
-npm run lint                            # ESLint + Stylelint + Pint (report-only in CI)
+npm run lint                            # ESLint + Stylelint + Pint (errors fail CI; ESLint warnings only reported)
 npm run test:groups -- gdpr,calls       # test groups (tests/groups.json): all kinds of those groups; `all`, --kind=php|e2e|unit, --list
 node scripts/test-groups.mjs --check    # every test file must be in a group (CI lint job); manual CI runs take "Test groups"
 
@@ -76,7 +76,7 @@ docker compose exec laravel php artisan queue:work database
 
 Blazing Sun unified standard (see the blazing-sun-ecosystem skill): `.editorconfig` (UTF-8, LF, 4 spaces; YAML/JSON/MD 2),
 PHP via **Pint** (`talkila.backend/pint.json`, `laravel` preset), JS via ESLint (`eslint.config.js`), SCSS/CSS via Stylelint
-(`.stylelintrc.json`, BEM class names). `npm run lint` runs all three (report-only in CI); `npm run lint:fix` applies the
+(`.stylelintrc.json`, BEM class names). `npm run lint` runs all three (blocking in CI; ESLint warnings = `==` in legacy scripts, reported only); `npm run lint:fix` applies the
 autofixes.
 
 ## Architecture
@@ -191,7 +191,7 @@ Pattern: **Event → Job → Mail**
 
 ## CI/CD
 
-- `.github/workflows/ci-cd.yml`: PR / push to master → lint (report-only) + PHPUnit + Playwright inside the Docker image; tag `vX.Y.Z` → also release check + deploy.
+- `.github/workflows/ci-cd.yml`: PR / push to master → lint (blocking) + PHPUnit + Playwright inside the Docker image; tag `vX.Y.Z` → also release check + deploy.
 - Deploy = `scripts/build-release.sh` (git-tracked files + `composer --no-dev`) then `scripts/deploy.sh` (artisan down → rsync changed files over SSH → migrate/caches → up → smoke test). Never touches `.env`, `storage/`, user uploads.
 - Production: https://talkila.blazingsun.space (Hostinger, PHP 8.5). Root `.htaccess` = `deploy/root.htaccess` (serves `public/`). Setup: `DEPLOYMENT.md`.
 - Translations (`resources/lang`, `public/build/lang`) are committed on purpose: they are runtime files with no generator.

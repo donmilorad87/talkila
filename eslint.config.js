@@ -6,13 +6,14 @@ import { legacyGlobals } from './scripts/legacy-globals.mjs';
 // they are not edited by hand, and their sources (frontend/src) are linted instead.
 // CI blocks on errors; warnings are reported only (see .github/workflows/ci-cd.yml).
 const PUBLIC = 'talkila.backend/public';
+const fromPublic = ( path ) => `${ import.meta.dirname }/${ PUBLIC }/${ path }`; // ESLint may run from any folder
 
 // The legacy scripts share functions through the global scope (scripts/legacy-globals.mjs), plus the libraries
 // the pages load: the Sentry fallback (head-scripts.blade.php), moment, Cropper, QRCode, iban.js and the payment SDKs.
 const PAGE_GLOBALS = {
     ...legacyGlobals( {
-        classic: [ `${ PUBLIC }/frontend/assets/js`, `${ PUBLIC }/assets/js`, `${ PUBLIC }/js/main.js` ],
-        modules: [ `${ PUBLIC }/frontend/src/assets/js`, `${ PUBLIC }/frontend/socket.js` ],
+        classic: [ 'frontend/assets/js', 'assets/js', 'js/main.js' ].map( fromPublic ),
+        modules: [ 'frontend/src/assets/js', 'frontend/socket.js' ].map( fromPublic ),
     } ),
     Sentry: 'readonly',
     moment: 'readonly',

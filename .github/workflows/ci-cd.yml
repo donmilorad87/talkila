@@ -1,6 +1,6 @@
 name: CI/CD
 
-# Pull request into master, push or merge to master  → lint (report-only) + tests (API, web, E2E). Never deploys.
+# Pull request into master, push or merge to master  → lint + tests (API, web, E2E). Never deploys.
 # Push a release tag vX.Y.Z                          → the same, then 🏷️ Release check, then 🚀 Deploy.
 #   Release check: tag == "v" + package.json version, higher than every earlier release, commit already on master.
 # A merged pull request IS a push to master, so "push to master" covers both "pushed" and "PR merged".
@@ -55,7 +55,7 @@ env:
 
 jobs:
   lint:
-    name: 🔍 Lint (report-only)
+    name: 🔍 Lint
     # Skipped by the deploy-only flag (see the header).
     if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
     runs-on: ubuntu-24.04
@@ -83,12 +83,13 @@ jobs:
         working-directory: talkila.backend
         run: composer install --no-interaction --no-progress --no-scripts --ignore-platform-reqs
 
-      # Report-only for now: findings are listed in the summary but never fail the build.
-      # To make lint blocking later, remove `continue-on-error` from the step below.
+      # Blocking: any ESLint error, Stylelint error or Pint difference fails the build. ESLint warnings (== in legacy
+      # scripts, see eslint.config.js) are only counted in the summary.
       - name: Lint (npm run lint = ESLint + Stylelint + Pint)
         id: lint
-        continue-on-error: true
-        run: npm run lint | tee lint.ci.log
+        run: |
+          set -o pipefail
+          npm run lint | tee lint.ci.log
 
       - name: Release-rules tests (check-release.sh)
         id: release-rules
@@ -99,8 +100,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           {
-            echo "## 🔍 Lint (report-only — does not fail the build)"
-            echo "- ESLint: **$(grep -oE '[0-9]+ problems? \([0-9]+ errors?' lint.ci.log | tail -1 || echo 'no problems')**"
+            echo "## 🔍 Lint (errors fail the build; warnings are reported)"
+            echo "- ESLint: **$(grep -oE '[0-9]+ problems? \([0-9]+ errors?, [0-9]+ warnings?' lint.ci.log | tail -1 || echo 'no problems')**"
           } >> "$GITHUB_STEP_SUMMARY"
           scripts/ci/summary.sh "Lint" "${{ steps.lint.outcome }}" lint.ci.log
           scripts/ci/summary.sh "Release rules" "${{ steps.release-rules.outcome }}" release-rules.ci.log

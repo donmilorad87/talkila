@@ -94,7 +94,7 @@ To allow merging only green PRs: **Settings → Branches → Add rule for `maste
 ### Jobs
 
 ```
-🔍 Lint (report-only) ─────────────────────────────────────────────┐
+🔍 Lint ──────────────────────────────────────────────────────────┐
 🐳 Build Docker image ──┬──→ 🧪 PHPUnit — API ─────┐               │
                         ├──→ 🌐 PHPUnit — web ─────┼──→ 📦 Release ─┼──→ 🚀 Deploy to talkila.blazingsun.space
                         └──→ 🎭 E2E (Playwright) ──┘     bundle    │      (tags only, everything green)
@@ -103,7 +103,7 @@ To allow merging only green PRs: **Settings → Branches → Add rule for `maste
 
 | Job | Runs on | Steps | Shown in the run summary |
 |---|---|---|---|
-| 🔍 **Lint (report-only)** | everything | ESLint and Stylelint over `talkila.backend/public`; tests of the release rules (`tests/ci/check-release.test.sh`); every test file is in a test group (`scripts/test-groups.mjs --check`); JS unit tests (`node --test`). Lint findings never fail the build | Problem counts per linter, with output |
+| 🔍 **Lint** | everything | ESLint and Stylelint over `talkila.backend/public`, Pint over the PHP; tests of the release rules (`tests/ci/check-release.test.sh`); every test file is in a test group (`scripts/test-groups.mjs --check`); JS unit tests (`node --test`). Lint errors fail the build; ESLint warnings (`==` in legacy scripts) are only counted | Problem counts per linter, with output |
 | 🐳 **Build Docker image** | everything | Builds the PHP 8.6 image from `Docker/Laravel/Dockerfile`, or reuses it from the cache when nothing changed | Built or reused |
 | 🧪 **PHPUnit — API** | everything | Starts the Docker stack (nginx, Laravel, MariaDB 12.3), migrates + seeds, runs `tests/Feature/Api` | ✅/❌ with output |
 | 🌐 **PHPUnit — web routes** | everything | Same stack, runs `tests/Feature/Web` | ✅/❌ with output |

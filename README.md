@@ -288,7 +288,9 @@ npm run lint                                                                    
   one feature's tests of every kind: `npm run test:groups -- gdpr,calls` (`all` = everything, `--kind=php|e2e|unit`,
   `--list`, `--check` = every test file is in a group). A new test file goes into at least one group; CI's lint job
   fails otherwise. A manual CI run (Actions → Run workflow) takes the same list in **Test groups**.
-- **Lint** covers our own JS/CSS in `public/` (vendored libraries and compiled bundles are skipped). It is **report-only** in CI for now.
+- **Lint** covers our own JS/CSS in `public/` (vendored libraries and compiled bundles are skipped) and the PHP (Pint).
+  In CI any ESLint or Stylelint error or Pint difference **fails the build**; ESLint warnings (`==` in legacy scripts) are
+  only reported. BEM class names are required in new stylesheets (the existing ones are listed in `.stylelintrc.json`).
 
 ---
 
@@ -306,7 +308,7 @@ Workflow file: `.github/workflows/ci-cd.yml`. Full guide (first deployment, migr
 | **Manual** (Actions → CI/CD → Run workflow) on a branch / on a tag | `🔁 Manual checks …` / `🚀 Release v1.2.0` | ✅ | ❌ / ✅ redeploys that release |
 
 ```
-🔍 Lint (report-only) ─────────────────────────────────────────────┐
+🔍 Lint ──────────────────────────────────────────────────────────┐
 🐳 Build Docker image ──┬──→ 🧪 PHPUnit — API ─────┐               │
                         ├──→ 🌐 PHPUnit — web ─────┼──→ 📦 Release ─┼──→ 🚀 Deploy to talkila.blazingsun.space
                         └──→ 🎭 E2E (Playwright) ──┘     bundle    │      (tags only, everything green)
