@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.9] - 2026-12-18
 ### Security
 - The call join link works only for that booking's teacher and student, from 10 minutes before the call until 10 minutes after its scheduled end, and never replaces a login of someone else; it stays reusable for rejoining. Expired links open the login page with a message.
 ### Added
@@ -114,7 +116,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.8...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.9...HEAD
+[1.1.9]: https://github.com/donmilorad87/talkila/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/donmilorad87/talkila/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/donmilorad87/talkila/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/donmilorad87/talkila/compare/v1.1.5...v1.1.6
