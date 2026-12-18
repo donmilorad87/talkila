@@ -82,7 +82,7 @@ class PayoutsApiController extends Controller
     {
         try {
             Log::notice('::PayoutsApiController::index::$response');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             // Query below will return Payouts for all users.
             // $payouts = Payout::query()
@@ -223,7 +223,7 @@ class PayoutsApiController extends Controller
     {
         try {
             Log::notice('::PayoutsApiController::userPayoutData::$response');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $payouts = Payout::query()
                 ->select([

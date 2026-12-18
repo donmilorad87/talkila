@@ -80,7 +80,7 @@
                         </div>
                         <div class="form-group">
                             <label for="description">{{ trans('cruds.talk.fields.description') }}</label>
-                            <textarea style="" class="form-control ckeditor {{ $errors->has('description') ? 'is-invalid' : '' }}" name="description" id="description">{!! old('description', $talk->description) !!}</textarea>
+                            <textarea style="" class="form-control ckeditor {{ $errors->has('description') ? 'is-invalid' : '' }}" name="description" id="description">{{ old('description', $talk->description) }}</textarea>
                             @if($errors->has('description'))
                                 <div class="invalid-feedback">
                                     {{ $errors->first('description') }}

@@ -236,7 +236,7 @@ class WalletController extends Controller
 
         try {
             Log::notice("\n\n".'::WalletController::depositeWallet::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $payment = new PaymentController;
             DB::beginTransaction();
@@ -307,7 +307,7 @@ class WalletController extends Controller
         header('Content-Type: application/json');
         try {
             Log::notice("\n\n".'::WalletController::getWalletBalance::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
 
@@ -346,14 +346,14 @@ class WalletController extends Controller
         DB::beginTransaction();
         try {
             Log::notice("\n\n".'::WalletController::addBookTransaction::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = new User;
             $wallet = new Wallet;
             $wallethistory = new WalletHistory;
             $booking = new Booking;
 
-            $userId = $request->user_id;
+            $userId = $request->user()->id; // never another user's wallet, whatever user_id says
             $bookingId = $request->booking_id;
             $extend_amount = $request->amount;      // This amount is use only for extend call payment
             $is_extend = $request->is_extend;
@@ -398,6 +398,16 @@ class WalletController extends Controller
         return $response;
     }
 
+    /** The signed-in user takes part in the booking (as participant or teacher). */
+    private function isParticipantOrTeacher(Request $request, $bookingId): bool
+    {
+        $userId = $request->user()->id;
+
+        return Booking::query()->whereKey((int) $bookingId)
+            ->where(fn ($query) => $query->where('participant_user_id', $userId)->orWhere('teacher_user_id', $userId))
+            ->exists();
+    }
+
     public function insufficientBalance()
     {
         return response()->error(__('INSUFFICIENT_BALANCE_IN_YOUR_WALLET'));
@@ -409,17 +419,22 @@ class WalletController extends Controller
         DB::beginTransaction();
         try {
             Log::notice("\n\n".'::WalletController::ChargeFromWallet::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = new User;
             $wallet = new Wallet;
             $wallethistory = new WalletHistory;
             $booking = new Booking;
 
-            $userId = $request->user_id;
+            $userId = $request->user()->id; // never another user's wallet, whatever user_id says
             $bookingId = $request->booking_id;
-            $extended_time = $request->extended_time;
-            $actual_time = $request->actual_time;
+            $extended_time = max(0, (int) $request->extended_time);
+            $actual_time = max(0, (int) $request->actual_time);
+            if (! $this->isParticipantOrTeacher($request, $bookingId)) {
+                DB::rollBack();
+
+                return response()->error(__('BOOKING_DATA_NOT_FOUND'), 403);
+            }
 
             if (empty(trim($userId))) {
                 $response['success'] = false;
@@ -520,7 +535,7 @@ class WalletController extends Controller
 
         try {
             Log::notice("\n\n".'::WalletController::getTransactionHistory::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $wallethistory = new WalletHistory;
 
@@ -685,15 +700,21 @@ class WalletController extends Controller
         DB::beginTransaction();
         try {
             Log::notice("\n\n".'::WalletController::cancelCall::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = new User;
             $wallet = new Wallet;
             $wallethistory = new WalletHistory;
 
-            $userId = $request->user_id;
+            $userId = $request->user()->id; // never another user's wallet, whatever user_id says
             $bookingId = $request->booking_id;
-            $is_teacher = $request->is_teacher;
+            if (! $this->isParticipantOrTeacher($request, $bookingId)) {
+                DB::rollBack();
+
+                return response()->error(__('BOOKING_DATA_NOT_FOUND'), 403);
+            }
+            // The full refund is the teacher's call: taken from the booking, never from the request.
+            $is_teacher = (int) Booking::query()->whereKey($bookingId)->value('teacher_user_id') === $userId ? 1 : 0;
 
             if (empty(trim($userId))) {
                 $response['success'] = false;
@@ -966,7 +987,7 @@ class WalletController extends Controller
     public function getPaymentMethods(Request $request)
     {
         Log::notice("\n\n".'::WalletController::getPaymentMethods::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $credit_cards = (new StripeController)->retrievePaymentMethods($request)->getData(true);
         $credit_cards = $credit_cards['success'] ? $credit_cards['data'] : [];
@@ -1007,7 +1028,7 @@ class WalletController extends Controller
     public function setPaymentMethods(Request $request)
     {
         Log::notice("\n\n".'::WalletController::setPaymentMethods::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $payment_methods = $this->getPaymentMethods($request)->getData(true);
         $payment_method_id = $request->input('id');

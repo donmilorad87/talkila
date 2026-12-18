@@ -26,7 +26,7 @@ class TalkReportedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalkReportedApiController::reportTalk::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $reporter_talk_id = $request->input('talk_id');
             $reason_id = $request->input('reason_id');

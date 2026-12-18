@@ -80,7 +80,7 @@ class PayoutsMethodsApiController extends Controller
     public function userPayoutMethods(Request $request)
     {
         Log::notice("\n\n".'::PayoutsMethodsApiController::userPayoutMethods::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $existingPayPallPayoutMethod = ProfilPayoutMethod::query()
@@ -164,7 +164,7 @@ class PayoutsMethodsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             // Get the user from Request object.
             $user = $request->user();

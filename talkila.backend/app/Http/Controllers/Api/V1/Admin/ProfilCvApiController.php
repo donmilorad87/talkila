@@ -444,7 +444,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvTitle::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $userCsv = ProfilCv::query()->select('id', 'type', 'start_date', 'end_date', 'company_name', 'profession', 'location', 'work_here', 'profession_id')
                 ->where('id', $profilCv)
@@ -491,7 +491,7 @@ class ProfilCvApiController extends Controller
     public function update(UpdateProfilCvRequest $request, ProfilCv $profilCv)
     {
         Log::notice("\n\n".'::ProfilCvApiController::update::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             DB::beginTransaction();
@@ -583,7 +583,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvTitle::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             if ($request->has('id')) {
@@ -633,7 +633,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvCompany::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             if ($request->has('id')) {
@@ -689,7 +689,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvLocation::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             if ($request->has('id')) {
@@ -737,7 +737,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvStartDate::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $formattedStartDate = date('Y-m-d', strtotime($request->input('start_date')));
@@ -788,7 +788,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvEndDate::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $formattedEndDate = date('Y-m-d', strtotime($request->input('end_date')));
@@ -840,7 +840,7 @@ class ProfilCvApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfilCvApiController::editProfileCsvWorkHere::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             if ($request->has('id')) {

@@ -310,9 +310,9 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
-            if ($request->has('fake_user_id')) {
+            if ($request->has('fake_user_id') && $request->user()?->is_admin) { // admins book for test users; anyone else only for themselves
                 $user = User::query()->find($request->input('fake_user_id'));
             } else {
                 $user = $request->user();

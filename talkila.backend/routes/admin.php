@@ -168,10 +168,6 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::post('adyen-make-payment', [AdyenPaymentController::class, 'adyenMakePayment'])->name('adyen-make-payment');
     Route::post('adyen-additional-details', [AdyenPaymentController::class, 'adyenAdditionalDetails'])->name('adyen-additional-details');
 
-    // !!!IMPORTANT!!! Just for testing This need to be removed and only can be called via system not via route call
-    // Adyen WebHook UserName: adyenTalkilaNotification, Password: GX@24#Em$CcRzUz, HMAC Key: 41740B6E9B384390023F9C4925ED3C58820FEFBF7FB14B6E4AD835C90FF740A5
-    Route::get('adyen-refund-payment-tmp', [AdyenPaymentController::class, 'adyenRefundPayment'])->name('adyen-refund-payment-tmp');
-
     // Profil Cvs
     Route::delete('profile-cvs/destroy', [ProfilCvController::class, 'massDestroy'])->name('profile-cvs.massDestroy');
     Route::post('profile-cvs/parse-csv-import', [ProfilCvController::class, 'parseCsvImport'])->name('profile-cvs.parseCsvImport');

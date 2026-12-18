@@ -73,7 +73,7 @@ class BillingAddressApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$billingAddress');
             Log::notice($billingAddress);
@@ -138,7 +138,7 @@ class BillingAddressApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BillingAddressApiController::userAccounting::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestedUserBilling = $request->user();
 

@@ -121,7 +121,7 @@ class HmacSignature implements SignatureValidator
         unset($params['additionalData']);
         $expectedSign = $this->calculateNotificationHMAC($hmacKey, $params);
 
-        return $expectedSign == $merchantSign;
+        return hash_equals($expectedSign, (string) $merchantSign);
     }
 
     public function isValid(Request $request, WebhookConfig $config): bool
@@ -132,16 +132,7 @@ class HmacSignature implements SignatureValidator
         $hmacKey = config('talkila.webhook_client_secret');
         $notificationRequest = $request->all();
 
-        // TEST
-        //        $hmacKey = '7346620E75C60EE2E5E81A368B89611E6F66E9761B9E1D16047044A010985FD4';
-        //        $jsonRequest = '{"live":"false","notificationItems":[{"NotificationRequestItem":{"additionalData":{"hmacSignature":"0v4\/0\/6Zd0J949apecOAJLQCE22jxho5xmMFI4cGjU8="},"amount":{"currency":"EUR","value":0},"eventCode":"REFUND_WITH_DATA","eventDate":"2020-11-28T21:26:21+01:00","merchantAccountCode":"TALKILAECOM","merchantReference":"testMerchantRef1","originalReference":"pspReference of the REFUND_WITH_DATA","pspReference":"test_REFUND_WITH_DATA","reason":"","success":"true"}}]}';
-
-        //        $notificationRequest = json_decode($jsonRequest, true);
-
-        //        Log::error($hmacKey);
-        //        Log::error($notificationRequest);
-
-        if (isset($notificationRequest['notificationItems'])) {
+        if (! empty($notificationRequest['notificationItems'])) {
             foreach ($notificationRequest['notificationItems'] as $notificationRequestItem) {
                 $params = $notificationRequestItem['NotificationRequestItem'];
                 try {
@@ -153,7 +144,8 @@ class HmacSignature implements SignatureValidator
                         $isRequestValid = false;
                     }
                 } catch (AdyenException $e) {
-                    Log::error($e);
+                    Log::error($e); // no signature: a forged notification must not pass
+                    $isRequestValid = false;
                 }
             }
         } else {

@@ -217,7 +217,7 @@ class TalkCategoriesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalkCategoriesApiController::getTalkCategories::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             // Include / Exclude categories and subcategories without talks (search)
             // 1 = include (default)
@@ -326,7 +326,7 @@ class TalkCategoriesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalkCategoriesApiController::getTalkSubcategories::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $talkCategories = TalkSubcategories::query()->where('talk_categories_id', $request->input('category_id'))
                 ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as value')

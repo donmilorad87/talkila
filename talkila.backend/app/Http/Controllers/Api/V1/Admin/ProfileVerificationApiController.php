@@ -66,7 +66,7 @@ class ProfileVerificationApiController extends Controller
     public function profileVerification(Request $request)
     {
         Log::notice("\n\n".'::ProfileVerificationApiController::profileVerification::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $userVerificationRequests = UserVerificationRequests::query()->select('name', 'request_date', 'approve_date', 'status')
@@ -145,7 +145,7 @@ class ProfileVerificationApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::ProfileVerificationApiController::addProfileVerification::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $file = $request->file('file');
             $user = $request->user();
@@ -155,7 +155,7 @@ class ProfileVerificationApiController extends Controller
             DB::beginTransaction();
 
             if ($validateImage['data']) {
-                $extension = $file->getClientOriginalExtension();
+                $extension = 'jpg'; // re-encoded as JPEG: the client's file name never picks the extension (no .php in public/)
 
                 $imageName = substr(time(), -8).".{$extension}";
                 $imagePath = self::DIRECTORY_USER_IMAGES.$user->id;

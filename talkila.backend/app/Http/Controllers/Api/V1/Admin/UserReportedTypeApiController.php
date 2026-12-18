@@ -53,7 +53,7 @@ class UserReportedTypeApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserReportedTypeApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $cancellationReason = UserReportType::query()->select(
                 'id',

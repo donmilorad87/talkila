@@ -187,7 +187,7 @@ class CountriesApiController extends Controller
     public function index(Request $request)
     {
         Log::notice("\n\n".'::CountriesApiController::index::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', session()->get('language') ?: 'en')];

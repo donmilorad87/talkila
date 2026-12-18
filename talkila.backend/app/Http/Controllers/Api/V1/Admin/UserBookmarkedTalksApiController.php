@@ -270,7 +270,7 @@ class UserBookmarkedTalksApiController extends Controller
     public function store(Request $request)
     {
         Log::notice("\n\n".'::UserBookmarkedTalksApiController::store::$response');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
         try {
             $dataForm = $request->all();
 
@@ -409,7 +409,7 @@ class UserBookmarkedTalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowTalk::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $talksIds = $request->input('talks_id');
 
@@ -463,7 +463,7 @@ class UserBookmarkedTalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowSingleTalk::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $talksId = $request->input('talks_id');
 
@@ -537,7 +537,7 @@ class UserBookmarkedTalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBookmarkedTalksApiController::userFavoriteTalks::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (! empty($request->user())) {
                 $loggedUser = $request->user()->id;

@@ -168,7 +168,7 @@ class JoinTheClubApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailabilityCompleted::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (! empty($requested_user)) {
                 $userId = $requested_user;
@@ -267,7 +267,7 @@ class JoinTheClubApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestTimezoneHour = abs((int) (($request->user()->timezone) / 60));
             $requestTimezoneMinutes = abs((int) (($request->user()->timezone) % 60));
@@ -368,7 +368,7 @@ class JoinTheClubApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $timezone = intval($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone);
             $requestTimezoneHour = abs($timezone / 60);
@@ -717,7 +717,12 @@ class JoinTheClubApiController extends Controller
                 return $response;
             }
 
-            $availability = Availability::query()->find($id);
+            $availability = Availability::query()->where('user_id', $user->id)->find($id); // own availabilities only
+            if ($availability === null) {
+                DB::rollBack();
+
+                return response()->json(['success' => false, 'message' => __('DATA_NOT_FOUND')], 404);
+            }
             $availability->delete();
 
             if ($user->type != UserTypes::PROVIDER && $availabilities_count - 1 === 0) {
@@ -755,7 +760,7 @@ class JoinTheClubApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAccounting::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $checkBillingAddress = BillingAddress::query()
                 ->select(['id', 'street', 'street', 'zipcode', 'city', 'company_name', 'tax_number', 'iban_recipient_name', 'email'])

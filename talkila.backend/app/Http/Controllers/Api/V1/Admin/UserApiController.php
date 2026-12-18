@@ -99,7 +99,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::getSuggestions::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestedSuggestionsLimit = $request->input('showLimit', 10);
             $loggedUser = $request->user();
@@ -238,7 +238,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$id');
             Log::notice($id);
@@ -318,7 +318,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfilePhoto::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $file = $request->file('file');
             $loggedUser = $request->user();
@@ -360,12 +360,7 @@ class UserApiController extends Controller
             $validateImage = UserApiController::detectImageSafeSearch($file->getRealPath())->getData('true');
 
             if ($validateImage['data']) {
-                $extension = $file->getClientOriginalExtension() !== ''
-                    ? $file->getClientOriginalExtension()
-                    : explode(
-                        '/',
-                        $file->getClientMimeType()
-                    )[count(explode('/', $file->getClientMimeType())) - 1];
+                $extension = 'jpg'; // re-encoded as JPEG: the client's file name never picks the extension (no .php in public/)
 
                 $imageName = substr(time(), -8).".{$extension}";
                 $imagePath = self::DIRECTORY_USER_IMAGES.$user->id;
@@ -526,7 +521,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileName::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'name')->where('id', '=', $request->user()->id)->first();
@@ -629,7 +624,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileUsername::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'username')->where('id', '=', $request->user()->id)->first();
@@ -792,7 +787,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'name', 'username')->where('id', '=', $request->user()->id)->first();
@@ -966,7 +961,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileWebsite::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'url')->where('id', '=', $request->user()->id)->first();
@@ -1062,7 +1057,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileBiography::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'description')->where('id', '=', $request->user()->id)->first();
@@ -1169,7 +1164,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileCV::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $userCv = ProfilCv::query()->select('id')->where('user_id', '=', $request->user()->id)->first();
@@ -1261,7 +1256,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileLanguage::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id')->where('id', '=', $request->user()->id)->first();
@@ -1376,7 +1371,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileProfession::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'profession', 'profession_id')->where(
@@ -1515,7 +1510,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileVideo::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'youtube_video')->where('id', '=', $request->user()->id)->first();
@@ -1630,7 +1625,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfilePrivateStatus::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'visibility')->where('id', '=', $request->user()->id)->first();
@@ -1726,7 +1721,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfileEmail::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'email', 'name')->where('id', '=', $request->user()->id)->first();
@@ -1892,7 +1887,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::editProfilePassword::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = User::query()->select('id', 'password')->where('id', '=', $request->user()->id)->first();
@@ -2024,7 +2019,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::getTotalBookingAmount::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $loggedInUserId = $request->user()->id;
 
@@ -2108,7 +2103,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::getTotalBookingAmountMonthly::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $loggedInUserId = $request->user()->id;
 
@@ -2211,7 +2206,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::getCurrentMonthPayout::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $currentMonth = date('m');
             $currentYear = date('Y');
@@ -2369,7 +2364,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::getRequestedMonthPayout::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $loggedInUserId = $request->user()->id;
             $requestedMonth = $request->input('month');
@@ -2532,7 +2527,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::checkUsernameUnique::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $dataForm = $request->all();
 
@@ -2633,7 +2628,7 @@ class UserApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserApiController::checkEmailUnique::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $dataForm = $request->all();
 
@@ -2929,7 +2924,7 @@ class UserApiController extends Controller
     public function appleAccountNotification(Request $request)
     {
         Log::notice("\n\n".'::UserApiController::appleAccountNotification::$request');
-        Log::notice(json_encode($request->all()));
+        Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
 
         $jtwEvent = $this->getPayloadEvent($request->input('payload'));
 

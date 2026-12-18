@@ -10,12 +10,8 @@ use App\Rules\Password\Lowercase;
 use App\Rules\Password\Number;
 use App\Rules\Password\SpecialCharacter;
 use App\Rules\Password\Uppercase;
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Foundation\Auth\RegistersUsers;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Redirector;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -90,23 +86,5 @@ class RegisterController extends Controller
         Mail::to($data['email'])->queue(new AccountActivation('en', $data['email'], $data['name'], 'moj-url', $verificationMessage, date('Y-m-d H:i:s')));
 
         return $user;
-    }
-
-    /**
-     * @return Application|RedirectResponse|Redirector
-     */
-    public function socialiteRegister(Request $request, $user)
-    {
-        $requestedUser = User::query()->find($user);
-        $requestedUser->name = $request->input('name');
-        $requestedUser->save();
-
-        Auth::login($requestedUser);
-
-        if ($requestedUser->roles[0]->title === 'Affiliate') {
-            return redirect()->route('affiliate.home');
-        }
-
-        return redirect('/');
     }
 }

@@ -33,4 +33,8 @@ use Illuminate\Routing\Controller as BaseController;
 class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+
+    /** Request fields never written to the log: Log::notice($request->except(Controller::SECRET_INPUT)). */
+    public const SECRET_INPUT = ['password', 'password_confirmation', 'new_password', 'new_password_confirmation',
+        'new_password_confirmed', 'old_password', 'current_password', 'app_password', 'token', 'accessToken', 'access_token'];
 }

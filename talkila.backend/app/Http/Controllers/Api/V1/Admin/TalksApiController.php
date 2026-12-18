@@ -45,7 +45,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $bookmarkedTalk = UserBookmarkedTalks::query()->where('state', UserBookmarkedTalks::STATE['valid'])
                 ->where('user_id', $request->user()->id)
@@ -104,13 +104,27 @@ class TalksApiController extends Controller
      *
      * @throws Throwable
      */
+    /**
+     * What a teacher may set on their own talk: ratings and reviews come from feedback, the owner from the session, and
+     * of the states only valid / paused / deleted (updated and inappropriate are moderation states).
+     */
+    private function teacherEditableFields(Request $request): array
+    {
+        $data = $request->except(['teacher_user_id', 'ratings', 'reviews', 'created_at', 'updated_at', 'deleted_at']);
+        if (isset($data['state']) && ! in_array((string) $data['state'], [Talk::STATE['deleted'], Talk::STATE['valid'], Talk::STATE['paused']], true)) {
+            unset($data['state']);
+        }
+
+        return $data;
+    }
+
     public function store(StoreTalkRequest $request)
     {
         try {
             Log::notice("\n\n".'::TalksApiController::store::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
-            $newTalkData = $request->all();
+            $newTalkData = $this->teacherEditableFields($request);
 
             /* Talk Type Change */
             // if ($request->input('talk_type') == Talk::TALK_TYPE['group']) {
@@ -188,7 +202,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::update::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::TalksApiController::update::$talk');
             Log::notice($talk);
@@ -205,7 +219,7 @@ class TalksApiController extends Controller
                 return $response;
             }
 
-            $newTalkData = $request->all();
+            $newTalkData = $this->teacherEditableFields($request);
             DB::beginTransaction();
 
             /* Talk Type Change */
@@ -389,7 +403,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::destroy::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::TalksApiController::destroy::$talk');
             Log::notice($talk);
@@ -481,7 +495,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::teacherTalks::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::TalksApiController::teacherTalks::$teacher_id');
             Log::notice($teacherId);
@@ -769,7 +783,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::pauseTalk::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::TalksApiController::pauseTalk::$id');
             Log::notice($id);
@@ -871,7 +885,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::markAsInappropriateTalk::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::TalksApiController::markAsInappropriateTalk::$id');
             Log::notice($id);
@@ -952,7 +966,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalkCategoriesApiController::getTalkUserData::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (empty($talkId)) {
                 $response = response()->json([
@@ -1009,7 +1023,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::userFollowers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (! empty($request->user())) {
                 $loggedUser = $request->user()->id;
@@ -1250,7 +1264,7 @@ class TalksApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalksApiController::getTalkSearch::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (! empty($request->user())) {
                 $loggedUser = $request->user()->id;

@@ -163,7 +163,7 @@ class UsersController extends Controller
                 $validateImage = UserApiController::detectImageSafeSearch($file->getRealPath())->getData('true');
 
                 if ($validateImage['data']) {
-                    $extension = $file->getClientOriginalExtension();
+                    $extension = 'jpg'; // re-encoded as JPEG: the client's file name never picks the extension (no .php in public/)
 
                     $imageName = "{$user->id}.{$extension}";
                     $imagePath = self::DIRECTORY_USER_IMAGES.$user->id;

@@ -509,7 +509,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BookingsApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $userBookings = Talk::query()
                 ->withGroup()
@@ -529,7 +529,7 @@ class BookingsApiController extends Controller
                 ], 200);
 
                 Log::notice("\n\n".'::BookingsApiController::index::$request');
-                Log::notice($request->all());
+                Log::notice($request->except(Controller::SECRET_INPUT));
 
                 return $response;
             }
@@ -564,7 +564,7 @@ class BookingsApiController extends Controller
         DB::beginTransaction();
         try {
             Log::notice("\n\n".'::BookingApiController::store::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $newBookingData = $request->all();
 
             if (! empty($newBookingData['start_call_time'])) {
@@ -585,7 +585,7 @@ class BookingsApiController extends Controller
             $anonym = $request->input('anonym');
             $bookingId = $request->input('booking_id');
 
-            if ($request->has('fake_user_id')) {
+            if ($request->has('fake_user_id') && $request->user()?->is_admin) { // admins book for test users; anyone else only for themselves
                 $users = \App\Models\User::query()->find($request->input('fake_user_id'));
 
                 if (! $users instanceof Collection) {
@@ -1249,8 +1249,11 @@ class BookingsApiController extends Controller
     /**
      * @return BookingResource|JsonResponse
      */
-    public function show(Booking $booking)
+    public function show(Request $request, Booking $booking)
     {
+        $user = $request->user();
+        abort_unless(in_array($user->id, [$booking->participant_user_id, $booking->teacher_user_id]) || $user->is_admin, Response::HTTP_FORBIDDEN);
+
         Log::notice("\n\n".'::BookingsApiController::show::$booking');
         Log::notice($booking);
 
@@ -1277,7 +1280,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BookingsApiController::update::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::BookingsApiController::update::$booking');
             Log::notice($booking);
@@ -1348,7 +1351,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BookingsApiController::getLoggedUserBookings::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if ($request->user()) {
                 $userId = $request->user()->id;
@@ -1495,7 +1498,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) / 60));
             $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) % 60));
@@ -1601,7 +1604,7 @@ class BookingsApiController extends Controller
                     $query->where('participant_user_id', $userId);
                     $query->orWhere('teacher_user_id', $userId);
                 });
-                $oBookings->whereRaw("DATE_FORMAT(start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%Y-%m-%d') = '$requestedDayDate'");
+                $oBookings->whereRaw("DATE_FORMAT(start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%Y-%m-%d') = ?", [$requestedDayDate]);
             }
             //            $oBookings->groupBy(['talk_id'/*, 'start_call'*/]);
 
@@ -2289,7 +2292,7 @@ class BookingsApiController extends Controller
     public function setBookingNotification(Request $request)
     {
         Log::notice("\n\n".'::BookingsApiController::setBookingNotification::$id');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
         try {
             $bookingId = $request->input('booking_id');
             $state = $request->input('notification_state');
@@ -2373,7 +2376,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
             $cancellationReason = $request->input('reason_id');
@@ -2413,6 +2416,11 @@ class BookingsApiController extends Controller
                 ->select(['id', 'duration', 'participant_user_id', 'teacher_user_id', 'start_call', 'end_call', 'talk_id', 'cancellation_reason_id', 'state'])
                 ->with(['talk'])
                 ->find($booking);
+
+            // Only the booking's participant or teacher (or an admin) may cancel it.
+            if ($requestedBookings === null || ! (in_array($user->id, [$requestedBookings->participant_user_id, $requestedBookings->teacher_user_id]) || $user->is_admin)) {
+                return response()->json(['message' => __('BOOKING_DATA_NOT_FOUND'), 'success' => false], Response::HTTP_FORBIDDEN);
+            }
 
             $originBookings = Booking::query()
                 ->select(['id', 'duration', 'participant_user_id', 'teacher_user_id', 'start_call', 'end_call', 'talk_id', 'cancellation_reason_id', 'state', 'start_date', 'start_time', 'end_time'])
@@ -2680,7 +2688,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $oBookings = Booking::query()->select('id', 'participant_user_id', 'teacher_user_id', 'start_call', 'talk_id', 'cancellation_reason_id', 'state', 'duration')
                 ->with(['talk'])

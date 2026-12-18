@@ -107,7 +107,7 @@
                 <div class="card mb-30">
                     <div class="card-body">
                         <div class="height-365" style="padding: 15px">
-                            <p>{!! $feedback->description !!}</p>
+                            <p>{{ $feedback->description }}</p>
                             <div class="row" style="position:absolute;
 bottom:15px; width: 95%">
                                 <div class="col-sm-4">

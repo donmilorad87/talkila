@@ -199,11 +199,12 @@ class FeedbackApiController extends Controller
     public function store(StoreFeedbackApiRequest $request)
     {
         Log::notice("\n\n".'::FeedbackApiController::store::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             DB::beginTransaction();
-            $feedbackData = $request->all();
+            // Only what a reviewer writes; state / under_review_status are the moderators' (admin) fields.
+            $feedbackData = $request->only(['stars_content', 'stars_voice_quality', 'description']);
             $star_content = (int) $request->input('stars_content');
 
             $feedback_time = date('Y-m-d H:i:s');
@@ -213,7 +214,14 @@ class FeedbackApiController extends Controller
 
             if ($request->has('booking_id') && ! empty($request->input('booking_id'))) {
                 $bookingId = $request->input('booking_id');
-                $activeBooking = Booking::query()->where('id', $bookingId)->first();
+                $activeBooking = Booking::query()->where('id', $bookingId)
+                    ->where(fn ($query) => $query->where('participant_user_id', $user_id)->orWhere('teacher_user_id', $user_id))
+                    ->first();
+                if ($activeBooking === null) {
+                    DB::rollBack();
+
+                    return response()->json(['message' => __('BOOKING_DATA_NOT_FOUND'), 'success' => false], 403);
+                }
             } else {
                 $activeBooking = Booking::query()->where(function ($query) use ($user_id) {
                     $query->where('participant_user_id', $user_id);
@@ -334,6 +342,8 @@ class FeedbackApiController extends Controller
      */
     public function destroy(Request $request, Feedback $feedback)
     {
+        abort_unless((int) $feedback->user_id === (int) $request->user()->id || $request->user()->is_admin, Response::HTTP_FORBIDDEN);
+
         try {
             DB::beginTransaction();
             // Decrement reviews in static metrics
@@ -377,7 +387,7 @@ class FeedbackApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::FeedbackApiController::getRating::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $aTeacherBookingList = Booking::query()->where('teacher_user_id', $request->user()->id)->get()
                 ->pluck('id')
@@ -421,7 +431,7 @@ class FeedbackApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 15);
@@ -578,7 +588,7 @@ class FeedbackApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::FeedbackApiController::getRating::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $dataErrors = [];
             $displayOffset = $request->input('offset', 0);

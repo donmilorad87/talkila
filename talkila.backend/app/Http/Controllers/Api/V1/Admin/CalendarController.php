@@ -232,7 +232,7 @@ class CalendarController extends Controller
     public function disconnect(Request $request, $calendar_id)
     {
         Log::notice("\n\n".'::CalendarController::disconnect::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::disconnect::$calendar_id');
         Log::notice($calendar_id);
@@ -354,7 +354,7 @@ class CalendarController extends Controller
     public function calendars(Request $request)
     {
         Log::notice("\n\n".'::CalendarController::calendars::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             if ($request->user()->calendarAccounts->isEmpty()) {
@@ -393,7 +393,7 @@ class CalendarController extends Controller
     public function events(Request $request, User $user, \App\Models\Calendar $calendar)
     {
         Log::notice("\n\n".'::CalendarController::events::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::events::$calendar');
         Log::notice(json_encode($calendar));
@@ -481,7 +481,7 @@ class CalendarController extends Controller
     public function storeEvent(Request $request, User $user, \App\Models\Calendar $calendar)
     {
         Log::notice("\n\n".'::CalendarController::storeEvent::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::storeEvent::$calendar');
         Log::notice(json_encode($calendar));
@@ -514,7 +514,7 @@ class CalendarController extends Controller
     public function updateEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
         Log::notice("\n\n".'::CalendarController::updateEvent::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::updateEvent::$calendar');
         Log::notice(json_encode($calendar));
@@ -550,7 +550,7 @@ class CalendarController extends Controller
     public function patchEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
         Log::notice("\n\n".'::CalendarController::patchEvent::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::patchEvent::$calendar');
         Log::notice(json_encode($calendar));
@@ -586,7 +586,7 @@ class CalendarController extends Controller
     public function cancelEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
         Log::notice("\n\n".'::CalendarController::cancelEvent::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::CalendarController::cancelEvent::$calendar');
         Log::notice(json_encode($calendar));
@@ -625,7 +625,7 @@ class CalendarController extends Controller
     public function accountState(Request $request)
     {
         Log::notice("\n\n".'::CalendarController::accountState::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $calendar = CalendarAccount::find($request->input('calendar_id'));
@@ -654,7 +654,7 @@ class CalendarController extends Controller
     public function calendarState(Request $request)
     {
         Log::notice("\n\n".'::CalendarController::calendarState::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $calendar = \App\Models\Calendar::find($request->input('calendar_id'));
@@ -683,7 +683,7 @@ class CalendarController extends Controller
     public function setPrimaryCalendar(Request $request, $calendar_id)
     {
         Log::notice("\n\n".'::CalendarController::setPrimaryCalendar::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $calendar_account = CalendarAccount::find($calendar_id);
@@ -739,7 +739,7 @@ class CalendarController extends Controller
 
     public function watch(Request $request, \App\Models\Calendar $calendar)
     {
-        Log::notice('Request', $request->all());
+        Log::notice('Request', $request->except(Controller::SECRET_INPUT));
         Log::notice('X-Goog-Channel-ID'.' : '.$request->header('x-goog-channel-id'));
         Log::notice('X-Goog-Channel-Token'.' : '.$request->header('x-goog-channel-token'));
         Log::notice('X-Goog-Channel-Expiration'.' : '.$request->header('x-goog-channel-expiration'));

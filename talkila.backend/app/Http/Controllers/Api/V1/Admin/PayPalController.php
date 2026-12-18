@@ -276,7 +276,7 @@ class PayPalController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice(json_encode($request->all()));
+            Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
 
             $paypalHelper = new PayPalHelper;
             $code = $request->input('code') ?? $request->input('authorization_code');

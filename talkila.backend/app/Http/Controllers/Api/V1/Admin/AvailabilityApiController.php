@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Entity\CallTypes;
 use App\Exceptions\Handler;
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\ModelsApi\Availability;
 use App\ModelsApi\Booking;
@@ -79,7 +80,7 @@ class AvailabilityApiController
 
         try {
             Log::notice("\n\n".'::AvailabilityApiController::getTeacherAvailability::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::AvailabilityApiController::getTeacherAvailability::$talkId');
             Log::notice($talkId);
@@ -284,7 +285,7 @@ class AvailabilityApiController
     public function getSupplierAvailability(Request $request, $talkId)
     {
         Log::notice("\n\n".'::AvailabilityApiController::getSupplierAvailability::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         Log::notice("\n\n".'::AvailabilityApiController::getSupplierAvailability::$talkId');
         Log::notice($talkId);
@@ -473,7 +474,7 @@ class AvailabilityApiController
     {
         try {
             Log::notice("\n\n".'::AvailabilityApiController::getTalkAvailability::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::AvailabilityApiController::getTalkAvailability::$talkId');
             Log::notice($talkId);

@@ -48,6 +48,7 @@ class User extends Authenticatable
 
     protected $hidden = [
         'remember_token',
+        'verification_token', // a login secret (account verification); never in JSON
         'password',
         'google_token',
         'facebook_token',

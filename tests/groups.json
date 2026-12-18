@@ -18,6 +18,13 @@
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php"
       ]
     },
+    "security": {
+      "description": "Audit 2026-12-18 regressions: booking/wallet/feedback/talk ownership, SQL in URLs, uploads, Adyen webhook signature, login throttle, no secrets in logs",
+      "php": [
+        "talkila.backend/tests/Feature/Api/SecurityHardeningApiTest.php",
+        "talkila.backend/tests/Feature/Web/SecurityHardeningTest.php"
+      ]
+    },
     "bookings": {
       "description": "Talks, search, bookings, booking e-mails, calendar providers",
       "php": [

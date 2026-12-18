@@ -77,7 +77,7 @@ class AppFeedbackApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::AppFeedbackApiControllerA::appFeedback::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $appFeedback = AppFeedback::query()->select('rating', 'comment')
                 ->where('state', AppFeedback::STATE['active'])
@@ -127,7 +127,7 @@ class AppFeedbackApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::AppFeedbackApiControllerA::sendFeedback::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
             $rating = $request->input('rating');

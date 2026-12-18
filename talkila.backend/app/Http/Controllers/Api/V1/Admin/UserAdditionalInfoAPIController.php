@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Exceptions\Handler;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\ApiRequests\StoreUserAdditionalInfoRequest;
 use Exception;
 use Illuminate\Http\Request;
@@ -15,7 +16,7 @@ class UserAdditionalInfoAPIController
     public function index(Request $request)
     {
         Log::notice("\n\n".'::UserAdditionalInfoAPIController::index::$request');
-        Log::notice(json_encode($request->all()));
+        Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
 
         try {
             $additionalInfo = $request->user()
@@ -54,7 +55,7 @@ class UserAdditionalInfoAPIController
     public function store(StoreUserAdditionalInfoRequest $request)
     {
         Log::notice("\n\n".'::UserAdditionalInfoAPIController::store::$request');
-        Log::notice(json_encode($request->all()));
+        Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
 
         try {
             DB::beginTransaction();

@@ -92,8 +92,9 @@
         let availability = that.dataset.id
 
         jQuery.ajax({
-            type: 'GET',
+            type: 'DELETE',
             url: '/frontend/api/delete-availability/' + availability,
+            headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
             beforeSend: function() {
                 // Handle the beforeSend event
                 showLoading()

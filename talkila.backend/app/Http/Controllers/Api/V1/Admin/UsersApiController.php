@@ -68,7 +68,7 @@ class UsersApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UsersApiController::show::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
 
             $requestedUser = User::query()->select(\App\Models\User::API_COLUMNS)

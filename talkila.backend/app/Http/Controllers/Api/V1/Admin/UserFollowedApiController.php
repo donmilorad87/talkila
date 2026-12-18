@@ -34,7 +34,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::followingUser::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
             $userFollowers = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['valid'])
                 ->where('follower_user_id', $request->user()->id)
@@ -95,7 +95,7 @@ class UserFollowedApiController extends Controller
 
         try {
             Log::notice("\n\n".'::UserFollowedApiController::userFollowRequests::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
 
             $userFollowRequests = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['requested'])
@@ -168,7 +168,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::numberOfFollowers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = User::query()->where('id', $request->user()->id)->withCount('followerUserUserFolloweds')->first();
 
@@ -218,7 +218,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::followRequest::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (auth()->user()->id == $id) {
                 $response = response()->error(__('REQUEST_FAILED'));
@@ -346,7 +346,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $alreadyFollowing = $request->user()->followers()
@@ -411,7 +411,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             // $alreadyFollowing = \App\Models\UserFollowed::query()
@@ -474,7 +474,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::removeFollow::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
             if ($request->has('teacher_cancel')) {
                 if ($request->input('teacher_cancel')) {
@@ -564,7 +564,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::cancelFollow::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             // $user = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['valid'])
@@ -643,7 +643,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::unfollowFavorites::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $talksIds = $request->input('talks_id', []);
@@ -704,7 +704,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $requestType = $request->input('favorite_type');
             $includedGroupTalks = $request->input('group_talks_included', 1);
 
@@ -813,7 +813,7 @@ class UserFollowedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 20);
@@ -938,7 +938,7 @@ class UserFollowedApiController extends Controller
     public function followRequests(Request $request)
     {
         Log::notice("\n\n".'::UserFollowedApiController::followRequests::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $offset = $request->input('offset');
@@ -993,7 +993,7 @@ class UserFollowedApiController extends Controller
     public function followingRequests(Request $request)
     {
         Log::notice("\n\n".'::UserFollowedApiController::followingRequests::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             // $followers = $request->user()

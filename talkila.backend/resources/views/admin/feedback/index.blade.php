@@ -109,7 +109,7 @@
                         <div class="height-365" style="padding: 15px">
                             <p>
                                 @if($feedback->description != '')
-                                    {!! $feedback->description !!}
+                                    {{ $feedback->description }}
                                 @else
                                     No description
                                 @endif

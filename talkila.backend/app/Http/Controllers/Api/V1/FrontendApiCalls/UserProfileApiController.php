@@ -41,7 +41,7 @@ class UserProfileApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UsersApiController::show::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (empty($request->user())) {
                 $loggedUserID = -99;
@@ -332,7 +332,7 @@ class UserProfileApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 15);
@@ -496,7 +496,7 @@ class UserProfileApiController extends Controller
     {
         // try {
         Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
         $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
@@ -573,7 +573,7 @@ class UserProfileApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::TalkCategoriesApiController::getTalkUserData::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (empty($talkId)) {
                 $response = response()->error(__('ATTRIBUTE_REQUIRED', ['attribute' => 'Talk ID']));
@@ -686,7 +686,7 @@ class UserProfileApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $cancellationReason = CallsCancellationReason::query()->select(
                 'id',
@@ -752,7 +752,7 @@ class UserProfileApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (! empty($request->user())) {
                 $loggedUser = $request->user();

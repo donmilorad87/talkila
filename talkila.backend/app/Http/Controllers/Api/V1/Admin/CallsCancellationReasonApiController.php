@@ -193,7 +193,7 @@ class CallsCancellationReasonApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
             $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));

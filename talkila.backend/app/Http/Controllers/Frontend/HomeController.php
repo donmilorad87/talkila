@@ -370,16 +370,6 @@ class HomeController extends Controller
         ]);
     }
 
-    public function deleteAvailability($availability)
-    {
-        $deleteAvailabilityObject = new JoinTheClubApiController;
-        $deleteAvailability = $deleteAvailabilityObject->joinTheClubDeleteAvailability($availability)->getData(
-            true
-        );
-
-        return $deleteAvailability->json();
-    }
-
     public function affiliateRefereeHash(Request $request, $affiliateRefereeHash)
     {
         $loggedUser = $request->user();

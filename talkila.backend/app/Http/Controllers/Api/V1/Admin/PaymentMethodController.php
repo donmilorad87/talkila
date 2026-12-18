@@ -14,7 +14,7 @@ class PaymentMethodController extends Controller
     public function index(Request $request)
     {
         Log::notice("\n\n".'::PaymentMethodController::index::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $payment_methods = $this->getPaymentMethods($request);
 
@@ -36,7 +36,7 @@ class PaymentMethodController extends Controller
     public function update(Request $request)
     {
         Log::notice("\n\n".'::PaymentMethodController::update::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $payment_methods = $this->getPaymentMethods($request);
         $payment_method_id = $request->input('id') ?: $request->input('card_id');
@@ -83,7 +83,7 @@ class PaymentMethodController extends Controller
     public function destroy(Request $request)
     {
         Log::notice("\n\n".'::PaymentMethodController::destroy::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $payment_methods = $this->getPaymentMethods($request);
         $payment_method_id = $request->input('id') ?: $request->input('card_id');

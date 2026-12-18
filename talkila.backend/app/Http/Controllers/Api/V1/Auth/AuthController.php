@@ -272,7 +272,7 @@ class AuthController extends Controller
         DB::beginTransaction();
 
         Log::notice("\n\n".'::AuthController::loginWithSocialite::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $request->validate([
             'accessToken' => ['required', 'string'],
@@ -280,9 +280,7 @@ class AuthController extends Controller
             'name' => ['sometimes', 'nullable', 'string'],
         ]);
 
-        $credentials = request(['accessToken']);
-
-        Log::notice($credentials);
+        $credentials = request(['accessToken']); // a provider access token: never logged
 
         try {
             if ($driver === self::SOCIALITE_TYPE_APPLE) {
@@ -686,9 +684,6 @@ class AuthController extends Controller
             }
 
             $credentials = request(['email', 'password']);
-
-            Log::notice("\n\n".'::AuthController::login::$credentials');
-            Log::notice($credentials);
 
             if (! Auth::attempt($credentials)) {
                 $response = response()->error(__('WRONG_EMAIL_OR_PASSWORD'), 400);
@@ -1112,7 +1107,7 @@ class AuthController extends Controller
     public function storeProfilePicture(Request $request)
     {
         Log::notice("\n\n".'::AuthController::storeProfilePicture::$request');
-        Log::notice(var_export($request->all(), true));
+        Log::notice(var_export($request->except(Controller::SECRET_INPUT), true));
 
         $user = $request->user();
         $avatar = $request->input('avatar');
@@ -1152,7 +1147,7 @@ class AuthController extends Controller
     {
         try {
             Log::notice("\n\n".'::AuthController::sendResetLinkEmail::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $this->validateEmail($request);
 

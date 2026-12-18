@@ -108,7 +108,7 @@
                                         {{ trans('cruds.talk.fields.description') }}
                                     </th>
                                     <td>
-                                        {!! $talk->description !!}
+                                        {!! nl2br(e(strip_tags($talk->description))) !!}
                                     </td>
                                 </tr>
                                 <tr>

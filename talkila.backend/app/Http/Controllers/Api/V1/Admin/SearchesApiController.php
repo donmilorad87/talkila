@@ -255,7 +255,7 @@ class SearchesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::SearchesApiController::searchTalks::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
             $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
@@ -415,7 +415,7 @@ class SearchesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::SearchesApiController::searchUsers::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $requestedTerm = $request->input('requested_term');
             $searchData = [];

@@ -24,7 +24,7 @@ class NotificationsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::NotificationsApiController::sendNotification::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::NotificationsApiController::sendNotification::$data');
             Log::notice($data);
@@ -118,7 +118,7 @@ class NotificationsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::NotificationsApiController::notifications::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 15);
@@ -260,7 +260,7 @@ class NotificationsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::NotificationsApiController::seenNotification::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (empty($notificationIds)) {
                 $notificationIds = $request->input('notification_ids', []);
@@ -305,7 +305,7 @@ class NotificationsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::NotificationsApiController::countNotifications::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $notificationsCount = Notifications::query()
                 ->where('state', Notifications::STATE['new'])
@@ -359,7 +359,7 @@ class NotificationsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::NotificationsApiController::seenAllNotifications::$response');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             if (empty($notificationIds)) {
                 $notificationIds = $request->input('notification_ids', []);
@@ -431,7 +431,7 @@ class NotificationsApiController extends Controller
     public function readAll(Request $request): JsonResponse
     {
         Log::notice("\n\n".'::NotificationsApiController::readAll::$request');
-        Log::notice(json_encode($request->all()));
+        Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
 
         if ($this->markAsRead()) {
             $response = response()->success(__('SUCCESSFULLY_READ_NOTIFICATIONS'));

@@ -108,7 +108,7 @@ class UserBlockedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBlockedApiController::usersBlocked::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 20);
@@ -180,7 +180,7 @@ class UserBlockedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBlockedApiController::blockRequest::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $blocked_user_id = $request->input('teacher_id');
 
@@ -287,7 +287,7 @@ class UserBlockedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserBlockedApiController::removeBlock::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $blocked_user_id = $request->input('teacher_id');

@@ -143,10 +143,6 @@ class LoginController extends Controller
                     ]);
 
                     return redirect()->route('affiliate.home');
-                    // TODO Check is this needed anymore
-                    // return view('auth.socialRegister', [
-                    //  'social_user' => $newUser->id,
-                    // ]);
                 } else {
                     $authController = new AuthController;
                     $request->merge([

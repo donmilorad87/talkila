@@ -65,7 +65,6 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::post('/identity/choose', [IdentityController::class, 'choose'])->name('identity_choose');
     Route::post('/jtc/add/calendar/yahoo', [HomeController::class, 'add_yahoo_calendar'])->middleware('throttle:10,10')->name('add_yahoo_calendar');
     Route::get('/jtc/add/calendar/{from}', [HomeController::class, 'add_jtc_calendar'])->name('add_jtc_calendar');
-    Route::get('/jtc/delete-availability/{id}', [HomeController::class, 'deleteAvailability'])->name('delete-availability');
     Route::get('/jtc/verify-account', [Jtc2Controller::class, 'verify_account'])->name('jtc2_verify_account');
     Route::get('/jtc/account-created', [Jtc2Controller::class, 'account_created'])->name('jtc2_account_created');
 
@@ -74,6 +73,7 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/get-booking/{date}', [BookingController::class, 'getBookingDetail'])->name('booking_get_by_date');
     Route::get('/booking/{id}', [BookingController::class, 'booking_details'])->name('booking_details');
     Route::get('/set-booking/notification', [BookingController::class, 'setBookingNotification'])->name('set_booking_notification');
+    // shortcut: a GET that changes state (cross-site link can cancel the user's own booking; owner check is in place), make it POST when the frontend bundle (closeSpanPopup.js) is next rebuilt
     Route::get('/cancel-booking', [BookingController::class, 'cancelBooking'])->name('cancel_booking');
     Route::get('/booking-thank-you', [BookingController::class, 'bookingThankYou'])->name('booking_thank_you');
     Route::get('/booking-payment', [BookingController::class, 'bookSlotPayment'])->name('book_slot_payment');

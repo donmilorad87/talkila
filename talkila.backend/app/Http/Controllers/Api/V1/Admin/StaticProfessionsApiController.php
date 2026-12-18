@@ -19,7 +19,7 @@ class StaticProfessionsApiController extends Controller
     public function store(StoreStaticProfessionRequest $request)
     {
         Log::notice("\n\n".'::StaticProfessionsApiController::store::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $requestedLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
@@ -116,7 +116,7 @@ class StaticProfessionsApiController extends Controller
     public function getProfession(Request $request)
     {
         Log::notice("\n\n".'::StaticProfessionsApiController::getProfession::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $requestedLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
@@ -176,7 +176,7 @@ class StaticProfessionsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::StaticProfessionsApiController::setUserProfession::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::StaticProfessionsApiController::setUserProfession::$professionId');
             Log::notice($professionId);

@@ -63,7 +63,7 @@ class LanguagesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::LanguagesApiController::index::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             // List of available app languages.
             $app_languages = [
@@ -133,7 +133,7 @@ class LanguagesApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::LanguagesApiController::update::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             DB::beginTransaction();
 
             $user = $request->user();

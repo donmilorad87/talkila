@@ -81,7 +81,7 @@ class UserReportedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserReportedApiController::usersReported::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $loggedUser = $request->user();
             $displayOffset = $request->input('offset', 0);
             $displayLimit = $request->input('limit', 20);
@@ -148,7 +148,7 @@ class UserReportedApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::UserReportedApiController::reportUser::$request');
-            Log::notice($request->all());
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $reporter_user_id = $request->input('teacher_id');
             $reason_id = $request->input('reason_id');

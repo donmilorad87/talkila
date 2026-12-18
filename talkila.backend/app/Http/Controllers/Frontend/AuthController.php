@@ -45,7 +45,7 @@ class AuthController extends Controller
     public function addSocialVerification(Request $request)
     {
         Log::notice("\n\n".'::SettingsCongroller::addSocialVerification::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $user = $request->user();
@@ -90,7 +90,7 @@ class AuthController extends Controller
     public function deleteSocialVerification(Request $request)
     {
         Log::notice("\n\n".'::SettingsCongroller::deleteSocialVerification::$request');
-        Log::notice($request->all());
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             $user = $request->user();

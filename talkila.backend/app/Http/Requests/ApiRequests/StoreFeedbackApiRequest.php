@@ -32,6 +32,7 @@ class StoreFeedbackApiRequest extends FormRequest
             'stars_content' => [
                 'required',
                 'integer',
+                'min:0', // a negative score would lower someone's rating sum
                 'max:9',
             ],
             'stars_voice_quality' => [

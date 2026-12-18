@@ -47,19 +47,19 @@ Route::group(['prefix' => 'v1', 'as' => 'api.'], function () {
     Route::get('/health', HealthController::class)->name('health');
 
     // Register
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
 
     // Login
-    Route::post('/login', [AuthController::class, 'login']);
-    Route::post('/login-with-google', [AuthController::class, 'loginWithGoogle']);
-    Route::post('/login-with-facebook', [AuthController::class, 'loginWithFacebook']);
-    Route::post('/login-with-apple', [AuthController::class, 'loginWithApple']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:auth');
+    Route::post('/login-with-google', [AuthController::class, 'loginWithGoogle'])->middleware('throttle:auth');
+    Route::post('/login-with-facebook', [AuthController::class, 'loginWithFacebook'])->middleware('throttle:auth');
+    Route::post('/login-with-apple', [AuthController::class, 'loginWithApple'])->middleware('throttle:auth');
     // NOTE: only needed for login with apple on android
     Route::get('/callbacks/login-with-apple', [AuthController::class, 'loginWithAppleCallback']);
 
     // Reset password
-    Route::post('/forgot-password', [AuthController::class, 'sendResetLinkEmail']);
-    Route::post('/reset-password', [AuthController::class, 'resetLink']);
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLinkEmail'])->middleware('throttle:auth');
+    Route::post('/reset-password', [AuthController::class, 'resetLink'])->middleware('throttle:auth');
 
     // Authenticated user
     Route::post('/user', [AuthController::class, 'user'])->middleware(['auth:api']);
