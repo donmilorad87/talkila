@@ -19,7 +19,7 @@ class NoPostgresOnlySqlTest extends TestCase
         '/\bAS\s+(NUMERIC|TEXT|BOOLEAN|DOUBLE PRECISION)\b/i' => 'CAST type — use DECIMAL / CHAR / SIGNED',
         '/\bDISTINCT\s+ON\s*\(/i' => 'DISTINCT ON — dedupe with ->unique() or a GROUP BY subquery',
         '/\bILIKE\b/i' => 'ILIKE — use LIKE (MariaDB collations are case-insensitive)',
-        "/INTERVAL\s+'[^']*'(?!\s*(HOUR_MINUTE|HOUR|MINUTE|DAY|SECOND|MONTH|YEAR))/i" => "INTERVAL '…' needs a unit, e.g. INTERVAL '+2:0' HOUR_MINUTE",
+        "/INTERVAL\s+'(?!.*'\s*(HOUR_MINUTE|HOUR|MINUTE|DAY|SECOND|MONTH|YEAR)\b)/i" => "INTERVAL '…' needs a unit, e.g. INTERVAL '+2:0' HOUR_MINUTE",
     ];
 
     public function test_raw_sql_uses_mariadb_syntax(): void
