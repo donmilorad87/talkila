@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploys the release bundle (scripts/build-release.sh) to production over SSH:
-#   1. checks the server is ready (.env exists)          4. migrate + rebuild caches
+#   1. checks the server is ready (.env exists)          4. migrate, seed the legal policies, rebuild caches
 #   2. maintenance mode on (php artisan down)            5. maintenance mode off (php artisan up)
 #   3. rsync: only changed files are sent; files removed  6. smoke test: /v1/health ok, .env & co. not reachable
 #      from the project are deleted on the server
@@ -73,6 +73,7 @@ remote "
 	$PHP_BIN artisan package:discover --ansi
 	$PHP_BIN artisan optimize:clear
 	$PHP_BIN artisan migrate --force
+	$PHP_BIN artisan db:seed --class=LegalSeeder --force # GDPR policies (/legal/*): publishes only a document that does not exist yet
 	test -f storage/oauth-private.key || $PHP_BIN artisan passport:keys # API token signing keys, once (storage/ is never uploaded)
 	$PHP_BIN artisan storage:link || echo '::warning title=storage:link failed::public/storage is not linked; uploaded files under storage/app/public will 404'
 	$PHP_BIN artisan config:cache
