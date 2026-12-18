@@ -1974,6 +1974,7 @@
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Your account (:username) has been blocked. Reason: :block_reason",
     "YOU_HEADLINE": "You",
     "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.",
+    "PayPal already has this payout, so only PayPal can fail it: it is checked automatically.": "PayPal already has this payout, so only PayPal can fail it: it is checked automatically.",
     "Payout marked as :status.": "Payout marked as :status.",
     "Mark failed": "Mark failed",
     "Mark paid": "Mark paid",

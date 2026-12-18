@@ -63,8 +63,10 @@ class PayoutProcessor
     public function resolve(PayoutRequest $request, User $admin, string $status, string $reason): void
     {
         if (! $this->payouts->settle($request, $status, $reason, $admin)) {
-            throw new PayoutRefused(__('Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.',
-                ['minutes' => self::RESEND_AFTER_MINUTES]));
+            throw new PayoutRefused($status === PayoutRequest::STATUS['failed'] && $request->fresh()?->gateway_reference !== null
+                ? __('PayPal already has this payout, so only PayPal can fail it: it is checked automatically.')
+                : __('Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.',
+                    ['minutes' => self::RESEND_AFTER_MINUTES]));
         }
         Log::warning('Payout resolved by admin', ['payout_request' => $request->id, 'admin' => $admin->id, 'status' => $status]);
         if ($status === PayoutRequest::STATUS['failed']) {

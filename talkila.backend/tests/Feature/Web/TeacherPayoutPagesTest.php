@@ -286,6 +286,27 @@ class TeacherPayoutPagesTest extends TestCase
         Http::assertNothingSent();
     }
 
+    /** PayPal holds a sent payout (it may still pay, e.g. when an unclaimed one is claimed): only its poll may fail it. */
+    public function test_an_admin_cannot_mark_a_payout_failed_that_paypal_already_holds(): void
+    {
+        Http::fake();
+        $request = $this->stuckPayout();
+        $request->forceFill(['attempts' => 1, 'gateway_reference' => 'BATCH-123'])->save();
+        $this->travel(11)->minutes();
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->get('/payout-requests')->assertOk()->assertDontSee('<option value="failed">', false);
+        $this->actingAs($admin)->post("/payout-requests/{$request->id}/resolve", ['status' => 'failed',
+            'reason' => 'PayPal shows it unclaimed'])->assertSessionHas('error');
+
+        $this->assertSame('processing', $request->fresh()->status);
+        $this->assertSame(0, app(PayoutService::class)->balance($this->teacher)['available']);
+        $this->assertSame(0, PayoutLedgerEntry::query()->where('event', 'payout_failed')->count());
+        $this->actingAs($admin)->post("/payout-requests/{$request->id}/resolve", ['status' => 'paid',
+            'reason' => 'PayPal batch shows SUCCESS'])->assertSessionHas('success');
+        Http::assertNothingSent();
+    }
+
     public function test_the_refund_queue_warns_when_the_teacher_was_already_paid(): void
     {
         $this->freezeSecond();

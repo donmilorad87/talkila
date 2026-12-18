@@ -134,7 +134,7 @@ class PayoutService
             if ($locked->status !== PayoutRequest::STATUS['processing']) {
                 return false;
             }
-            if ($admin !== null && ! $this->resolvable($locked)) {
+            if ($admin !== null && ! $this->resolvable($locked, $status)) {
                 return false;
             }
             $reason = Str::limit($admin === null ? $reason : "Marked {$status} by admin #{$admin->id}: {$reason}", 490);
@@ -153,9 +153,15 @@ class PayoutService
         });
     }
 
-    /** No automatic send or resend can still be running: sent (only polled), or out of attempts and untouched for 10 minutes. */
-    private function resolvable(PayoutRequest $request): bool
+    /**
+     * No automatic send or resend can still be running: sent (only polled), or out of attempts and untouched for 10 minutes.
+     * A payout PayPal holds is never failed by hand: PayPal may still pay it (an unclaimed one is claimed), its poll fails it.
+     */
+    private function resolvable(PayoutRequest $request, string $status): bool
     {
+        if ($status === PayoutRequest::STATUS['failed'] && $request->gateway_reference !== null) {
+            return false;
+        }
         $noMoreResends = $request->gateway_reference !== null || $request->attempts >= PayoutProcessor::MAX_ATTEMPTS;
 
         return $noMoreResends && $request->updated_at->lte(now()->subMinutes(PayoutProcessor::RESEND_AFTER_MINUTES));

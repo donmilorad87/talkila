@@ -1974,6 +1974,7 @@
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Tvoj račun (:username) je blokiran. Razlog: :block_reason",
     "YOU_HEADLINE": "Ti",
     "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Ručno se može riješiti samo isplata koja se više ne šalje automatski: nakon posljednjeg pokušaja, netaknuta :minutes minuta.",
+    "PayPal already has this payout, so only PayPal can fail it: it is checked automatically.": "PayPal već ima ovu isplatu, pa je samo PayPal može označiti kao neuspjelu: provjerava se automatski.",
     "Payout marked as :status.": "Isplata je označena kao: :status.",
     "Mark failed": "Označi kao neuspjelo",
     "Mark paid": "Označi kao isplaćeno",

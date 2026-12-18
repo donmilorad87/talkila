@@ -55,7 +55,9 @@
                                                     <label for="resolve-status-{{ $payout->id }}">{{ __('Status') }}</label>
                                                     <select id="resolve-status-{{ $payout->id }}" name="status" class="form-control form-control-sm" required>
                                                         <option value="paid">{{ __('Mark paid') }}</option>
-                                                        <option value="failed">{{ __('Mark failed') }}</option>
+                                                        @if ($payout->gateway_reference === null)
+                                                            <option value="failed">{{ __('Mark failed') }}</option>
+                                                        @endif
                                                     </select>
                                                     <label for="resolve-reason-{{ $payout->id }}">{{ __('Reason (what you checked in PayPal)') }}</label>
                                                     <textarea id="resolve-reason-{{ $payout->id }}" name="reason" class="form-control form-control-sm" required minlength="10" maxlength="400" rows="2"></textarea>
