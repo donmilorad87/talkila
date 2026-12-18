@@ -625,7 +625,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
                     listItemInner.append(listItemInnerImage)
 
                     const listItemInnerParagraf = document.createElement('p')
-                    listItemInnerParagraf.innerHTML = client.name_of_user
+                    listItemInnerParagraf.textContent = client.name_of_user
 
                     listItemInner.append(listItemInnerParagraf)
 
@@ -658,7 +658,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
                     listItemInner.append(listItemInnerImage)
 
                     const listItemInnerParagraf = document.createElement('p')
-                    listItemInnerParagraf.innerHTML = client.name_of_user
+                    listItemInnerParagraf.textContent = client.name_of_user
 
                     listItemInner.append(listItemInnerParagraf)
 
@@ -709,7 +709,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
 
 
                 Toastify({
-                    text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + client.name_of_user + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_RAISED_HAND') + '</p></div>',
+                    text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(client.name_of_user) + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_RAISED_HAND') + '</p></div>',
                     className: "notification",
                     gravity: "bottom",
                     position: "left",
@@ -736,7 +736,7 @@ function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
         Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)[0].remove()
 
         Toastify({
-            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + provider.name_of_user + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_ACCEPT_CLIENT_RASING_HAND', { username: client.name_of_user }) + '</p></div>',
+            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(provider.name_of_user) + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_ACCEPT_CLIENT_RASING_HAND', { username: escapeHtml(client.name_of_user) }) + '</p></div>',
             className: "notification",
             gravity: "bottom",
             position: "left",
@@ -783,7 +783,7 @@ function SupplierRejectRaisedHand_Socket_Listen_Function(call, others) {
         Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)[0].remove()
 
         Toastify({
-            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + provider.name_of_user + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_REJECT_CLIENT_RASING_HAND', { username: client.name_of_user }) + '</p></div>',
+            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(provider.name_of_user) + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_REJECT_CLIENT_RASING_HAND', { username: escapeHtml(client.name_of_user) }) + '</p></div>',
             className: "notification",
             gravity: "bottom",
             position: "left",

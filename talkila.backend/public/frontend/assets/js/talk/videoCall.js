@@ -852,7 +852,7 @@ function getProfileImageOfParticipant(active_users, id) {
 function participantConnected(participant) {
 
     const notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
-        username: getUsernameOfParticipant(others, participant.identity)
+        username: escapeHtml(getUsernameOfParticipant(others, participant.identity))
     })
 
     fetch(socketServerUrl + '/api/room-status', {
@@ -873,7 +873,7 @@ function participantConnected(participant) {
             const user_picture = getProfileImageOfParticipant(others, participant.identity)
 
             Toastify({
-                text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + name_of_users + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
+                text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(name_of_users) + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
                 className: "notification",
                 gravity: "bottom",
                 position: "left",
@@ -1284,7 +1284,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
     }
 
     const notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
-        username: studentUsername.name_of_user
+        username: escapeHtml(studentUsername.name_of_user)
     })
     let videoBoxCreated
     const callType = call.call_type
@@ -1382,7 +1382,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
         const user_picture = others.filter(user => String(user.user_id) === String(username))[0].user_image
 
         Toastify({
-            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + entering + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
+            text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(entering) + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
             className: "notification",
             gravity: "bottom",
             position: "left",
@@ -1428,7 +1428,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
 function studentExitingRoom(username, call, others) {
 
     const notificationStringLeft = getPoTranslate('NOTIFICATION_LEFT', {
-        username: userObj1.name
+        username: escapeHtml(userObj1.name)
     })
     const videoBoxes = document.getElementsByClassName('videoBox')
 
@@ -1461,7 +1461,7 @@ function studentExitingRoom(username, call, others) {
     const user_picture = others.filter(user => String(user.user_id) === String(username))[0].user_image
 
     Toastify({
-        text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + name_of_user + '</h5><p class="fl cw p0m0">' + notificationStringLeft + '</p></div>',
+        text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + escapeHtml(name_of_user) + '</h5><p class="fl cw p0m0">' + notificationStringLeft + '</p></div>',
         className: "notification",
         gravity: "bottom",
         position: "left",

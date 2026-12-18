@@ -31,6 +31,9 @@
       ],
       "e2e": [
         "tests/e2e/calls.spec.js"
+      ],
+      "unit": [
+        "talkila.backend/public/frontend/tests/callTextEscaped.test.js"
       ]
     },
     "security": {
@@ -41,6 +44,9 @@
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Web/SecurityHardeningTest.php",
         "talkila.backend/tests/Feature/Web/EmailUserTextEscapedTest.php"
+      ],
+      "unit": [
+        "talkila.backend/public/frontend/tests/callTextEscaped.test.js"
       ]
     },
     "bookings": {

@@ -582,6 +582,12 @@ window.getPoTranslate = function (key, args = null) {
     return text.replace(/:([a-z_]\w*)/gi, (match, name) => (Object.hasOwn(args, name) ? String(args[name]) : match))
 }
 
+// Text a user typed (a name), made safe to put into HTML (toasts, innerHTML).
+window.escapeHtml = function (value) {
+    const html = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+    return String(value ?? '').replace(/[&<>"']/g, (char) => html[char])
+}
+
 window.editAvailability = function(that) {
     window.addAvailabilityPointer = 2
     document.getElementById('timeSlotValidation').innerHTML = ''

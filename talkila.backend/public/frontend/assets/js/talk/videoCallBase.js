@@ -502,7 +502,7 @@ function groupTalkExtendRequest(data) {
     //notification first thing that teacher see if it is group talk
 
     Toastify({
-        text: '<div class="fr toastContMain"><div class="lefter"><img src="'+data.client_profile_picture+'" class="toastify-avatar"><p class="fl cw p0m0 cc1"> '+ data.client_name +' wants to extend <b>Talk</b> </p><h5 class="fl cw p0m0"> ' + data.message + 'm - ' + data.extension_price + '€ </h5></div><div class="righter"><button class="green cw but1 ' + stringNumberHelper + '" > '+ getPoTranslate('ACCEPT') +' </button><button class="button red cw but2 ' + stringNumberHelper2 + '"> '+ getPoTranslate('REJECT') +' </button></div></div>',
+        text: '<div class="fr toastContMain"><div class="lefter"><img src="'+escapeHtml(data.client_profile_picture)+'" class="toastify-avatar"><p class="fl cw p0m0 cc1"> '+ escapeHtml(data.client_name) +' wants to extend <b>Talk</b> </p><h5 class="fl cw p0m0"> ' + data.message + 'm - ' + data.extension_price + '€ </h5></div><div class="righter"><button class="green cw but1 ' + stringNumberHelper + '" > '+ getPoTranslate('ACCEPT') +' </button><button class="button red cw but2 ' + stringNumberHelper2 + '"> '+ getPoTranslate('REJECT') +' </button></div></div>',
         className: "notification",
         gravity: "top",
         selector: "toastifyContForGroupTalk",

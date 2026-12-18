@@ -10,6 +10,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
 - On a call, each participant's app receives only their own call credentials and device data; about the other participants it gets only what the call screen shows (name, picture, audio/video state). Call request details are written to the log without sign-in data.
 - The payout ledger (every teacher's balance history) is protected in the database itself: its rows cannot be changed or deleted, only added.
+- On the call screen, participants' names in pop-up messages and in the raised-hands list are always shown as plain text, so nobody can put HTML into another participant's call screen.
 - An admin can no longer mark a payout failed (which returns the amount to the teacher's balance) once PayPal has it: PayPal may still pay it, so only PayPal's own answer, checked automatically, can fail it. Marking it paid stays possible.
 - Older audit log entries of payout destinations show the PayPal e-mail or IBAN masked, like everywhere else; this runs once at the next deploy (`php artisan audit-logs:mask-payout-destinations --dry-run` counts first).
 ### Added
