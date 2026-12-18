@@ -502,26 +502,51 @@ class HomeController extends Controller
             ->first();
     }
 
+    /** Minutes the join link opens before a booking starts and stays open after it ends (the 10-minute reminder). */
+    private const JOIN_LINK_MARGIN_MINUTES = 10;
+
+    /**
+     * The reusable call link (rejoin after a drop): only for a participant of a booking that is on now, give or
+     * take the margin. Never switches a session that belongs to someone else.
+     */
     public function joinVideoViaToken(Request $request): RedirectResponse
     {
         $token = (string) $request->query('token', '');
         $user = $token === '' ? null : (new User)->findViaToken($token);
 
-        if (! $user) {
+        if (! $user || ! $this->hasBookingOnNow($user->id)) {
+            return redirect()->route('login')
+                ->with('alert-danger', __('This call link has expired or is not valid. Please log in to join your call.'));
+        }
+
+        if (auth()->check() && auth()->id() !== $user->id) {
             return redirect()->route('login');
         }
 
-        $user->update([
-            'talk_token_used_at' => now(),
-        ]);
+        if (! auth()->check()) {
+            auth()->loginUsingId($user->id); // regenerates the session id
+        }
 
-        auth()->loginUsingId($user->id);
+        $user->update(['talk_token_used_at' => now()]);
         $token = $user->createToken('Personal Access Token')->accessToken;
         session()->put('access_token', 'Bearer '.$token);
 
         return redirect()->route('video_conference', [
             'fromApp' => true,
         ]);
+    }
+
+    /** Is the user the student or the teacher of a paid booking within its call window (UTC) right now? */
+    private function hasBookingOnNow(int $userId): bool
+    {
+        $now = now('UTC');
+
+        return Booking::query()
+            ->where('state', Booking::STATE['paid'])
+            ->where(fn ($query) => $query->where('participant_user_id', $userId)->orWhere('teacher_user_id', $userId))
+            ->where('start_call', '<=', $now->copy()->addMinutes(self::JOIN_LINK_MARGIN_MINUTES)->format('Y-m-d H:i:s'))
+            ->where('end_call', '>=', $now->copy()->subMinutes(self::JOIN_LINK_MARGIN_MINUTES)->format('Y-m-d H:i:s'))
+            ->exists();
     }
 
     public function logout(Request $request): RedirectResponse

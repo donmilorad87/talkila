@@ -31,10 +31,10 @@ class TalkJoinLinkTest extends TestCase
     }
 
     /** A teacher and a student with a booking starting at $startUtc; both got a join token, as setTalkTokens() does. */
-    private function bookingStartingAt(string $startUtc): array
+    private function bookingStartingAt(string $startUtc, string $prefix = ''): array
     {
-        $teacher = $this->makeUser('teacher', 'Teacher', ['talk_token' => str_repeat('t', 40)]);
-        $student = $this->makeUser('student', 'Student', ['talk_token' => str_repeat('s', 40)]);
+        $teacher = $this->makeUser($prefix.'teacher', 'Teacher', ['talk_token' => str_pad($prefix, 40, 't')]);
+        $student = $this->makeUser($prefix.'student', 'Student', ['talk_token' => str_pad($prefix, 40, 's')]);
         $this->makeBooking($this->makeTalk($teacher), $student, $startUtc);
 
         return [$teacher, $student];
@@ -89,7 +89,6 @@ class TalkJoinLinkTest extends TestCase
 
     public function test_the_link_does_not_work_long_after_the_booking_ended(): void
     {
-        $this->markTestIncomplete('Bug #8: the join link is not limited to its booking yet; remove this line with the fix.');
         [, $student] = $this->bookingStartingAt(now()->subDay()->format('Y-m-d H:i:s'));
 
         $this->join($student->talk_token);
@@ -99,7 +98,6 @@ class TalkJoinLinkTest extends TestCase
 
     public function test_the_link_does_not_work_long_before_the_booking_starts(): void
     {
-        $this->markTestIncomplete('Bug #8: the join link is not limited to its booking yet; remove this line with the fix.');
         [, $student] = $this->bookingStartingAt(now()->addDays(3)->format('Y-m-d H:i:s'));
 
         $this->join($student->talk_token);
@@ -109,11 +107,61 @@ class TalkJoinLinkTest extends TestCase
 
     public function test_the_link_does_not_work_for_someone_without_a_booking(): void
     {
-        $this->markTestIncomplete('Bug #8: the join link is not limited to its booking yet; remove this line with the fix.');
         $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
         $outsider = $this->makeUser('outsider', 'Student', ['talk_token' => str_repeat('o', 40)]);
 
         $this->join($outsider->talk_token);
+
+        $this->assertGuest();
+    }
+
+    public function test_the_link_works_shortly_before_the_start_and_shortly_after_the_end(): void
+    {
+        [, $student] = $this->bookingStartingAt(now()->addMinutes(5)->format('Y-m-d H:i:s'));
+        $this->join($student->talk_token)->assertRedirect(route('video_conference', ['fromApp' => true]));
+        $this->assertAuthenticatedAs($student);
+        $this->leave();
+
+        // 30-minute talk that ended 5 minutes ago: a late rejoin still works.
+        [, $student2] = $this->bookingStartingAt(now()->subMinutes(35)->format('Y-m-d H:i:s'), 'late');
+        $this->join($student2->talk_token)->assertRedirect(route('video_conference', ['fromApp' => true]));
+        $this->assertAuthenticatedAs($student2);
+    }
+
+    public function test_an_old_link_whose_token_was_replaced_goes_to_the_login_with_a_message(): void
+    {
+        [, $student] = $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
+        $oldToken = $student->talk_token;
+        $student->update(['talk_token' => str_repeat('n', 40)]); // a newer booking issued a new link
+
+        $this->join($oldToken)->assertRedirect(route('login'))->assertSessionHas('alert-danger');
+        $this->assertGuest();
+    }
+
+    public function test_an_expired_link_goes_to_the_login_with_a_message(): void
+    {
+        [, $student] = $this->bookingStartingAt(now()->subDay()->format('Y-m-d H:i:s'));
+
+        $this->join($student->talk_token)->assertRedirect(route('login'))->assertSessionHas('alert-danger');
+        $this->assertGuest();
+    }
+
+    public function test_the_link_never_switches_a_session_logged_in_as_someone_else(): void
+    {
+        [, $student] = $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
+        $other = $this->makeUser('other', 'Student');
+
+        $this->actingAs($other)->join($student->talk_token);
+
+        $this->assertAuthenticatedAs($other);
+    }
+
+    public function test_a_canceled_booking_does_not_open_the_link(): void
+    {
+        [, $student] = $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
+        \App\Models\Booking::query()->update(['state' => \App\Models\Booking::STATE['canceled']]);
+
+        $this->join($student->talk_token);
 
         $this->assertGuest();
     }

@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- The call join link works only for that booking's teacher and student, from 10 minutes before the call until 10 minutes after its scheduled end, and never replaces a login of someone else; it stays reusable for rejoining. Expired links open the login page with a message.
 
 ## [1.1.8] - 2026-12-18
 ### Security
