@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.10] - 2026-12-18
 ### Security
 - Changing the payout destination (PayPal e-mail or IBAN) needs the current password, sends an e-mail notice, and payouts wait 48 hours after a change. Destinations are stored encrypted and shown masked. Payout requests and destination changes are limited to 5 an hour, and the older ways of changing a destination without these checks were removed.
 - A payout destination saved or edited by an admin gets the same checks as the teacher's own: it is validated, saved as a new destination with the 48-hour payout wait, and the teacher gets the e-mail notice. An admin can no longer move a destination to another user or reactivate an old one without the wait.
@@ -128,7 +130,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.9...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.10...HEAD
+[1.1.10]: https://github.com/donmilorad87/talkila/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/donmilorad87/talkila/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/donmilorad87/talkila/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/donmilorad87/talkila/compare/v1.1.6...v1.1.7
