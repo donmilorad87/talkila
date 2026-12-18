@@ -1186,160 +1186,166 @@ bookingPayment()
             }
         }
 
-        //this is stripe payment on booking funnel
-        if (document.getElementById('add_wallet_booking_cachier')) {
-
-            document.getElementById('add_wallet_booking_cachier').addEventListener('click', function () {
-
-
-                if (this.dataset.payment === 'paymentTalkila') {
-                    openPaymentPopuper(getPoTranslate('PROCESSING_PAYMENT'))
-                } else {
-                    openPaymentPopuper(getPoTranslate('PROCESSING_STRIPE_PAYMENT'))
-                }
-
-                try {
-                    bookingPayment()
-                } catch (err) {
-                    Sentry.captureException(new Error('TryCatchAddCardToWalletXMLHttpRequestFunction: ' + err));
-                }
-            })
-
-            function bookingPayment() {
-
-                try {
-
-                    const activeCard = document.getElementsByClassName('stripe_cards_without_delete')[0]?.getElementsByClassName('active')[0]
-
-                    const paymentMethod = document.getElementById('paymentTabsUl')?.getElementsByClassName('is-active')[0].dataset.card
-
-                    try {
-                        const bookingObj = JSON.parse(getCookie('bookingObj'))
-                        const token = document.querySelector('meta[name="csrf-token"]').content
-
-                        const amount = parseFloat(document.getElementById('moneyContar').value)
-                        let payment_type, url
-
-                        if (activeCard) {
-                            if (activeCard.dataset.pointer === 'paypal') {
-                                payment_type = 0
-                                url = envAppBackendUrl + "/paypal-payment"
-                            } else {
-                                payment_type = 'stripe'
-                                url = "/frontend/api/bookings"
-                            }
-                        } else {
-                            url = "/frontend/api/bookings"
-                        }
-
-                        const params = {
-                            account_id: activeCard?.dataset.cardId,
-                            selected_card_data: {
-                                "card_id": activeCard?.dataset.cardId
-                            },
-                            payment_method: paymentMethod,
-                            talk_id: document.getElementsByClassName('dataTalkId')[0].dataset.talkId,
-                            teacher_id: document.getElementsByClassName('step1username')[0].dataset.id,
-                            start_call: bookingObj.bookingDate + ' ' + bookingObj.bookingTime[0],
-                            date_time: bookingObj.bookingDate + ' ' + bookingObj.bookingTime[0],
-                            anonym: bookingObj.anonymousMeeting,
-                            amount: amount,
-                            _token: token,
-                            payment_type: payment_type
-
-
-                        }
-
-                        const xhr = new XMLHttpRequest()
-                        xhr.onreadystatechange = function () {
-                            if (this.readyState == 4 && this.status == 200) {
-
-                                const response = JSON.parse(this.responseText)
-
-                                if (response.success == true) {
-                                    if (Object.prototype.hasOwnProperty.call(response, 'data')) {
-                                        if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
-
-
-                                            const origins = location.origin
-                                            if (origins.includes('www.')) {
-                                                origins.replace('www.', '')
-                                            }
-
-                                            location.assign(location.origin + response.data.redirect)
-
-
-                                        } else {
-
-                                            document.cookie = 'bookingObj=; Path=/booking-payment; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
-
-
-                                            location.assign(location.origin + '/booking-thank-you')
-                                        }
-                                    }
-
-                                } else {
-
-                                    closePopup('specialLoading')
-                                    toastify(response.message)
-
-
-                                }
-
-                            }
-                        }
-
-                        xhr.open("POST", url, true)
-
-                        xhr.onerror = function () {
-                            closePopup('specialLoading')
-                            Sentry.captureException(new SendCCDetaulsToBe('status: ' + this.statusText + '|| response: ' +
-                                this
-                                    .statusText + ' || url: ' + location.href))
-                        }
-
-
-                        xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
-                        xhr.setRequestHeader('X-CSRF-TOKEN', token);
-                        xhr.setRequestHeader('Time-Zone-Offset-UTC', getCookie('timezone'));
-                        xhr.setRequestHeader('Authorization', bearerToken)
-                        xhr.send(JSON.stringify(params))
-                    } catch (error) {
-                        console.log(error)
-
-                        toastify(getPoTranslate('PAYMENT_OBJECT_HAS_EXPIRED_PLEASE_RESTART_BOOKING_PROCESS'))
-                        setTimeout(function () {
-                            location.assign('')
-                        }, 3000)
-
-                    }
-
-
-                } catch (err) {
-                    console.log(err)
-                    Sentry.captureException(new TryBookingPayment(err))
-                }
-            }
-
-
-
-            class SendCCDetaulsToBe extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "SendCCDetaulsToBe"
-                }
-            }
-
-            class TryBookingPayment extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "TryBookingPayment"
-                }
-            }
-        }
     })
 
 
+}
+
+// The "book now" button of the booking payment page. Outside initializeStripe(): a booking paid from the wallet or
+// with PayPal must not depend on js.stripe.com loading (it did: no Stripe script, no booking).
+export function initializeBookingPayment() {
+    //this is stripe payment on booking funnel
+    if (document.getElementById('add_wallet_booking_cachier')) {
+
+        document.getElementById('add_wallet_booking_cachier').dataset.ready = '1' // the handler is attached (E2E waits for it)
+        document.getElementById('add_wallet_booking_cachier').addEventListener('click', function () {
+
+
+            if (this.dataset.payment === 'paymentTalkila') {
+                openPaymentPopuper(getPoTranslate('PROCESSING_PAYMENT'))
+            } else {
+                openPaymentPopuper(getPoTranslate('PROCESSING_STRIPE_PAYMENT'))
+            }
+
+            try {
+                bookingPayment()
+            } catch (err) {
+                Sentry.captureException(new Error('TryCatchAddCardToWalletXMLHttpRequestFunction: ' + err));
+            }
+        })
+
+        function bookingPayment() {
+
+            try {
+
+                const activeCard = document.getElementsByClassName('stripe_cards_without_delete')[0]?.getElementsByClassName('active')[0]
+
+                const paymentMethod = document.getElementById('paymentTabsUl')?.getElementsByClassName('is-active')[0].dataset.card
+
+                try {
+                    const bookingObj = JSON.parse(getCookie('bookingObj'))
+                    const token = document.querySelector('meta[name="csrf-token"]').content
+
+                    const amount = parseFloat(document.getElementById('moneyContar').value)
+                    let payment_type, url
+
+                    if (activeCard) {
+                        if (activeCard.dataset.pointer === 'paypal') {
+                            payment_type = 0
+                            url = envAppBackendUrl + "/paypal-payment"
+                        } else {
+                            payment_type = 'stripe'
+                            url = "/frontend/api/bookings"
+                        }
+                    } else {
+                        url = "/frontend/api/bookings"
+                    }
+
+                    const params = {
+                        account_id: activeCard?.dataset.cardId,
+                        selected_card_data: {
+                            "card_id": activeCard?.dataset.cardId
+                        },
+                        payment_method: paymentMethod,
+                        talk_id: document.getElementsByClassName('dataTalkId')[0].dataset.talkId,
+                        teacher_id: document.getElementsByClassName('step1username')[0].dataset.id,
+                        start_call: bookingObj.bookingDate + ' ' + bookingObj.bookingTime[0],
+                        date_time: bookingObj.bookingDate + ' ' + bookingObj.bookingTime[0],
+                        anonym: bookingObj.anonymousMeeting,
+                        amount: amount,
+                        _token: token,
+                        payment_type: payment_type
+
+
+                    }
+
+                    const xhr = new XMLHttpRequest()
+                    xhr.onreadystatechange = function () {
+                        if (this.readyState == 4 && this.status == 200) {
+
+                            const response = JSON.parse(this.responseText)
+
+                            if (response.success == true) {
+                                if (Object.prototype.hasOwnProperty.call(response, 'data')) {
+                                    if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
+
+
+                                        const origins = location.origin
+                                        if (origins.includes('www.')) {
+                                            origins.replace('www.', '')
+                                        }
+
+                                        location.assign(location.origin + response.data.redirect)
+
+
+                                    } else {
+
+                                        document.cookie = 'bookingObj=; Path=/booking-payment; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
+
+
+                                        location.assign(location.origin + '/booking-thank-you')
+                                    }
+                                }
+
+                            } else {
+
+                                closePopup('specialLoading')
+                                toastify(response.message)
+
+
+                            }
+
+                        }
+                    }
+
+                    xhr.open("POST", url, true)
+
+                    xhr.onerror = function () {
+                        closePopup('specialLoading')
+                        Sentry.captureException(new SendCCDetaulsToBe('status: ' + this.statusText + '|| response: ' +
+                            this
+                                .statusText + ' || url: ' + location.href))
+                    }
+
+
+                    xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+                    xhr.setRequestHeader('X-CSRF-TOKEN', token);
+                    xhr.setRequestHeader('Time-Zone-Offset-UTC', getCookie('timezone'));
+                    xhr.setRequestHeader('Authorization', bearerToken)
+                    xhr.send(JSON.stringify(params))
+                } catch (error) {
+                    console.log(error)
+
+                    toastify(getPoTranslate('PAYMENT_OBJECT_HAS_EXPIRED_PLEASE_RESTART_BOOKING_PROCESS'))
+                    setTimeout(function () {
+                        location.assign('')
+                    }, 3000)
+
+                }
+
+
+            } catch (err) {
+                console.log(err)
+                Sentry.captureException(new TryBookingPayment(err))
+            }
+        }
+
+
+
+        class SendCCDetaulsToBe extends Error {
+            constructor(message) {
+                super(message)
+                this.name = "SendCCDetaulsToBe"
+            }
+        }
+
+        class TryBookingPayment extends Error {
+            constructor(message) {
+                super(message)
+                this.name = "TryBookingPayment"
+            }
+        }
+    }
 }
 
 //chose card for payment, not set as default

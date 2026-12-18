@@ -40,7 +40,10 @@ if (document.body.className !== "booking") {
 
     const splitter2 = newTeacherAvailabilityDatesTime.availabilities[0].date.split('-')
 
-    showCalendar((parseInt(splitter2[1]) - 1), splitter2[0])
+    // The month shown first is the one next/previous page from (they used to start from today's month).
+    currentMonth = parseInt(splitter2[1]) - 1
+    currentYear = parseInt(splitter2[0])
+    showCalendar(currentMonth, currentYear)
 
     const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
@@ -57,7 +60,9 @@ if (document.body.className !== "booking") {
         const daterr = Object.keys(obj2.first_upcoming_booking)[0]
         const deter = daterr.split('-')
 
-        showCalendar((parseInt(deter[1]) - 1), deter[0])
+        currentMonth = parseInt(deter[1]) - 1 // the month of the first upcoming booking; next/previous page from it
+        currentYear = parseInt(deter[0])
+        showCalendar(currentMonth, currentYear)
         const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
         for (let i = 0; i < dates.length; i++) {
@@ -703,7 +708,7 @@ function cancelationReasonsAjax() {
 
                                 const bookingId = this.getAttribute('data-booking-id');
                                 const xhttp = new XMLHttpRequest();
-                                const url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason;
+                                const body = new URLSearchParams( { booking_id: bookingId, reason_id: checkedReason } )
 
                                 showLoading()
                                 xhttp.onreadystatechange = function () {
@@ -735,8 +740,10 @@ function cancelationReasonsAjax() {
                                     Sentry.captureException(new Error('CancelBookingError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
                                 };
 
-                                xhttp.open("GET", url, true);
-                                xhttp.send();
+                                xhttp.open("POST", '/cancel-booking', true);
+                                xhttp.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
+                                xhttp.setRequestHeader('Accept', 'application/json');
+                                xhttp.send(body);
 
                             })
                         }

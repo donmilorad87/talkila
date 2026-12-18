@@ -9,6 +9,9 @@
         "talkila.backend/tests/Feature/Web/JoinTheClubTest.php",
         "talkila.backend/tests/Feature/Web/LoginAndVerificationTest.php",
         "talkila.backend/tests/Feature/Web/UserModelEventsTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/signup.spec.js"
       ]
     },
     "calls": {
@@ -20,6 +23,9 @@
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",
         "talkila.backend/tests/Feature/Console/NotifyCallDurationTest.php",
         "talkila.backend/tests/Feature/Console/CallRoomsTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/calls.spec.js"
       ]
     },
     "security": {
@@ -37,6 +43,9 @@
         "talkila.backend/tests/Feature/Api/CalendarProvidersTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
         "talkila.backend/tests/Feature/Web/BookTalkTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/booking.spec.js"
       ]
     },
     "payments": {
@@ -45,6 +54,18 @@
         "talkila.backend/tests/Feature/Web/PaymentsTest.php",
         "talkila.backend/tests/Feature/Web/AdyenWebhookTest.php",
         "talkila.backend/tests/Feature/Web/BookTalkTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/booking.spec.js"
+      ]
+    },
+    "calendar": {
+      "description": "Teacher availability and the bookings calendar (calendar.js), calendar providers",
+      "php": [
+        "talkila.backend/tests/Feature/Api/CalendarProvidersTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/calendar.spec.js"
       ]
     },
     "profiles": {
@@ -79,6 +100,9 @@
         "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
         "talkila.backend/tests/Feature/Web/GdprPagesTest.php",
         "talkila.backend/tests/Feature/Web/AdminPagesTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/admin.spec.js"
       ]
     },
     "site": {

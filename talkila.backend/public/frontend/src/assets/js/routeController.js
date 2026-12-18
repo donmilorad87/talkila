@@ -16,6 +16,7 @@ import {
     extendTalkPaymentInitialize,
     initializePayPal,
     initializeStripe,
+    initializeBookingPayment,
     selectCardForPayment,
     selectDefaultCard
 } from './payment.js';
@@ -1708,6 +1709,7 @@ function book_slot_paymentF() {
         }
 
         initializeStripe()
+        initializeBookingPayment()
 
         if (document.getElementById('vat_id')) {
             const vatSelect = document.querySelector('#vat_id');
