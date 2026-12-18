@@ -4,7 +4,7 @@ const MAX_UPLOAD_BYTES = 10 * 1024 * 1024 // keep in sync with UserApiController
 function fileTooBigMessage() {
     return getPoTranslate('FILE_IS_TO_BIG').replace(':max_mb', '10 MB')
 }
-var fileInput
+let fileInput
 const uploadValidationMessage = document.getElementById('uploadValidationMessage')
 if (document.getElementsByClassName("drop-area")[0]) {
 
@@ -139,11 +139,11 @@ if (document.getElementsByClassName("drop-area")[0]) {
         e.stopPropagation()
     }
 
-    function highlight(e) {
+    function highlight() {
         dropArea.className = 'highlight'
     }
 
-    function unhighlight(e) {
+    function unhighlight() {
 
         dropArea.className = ''
     }
@@ -156,7 +156,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
         handleFiles(files, e.target)
     }
 
-    var uploadProgress = []
+    let uploadProgress = []
 
 
     function initializeProgress(numFiles) {
@@ -259,9 +259,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                 hideLoading()
                                 uploadFormReset()
 
-                                if (window.fileUpl) {
-
-                                } else {
+                                if (!window.fileUpl) {
 
                                     window.files = [...files]
                                     initializeProgress(files.length)
@@ -271,7 +269,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                         document.body.className === "verification" ||
                                         document.body.className === "jtc_account_verification") {
 
-                                        var initialAvatarURL
+                                        let initialAvatarURL
 
                                         if (window.clickOnUploadImageOnVerificationPage) {
                                             showLoading()
@@ -281,7 +279,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                                     aspectRatio: 1 / 1,
                                                     minCropBoxWidth: 300,
                                                     minCropBoxHeight: 300,
-                                                    crop(event) {
+                                                    crop() {
                                                         hideLoading()
                                                         const kr = croppero.getCroppedCanvas()
                                                         initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
@@ -317,7 +315,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                         }
                                     } else {
 
-                                        var initialAvatarURL
+                                        let initialAvatarURL
                                         showLoading()
 
                                         setTimeout(function () {
@@ -326,7 +324,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                                 aspectRatio: 1 / 1,
                                                 minCropBoxWidth: 300,
                                                 minCropBoxHeight: 300,
-                                                crop(event) {
+                                                crop() {
                                                     hideLoading()
                                                     const kr = croppero.getCroppedCanvas()
                                                     initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
@@ -516,7 +514,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
         })
 
-        xhr.addEventListener('readystatechange', function (e) {
+        xhr.addEventListener('readystatechange', function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
 
 
@@ -592,11 +590,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                     const base64data = reader.result
 
                     if (document.getElementsByClassName('loggedPic')[0]) {
-                        if (window.verificationSuccess == 1){
-
-                        }else if (window.verificationSuccess == 2){
-                            document.getElementsByClassName('loggedPic')[0].getElementsByTagName('img')[0].src = base64data
-                        }else{
+                        if (window.verificationSuccess != 1){
                             document.getElementsByClassName('loggedPic')[0].getElementsByTagName('img')[0].src = base64data
                         }
 

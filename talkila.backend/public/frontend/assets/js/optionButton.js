@@ -5,12 +5,6 @@ function optionButton() {
         if (optionButtons[i].getElementsByClassName('showCancelAppointment')[0]) {
             optionButtons[i].getElementsByClassName('showCancelAppointment')[0].addEventListener('click', function (e) {
                 e.preventDefault()
-
-                const clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
-
-                const popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
-
-
             })
         }
 
@@ -24,12 +18,6 @@ function optionButton2() {
         if (optionButtons[i].getElementsByClassName('showCancelAppointment')[0]) {
             optionButtons[i].getElementsByClassName('showCancelAppointment')[0].addEventListener('click', function (e) {
                 e.preventDefault()
-
-                const clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
-
-                const popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
-
-
             })
         }
 
@@ -40,16 +28,11 @@ function optionButton2() {
 window.clickOnOptionButton = function (e) {
 
     e.stopPropagation()
-    if(e.currentTarget.parentElement.parentElement.id === 'participants-box'){
-
-    }else{
+    if(e.currentTarget.parentElement.parentElement.id !== 'participants-box'){
         if (document.body.className === 'profile') {
 
             if (e.currentTarget.dataset.opened === "0") {
                 e.currentTarget.getElementsByTagName('ul')[0].style.cssText = 'opacity: 1;height: 100px;display: block;top: 44px;'
-                 that =e.currentTarget
-
-
 
                 document.addEventListener('keydown', escapeQuit, false)
                 e.currentTarget.getElementsByTagName('ul')[0].addEventListener('click', showPopup, false)
@@ -107,19 +90,6 @@ function escapeQuit(e) {
     }
 }
 
-function checkIfIsInOptionButton2(event) {
-    try {
-        const isClickInside = window.optionClicked.contains(event.currentTarget)
-        if (!isClickInside && window.optionClicked.parentNode !== event.currentTarget) {
-            window.closeOptionButtons(window.optionClicked)
-        }
-    } catch (error) {
-
-    }
-
-}
-
-
 function checkIfIsInOptionButton(event) {
     try {
         const isClickInside = window.optionClicked.contains(event.currentTarget)
@@ -127,7 +97,7 @@ function checkIfIsInOptionButton(event) {
             window.closeOptionButtons(window.optionClicked)
         }
     } catch (error) {
-
+        console.error('checkIfIsInOptionButton: could not close the open option menu', error)
     }
 
 }

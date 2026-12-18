@@ -14,8 +14,8 @@ class Calendar {
         this.headDivs.forEach((day, index) => {
             day.innerText = this.weekDays[index];
         });
-        this.nextDiv.addEventListener('click', _ => {this.addMonth();});
-        this.prevDiv.addEventListener('click', _ => {this.removeMonth();});
+        this.nextDiv.addEventListener('click', () => {this.addMonth();});
+        this.prevDiv.addEventListener('click', () => {this.removeMonth();});
         this.bodyDivs.forEach(day => {
             day.addEventListener('click', e => {
                 const date = +e.target.innerHTML < 10 ? `0${e.target.innerHTML}` : e.target.innerHTML;

@@ -41,6 +41,7 @@ window.capitalizeFirstLetter = function(word){
 
 
 window.select_group_language = function(languageId){
+    const languageG = document.getElementById('languageG')
     const options = languageG.options
 
         for (let k = 0; k < options.length; k++) {
@@ -57,6 +58,7 @@ window.select_group_language = function(languageId){
 
 
 window.select_language = function(languageId){
+    const languageP = document.getElementById('languageP')
     const options = languageP.options
 
         for (let k = 0; k < options.length; k++) {
@@ -72,7 +74,8 @@ window.select_language = function(languageId){
 }
 
 window.select_group_category_input_and_select_subcategory = function(data, category_id = 0, talk_sub_category_id = 0){
-
+    const categoryG = document.getElementById('categoryG')
+    const subCategoryG = document.getElementById('subCategoryG')
 
     const options = categoryG.options
     if(category_id){
@@ -127,7 +130,8 @@ window.select_group_category_input_and_select_subcategory = function(data, categ
 }
 
 window.select_category_input_and_select_subcategory = function(data, category_id = 0, talk_sub_category_id = 0){
-
+    const categoryP = document.getElementById('categoryP')
+    const subCategoryP = document.getElementById('subCategoryP')
 
     const options = categoryP.options
     if(category_id){
@@ -206,7 +210,7 @@ window.inputGroupLanguages = function(){
                 if (languageGOptions[k].value == '33') {
 
                     languageGOptions[k].parentElement.classList.add('ok')
-                    languageG.selectedIndex = k
+                    document.getElementById('languageG').selectedIndex = k
                     break
                 }
             }
@@ -239,7 +243,7 @@ window.inputLanguages = function(){
                 if (languagePOptions[k].value == '33') {
 
                     languagePOptions[k].parentElement.classList.add('ok')
-                    languageP.selectedIndex = k
+                    document.getElementById('languageP').selectedIndex = k
                     break
                 }
             }
@@ -694,10 +698,10 @@ window.removeActivePointerFromNoDeleteCardList = function (){
 }
 
 window.getBoxHeight = function(elmID) {
-    let elmHeight, elmMargin, elm = document.getElementById(elmID)
+    const elm = document.getElementById(elmID)
 
-        elmHeight = elm.offsetHeight
-        elmMargin = parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-top')) + parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-bottom'))
+        const elmHeight = elm.offsetHeight
+        const elmMargin = parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-top')) + parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-bottom'))
 
     return (elmHeight+elmMargin)
 }
@@ -712,8 +716,8 @@ const version = "?v="+document.getElementById('app_version').textContent.trim()
 
 const assetsUlr = '/frontend/assets/js/app.js'
 
-var localizationJson = JSON.parse(document.getElementById('localizationJson').textContent.trim())
-var socketServerUrl = document.getElementById('socketServerUrl').textContent.trim()
+const localizationJson = JSON.parse(document.getElementById('localizationJson').textContent.trim())
+const socketServerUrl = document.getElementById('socketServerUrl').textContent.trim()
 const envAppBackendUrl = document.getElementById('beurl').textContent.trim()
 
 const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)

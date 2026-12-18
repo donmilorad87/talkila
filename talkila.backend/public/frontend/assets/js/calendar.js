@@ -10,18 +10,16 @@ const previousBtn = document.getElementById("previous");
 const datePicked = document.getElementById("date-picked");
 const todayReset = document.getElementById('todays')
 let months = "";
-let days = "";
-var monthsArr = localizationJson.monthNames
+const monthsArr = localizationJson.monthNames
 const daysArr = localizationJson.weekDays
 let sevenDayHelper = 0;
 const bookingsList = document.getElementById("userBookingsList") ? JSON.parse(document.getElementById("userBookingsList").value) : false
 const bookingArray = bookingsList.bookings;
 months = monthsArr;
-days = daysArr;
+const days = daysArr;
 
 const tableHeaderMonth = document.getElementById("thead-month");
 let dataHead = "<tr>";
-let startDay = "";
 let newTeacherAvailabilityDatesTime
 
 if (document.body.className !== 'booking') {
@@ -30,7 +28,7 @@ if (document.body.className !== 'booking') {
 }
 
 for (let i = 0; i < days.length; i++) {
-    days[i] === "Sun" ? startDay = "red-text" : startDay = "";
+    const startDay = days[i] === "Sun" ? "red-text" : "";
     dataHead += "<th data-days='" + days[i] + "' class='" + startDay + "'>" + days[i] + "</th>";
 }
 
@@ -109,7 +107,7 @@ window.createOverlapingSlotsObject = function (newTeacherAvailabilityDatesTime, 
 
     for (let i = 0; i < newTeacherAvailabilityDatesTime.availabilities.length; i++) {
         if (newTeacherAvailabilityDatesTime.availabilities[i].date === date) {
-            if (newTeacherAvailabilityDatesTime.availabilities[i].hasOwnProperty('overlapping_events')) {
+            if (Object.prototype.hasOwnProperty.call(newTeacherAvailabilityDatesTime.availabilities[i], 'overlapping_events')) {
 
                 newTeacherAvailabilityDatesTime.availabilities[i].overlapping_events.forEach(function (overlapping_event) {
 
@@ -119,7 +117,7 @@ window.createOverlapingSlotsObject = function (newTeacherAvailabilityDatesTime, 
 
                     for (let j = 0; j < newTeacherAvailabilityDatesTime.availabilities[i].time_slots.length; j++) {
                         const id = overlapping_event.id
-                        if (newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].hasOwnProperty('event_id')) {
+                        if (Object.prototype.hasOwnProperty.call(newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j], 'event_id')) {
 
                             const time = new Date(newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].time)
                             if (id === newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id) {
@@ -209,7 +207,6 @@ function getBookingTalkAvailability2(date) {
         }
 
         document.getElementsByClassName('weekly-time')[0].innerHTML = ''
-        const obi = {}
         for (let i = 0; i < newTeacherAvailabilityDatesTime.availabilities.length; i++) {
             if (date === newTeacherAvailabilityDatesTime.availabilities[i].date) {
 
@@ -224,13 +221,12 @@ function getBookingTalkAvailability2(date) {
                     button.textContent = timez.split(' ')[1].slice(0, -3)
 
 
-                    if (newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].hasOwnProperty('event_id')) {
+                    if (Object.prototype.hasOwnProperty.call(newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j], 'event_id')) {
 
 
 
                         button.dataset.event = newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id
 
-                        const eventDetails = findEvent(newTeacherAvailabilityDatesTime, newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id, newTeacherAvailabilityDatesTime.availabilities[i].date)
 
 
 
@@ -374,8 +370,6 @@ function yearRange(start, end) {
 
 function next() {
 
-    const d = new Date()
-    const thisMont = d.getMonth()
 
     currentYear = currentMonth === 11 ? currentYear + 1 : currentYear;
     currentMonth = (currentMonth + 1) % 12;
@@ -390,8 +384,6 @@ function next() {
 
 function previous() {
 
-    const d = new Date()
-    const thisMont = d.getMonth()
     currentYear = currentMonth === 0 ? currentYear - 1 : currentYear;
     currentMonth = currentMonth === 0 ? 11 : currentMonth - 1;
 
@@ -441,7 +433,7 @@ function showCalendar(month, year) {
     yearHeader.innerHTML = year;
     selectYear.value = year;
     selectMonth.value = month;
-    firstDayHelper = firstDay
+    let firstDayHelper
     let date = 1;
 
     for (let i = 0; i < 6; i++) {
@@ -488,11 +480,8 @@ function showCalendar(month, year) {
 
 
                 const d = new Date()
-                const dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
                 const dateText = year + '-' + addZero(month + 1) + '-' + addZero(date)
 
-                const dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-                const dtext2 = new Date(year, month, date);
 
 
 
@@ -546,7 +535,6 @@ function showCalendar(month, year) {
                         document.getElementById('exampleSwitch1').checked = false
                     }
 
-                    const clickedDate = this.dataset.fullDate
 
                     const dates = document.querySelectorAll(".date-picker")
                     const currentTarget = event.currentTarget
@@ -703,7 +691,7 @@ function cancelationReasonsAjax() {
 
                         const cancelBooking = document.getElementsByClassName('cancelBooking')
                         for (let i = 0; i < cancelBooking.length; i++) {
-                            cancelBooking[i].addEventListener('click', function (e) {
+                            cancelBooking[i].addEventListener('click', function () {
 
                                 const reasons = document.getElementsByClassName('reason')
                                 let checkedReason = 0
@@ -744,7 +732,7 @@ function cancelationReasonsAjax() {
                                 };
 
                                 xhttp.onerror = function (error) {
-                                    Sentry.captureException(new CancelBookingError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+                                    Sentry.captureException(new Error('CancelBookingError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
                                 };
 
                                 xhttp.open("GET", url, true);
@@ -758,7 +746,7 @@ function cancelationReasonsAjax() {
                     }
                 },
                 error: function (errorMessage) {
-                    Sentry.captureException(new CallCancelationReasonsError(errorMessage + ' url: ' + location.href));
+                    Sentry.captureException(new Error('CallCancelationReasonsError: ' + errorMessage + ' url: ' + location.href));
                 }
             })
 
@@ -932,7 +920,7 @@ function getBookingByDate(date) {
     }
 
     xhttp.onerror = function (error) {
-        Sentry.captureException(new GetBookingError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
+        Sentry.captureException(new Error('GetBookingError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
     }
 
 
@@ -954,7 +942,6 @@ function getSevenDays(x, a, b) {
     for (let i = -1; i < x; i++) {
         const de = new Date(a)
         const realFDR = de.setDate(de.getDate() + i)
-        const realFD = a.getDate() + i
 
         const dayFrame = document.createElement('div')
         dayFrame.style.width = 'calc((100% / ' + x + ') - (24px / 7))'
@@ -965,12 +952,8 @@ function getSevenDays(x, a, b) {
         const dayNumberFrame = document.createElement('span')
         const realFDRHelper = new Date(realFDR)
         dayNumberFrame.textContent = realFDRHelper.getDate()
-        const d = new Date()
-        const dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
         const dateText = realFDRHelper.getFullYear() + '-' + addZero(realFDRHelper.getMonth() + 1) + '-' + addZero(realFDRHelper.getDate())
 
-        const dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        const dtext2 = new Date(realFDRHelper.getFullYear(), realFDRHelper.getMonth(), realFDRHelper.getDate());
 
         if (document.body.className === "book_slot") {
 
@@ -1017,7 +1000,7 @@ function getSevenDays(x, a, b) {
 
         const bookingArray = bookingsList.bookings;
 
-        var bookingsCount
+        let bookingsCount
 
         if (typeof bookingArray !== 'undefined') {
             bookingsCount = bookingArray[dayFrame.dataset.date] != undefined ? '+' + bookingArray[dayFrame.dataset.date] : '';
@@ -1181,14 +1164,9 @@ window.calculateUserAvailabilites = function () {
         for (let j = 0; j < buttons.length; j++) {
 
             for (let k = 0; k < array.length; k++) {
-                helper = true
                 if (array[k] == buttons[j].textContent) {
-                    if (helper) {
-                        if (buttons[j].parentElement.classList.contains('weekly-time')) {
-                            document.getElementsByClassName('weekly-time')[0].insertBefore(groupFrame, buttons[j])
-                        }
-
-                        helper = false
+                    if (buttons[j].parentElement.classList.contains('weekly-time')) {
+                        document.getElementsByClassName('weekly-time')[0].insertBefore(groupFrame, buttons[j])
                     }
                     buttons[j].classList.add('usedGroup')
                     groupFrame.append(buttons[j])
@@ -1310,9 +1288,6 @@ function reInitSevenDaysCalendar() {
 
 function setBookingStateToDefault(obj) {
 
-    const d = new Date()
-    const todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
-
     if (document.body.className === "book_slot") {
 
         if (document.getElementById('exampleSwitch1')) {
@@ -1341,7 +1316,6 @@ function setBookingStateToDefault(obj) {
 function setBookingDateToLocalStoradge(date) {
 
     const d = new Date()
-    const todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
 
     const obj = {}
 
@@ -1356,9 +1330,7 @@ function setBookingDateToLocalStoradge(date) {
         obj.id = url[2]
     }
 
-    if (document.getElementById('postponePointeringZ').textContent.trim().length > 5) {
-
-    } else {
+    if (!(document.getElementById('postponePointeringZ').textContent.trim().length > 5)) {
 
 
         setCookie("bookingObj", JSON.stringify(obj), 900, "/booking-payment")
@@ -1461,11 +1433,11 @@ function gotToBookings(button) {
 
                 const dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
 
-                const newDd = dd.setDate(dd.getDate() + 7)
+                dd.setDate(dd.getDate() + 7)
 
                 document.getElementById('sevenDaysCalendarCont').dataset.startDate = dd.toISOString()
 
-                const newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
+                renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
 
                 calendarJump(dd.getFullYear(), dd.getMonth())
 
@@ -1475,12 +1447,12 @@ function gotToBookings(button) {
                 const dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
 
 
-                const newDd = dd.setDate(dd.getDate() - 7)
+                dd.setDate(dd.getDate() - 7)
 
 
                 document.getElementById('sevenDaysCalendarCont').dataset.startDate = dd.toISOString()
 
-                const newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
+                renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
 
                 calendarJump(dd.getFullYear(), dd.getMonth())
 

@@ -354,10 +354,7 @@ function submitFiltersSearch(filter, pointer, pointerForAppending, offset) {
     }
 
     if (document.body.className === 'talkCategorySubcategory') {
-        if (offset || offset === 0) {
-
-
-        } else {
+        if (!(offset || offset === 0)) {
             offset = document.getElementById('categorySubcategoryTalksTable').getElementsByTagName('tbody')[0].getElementsByTagName('tr').length
 
         }
@@ -513,7 +510,7 @@ function submitFiltersSearch(filter, pointer, pointerForAppending, offset) {
             }
         },
         error: function (errorMessage) {
-            Sentry.captureException(new GetTalksError1(errorMessage + ' || URL: ' + location.href));
+            Sentry.captureException(new Error('GetTalksError1: ' + errorMessage + ' || URL: ' + location.href));
         }
     });
 }
@@ -640,7 +637,7 @@ function favoriteUnFavoriteTalk() {
                         hideLoading()
                     },
                     error: function (errorMessage) {
-                        Sentry.captureException(new FallowTalkError(errorMessage + ' url: ' + location.href));
+                        Sentry.captureException(new Error('FallowTalkError: ' + errorMessage + ' url: ' + location.href));
                     }
                 });
             }
@@ -727,7 +724,7 @@ function favoriteUnFavoriteTalk() {
                         hideLoading()
                     },
                     error: function (errorMessage) {
-                        Sentry.captureException(new UnfallowTalkError(errorMessage + ' url: ' + location.href));
+                        Sentry.captureException(new Error('UnfallowTalkError: ' + errorMessage + ' url: ' + location.href));
                     }
                 });
             }
@@ -1147,9 +1144,6 @@ function checkDurationFilters() {
                         if (!arre[i].parentElement.parentElement.classList.contains('typers')) {
 
                             addRedDotForCloseDropdownFilters(this.parentElement)
-                        } else {
-
-
                         }
 
                     }
@@ -1427,9 +1421,6 @@ function checkAvailabilityFilters() {
                         if (!arre[i].parentElement.parentElement.classList.contains('typers')) {
 
                             addRedDotForCloseDropdownFilters(this.parentElement)
-                        } else {
-
-
                         }
 
                     }
@@ -1534,9 +1525,7 @@ function checkTalkTypeFilters() {
 
                     if (this.dataset.clicked === "1") {
 
-                        if (document.getElementsByClassName('filterType')[0].getElementsByClassName('active').length === 0) {
-
-                        } else {
+                        if (document.getElementsByClassName('filterType')[0].getElementsByClassName('active').length !== 0) {
 
                             if (!document.getElementById('filterTypes').parentElement.getElementsByClassName('redDot')[0]) {
 
@@ -1685,14 +1674,14 @@ function checkTalkTypeFilters() {
 
                             document.getElementById('filterTypes').parentElement.append(dynamicStyle)
 
-                            filterTypes.classList.remove('h0oh')
+                            document.getElementById('filterTypes').classList.remove('h0oh')
 
-                            filterTypes.parentElement.dataset.clicked = "1"
-                            filterTypes.parentElement.dataset.filter = "1"
+                            document.getElementById('filterTypes').parentElement.dataset.clicked = "1"
+                            document.getElementById('filterTypes').parentElement.dataset.filter = "1"
 
                             counter = counter - 1
                             const height = counter * 24 + counter * (12) + 6
-                            filterTypes.style.cssText = 'height: ' + height + 'px'
+                            document.getElementById('filterTypes').style.cssText = 'height: ' + height + 'px'
 
                             document.getElementById('filterTypes').parentElement.getElementsByClassName('arrowSvgz')[0].getElementsByTagName('svg')[0].style.transform = 'scale(1, -1)'
                         }
@@ -1701,7 +1690,6 @@ function checkTalkTypeFilters() {
                     else if (this.dataset.clicked === "1") {
 
                         const options = document.getElementById('filterTypes').getElementsByTagName('option')
-                        let counter = 0
                         let counter2 = 0
 
                         for (let i = 0; i < options.length; i++) {
@@ -1709,7 +1697,6 @@ function checkTalkTypeFilters() {
 
                                 options[i].selected = false
                             }
-                            counter++
                         }
 
                         for (let i = 0; i < options.length; i++) {
@@ -1725,12 +1712,12 @@ function checkTalkTypeFilters() {
                             document.getElementById('filterTypes').parentElement.getElementsByClassName('dynamicStyle')[0]?.remove()
 
 
-                            filterTypes.classList.add('h0oh')
+                            document.getElementById('filterTypes').classList.add('h0oh')
 
-                            filterTypes.parentElement.dataset.clicked = "0"
-                            filterTypes.parentElement.dataset.filter = "0"
+                            document.getElementById('filterTypes').parentElement.dataset.clicked = "0"
+                            document.getElementById('filterTypes').parentElement.dataset.filter = "0"
 
-                            filterTypes.style.cssText = 'height: 0px'
+                            document.getElementById('filterTypes').style.cssText = 'height: 0px'
                             document.getElementById('filterTypes').parentElement.getElementsByClassName('arrowSvgz')[0].getElementsByTagName('svg')[0].style.transform = 'scale(1, 1)'
                         }
                     }
@@ -2118,7 +2105,7 @@ function checkPriceFilters() {
 }
 
 function checkLanguageFilters() {
-    const arre = Array.from([document.getElementById('languageGg')] ?? []).concat(Array.from(document.getElementById('languageDeskFilters').getElementsByTagName('input')))
+    const arre = [document.getElementById('languageGg')].concat(Array.from(document.getElementById('languageDeskFilters').getElementsByTagName('input')))
 
     for (let i = 0; i < arre.length; i++) {
         if (arre[i] !== null) {
@@ -2324,12 +2311,12 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
         document.getElementById('filterLanguage'),
     ]
     for (let i = 0; i < array.length; i++) {
-        array[i].addEventListener('change', function (e) {
+        array[i].addEventListener('change', function () {
 
             const that = this
 
             switch (that.id) {
-                case 'filterDuration':
+                case 'filterDuration': {
 
                     const selected = []
                     for (const option of document.getElementById('filterDuration').options) {
@@ -2341,6 +2328,7 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
                     window.filterObj.duration = selected
 
                     break
+                }
                 case 'filterTypes':
                     //type treba handlovati na ruti
                     break
@@ -2354,6 +2342,7 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
                             break;
                         case '2':
                             window.filterObj.availability['tuesday'] = true
+                            break
                         case '3':
                             window.filterObj.availability['wednesday'] = true
                             break;
@@ -2362,6 +2351,7 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
                             break
                         case '5':
                             window.filterObj.availability['friday'] = true
+                            break
                         case '6':
                             window.filterObj.availability['saturday'] = true
                             break;
@@ -2392,9 +2382,6 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
             if (!this.parentElement.getElementsByClassName('redDot')[0]) {
                 if (!this.parentElement.classList.contains('typers')) {
                     addRedDotForCloseDropdownFilters(this)
-                } else {
-
-
                 }
 
             }
@@ -2418,9 +2405,7 @@ if (document.getElementsByClassName('smallFilter33')[0]) {
 }
 
 function addRedDotForCloseDropdownFilters(that, pointer) {
-    if (that.getElementsByClassName('redDot')[0]) {
-
-    } else {
+    if (!that.getElementsByClassName('redDot')[0]) {
         const redDot = document.createElement('div')
         redDot.textContent = '✕'
         redDot.className = 'redDot'
@@ -2453,7 +2438,7 @@ function clearRedDotEvent(e) {
     that.parentElement.getElementsByTagName('select')[0].selectedIndex = -1
 
     switch (that.parentElement.getElementsByTagName('select')[0].id) {
-        case 'filterDuration':
+        case 'filterDuration': {
 
             window.filterObj.duration = []
 
@@ -2478,7 +2463,8 @@ function clearRedDotEvent(e) {
 
 
             break;
-        case 'filterTypes':
+        }
+        case 'filterTypes': {
             window.filterObj.talks = { video: false, voice: false }
 
             const typeFilters = document.getElementById('typeFilters').getElementsByTagName('input')
@@ -2501,7 +2487,8 @@ function clearRedDotEvent(e) {
             }
 
             break;
-        case 'filterDays':
+        }
+        case 'filterDays': {
             window.filterObj.availability = {
                 "monday": false,
                 "tuesday": false,
@@ -2533,6 +2520,7 @@ function clearRedDotEvent(e) {
 
 
             break
+        }
         case 'filterLanguage':
             delete window.filterObj.language_id
 
