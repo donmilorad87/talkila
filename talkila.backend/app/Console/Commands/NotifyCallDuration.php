@@ -137,17 +137,25 @@ class NotifyCallDuration extends Command
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
 
+        $twilio = app(Twilio::class);
+        $time_to_start = Carbon::now();
         try {
-            $twilio = new Twilio;
-            $time_to_start = Carbon::now();
             $active_rooms = SocketRoom::query()
                 ->where('state', '=', RoomStates::ROOM_IN_PROGRESS)
                 ->where('talk_start_time', '<=', $time_to_start)
                 ->get();
 
             Log::notice('rooms', $active_rooms->pluck('id')->toArray());
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
+            app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9702, self::class, __FUNCTION__);
 
-            foreach ($active_rooms as $room_info) {
+            return;
+        }
+
+        // One failing room must not stop the others: each room has its own transaction and error report.
+        foreach ($active_rooms as $room_info) {
+            try {
                 DB::beginTransaction();
 
                 $supplier = $room_info->participants->where('user_type', UserTypes::PROVIDER)->first();
@@ -197,7 +205,7 @@ class NotifyCallDuration extends Command
 
                     DB::commit();
 
-                    return 0;
+                    continue;
                 }
 
                 if ($room_info->student_joined == StateTypes::NO && ($duration < 0)) {
@@ -233,7 +241,7 @@ class NotifyCallDuration extends Command
 
                     DB::commit();
 
-                    return 0;
+                    continue;
                 }
 
                 // TODO: Figure out the value of $duration.
@@ -264,7 +272,7 @@ class NotifyCallDuration extends Command
 
                     DB::commit();
 
-                    return 0;
+                    continue;
                 }
 
                 // Teacher joined start time function
@@ -286,16 +294,16 @@ class NotifyCallDuration extends Command
 
                     DB::commit();
 
-                    return 0;
+                    continue;
                 }
 
                 DB::commit();
-            }
-        } catch (Exception $exception) {
-            DB::rollBack();
+            } catch (Exception $exception) {
+                DB::rollBack();
 
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-            app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9702, self::class, __FUNCTION__);
+                Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::', ['room' => $room_info->id]);
+                app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9702, self::class, __FUNCTION__);
+            }
         }
     }
 

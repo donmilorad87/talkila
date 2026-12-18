@@ -12,6 +12,7 @@
         <testsuite name="Web">
             <directory>./tests/Feature/Web</directory>
             <directory>./tests/Feature/Architecture</directory>
+            <directory>./tests/Feature/Console</directory>
         </testsuite>
         <testsuite name="Unit">
             <directory>./tests/Unit</directory>

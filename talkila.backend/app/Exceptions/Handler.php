@@ -451,6 +451,29 @@ class Handler extends ExceptionHandler
 
     const TYPE_EXCEPTION_9002 = 9002;
 
+    // Twilio commands and controllers (merged from twiliobackend without their codes: an error there was a fatal "undefined constant")
+    const TYPE_EXCEPTION_9100 = 9100;
+
+    const TYPE_EXCEPTION_9200 = 9200;
+
+    const TYPE_EXCEPTION_9300 = 9300;
+
+    const TYPE_EXCEPTION_9400 = 9400;
+
+    const TYPE_EXCEPTION_9500 = 9500;
+
+    const TYPE_EXCEPTION_9700 = 9700;
+
+    const TYPE_EXCEPTION_9701 = 9701;
+
+    const TYPE_EXCEPTION_9702 = 9702;
+
+    const TYPE_EXCEPTION_9703 = 9703;
+
+    const TYPE_EXCEPTION_9704 = 9704;
+
+    const TYPE_EXCEPTION_9705 = 9705;
+
     // StartNewRooms
     const TYPE_EXCEPTION_9800 = 9800;
 

@@ -15,7 +15,8 @@
         "talkila.backend/tests/Feature/Api/TwilioRoomEventTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
         "talkila.backend/tests/Feature/Web/CurrentCallRoomTest.php",
-        "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php"
+        "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",
+        "talkila.backend/tests/Feature/Console/NotifyCallDurationTest.php"
       ]
     },
     "security": {
