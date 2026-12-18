@@ -69,6 +69,11 @@ class PayoutProcessor
             }
             $reference = $this->paypal->send($request->idempotency_key, $request->amount_cents, (string) $destination->value, "Talkila payout #{$request->id}");
         } catch (PayoutDeclined $exception) {
+            if ($request->attempts > 1) { // a refused resend may mean "this batch id was already used": the money may have left
+                Log::error('Payout resend refused: it stays in progress for an admin', $context + ['error' => $exception->getMessage()]);
+
+                return;
+            }
             Log::error('Payout declined', $context + ['error' => $exception->getMessage()]);
             $this->fail($request, $exception->getMessage());
 

@@ -144,6 +144,8 @@ Defined in `app/Console/Kernel.php`, run **in-process** (`$schedule->call(fn () 
 `proc_open`/`exec`, so `$schedule->command()` (a child process) fails there. `ScheduleRunsInProcessTest` guards it.
 - Every minute (no overlap): `check_talk_start_time_one_minute`, `check_talk_start_time_ten_minutes`, `calendars:fetch`, `notify:duration`, `start:newroom`
 - Every 10 min (no overlap): `bookings:refund` (teacher no-show → refund request for admin review, never money)
+- Every 15 min (no overlap): `complete:bookings` (finished talks → completed, teacher share credited to the `payout_ledger`)
+- Every 5 min (no overlap): `payout:process` (sends teacher payout requests to PayPal with their idempotency key, polls until paid/failed; `App\Services\PayoutProcessor`)
 - Every 30 min: `remove:not_verified_users`
 - Daily: `static:metric`, `update:users_inactive`, `calendars:sync`
 

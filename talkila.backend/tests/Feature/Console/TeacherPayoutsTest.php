@@ -265,6 +265,22 @@ class TeacherPayoutsTest extends TestCase
         $this->assertSame($sends[0][0]->header('PayPal-Request-Id'), $sends[1][0]->header('PayPal-Request-Id'));
     }
 
+    public function test_a_refused_resend_never_gives_the_money_back(): void
+    {
+        $this->available();
+        $this->paypalDestination();
+        $request = $this->payouts->request($this->teacher, 2400);
+        $request->forceFill(['status' => 'processing', 'attempts' => 1])->save(); // the first send's answer was lost
+        $this->travel(11)->minutes();
+        $this->fakePayPal(['name' => 'USER_BUSINESS_ERROR', 'message' => 'Batch with given sender_batch_id already exists'], sendStatus: 400);
+
+        Artisan::call('payout:process');
+
+        $this->assertSame(['processing', 2], [$request->fresh()->status, $request->fresh()->attempts]);
+        $this->assertSame(0, $this->payouts->balance($this->teacher)['available']);
+        Mail::assertNotQueued(PayoutFailed::class);
+    }
+
     public function test_after_the_last_automatic_attempt_only_an_admin_retry_resends(): void
     {
         $this->available();

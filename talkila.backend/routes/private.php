@@ -33,8 +33,8 @@ Route::group(['namespace' => 'Frontend'], function () {
     // Teacher payouts: the logged-in teacher only (no ids from the client); requests and destination changes are rate limited.
     Route::middleware('role:Teacher')->group(function () {
         Route::get('/settings/payout', [PayoutController::class, 'show'])->name('settings_payouts_page');
-        Route::post('/settings/payout/request', [PayoutController::class, 'request'])->middleware('throttle:5,60')->name('settings_payout_request');
-        Route::post('/settings/payout/destination', [PayoutController::class, 'destination'])->middleware('throttle:5,60')->name('settings_payout_destination');
+        Route::post('/settings/payout/request', [PayoutController::class, 'request'])->middleware('throttle:5,60,payout-request')->name('settings_payout_request');
+        Route::post('/settings/payout/destination', [PayoutController::class, 'destination'])->middleware('throttle:5,60,payout-destination')->name('settings_payout_destination');
     });
     Route::get('/settings/wallets', [SettingsController::class, 'settings_wallets'])->name('settings_wallets');
     Route::get('/add-stripe-card', [HomeController::class, 'addStripeCard'])->name('addStripeCard');
