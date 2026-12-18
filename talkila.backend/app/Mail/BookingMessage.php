@@ -14,12 +14,19 @@ class BookingMessage extends Mailable
     use Queueable, SerializesModels;
 
     public $language;
+
     public $teacher_name;
+
     public $student_name;
+
     public $talk_headline;
+
     public $booking_start_call;
+
     public $booking_end_call;
+
     public $booking_url;
+
     public $booking_message;
 
     /**
@@ -29,14 +36,14 @@ class BookingMessage extends Mailable
      */
     public function __construct($language, $teacher_name, $student_name, $talk_headline, $booking_start_call, $booking_end_call, $booking_url, $booking_message)
     {
-        $this->language           = $language;
-        $this->teacher_name       = $teacher_name;
-        $this->student_name       = $student_name;
-        $this->talk_headline      = $talk_headline;
+        $this->language = $language;
+        $this->teacher_name = $teacher_name;
+        $this->student_name = $student_name;
+        $this->talk_headline = $talk_headline;
         $this->booking_start_call = $booking_start_call;
-        $this->booking_end_call   = $booking_end_call;
-        $this->booking_url        = $booking_url;
-        $this->booking_message    = $booking_message;
+        $this->booking_end_call = $booking_end_call;
+        $this->booking_url = $booking_url;
+        $this->booking_message = $booking_message;
     }
 
     /**
@@ -50,7 +57,7 @@ class BookingMessage extends Mailable
 
         $address = 'mail@talkila.com';
         $subject = __('BOOKING_MESSAGE_SUBJECT');
-        $name    = 'Talkila';
+        $name = 'Talkila';
         $message = $this->getMessage();
 
         EmailHistoriesLogController::createHistoryEmailLog($this->teacher_name, $subject, $message);
@@ -59,27 +66,27 @@ class BookingMessage extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'teacher_name'       => $this->teacher_name,
-                'student_name'       => $this->student_name,
-                'talk_headline'      => $this->talk_headline,
+                'teacher_name' => $this->teacher_name,
+                'student_name' => $this->student_name,
+                'talk_headline' => $this->talk_headline,
                 'booking_start_call' => $this->booking_start_call,
-                'booking_end_call'   => $this->booking_end_call,
-                'booking_url'        => $this->booking_url,
-                'booking_message'    => $this->booking_message,
+                'booking_end_call' => $this->booking_end_call,
+                'booking_url' => $this->booking_url,
+                'booking_message' => $this->booking_message,
             ]);
     }
 
     public function getMessage($courseType = null, $bookingUrl = null)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.booking_message', [
-            'teacher_name'       => $this->teacher_name,
-            'student_name'       => $this->student_name,
-            'talk_headline'      => $this->talk_headline,
+        $html = $markdown->render('emails.booking_message', [
+            'teacher_name' => $this->teacher_name,
+            'student_name' => $this->student_name,
+            'talk_headline' => $this->talk_headline,
             'booking_start_call' => $this->booking_start_call,
-            'booking_end_call'   => $this->booking_end_call,
-            'booking_url'        => $this->booking_url,
-            'booking_message'    => $this->booking_message,
+            'booking_end_call' => $this->booking_end_call,
+            'booking_url' => $this->booking_url,
+            'booking_message' => $this->booking_message,
         ]);
 
         return $html;

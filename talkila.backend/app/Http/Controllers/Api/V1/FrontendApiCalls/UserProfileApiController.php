@@ -25,25 +25,22 @@ use App\ModelsApi\TalkCategories;
 use App\ModelsApi\TalkSubcategories;
 use App\ModelsApi\User;
 use App\ModelsApi\UserFollowed;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 /**
  * Class UserProflieApiController
- * @package App\Http\Controllers\Api\V1\FrontendApiCalls
  */
 class UserProfileApiController extends Controller
 {
     /**
-     * @param  Request  $request
-     * @param           $id
-     *
      * @return \Illuminate\Http\JsonResponse\
      */
     public function show(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UsersApiController::show::$request');
+            Log::notice("\n\n".'::UsersApiController::show::$request');
             Log::notice($request->all());
 
             if (empty($request->user())) {
@@ -56,7 +53,7 @@ class UserProfileApiController extends Controller
                 "CASE WHEN id = $loggedUserID THEN profile_picture_tmp ELSE profile_picture END AS profile_picture"
             );
 
-            if ((int)$id != 0) {
+            if ((int) $id != 0) {
                 $requestedUser->where('id', $id);
             } else {
                 $requestedUser->where('username', $id);
@@ -64,12 +61,10 @@ class UserProfileApiController extends Controller
 
             $user = $requestedUser->with('partner:id,name,slug,logo,url')->first();
 
-
-
             if (empty($user)) {
                 $response = response()->success(__('USER_NOT_FOUND'));
 
-                Log::notice("\n\n" . '::UsersApiController::show::$response');
+                Log::notice("\n\n".'::UsersApiController::show::$response');
                 Log::notice($response);
 
                 return $response;
@@ -83,7 +78,7 @@ class UserProfileApiController extends Controller
             if ($blockedByUser) {
                 $response = response()->success(__('BLOCKED_BY_USER'));
 
-                Log::notice("\n\n" . '::UsersApiController::show::$response');
+                Log::notice("\n\n".'::UsersApiController::show::$response');
                 Log::notice($response);
 
                 return $response;
@@ -108,15 +103,15 @@ class UserProfileApiController extends Controller
             //     ->first()
             //     ->toArray();
 
-            $bookings  = User::query()->where(is_numeric($id) ? 'id' : 'username', $id)->first()->bookings->pluck('id');
+            $bookings = User::query()->where(is_numeric($id) ? 'id' : 'username', $id)->first()->bookings->pluck('id');
             $feedbacks = Feedback::whereIn('booking_id', $bookings)
                 ->where('user_id', '!=', $user['id'])
                 ->selectRaw('SUM(stars_content) as stars')
                 ->selectRaw('COUNT(id) as total')
                 ->first();
 
-            $user['is_me']            = $user['id'] == $loggedUserID;
-            $user['ratings']          = $feedbacks->total > 0 ? round($feedbacks->stars / $feedbacks->total, 2) : 0;
+            $user['is_me'] = $user['id'] == $loggedUserID;
+            $user['ratings'] = $feedbacks->total > 0 ? round($feedbacks->stars / $feedbacks->total, 2) : 0;
             $userForVerification = User::where(is_numeric($id) ? 'id' : 'username', $id)->first();
             $user['account_verified'] = $userForVerification?->pendingProfileVerificationRequest?->status;
 
@@ -150,9 +145,9 @@ class UserProfileApiController extends Controller
                 [
                     /* 'availability'     => $availability['data']['percentage'], */
                     'pending_follower' => $pendingFollowingUser,
-                    'follower'         => $followerUser,
-                    'following'        => $followingUser,
-                    'blocked'          => $blockedUser,
+                    'follower' => $followerUser,
+                    'following' => $followingUser,
+                    'blocked' => $blockedUser,
                 ]
             );
 
@@ -163,15 +158,15 @@ class UserProfileApiController extends Controller
 
             $response = response()->success([
                 'message' => __('USER_DATA'),
-                'data'    => array_merge($user, $dataTalkBooking),
+                'data' => array_merge($user, $dataTalkBooking),
             ]);
 
-            Log::notice("\n\n" . '::UsersApiController::show::$response');
+            Log::notice("\n\n".'::UsersApiController::show::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -221,18 +216,17 @@ class UserProfileApiController extends Controller
                 ->toArray();
 
             $teacherSkills = Language::query()
-                ->select(StaticProfession::DATABASE_LANGUAGE[$language] . ' as language')
+                ->select(StaticProfession::DATABASE_LANGUAGE[$language].' as language')
                 ->whereIn('id', array_unique($teacherLanguagesData))
                 ->get()->pluck('language')->toArray();
 
-            $talksData['teacher_booked_hours'] = (int)$talksData['teacher_booked_hours'];
+            $talksData['teacher_booked_hours'] = (int) $talksData['teacher_booked_hours'];
 
             if (isset($teacherBookingData['teacher_booked_students'])) {
-                $talksData['teacher_booked_students'] = (int)$teacherBookingData['teacher_booked_students'];
+                $talksData['teacher_booked_students'] = (int) $teacherBookingData['teacher_booked_students'];
             } else {
                 $talksData['teacher_booked_students'] = 0;
             }
-
 
             $dataTalkBooking = array_merge(
                 $talksData,
@@ -245,7 +239,7 @@ class UserProfileApiController extends Controller
                 'data' => $dataTalkBooking,
             ]);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -255,12 +249,12 @@ class UserProfileApiController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4301, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4301, 500);
         }
     }
 
     /**
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function userCv(Request $request)
     {
@@ -286,16 +280,16 @@ class UserProfileApiController extends Controller
 
             $groupedProfileCv = [];
 
-            $userJobCsv       = $userCsv->where('type', ProfilCv::TYPE['job'])->get()->toArray();
+            $userJobCsv = $userCsv->where('type', ProfilCv::TYPE['job'])->get()->toArray();
             $userEducationCsv = $educationCv->where('type', ProfilCv::TYPE['education'])->get()->toArray();
 
-            $groupedProfileCv['job']       = $userJobCsv;
+            $groupedProfileCv['job'] = $userJobCsv;
             $groupedProfileCv['education'] = $userEducationCsv;
 
             if (empty($groupedProfileCv['job']) && empty($groupedProfileCv['education'])) {
                 $response = response()->success(__('NO_CV'));
 
-                Log::notice("\n\n" . '::ProfilCvApiController::userCv::$response');
+                Log::notice("\n\n".'::ProfilCvApiController::userCv::$response');
                 Log::notice($response);
 
                 return $response;
@@ -304,15 +298,15 @@ class UserProfileApiController extends Controller
             $response = response()->success([
                 // 'message' => 'Cv-s for logged in user grouped by type of CV.',
                 'message' => __('CV_GROUPED_BY_TYPE'),
-                'data'    => $groupedProfileCv,
+                'data' => $groupedProfileCv,
             ]);
 
-            Log::notice("\n\n" . '::ProfilCvApiController::userCv::$response');
+            Log::notice("\n\n".'::ProfilCvApiController::userCv::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -332,20 +326,18 @@ class UserProfileApiController extends Controller
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getTeacherRating(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::FeedbackApiController::getTeacherRating::$request');
+            Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$request');
             Log::notice($request->all());
 
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 15);
-            $userId        = $request->input('user_id');
-            $feedbackType  = $request->input('feedback_type', Feedback::TYPE['received']);
+            $displayLimit = $request->input('limit', 15);
+            $userId = $request->input('user_id');
+            $feedbackType = $request->input('feedback_type', Feedback::TYPE['received']);
 
             if (empty($request->user())) {
                 $loggedUserID = -99;
@@ -358,7 +350,6 @@ class UserProfileApiController extends Controller
             );
 
             $requestedUser->where('id', $userId);
-
 
             $noLoggedTeacher = $requestedUser->first();
 
@@ -373,12 +364,12 @@ class UserProfileApiController extends Controller
             if (! empty($dataErrors)) {
                 $response = response()->error([
                     'message' => __('INVALID_DATA'),
-                    'data'    => [
+                    'data' => [
                         'errors' => $dataErrors,
                     ],
                 ]);
 
-                Log::notice("\n\n" . '::FeedbackApiController::getTeacherRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$response');
                 Log::notice($response);
 
                 return $response;
@@ -421,7 +412,7 @@ class UserProfileApiController extends Controller
             if ($feedback['totalReviews'] == 0) {
                 $response = response()->success(__('NO_REVIEWS'));
 
-                Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
                 Log::notice($response);
 
                 return $response;
@@ -459,22 +450,22 @@ class UserProfileApiController extends Controller
             ) : 0;
 
             $data = [
-                'user_feedback'     => $aTeacherBookingList,
-                'stars_feedback'    => $feedback,
+                'user_feedback' => $aTeacherBookingList,
+                'stars_feedback' => $feedback,
                 'feedback_comments' => $feedbackComments,
             ];
 
             $response = response()->success([
                 'message' => __('RATING_SUCCESS'),
-                'data'    => $data,
+                'data' => $data,
             ]);
 
-            Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+            Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -489,31 +480,27 @@ class UserProfileApiController extends Controller
     }
 
     /**
-     * @param  Request  $request
-     * @param           $teacherId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function teacherTalks(Request $request, $teacherId)
     {
-        $talkApi = new TalksApiController();
+        $talkApi = new TalksApiController;
+
         return $talkApi->teacherTalks($request, $teacherId);
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getUserAvailability(Request $request)
     {
         // try {
-        Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$request');
+        Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$request');
         Log::notice($request->all());
 
-        $requestTimezoneHour    = abs((int)(($request->header('Time-Zone-Offset-UTC')) / 60));
-        $requestTimezoneMinutes = abs((int)(($request->header('Time-Zone-Offset-UTC')) % 60));
-        $requestTimezoneSign    = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
+        $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
+        $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
+        $requestTimezoneSign = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
 
         if ($request->has('user_id') && $request->input('user_id')) {
             $user_id = $request->input('user_id');
@@ -523,7 +510,7 @@ class UserProfileApiController extends Controller
 
         $availability = \App\Models\Availability::query()->select('id', 'weekday', 'state')
             ->selectRaw(
-                "DATE_FORMAT(start_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS start_time, DATE_FORMAT(end_time + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS end_time"
+                "DATE_FORMAT(start_time + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS start_time, DATE_FORMAT(end_time + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS end_time"
             )
             ->where('user_id', $user_id)
             ->orderBy('weekday')
@@ -533,7 +520,7 @@ class UserProfileApiController extends Controller
         if (empty($availability)) {
             $response = response()->success(__('NO_AVAILABILITIES'));
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$response');
             Log::notice($response);
 
             return $response;
@@ -541,10 +528,10 @@ class UserProfileApiController extends Controller
 
         $response = response()->success([
             'message' => __('SUPPLIER_AVAILABILITIES'),
-            'data'    => $availability,
+            'data' => $availability,
         ]);
 
-        Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$response');
+        Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$response');
         Log::notice($response);
 
         return $response;
@@ -569,35 +556,29 @@ class UserProfileApiController extends Controller
     }
 
     /**
-     * @param  Request  $request
-     * @param           $talkId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getTeacherAvailability(Request $request, $talkId)
     {
         // TODO Unit test
-        $talkApi = new AvailabilityApiController();
+        $talkApi = new AvailabilityApiController;
+
         return $talkApi->getTeacherAvailability($request, $talkId);
     }
 
-
     /**
-     * @param  Request  $request
-     * @param           $talkId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getTalkUserData(Request $request, $talkId)
     {
         try {
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkUserData::$request');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkUserData::$request');
             Log::notice($request->all());
 
             if (empty($talkId)) {
                 $response = response()->error(__('ATTRIBUTE_REQUIRED', ['attribute' => 'Talk ID']));
 
-                Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkUserData::$response');
+                Log::notice("\n\n".'::TalkCategoriesApiController::getTalkUserData::$response');
                 Log::notice($response);
 
                 return $response;
@@ -613,8 +594,8 @@ class UserProfileApiController extends Controller
 
             $requestedTalk = Talk::query()
                 ->select('*')
-                ->selectRaw("CAST(reviews AS DECIMAL(10,1)) as total_reviews")
-                ->selectRaw("CAST(CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS DECIMAL(10,1)) AS computed_ratings")
+                ->selectRaw('CAST(reviews AS DECIMAL(10,1)) as total_reviews')
+                ->selectRaw('CAST(CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS DECIMAL(10,1)) AS computed_ratings')
                 ->find($talkId);
 
             $talkUser = User::query()
@@ -643,38 +624,38 @@ class UserProfileApiController extends Controller
 
             $userLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
 
-            $talkCategories    = TalkCategories::query()->select('id', $userLanguage . ' as value')->where(
+            $talkCategories = TalkCategories::query()->select('id', $userLanguage.' as value')->where(
                 'id',
                 $requestedTalk->talk_categories_id
             )->first();
-            $talkSubcategories = TalkSubcategories::query()->select('id', $userLanguage . ' as value')->where(
+            $talkSubcategories = TalkSubcategories::query()->select('id', $userLanguage.' as value')->where(
                 'id',
                 $requestedTalk->talk_subcategories_id
             )->first();
-            $followTalk        = UserBookmarkedTalks::query()
+            $followTalk = UserBookmarkedTalks::query()
                 ->where('user_id', $userId)
                 ->where('talks_id', $requestedTalk->id)
                 ->where('state', UserBookmarkedTalks::STATE['valid'])
                 ->exists();
 
-            $talkUser['ratings']                  = $requestedTalk->computed_ratings;
-            $talkUser['talk']                     = $requestedTalk;
-            $talkUser['talk']['ratings']          = $requestedTalk->computed_ratings;
-            $talkUser['talk']['category_name']    = $talkCategories->value ?? null;
+            $talkUser['ratings'] = $requestedTalk->computed_ratings;
+            $talkUser['talk'] = $requestedTalk;
+            $talkUser['talk']['ratings'] = $requestedTalk->computed_ratings;
+            $talkUser['talk']['category_name'] = $talkCategories->value ?? null;
             $talkUser['talk']['subcategory_name'] = $talkSubcategories->value ?? null;
-            $talkUser['talk']['following']        = $followTalk;
+            $talkUser['talk']['following'] = $followTalk;
 
             $response = response()->success([
                 'message' => __('SUCCESSFULLY_RETRIEVED_SUPPLIER'),
-                'data'    => $talkUser,
+                'data' => $talkUser,
             ]);
 
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkUserData::$response');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkUserData::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -684,18 +665,17 @@ class UserProfileApiController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3909, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3909, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getLoggedUserBookings(Request $request)
     {
-        $bookingsApi = new BookingsApiController();
+        $bookingsApi = new BookingsApiController;
+
         return $bookingsApi->getLoggedUserBookings($request);
     }
 
@@ -705,12 +685,12 @@ class UserProfileApiController extends Controller
     public function cancellationReason(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$request');
+            Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$request');
             Log::notice($request->all());
 
             $cancellationReason = CallsCancellationReason::query()->select(
                 'id',
-                StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as value'
+                StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as value'
             )
                 ->where('state', CallsCancellationReason::STATE['valid']);
 
@@ -726,7 +706,7 @@ class UserProfileApiController extends Controller
                 } else {
                     $response = response()->error(__('NO_BOOKING'));
 
-                    Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+                    Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
                     Log::notice($response);
 
                     return $response;
@@ -738,7 +718,7 @@ class UserProfileApiController extends Controller
             if (empty($cancellationReason)) {
                 $response = response()->error(__('NO_CANCELLATION_REASONS'));
 
-                Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+                Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
                 Log::notice($response);
 
                 return $response;
@@ -746,15 +726,15 @@ class UserProfileApiController extends Controller
 
             $response = response()->success([
                 'message' => __('SUCCESSFULLY_RETRIEVED_CANCELLATION'),
-                'data'    => $cancellationReason,
+                'data' => $cancellationReason,
             ]);
 
-            Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+            Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -764,14 +744,14 @@ class UserProfileApiController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_2500, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_2500, 500);
         }
     }
 
     public function searchTalks(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$request');
             Log::notice($request->all());
 
             if (! empty($request->user())) {
@@ -780,13 +760,13 @@ class UserProfileApiController extends Controller
                 $loggedUser = User::query()->find($request->input('logged_user'));
             }
 
-            $teacherId             = $request->input('teacher_id', null);
-            $displayOffset         = $request->input('offset', 0);
-            $displayLimit          = $request->input('limit', 20);
+            $teacherId = $request->input('teacher_id', null);
+            $displayOffset = $request->input('offset', 0);
+            $displayLimit = $request->input('limit', 20);
             $requestedTalkCategory = $request->input('requested_category');
-            $clonedTalksIDs        = [];
-            $bookmarkedTalks       = $request->input('bookmarkedTalks', []);
-            $requestedCategory     = null;
+            $clonedTalksIDs = [];
+            $bookmarkedTalks = $request->input('bookmarkedTalks', []);
+            $requestedCategory = null;
 
             $talks = Talk::query()->select('teacher_user_id')
                 ->groupBy('teacher_user_id');
@@ -823,7 +803,7 @@ class UserProfileApiController extends Controller
             if (! empty($requestedTalkCategory)) {
                 $userLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
 
-                $talkCategory = TalkCategories::query()->select('id', $userLanguage . ' as headline')
+                $talkCategory = TalkCategories::query()->select('id', $userLanguage.' as headline')
                     ->get()
                     ->pluck('id', 'headline')
                     ->toArray();
@@ -836,7 +816,6 @@ class UserProfileApiController extends Controller
                 ->where('state', UserBookmarkedTalks::STATE['valid'])
                 ->pluck('talks_id')
                 ->toArray();
-
 
             if (! empty($bookmarkedTalks)) {
                 $bookmarkedTalks = UserBookmarkedTalks::query()->where('user_id', $loggedUser->id)
@@ -862,7 +841,7 @@ class UserProfileApiController extends Controller
             if (! empty($requestedTalkCategory)) {
                 $userLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
 
-                $talkCategory = TalkCategories::query()->select('id', $userLanguage . ' as headline')
+                $talkCategory = TalkCategories::query()->select('id', $userLanguage.' as headline')
                     ->get()
                     ->pluck('id', 'headline')
                     ->toArray();
@@ -873,9 +852,9 @@ class UserProfileApiController extends Controller
             }
 
             if ($request->has('filter') && ! empty($request->input('filter'))) {
-                $filterTalks      = Talk::query();
+                $filterTalks = Talk::query();
                 $userAvailability = Availability::query()->where('state', Availability::STATE['valid']);
-                $filter           = json_decode($request->input('filter'), true);
+                $filter = json_decode($request->input('filter'), true);
 
                 HelperModel::filterResults($filter, $filterTalks, $loggedUser);
 
@@ -886,12 +865,12 @@ class UserProfileApiController extends Controller
                 $filterTeacherTalks = $clonedTeacherTalks->whereIn('teacher_user_id', $filterUserAvailability)->select('teacher_user_id')->groupBy(
                     'teacher_user_id'
                 )->get()->pluck('teacher_user_id')->toArray();
-                $clonedTalksIDs     = $filterTalks->get()->pluck('id')->toArray();
-                $userIDs            = array_unique($filterTeacherTalks);
+                $clonedTalksIDs = $filterTalks->get()->pluck('id')->toArray();
+                $userIDs = array_unique($filterTeacherTalks);
 
                 $talks->whereIn('id', $clonedTalksIDs);
                 $user->whereIn('id', $userIDs);
-//                $user->whereIn('id', $filterUserAvailability);
+                //                $user->whereIn('id', $filterUserAvailability);
             }
 
             $user->leftJoinSub($talks, 'talks', function ($join) {
@@ -916,9 +895,9 @@ class UserProfileApiController extends Controller
 
                         $userBookmarkedTalksId = implode(',', $userBookmarkedTalks);
                         if (empty($userBookmarkedTalksId)) {
-                            $query->selectRaw("*, 0 AS following_talk");
+                            $query->selectRaw('*, 0 AS following_talk');
                         } else {
-                            $query->selectRaw('*, CASE WHEN id IN (' . $userBookmarkedTalksId . ') THEN 1 ELSE 0 END AS following_talk');
+                            $query->selectRaw('*, CASE WHEN id IN ('.$userBookmarkedTalksId.') THEN 1 ELSE 0 END AS following_talk');
                         }
                     },
                 ])
@@ -937,16 +916,15 @@ class UserProfileApiController extends Controller
                 ])
                 ->having('talks_count', '>', 0);
 
-
-            $followerUser     = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['valid'])
+            $followerUser = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['valid'])
                 ->where('user_id', $loggedUser->id)
                 ->get()->pluck('follower_user_id')->toArray();
             $followingUsersId = implode(',', $followerUser);
 
             if (empty($followingUsersId)) {
-                $user->selectRaw("0 AS following");
+                $user->selectRaw('0 AS following');
             } else {
-                $user->selectRaw('CASE WHEN id IN (' . $followingUsersId . ') THEN 1 ELSE 0 END AS following');
+                $user->selectRaw('CASE WHEN id IN ('.$followingUsersId.') THEN 1 ELSE 0 END AS following');
             }
 
             $countUser = clone $user;
@@ -971,7 +949,7 @@ class UserProfileApiController extends Controller
             if (empty($user)) {
                 $response = response()->success(__('NO_USERS_WITH_TALKS'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$response');
                 Log::notice($response);
 
                 return $response;
@@ -979,18 +957,18 @@ class UserProfileApiController extends Controller
 
             $response = response()->success([
                 'message' => __('USERS_WITH_TALKS'),
-                'data'    => [
-                    'user'       => $user,
+                'data' => [
+                    'user' => $user,
                     'user_count' => $countUser->get()->count(),
                 ],
             ]);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1000,19 +978,21 @@ class UserProfileApiController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4201, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4201, 500);
         }
     }
 
     public function searchTalksByCategory(Request $request, $requestedTalkCategory, $subcategory)
     {
-        $talkApi = new TalksApiController();
+        $talkApi = new TalksApiController;
+
         return $talkApi->searchTalksByCategory($request, $requestedTalkCategory, $subcategory);
     }
 
     public function getTalkSearch(Request $request, $requestedTalkCategory, $subcategory = null)
     {
-        $talkApi = new TalksApiController();
+        $talkApi = new TalksApiController;
+
         return $talkApi->getTalkSearch($request, $requestedTalkCategory, $subcategory);
     }
 }

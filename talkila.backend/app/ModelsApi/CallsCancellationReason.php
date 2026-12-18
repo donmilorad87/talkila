@@ -3,6 +3,9 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\Booking;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\CallsCancellationReason
@@ -12,11 +15,12 @@ use App\Models;
  * @property string $german
  * @property string $english
  * @property int|null $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Booking[] $cancellationReasonBookings
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|Booking[] $cancellationReasonBookings
  * @property-read int|null $cancellation_reason_bookings_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason query()
@@ -28,6 +32,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class CallsCancellationReason extends Models\CallsCancellationReason

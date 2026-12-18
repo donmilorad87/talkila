@@ -9,7 +9,7 @@ let others = null
 
 let dataObj = null
 
-let userObj1 = JSON.parse(document.getElementById('userObject').textContent.trim())
+const userObj1 = JSON.parse(document.getElementById('userObject').textContent.trim())
 
 let professor = null
 
@@ -26,7 +26,7 @@ let localAudioTrack = null
 let localVideoTrack = null
 
 // device selection object
-let deviceSelections = {
+const deviceSelections = {
     audioinput: document.querySelector('select#audioinput'),
     videoinput: document.querySelector('select#videoinput')
 }
@@ -295,13 +295,13 @@ function connectToRoom(data) {
 
             document.getElementsByClassName('privateMobileSettings')[0].remove()
 
-            let muteAllVideo = document.getElementsByClassName('mute-all-video')
+            const muteAllVideo = document.getElementsByClassName('mute-all-video')
             for (let i = 0; i < muteAllVideo.length; i++) {
                 muteAllVideo[i].parentElement.remove()
 
             }
 
-            let muteAllAudio = document.getElementsByClassName('mute-all-audio')
+            const muteAllAudio = document.getElementsByClassName('mute-all-audio')
             for (let i = 0; i < muteAllAudio.length; i++) {
                 muteAllAudio[i].parentElement.remove()
 
@@ -325,13 +325,13 @@ function connectToRoom(data) {
                         document.getElementById('mainVideoBigFrame').classList.remove('small-8')
                         document.getElementById('mainVideoBigFrame').classList.add('small-12') */
 
-            let muteAllVideo = document.getElementsByClassName('mute-all-video')
+            const muteAllVideo = document.getElementsByClassName('mute-all-video')
             for (let i = 0; i < muteAllVideo.length; i++) {
                 muteAllVideo[i].parentElement.remove()
 
             }
 
-            let muteAllAudio = document.getElementsByClassName('mute-all-audio')
+            const muteAllAudio = document.getElementsByClassName('mute-all-audio')
             for (let i = 0; i < muteAllAudio.length; i++) {
                 muteAllAudio[i].parentElement.remove()
 
@@ -345,13 +345,13 @@ function connectToRoom(data) {
 
             document.getElementById('groupMuteUnmuteContainer').remove()
 
-            let muteAllVideo = document.getElementsByClassName('mute-all-video')
+            const muteAllVideo = document.getElementsByClassName('mute-all-video')
             for (let i = 0; i < muteAllVideo.length; i++) {
                 muteAllVideo[i].parentElement.remove()
 
             }
 
-            let muteAllAudio = document.getElementsByClassName('mute-all-audio')
+            const muteAllAudio = document.getElementsByClassName('mute-all-audio')
             for (let i = 0; i < muteAllAudio.length; i++) {
                 muteAllAudio[i].parentElement.remove()
 
@@ -388,7 +388,7 @@ function connectToRoom(data) {
 
 
         // global call actions from provider
-        let muteAllAudio = document.getElementsByClassName('mute-all-audio'),
+        const muteAllAudio = document.getElementsByClassName('mute-all-audio'),
             muteAllVideo = document.getElementsByClassName('mute-all-video')
 
         if (call.user_type == UserTypes.PROVIDER) {
@@ -518,7 +518,7 @@ function connectToRoom(data) {
                         if (response.data) {
 
 
-                            let obj = response.data
+                            const obj = response.data
 
                             for (let i = 0; i < Object.keys(obj).length; i++) {
 
@@ -582,7 +582,7 @@ function connectToRoom(data) {
         //cancel extend call
 
 
-        let cancelExtends = document.getElementsByClassName('cancelExtend')
+        const cancelExtends = document.getElementsByClassName('cancelExtend')
         for (let i = 0; i < cancelExtends.length; i++) {
             cancelExtends[i].addEventListener('click', function () {
 
@@ -755,7 +755,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
             })
 
             // Set the name of the "hidden" property and the change event for visibility
-            var hidden, visibilityChange
+            let hidden, visibilityChange
             if (typeof document.hidden !== "undefined") {
                 hidden = "hidden"
                 visibilityChange = "visibilitychange"
@@ -795,7 +795,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
             ClientRaiseHand_Socket_Listen_Function(call, others)
 
             if (call.user_type == UserTypes.CLIENT) {
-                let activeParticipant = getActiveParticipant(userObj1.id)
+                const activeParticipant = getActiveParticipant(userObj1.id)
                 studentEnteringRoom(twilioRoom.localParticipant, call, others, activeParticipant, userObj1)
 
             } else if (call.user_type == UserTypes.PROVIDER) {
@@ -869,7 +869,7 @@ function getProfileImageOfParticipant(active_users, id) {
  */
 function participantConnected(participant) {
 
-    let notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
+    const notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
         username: getUsernameOfParticipant(others, participant.identity)
     })
 
@@ -886,9 +886,9 @@ function participantConnected(participant) {
     }).then(response => response.json())
         .then(response => {
 
-            let name_of_users = getUsernameOfParticipant(others, participant.identity)
+            const name_of_users = getUsernameOfParticipant(others, participant.identity)
 
-            let user_picture = getProfileImageOfParticipant(others, participant.identity)
+            const user_picture = getProfileImageOfParticipant(others, participant.identity)
 
             Toastify({
                 text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + name_of_users + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
@@ -910,7 +910,7 @@ function participantConnected(participant) {
 
             } else {
 
-                let activeParticipant = getActiveParticipant(participant.identity)
+                const activeParticipant = getActiveParticipant(participant.identity)
                 //ovo je za druge studente ne za studenta koji je aktivan user
                 studentEnteringRoom(participant, call, others, activeParticipant, userObj1)
                 optionButton2()
@@ -1077,7 +1077,7 @@ function addParticipantToParticipantsList(participant, nameOfParticipant, active
     chattingBoxInner.appendChild(timingBoxRight)
 
     if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP && pointerForTeacher !== 2) {
-        let optionButton = document.createElement('div')
+        const optionButton = document.createElement('div')
         optionButton.className = 'optionButton oButtonVideoCall'
         optionButton.dataset.id = participant.identity
         optionButton.setAttribute('data-opened', '0')
@@ -1107,7 +1107,7 @@ function addParticipantToParticipantsList(participant, nameOfParticipant, active
 function teacherEnteringRoom(participant) {
 
     // holder div for teacher
-    let activeParticipant = getActiveParticipant(participant.identity)
+    const activeParticipant = getActiveParticipant(participant.identity)
     let teacherBox
     if (document.getElementsByClassName("videoBoxProfesor")[0]) {
         teacherBox = document.getElementsByClassName("videoBoxProfesor")[0].getElementsByClassName("turnOnVideo")[0]
@@ -1123,16 +1123,16 @@ function teacherEnteringRoom(participant) {
     }
 
 
-    let turnOfVideo = document.createElement('div')
+    const turnOfVideo = document.createElement('div')
     turnOfVideo.className = 'turnOfVideo'
 
-    let pictureAndNamecontainer = document.createElement('div')
+    const pictureAndNamecontainer = document.createElement('div')
     pictureAndNamecontainer.style.position = "relative"
 
 
     pictureAndNamecontainer.innerHTML = '<svg viewBox="0 0 471 470" fill="none" xmlns="http://www.w3.org/2000/svg" class="proffesorNoCamSvg"> <g opacity="0.03" filter="url(#filter0_d_1547_11010)"> <path d="M235.203 418C345.108 418 434.203 328.905 434.203 219C434.203 109.095 345.108 20 235.203 20C125.299 20 36.2031 109.095 36.2031 219C36.2031 328.905 125.299 418 235.203 418Z" fill="white"></path> </g> <path opacity="0.05" d="M235.996 375.357C322.35 375.357 392.354 305.353 392.354 219C392.354 132.646 322.35 62.6426 235.996 62.6426C149.643 62.6426 79.6392 132.646 79.6392 219C79.6392 305.353 149.643 375.357 235.996 375.357Z" fill="white"></path> <path opacity="0.07" d="M235.997 332.715C298.799 332.715 349.711 281.803 349.711 219C349.711 156.198 298.799 105.286 235.997 105.286C173.194 105.286 122.282 156.198 122.282 219C122.282 281.803 173.194 332.715 235.997 332.715Z" fill="white"></path> <g filter="url(#filter1_d_1547_11010)"> <path d="M310.621 219C310.621 177.786 277.21 144.375 235.996 144.375C194.782 144.375 161.371 177.786 161.371 219C161.371 260.214 194.782 293.625 235.996 293.625C277.21 293.625 310.621 260.214 310.621 219Z" fill="white"></path> </g> <defs> <filter id="filter0_d_1547_11010" x="0.203125" y="0" width="470" height="470" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood> <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix> <feOffset dy="16"></feOffset> <feGaussianBlur stdDeviation="18"></feGaussianBlur> <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"></feColorMatrix> <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1547_11010"></feBlend> <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1547_11010" result="shape"></feBlend> </filter> <filter id="filter1_d_1547_11010" x="131.371" y="114.375" width="209.25" height="209.25" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood> <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix> <feOffset></feOffset> <feGaussianBlur stdDeviation="15"></feGaussianBlur> <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0"></feColorMatrix> <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1547_11010"></feBlend> <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1547_11010" result="shape"></feBlend> </filter> </defs></svg>'
     /* class="breathing-button" */
-    let professorImage = document.createElement('img')
+    const professorImage = document.createElement('img')
     professorImage.style.zIndex = '99'
     professorImage.style.position = 'relative'
     professorImage.style.top = '-9px'
@@ -1142,7 +1142,7 @@ function teacherEnteringRoom(participant) {
     pictureAndNamecontainer.append(professorImage)
 
 
-    let professorName = document.createElement('span')
+    const professorName = document.createElement('span')
     professorName.className = 'professorNoCamText'
 
     professorName.textContent = activeParticipant.name_of_user
@@ -1155,7 +1155,7 @@ function teacherEnteringRoom(participant) {
 
 
     if (!isAudio && call.is_anonym !== 1) {
-        let svgCrossCameraIcon2 = document.createElement('div')
+        const svgCrossCameraIcon2 = document.createElement('div')
         svgCrossCameraIcon2.className = 'svgCrossCameraIcon svgCrossCameraIcon2'
         svgCrossCameraIcon2.innerHTML = '<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.77762 0.305115L0.304688 1.77825L3.73428 5.20833H3.12421C1.97378 5.20833 1.04117 6.14107 1.04117 7.29167V17.7083C1.04117 18.8589 1.97378 19.7917 3.12421 19.7917H15.6225C16.3537 19.7917 16.997 19.4148 17.3687 18.8446L23.2181 24.6949L24.6911 23.2218L1.77762 0.305115ZM15.6225 17.0982L5.81733 7.29167H3.12421V17.7083H15.6225V17.0982ZM17.7054 8.73121L23.9545 5.60621V19.1355L21.8715 17.0522V8.97712L17.7054 11.0605V13.5425L15.6224 11.4592V7.29167H11.4555L9.37244 5.20833H15.6224C16.7728 5.20833 17.7054 6.14107 17.7054 7.29167V8.73121Z" fill="white"></path></svg>'
 
@@ -1220,7 +1220,7 @@ function teacherEnteringRoom(participant) {
 
         if (track.kind === "video") {
             if (track.trackName === 'screnShare') {
-                let videos = document.getElementsByClassName('videoBoxTeacher')[0].getElementsByTagName('video')
+                const videos = document.getElementsByClassName('videoBoxTeacher')[0].getElementsByTagName('video')
                 for (let i = videos.length - 1; i >= 0; i--) {
 
                     if (videos[i].classList.contains('screnShare')) {
@@ -1245,7 +1245,7 @@ function teacherEnteringRoom(participant) {
 
             if (track.trackName === 'screnShare') {
 
-                let videos = document.getElementById('privateTalkStudentHelder').getElementsByTagName('video')
+                const videos = document.getElementById('privateTalkStudentHelder').getElementsByTagName('video')
                 for (let i = videos.length - 1; i >= 0; i--) {
 
 
@@ -1301,11 +1301,11 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
         entering = others.filter(user => user.user_id == participant.identity)[0].name_of_user
     }
 
-    let notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
+    const notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
         username: studentUsername.name_of_user
     })
     let videoBoxCreated
-    let callType = call.call_type
+    const callType = call.call_type
 
     if (callType === 1) {
 
@@ -1340,9 +1340,9 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
         document.getElementsByClassName('videoBoxProfesorCont')[0].className = 'videoBoxProfesorCont'
         document.getElementsByClassName('videoBoxProfesorCont')[0].classList.add('small-8')
 
-        let noPinnedStudentsFrame = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
+        const noPinnedStudentsFrame = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
 
-        let calculateHeightHelper = document.getElementById('rowOne').getElementsByClassName('videoBox')
+        const calculateHeightHelper = document.getElementById('rowOne').getElementsByClassName('videoBox')
 
         if (noPinnedStudentsFrame.length < 2) {
 
@@ -1406,7 +1406,7 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
             name_of_user = 'You'
         }
 
-        let user_picture = others.filter(user => user.user_id == username)[0].user_image
+        const user_picture = others.filter(user => user.user_id == username)[0].user_image
 
         Toastify({
             text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + entering + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
@@ -1425,7 +1425,7 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
         addParticipantToParticipantsList(participant, entering, dataObj.active_users, 1)
 
-        let timingBoxRight = document.getElementById('timingBoxRight' + participant.identity)
+        const timingBoxRight = document.getElementById('timingBoxRight' + participant.identity)
 
         // on participants network quality changed
         participant.on("networkQualityLevelChanged", function () {
@@ -1455,10 +1455,10 @@ function studentEnteringRoom(participant, call, others, studentUsername, userObj
 
 function studentExitingRoom(username, call, others) {
 
-    let notificationStringLeft = getPoTranslate('NOTIFICATION_LEFT', {
+    const notificationStringLeft = getPoTranslate('NOTIFICATION_LEFT', {
         username: userObj1.name
     })
-    let videoBoxes = document.getElementsByClassName('videoBox')
+    const videoBoxes = document.getElementsByClassName('videoBox')
 
     if (call.call_type === CallTypes.ONE_TO_ONE) {
 
@@ -1488,7 +1488,7 @@ function studentExitingRoom(username, call, others) {
         name_of_user = 'You'
     }
 
-    let user_picture = others.filter(user => user.user_id == username)[0].user_image
+    const user_picture = others.filter(user => user.user_id == username)[0].user_image
 
     Toastify({
         text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + name_of_user + '</h5><p class="fl cw p0m0">' + notificationStringLeft + '</p></div>',
@@ -1515,7 +1515,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     audioBox.id = 'audio-track-' + participant.identity
 
     if (pointer === 'private') {
-        let elements = document.getElementsByClassName('videoBox');
+        const elements = document.getElementsByClassName('videoBox');
         if (elements.length > 0) {
             videoBox = elements[0];
             videoBox.innerHTML = "";
@@ -1531,10 +1531,10 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     videoBox.dataset.id = participant.identity
     videoBox.style.cssText = 'opacity:0; transition:0.2s; transform:scale(0);'
 
-    let position_span = document.createElement('div')
+    const position_span = document.createElement('div')
     position_span.className = 'position-span'
 
-    let optionButton = document.createElement('div')
+    const optionButton = document.createElement('div')
     optionButton.className = 'optionButton oButtonVideoCall'
     optionButton.dataset.id = participant.identity
     optionButton.setAttribute('data-opened', '0')
@@ -1542,11 +1542,11 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
     optionButton.addEventListener('click', window.clickOnOptionButton)
 
-    let dropdown_menu_field = document.createElement('ul')
+    const dropdown_menu_field = document.createElement('ul')
     dropdown_menu_field.className = 'dropdown-menu-field'
     dropdown_menu_field.dataset.id = participant.identity
 
-    let muteCall = document.createElement('li')
+    const muteCall = document.createElement('li')
     muteCall.innerHTML = '<span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.66667 5.49181L0.754181 1.57933L1.57914 0.75437L13.2458 12.421L12.4208 13.246L9.86161 10.6868C9.21614 11.1885 8.43541 11.5245 7.58333 11.6307V12.2502H9.33333V13.4168H4.66667V12.2502H6.41667V11.6307C4.11465 11.3437 2.33333 9.37994 2.33333 7.00016V5.8335H3.5V7.00016C3.5 8.93316 5.067 10.5002 7 10.5002C7.75589 10.5002 8.45582 10.2605 9.02796 9.85311L8.1853 9.01044C7.83792 9.21571 7.43272 9.3335 7 9.3335C5.71134 9.3335 4.66667 8.28883 4.66667 7.00016V5.49181ZM7.30217 8.12732C7.20579 8.15309 7.1045 8.16683 7 8.16683C6.35567 8.16683 5.83333 7.64449 5.83333 7.00016V6.65848L7.30217 8.12732ZM8.16667 2.91683V5.70853L9.33333 6.8752V2.91683C9.33333 1.62817 8.28866 0.583496 7 0.583496C5.92743 0.583496 5.0239 1.30717 4.75102 2.29289L5.83333 3.3752V2.91683C5.83333 2.2725 6.35567 1.75016 7 1.75016C7.64433 1.75016 8.16667 2.2725 8.16667 2.91683ZM11.2924 8.83429L10.3779 7.9198C10.4575 7.62675 10.5 7.31841 10.5 7.00016V5.8335H11.6667V7.00016C11.6667 7.65129 11.5333 8.27128 11.2924 8.83429Z" fill="#172B4D"></path></svg></span> <span> Mute User</span>'
     muteCall.setAttribute('data-muted', '0')
     muteCall.className = 'optionButtonMuted'
@@ -1555,8 +1555,8 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     // deals with mute funcitonality directly inside videoBox, not in participatns list
     muteCall.addEventListener('click', function (e) {
 
-        let audioHolder = document.getElementById('audio-track-' + participant.identity)
-        let parent = e.target.parentElement
+        const audioHolder = document.getElementById('audio-track-' + participant.identity)
+        const parent = e.target.parentElement
         //window.eTar
 
         if (call.call_type === 1) {
@@ -1590,7 +1590,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
                 //document.getElementById('audio-track-' + participant.identity).getElementsByTagName('audio')[0].pause()
 
             } else {
-                let videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
+                const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
 
                 videoBoxOptionButtonSpans[1].textContent = 'Muted by student'
                 // if  client mute this client for me
@@ -1617,7 +1617,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
         }
     })
 
-    let turnOffVideo = document.createElement('li')
+    const turnOffVideo = document.createElement('li')
     turnOffVideo.innerHTML = '<span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0.995811 0.170898L0.170853 0.995856L2.09169 2.91669H1.75C1.10567 2.91669 0.583338 3.43903 0.583338 4.08336V9.91669C0.583338 10.561 1.10567 11.0834 1.75 11.0834H8.75C9.15958 11.0834 9.51986 10.8723 9.72802 10.553L13.0042 13.8292L13.8291 13.0042L0.995811 0.170898ZM8.75 9.57501L3.25835 4.08336H1.75V9.91669H8.75V9.57501ZM9.91667 4.8895L13.4167 3.1395V10.7159L12.25 9.54925V5.02721L9.91667 6.19388V7.58382L8.75001 6.41715V4.08336H6.41622L5.24955 2.91669H8.75001C9.39434 2.91669 9.91667 3.43903 9.91667 4.08336V4.8895Z" fill="#172B4D"></path></svg></span> <span>Turn off Video</span>'
     turnOffVideo.setAttribute('data-video', '1')
     turnOffVideo.className = 'optionButtonVideoMuted'
@@ -1689,7 +1689,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     if (pointer === "private") {
 
     } else if (pointer === "group") {
-        let pinStudent = document.createElement('li')
+        const pinStudent = document.createElement('li')
         pinStudent.innerHTML = ' <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.00883 0.485054C4.19755 0.2964 4.42905 0.156121 4.68363 0.0761506C4.93821 -0.00381949 5.20834 -0.0211147 5.47104 0.0257364C5.73374 0.0725874 5.98124 0.182198 6.19248 0.345245C6.40372 0.508291 6.57245 0.719949 6.68432 0.962212L7.26467 2.21854C7.44968 2.61975 7.72341 2.97369 8.06519 3.25364C8.40698 3.5336 8.8079 3.73226 9.23768 3.83463L11.561 4.38752C12.822 4.68764 13.2651 6.2545 12.3487 7.17094L10.2611 9.25756L13.783 12.7794C13.8508 12.845 13.9048 12.9234 13.942 13.01C13.9792 13.0966 13.9987 13.1898 13.9995 13.2841C14.0003 13.3784 13.9823 13.4719 13.9465 13.5591C13.9108 13.6464 13.858 13.7256 13.7913 13.7923C13.7246 13.8589 13.6453 13.9116 13.558 13.9473C13.4707 13.9829 13.3772 14.0008 13.283 14C13.1887 13.9991 13.0955 13.9795 13.0089 13.9422C12.9223 13.905 12.844 13.8508 12.7785 13.783L9.25756 10.2611L7.17094 12.3487C6.2545 13.2651 4.68764 12.822 4.38752 11.561L3.83463 9.23768C3.73226 8.8079 3.5336 8.40698 3.25364 8.06519C2.97369 7.72341 2.61975 7.44968 2.21854 7.26467L0.962212 6.68432C0.719948 6.57245 0.508291 6.40372 0.345245 6.19248C0.182198 5.98124 0.0725874 5.73374 0.0257364 5.47104C-0.0211147 5.20834 -0.00381949 4.93821 0.0761506 4.68363C0.156121 4.42905 0.2964 4.19755 0.485054 4.00883L4.00883 0.485054ZM5.39486 1.55677C5.37889 1.52211 5.35478 1.49182 5.32458 1.4685C5.29438 1.44517 5.25899 1.42949 5.22142 1.42279C5.18385 1.4161 5.14522 1.41859 5.10882 1.43004C5.07242 1.4415 5.03933 1.46159 5.01237 1.4886L1.4886 5.01237C1.46159 5.03933 1.4415 5.07242 1.43004 5.10882C1.41859 5.14522 1.4161 5.18385 1.42279 5.22142C1.42949 5.25899 1.44517 5.29438 1.4685 5.32458C1.49182 5.35478 1.52211 5.37889 1.55677 5.39486L2.81404 5.97521C3.41 6.25043 3.93573 6.65731 4.35162 7.16519C4.76751 7.67308 5.06271 8.26873 5.21498 8.90727L5.76787 11.2306C5.77748 11.2716 5.79788 11.3094 5.82697 11.3399C5.85605 11.3704 5.89277 11.3926 5.93331 11.4042C5.97385 11.4158 6.01675 11.4163 6.05757 11.4058C6.09839 11.3952 6.13566 11.374 6.1655 11.3442L11.3442 6.1655C11.374 6.13566 11.3952 6.09839 11.4058 6.05757C11.4163 6.01675 11.4158 5.97385 11.4042 5.93331C11.3926 5.89277 11.3704 5.85605 11.3399 5.82697C11.3094 5.79788 11.2716 5.77748 11.2306 5.76787L8.90727 5.21498C8.26844 5.0628 7.67251 4.76754 7.16444 4.35147C6.65636 3.9354 6.2494 3.40938 5.97426 2.81309L5.39486 1.55677Z" fill="#172B4D"></path></svg>  </span><span> Pin User </span>'
         pinStudent.setAttribute('data-pinned', '0')
         pinStudent.dataset.id = participant.identity
@@ -1702,7 +1702,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     if (call.user_type == UserTypes.PROVIDER) {
 
 
-        let kickUser = document.createElement('li')
+        const kickUser = document.createElement('li')
         kickUser.innerHTML = ' <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.00883 0.485054C4.19755 0.2964 4.42905 0.156121 4.68363 0.0761506C4.93821 -0.00381949 5.20834 -0.0211147 5.47104 0.0257364C5.73374 0.0725874 5.98124 0.182198 6.19248 0.345245C6.40372 0.508291 6.57245 0.719949 6.68432 0.962212L7.26467 2.21854C7.44968 2.61975 7.72341 2.97369 8.06519 3.25364C8.40698 3.5336 8.8079 3.73226 9.23768 3.83463L11.561 4.38752C12.822 4.68764 13.2651 6.2545 12.3487 7.17094L10.2611 9.25756L13.783 12.7794C13.8508 12.845 13.9048 12.9234 13.942 13.01C13.9792 13.0966 13.9987 13.1898 13.9995 13.2841C14.0003 13.3784 13.9823 13.4719 13.9465 13.5591C13.9108 13.6464 13.858 13.7256 13.7913 13.7923C13.7246 13.8589 13.6453 13.9116 13.558 13.9473C13.4707 13.9829 13.3772 14.0008 13.283 14C13.1887 13.9991 13.0955 13.9795 13.0089 13.9422C12.9223 13.905 12.844 13.8508 12.7785 13.783L9.25756 10.2611L7.17094 12.3487C6.2545 13.2651 4.68764 12.822 4.38752 11.561L3.83463 9.23768C3.73226 8.8079 3.5336 8.40698 3.25364 8.06519C2.97369 7.72341 2.61975 7.44968 2.21854 7.26467L0.962212 6.68432C0.719948 6.57245 0.508291 6.40372 0.345245 6.19248C0.182198 5.98124 0.0725874 5.73374 0.0257364 5.47104C-0.0211147 5.20834 -0.00381949 4.93821 0.0761506 4.68363C0.156121 4.42905 0.2964 4.19755 0.485054 4.00883L4.00883 0.485054ZM5.39486 1.55677C5.37889 1.52211 5.35478 1.49182 5.32458 1.4685C5.29438 1.44517 5.25899 1.42949 5.22142 1.42279C5.18385 1.4161 5.14522 1.41859 5.10882 1.43004C5.07242 1.4415 5.03933 1.46159 5.01237 1.4886L1.4886 5.01237C1.46159 5.03933 1.4415 5.07242 1.43004 5.10882C1.41859 5.14522 1.4161 5.18385 1.42279 5.22142C1.42949 5.25899 1.44517 5.29438 1.4685 5.32458C1.49182 5.35478 1.52211 5.37889 1.55677 5.39486L2.81404 5.97521C3.41 6.25043 3.93573 6.65731 4.35162 7.16519C4.76751 7.67308 5.06271 8.26873 5.21498 8.90727L5.76787 11.2306C5.77748 11.2716 5.79788 11.3094 5.82697 11.3399C5.85605 11.3704 5.89277 11.3926 5.93331 11.4042C5.97385 11.4158 6.01675 11.4163 6.05757 11.4058C6.09839 11.3952 6.13566 11.374 6.1655 11.3442L11.3442 6.1655C11.374 6.13566 11.3952 6.09839 11.4058 6.05757C11.4163 6.01675 11.4158 5.97385 11.4042 5.93331C11.3926 5.89277 11.3704 5.85605 11.3399 5.82697C11.3094 5.79788 11.2716 5.77748 11.2306 5.76787L8.90727 5.21498C8.26844 5.0628 7.67251 4.76754 7.16444 4.35147C6.65636 3.9354 6.2494 3.40938 5.97426 2.81309L5.39486 1.55677Z" fill="#172B4D"></path> </svg></span> <span> Kick User </span>'
         kickUser.addEventListener('click', function () {
 
@@ -1740,7 +1740,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
     //adding turned of video box
 
-    let turnOfVideo = document.createElement('div')
+    const turnOfVideo = document.createElement('div')
     turnOfVideo.className = 'turnOfVideo'
 
 
@@ -1775,19 +1775,19 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
 
 
-    let pictureAndNamecontainer = document.createElement('div')
+    const pictureAndNamecontainer = document.createElement('div')
 
-    let imageStudent = document.createElement('img')
+    const imageStudent = document.createElement('img')
     imageStudent.src = studentUsername.user_image
 
-    let studentName = document.createElement('p')
+    const studentName = document.createElement('p')
     studentName.textContent = studentUsername.name_of_user
 
-    let divForStudentImage = document.createElement('div')
+    const divForStudentImage = document.createElement('div')
     divForStudentImage.className = 'divForStudentImage'
     divForStudentImage.appendChild(imageStudent)
 
-    let svgCrossCameraIcon = document.createElement('div')
+    const svgCrossCameraIcon = document.createElement('div')
     svgCrossCameraIcon.className = 'svgCrossCameraIcon svgCrossCameraIcon1'
     svgCrossCameraIcon.innerHTML = '<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.77762 0.305115L0.304688 1.77825L3.73428 5.20833H3.12421C1.97378 5.20833 1.04117 6.14107 1.04117 7.29167V17.7083C1.04117 18.8589 1.97378 19.7917 3.12421 19.7917H15.6225C16.3537 19.7917 16.997 19.4148 17.3687 18.8446L23.2181 24.6949L24.6911 23.2218L1.77762 0.305115ZM15.6225 17.0982L5.81733 7.29167H3.12421V17.7083H15.6225V17.0982ZM17.7054 8.73121L23.9545 5.60621V19.1355L21.8715 17.0522V8.97712L17.7054 11.0605V13.5425L15.6224 11.4592V7.29167H11.4555L9.37244 5.20833H15.6224C16.7728 5.20833 17.7054 6.14107 17.7054 7.29167V8.73121Z" fill="white"></path></svg>'
     if (!isAudio) {
@@ -1808,7 +1808,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
         videoBox.insertBefore(position_span, videoBox.firstChild)
     }
 
-    let turnOnVideo = document.createElement('div')
+    const turnOnVideo = document.createElement('div')
 
 
 
@@ -1885,7 +1885,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
             if (track.trackName === 'screnShare') {
 
-                let videos = document.getElementById('privateTalkStudentHelder').getElementsByTagName('video')
+                const videos = document.getElementById('privateTalkStudentHelder').getElementsByTagName('video')
 
                 for (let i = videos.length - 1; i >= 0; i--) {
 
@@ -1951,7 +1951,7 @@ function disConnectFromRoom() {
 
     twilioRoom.disconnect()
 
-    let popupers = document.getElementsByClassName('popuper')
+    const popupers = document.getElementsByClassName('popuper')
     for (let i = 0; i < popupers.length; i++) {
         if (popupers[i].parentElement.id !== 'reviewPopUp') {
             closePopup(popupers[i].parentElement.id)
@@ -2017,7 +2017,7 @@ function applyInputDeviceSelection(deviceId, localTrack, kind) {
 
     // debugging
 
-    var constraints = {
+    const constraints = {
         deviceId: {
             exact: deviceId
         }
@@ -2065,8 +2065,8 @@ async function checkPermissionsAndPublishTracks() {
     if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
         bothAllowed = true
     } else {
-        let permissions = []
-        let permissionTypes = ["microphone"]
+        const permissions = []
+        const permissionTypes = ["microphone"]
 
         if (!isAudio) {
             permissionTypes.push("camera")
@@ -2250,7 +2250,7 @@ async function checkPermissionsAndPublishTracks() {
                 }).then(response => response.json())
                     .then(response => {
 
-                        let active_users = response.data.active_users
+                        const active_users = response.data.active_users
 
                         for (let i = 0; i < active_users.length; i++) {
                             if (userObj1.id == active_users[i].user_id) {
@@ -2344,7 +2344,7 @@ function getDeviceSelectionOptions(options) {
     return ensureMediaPermissions(options).then(function () {
         return navigator.mediaDevices.enumerateDevices().then(function (deviceInfos) {
 
-            var kinds = ['audioinput', 'videoinput']
+            const kinds = ['audioinput', 'videoinput']
 
             return kinds.reduce(function (deviceSelectionOptions, kind) {
                 deviceSelectionOptions[kind] = getDevicesOfKind(deviceInfos, kind)
@@ -2381,7 +2381,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
         twilioRoom.localParticipant.publishTrack(track).then(function (publication) {
             if (pointerForInteractiveOne) {
                 console.log('ovde nismo svakako');
-                let participantVideoFrame = getParticipantVideoFrame(userObj1.id)
+                const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
                 trackSubscribed(
                     participantVideoFrame.getElementsByClassName("turnOnVideo")[0],
@@ -2424,7 +2424,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                         }).then(response => response.json())
                             .then(response => {
 
-                                let active_users = response.data.active_users
+                                const active_users = response.data.active_users
 
                                 for (let i = 0; i < active_users.length; i++) {
                                     if (userObj1.id == active_users[i].user_id) {
@@ -2465,7 +2465,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                             }
                         }).then(response => response.json())
                             .then(response => {
-                                let active_users = response.data.active_users
+                                const active_users = response.data.active_users
 
                                 for (let i = 0; i < active_users.length; i++) {
                                     if (userObj1.id == active_users[i].user_id) {
@@ -2499,7 +2499,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                 } else if (call.user_type == UserTypes.CLIENT) {
                     console.log('mi ovde nismo 4344411111');
                     if (publication.track.kind == "video") {
-                        let participantVideoFrame = getParticipantVideoFrame(userObj1.id)
+                        const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
                         trackSubscribed(
                             participantVideoFrame.getElementsByClassName("turnOnVideo")[0],
@@ -2522,7 +2522,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                         }).then(response => response.json())
                             .then(response => {
 
-                                let active_users = response.data.active_users
+                                const active_users = response.data.active_users
                                 if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && call.user_type == UserTypes.CLIENT) {
                                     track.disable()
 
@@ -2556,7 +2556,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                             })
                     } else if (publication.track.kind == "audio") {
 
-                        let participantVideoFrame = getParticipantVideoFrame(userObj1.id)
+                        const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
 
                         trackSubscribed(
@@ -2578,7 +2578,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                         }).then(response => response.json())
                             .then(response => {
 
-                                let active_users = response.data.active_users
+                                const active_users = response.data.active_users
                                 if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && call.user_type == UserTypes.CLIENT) {
                                     track.disable()
                                     call.muted = true
@@ -2632,21 +2632,21 @@ function updateDeviceSelectionOptions(options) {
     return getDeviceSelectionOptions(options)
         .then(function (deviceSelectionOptions) {
             ['audioinput', 'videoinput'].forEach(function (kind) {
-                var kindDeviceInfos = deviceSelectionOptions[kind];
-                var select = deviceSelections[kind];
+                const kindDeviceInfos = deviceSelectionOptions[kind];
+                const select = deviceSelections[kind];
 
                 [].slice.call(select.children).forEach(function (option) {
                     option.remove();
                 });
 
                 kindDeviceInfos.forEach(function (kindDeviceInfo) {
-                    var deviceId = kindDeviceInfo.deviceId;
-                    var label = 'Default'
+                    const deviceId = kindDeviceInfo.deviceId;
+                    let label = 'Default'
                     if (kindDeviceInfo.label && kindDeviceInfo.label.length > 0) {
                         label = kindDeviceInfo.label
                     }
 
-                    var option = document.createElement('option');
+                    const option = document.createElement('option');
                     option.value = deviceId;
 
                     option.appendChild(document.createTextNode(label));
@@ -2816,14 +2816,14 @@ function getRoomStatusBeforeConnect() {
                     //inputing  room name
                     document.getElementsByClassName('heading-group')[0].getElementsByTagName('p')[0].textContent = call.room_name
 
-                    let callStartTime = isSafari ? response.data.talk_start_time.replaceAll('-', '/') : response.data.talk_start_time
+                    const callStartTime = isSafari ? response.data.talk_start_time.replaceAll('-', '/') : response.data.talk_start_time
 
                     let startTime = new Date(callStartTime)
 
 
                     startTime = new Date(startTime); // Date object
 
-                    let callEndTime = isSafari ? response.data.talk_end_time.replaceAll('-', '/') : response.data.talk_end_time
+                    const callEndTime = isSafari ? response.data.talk_end_time.replaceAll('-', '/') : response.data.talk_end_time
 
                     let endTime = new Date(callEndTime);
 

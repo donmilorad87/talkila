@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="UserDontShowAgain",
  *     description="UserDontShowAgain - model",
+ *
  *     @OA\Xml(
  *         name="UserDontShowAgain"
  *     )
  * )
  */
-
 class UserDontShowAgain
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class UserDontShowAgain
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -41,11 +40,9 @@ class UserDontShowAgain
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -56,11 +53,9 @@ class UserDontShowAgain
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -71,11 +66,9 @@ class UserDontShowAgain
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user_id",
      *      description="user_id - integer",
@@ -84,13 +77,11 @@ class UserDontShowAgain
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="dont_show_again_user_id",
      *      description="dont_show_again_user_id - integer",
@@ -99,13 +90,11 @@ class UserDontShowAgain
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $dont_show_again_user_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user",
      *      description="user - User",
@@ -114,10 +103,7 @@ class UserDontShowAgain
      *      type="User"
      * )
      *
-     * @var \App\Virtual\Models\User
+     * @var User
      */
-
     public $user;
-
-
 }

@@ -3,20 +3,23 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\UserFollowed
  *
  * @property int $id
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
  * @property int $follower_user_id
- * @property-read \App\Models\User $follower_user
- * @property-read \App\Models\User $user
+ * @property-read User $follower_user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed query()
@@ -27,6 +30,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class UserFollowed extends Models\UserFollowed
@@ -36,7 +40,7 @@ class UserFollowed extends Models\UserFollowed
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

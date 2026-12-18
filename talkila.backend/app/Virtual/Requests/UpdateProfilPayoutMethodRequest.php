@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateProfilPayoutMethodRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $method;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateProfilPayoutMethodRequest
      *
      * @var string
      */
-
     public $value;
-
 
     /**
      * @OA\Property(
@@ -68,11 +62,9 @@ class UpdateProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -128,11 +114,7 @@ class UpdateProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
 }

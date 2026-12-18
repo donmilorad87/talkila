@@ -8,7 +8,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreTalkRequest
- * @package App\Http\Requests
  */
 class StoreTalkRequest extends FormRequest
 {
@@ -23,56 +22,56 @@ class StoreTalkRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'teacher_user_id'       => [
+            'teacher_user_id' => [
                 'required',
                 'integer',
             ],
-            'languages_id'          => [
+            'languages_id' => [
                 'required',
                 'integer',
             ],
-            'anonym_call'           => [
-                'required',
-                'integer',
-                'max:9',
-            ],
-            'call_type'             => [
+            'anonym_call' => [
                 'required',
                 'integer',
                 'max:9',
             ],
-            'talk_type'             => [
+            'call_type' => [
                 'required',
                 'integer',
                 'max:9',
             ],
-            'interactive_mode'      => [
+            'talk_type' => [
+                'required',
+                'integer',
+                'max:9',
+            ],
+            'interactive_mode' => [
                 'sometimes',
                 'nullable',
                 'integer',
                 'in:1,2,3',
             ],
-            'headline'              => [
+            'headline' => [
                 'required',
                 'max:100',
             ],
-            'description'           => [
+            'description' => [
                 'required',
             ],
-            'duration'              => [
+            'duration' => [
                 'required',
                 'integer',
                 'max:999',
             ],
-            'start_time'            => [
+            'start_time' => [
                 'nullable',
             ],
-            'end_time'              => [
+            'end_time' => [
                 'nullable',
             ],
             'finance_currencies_id' => [
@@ -80,21 +79,21 @@ class StoreTalkRequest extends FormRequest
                 'integer',
                 'max:999',
             ],
-            'price'                 => [
+            'price' => [
                 'required',
                 'numeric',
                 'between:10,10000',
             ],
-            'max_participiants'     => [
+            'max_participiants' => [
                 'required',
                 'integer',
                 'max:30',
             ],
-            'billing_address_id'    => [
+            'billing_address_id' => [
                 'required',
                 'integer',
             ],
-            'talk_categories_id'    => [
+            'talk_categories_id' => [
                 'nullable',
                 'integer',
             ],
@@ -102,11 +101,11 @@ class StoreTalkRequest extends FormRequest
                 'nullable',
                 'integer',
             ],
-            'reviews'               => [
+            'reviews' => [
                 'nullable',
                 'integer',
             ],
-            'ratings'               => [
+            'ratings' => [
                 'nullable',
                 'numeric',
                 'between:0,99999.99',

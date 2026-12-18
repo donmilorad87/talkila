@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserReportType;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserReportTypeRequest
- * @package App\Http\Requests
  */
 class UpdateUserReportTypeRequest extends FormRequest
 {

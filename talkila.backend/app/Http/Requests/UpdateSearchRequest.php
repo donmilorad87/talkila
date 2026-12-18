@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Search;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateSearchRequest
- * @package App\Http\Requests
  */
 class UpdateSearchRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateSearchRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -33,7 +31,7 @@ class UpdateSearchRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'term'    => [
+            'term' => [
                 'required',
                 'max:45',
             ],

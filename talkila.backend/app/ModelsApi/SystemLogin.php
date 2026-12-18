@@ -3,6 +3,8 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\SystemLogin
@@ -10,11 +12,12 @@ use App\Models;
  * @property int $id
  * @property int|null $login_type
  * @property int|null $type
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin query()
@@ -25,6 +28,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class SystemLogin extends Models\SystemLogin

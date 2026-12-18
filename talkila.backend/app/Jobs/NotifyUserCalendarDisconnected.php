@@ -36,11 +36,11 @@ class NotifyUserCalendarDisconnected implements ShouldQueue
         app()->setLocale($this->user->last_language);
 
         $data = [
-            'user_id'            => $this->user->id,
+            'user_id' => $this->user->id,
             'notification_value' => $this->user->id,
-            'type'               => __('NOTIFICATION_CALENDAR_DISCONNECTED'),
+            'type' => __('NOTIFICATION_CALENDAR_DISCONNECTED'),
             'notification_title' => __('NOTIFICATION_CLIENT_CALENDAR_DISCONNECTED_TITLE'),
-            'notification_body'  => __('NOTIFICATION_CLIENT_CALENDAR_DISCONNECTED_BODY'),
+            'notification_body' => __('NOTIFICATION_CLIENT_CALENDAR_DISCONNECTED_BODY'),
         ];
 
         HelperModel::sendPushNotification($data);

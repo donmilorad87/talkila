@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\CallsCancellationReason;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyCallsCancellationReasonRequest
- * @package App\Http\Requests
  */
 class MassDestroyCallsCancellationReasonRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyCallsCancellationReasonRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:calls_cancellation_reasons,id',
         ];
     }

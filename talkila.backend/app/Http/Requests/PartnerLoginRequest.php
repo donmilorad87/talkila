@@ -11,23 +11,19 @@ class PartnerLoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
-        return !auth()->guard('partner')->check();
+        return ! auth()->guard('partner')->check();
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
         return [
-            'email'    => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'email'],
             'password' => ['required'],
         ];
     }
@@ -49,7 +45,6 @@ class PartnerLoginRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -61,7 +56,7 @@ class PartnerLoginRequest extends FormRequest
             response()->json([
                 'success' => false,
                 'message' => __('REQUEST_FAILED'),
-                'errors'  => $validator->errors(),
+                'errors' => $validator->errors(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY)
         );
     }

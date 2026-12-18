@@ -6,17 +6,19 @@ use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\WalletHistory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Exceptions\IncompletePayment;
+use Stripe\StripeClient;
 
 class StripeController extends Controller
 {
     public function createCustomer(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::StripeController::createCustomer::$request');
+            Log::notice("\n\n".'::StripeController::createCustomer::$request');
             Log::notice($request);
             $user = $request->user();
 
@@ -24,15 +26,15 @@ class StripeController extends Controller
 
             return response()->json([
                 'stripeCustomer' => $stripeCustomer,
-                'success'        => true,
+                'success' => true,
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8000, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8000,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8000,
                 'success' => false,
             ], 500);
         }
@@ -41,25 +43,25 @@ class StripeController extends Controller
     public function updateCustomer(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
             $options = [];
-            $user    = $request->user();
+            $user = $request->user();
 
             $stripeCustomer = $user->updateStripeCustomer($options);
 
             return response()->json([
                 'stripeCustomer' => $stripeCustomer,
-                'success'        => true,
+                'success' => true,
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8001, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8001,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8001,
                 'success' => false,
             ], 500);
         }
@@ -68,22 +70,22 @@ class StripeController extends Controller
     public function retrieveCustomer(int $stripeId)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$stripeId');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$stripeId');
             Log::notice($stripeId);
 
             $user = Cashier::findBillable($stripeId);
 
             return response()->json([
-                'user'    => $user,
+                'user' => $user,
                 'success' => true,
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8002, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8002,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8002,
                 'success' => false,
             ], 500);
         }
@@ -92,7 +94,7 @@ class StripeController extends Controller
     public function determineUserPaymentMethods(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
             $user = $request->user();
@@ -101,30 +103,30 @@ class StripeController extends Controller
                 if ($user->hasDefaultPaymentMethod()) {
                     return response()->json([
                         'defaultPaymentMethod' => true,
-                        'hasPaymentMethod'     => true,
-                        'success'              => true,
+                        'hasPaymentMethod' => true,
+                        'success' => true,
                     ], 200);
                 } else {
                     return response()->json([
                         'defaultPaymentMethod' => false,
-                        'hasPaymentMethod'     => true,
-                        'success'              => true,
+                        'hasPaymentMethod' => true,
+                        'success' => true,
                     ], 200);
                 }
             } else {
                 return response()->json([
                     'defaultPaymentMethod' => false,
-                    'hasPaymentMethod'     => false,
-                    'success'              => true,
+                    'hasPaymentMethod' => false,
+                    'success' => true,
                 ], 200);
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8004, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8004,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8004,
                 'success' => false,
             ], 500);
         }
@@ -137,29 +139,29 @@ class StripeController extends Controller
         if (! isset($user->id)) {
             return response()->json([
                 'success' => false,
-                'message' => __('USER_NOT_FOUND'), //"User not found.",
+                'message' => __('USER_NOT_FOUND'), // "User not found.",
             ], 200);
         } else {
             if (empty($request->payment_method)) {
                 return response()->json([
                     'success' => false,
-                    'message' => __('PAYMENT_METHOD_REQUIRED'), //"User not found.",
+                    'message' => __('PAYMENT_METHOD_REQUIRED'), // "User not found.",
                 ], 200);
             }
         }
 
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$paymentMethod');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentMethod');
             Log::notice($request->payment_method);
 
             $user->createOrGetStripeCustomer();
             $user->updateDefaultPaymentMethod($request->payment_method);
 
             // Remove Duplicate Cards by fingerprint
-            $paymentMethods       = $user->paymentMethods();
+            $paymentMethods = $user->paymentMethods();
             $defaultPaymentMethod = $user->defaultPaymentMethod();
 
             $deleted_method = null;
@@ -171,15 +173,14 @@ class StripeController extends Controller
                     $defaultPaymentMethod->id != $paymentMethod->id
                 ) {
                     $deleted_method = [
-                        'card_id'              => $paymentMethod->id,
+                        'card_id' => $paymentMethod->id,
                         'card_last_four_digit' => $paymentMethod->card->last4,
-                        'card_month_expire'    => $paymentMethod->card->exp_month,
-                        'card_year_expire'     => $paymentMethod->card->exp_year,
-                        'card_brand'           => $paymentMethod->card->brand,
-                        'name'                 => $paymentMethod->billing_details->name,
-                        'is_default'           => false,
+                        'card_month_expire' => $paymentMethod->card->exp_month,
+                        'card_year_expire' => $paymentMethod->card->exp_year,
+                        'card_brand' => $paymentMethod->card->brand,
+                        'name' => $paymentMethod->billing_details->name,
+                        'is_default' => false,
                     ];
-
 
                     $paymentMethod->delete();
                 }
@@ -187,12 +188,12 @@ class StripeController extends Controller
 
             return $this->retrievePaymentMethods($request, __('CREDIT_CARD_ADDED_SUCCESSFULLY'), $deleted_method);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8005, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8005,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8005,
                 'success' => false,
             ], 500);
         }
@@ -201,34 +202,34 @@ class StripeController extends Controller
     public function retrievePaymentMethods(Request $request, $message = null, $deleted_method = null)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$message');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$message');
             Log::notice($message);
 
-            $user           = $request->user();
+            $user = $request->user();
             $paymentMethods = $user->paymentMethods();
 
             $intent = $user->createSetupIntent();
 
-            //$defaultPaymentMethod = $user->defaultPaymentMethod();
+            // $defaultPaymentMethod = $user->defaultPaymentMethod();
 
-            //dd($paymentMethods->toArray(), $defaultPaymentMethod,  $intent);
+            // dd($paymentMethods->toArray(), $defaultPaymentMethod,  $intent);
             $cardArr = [];
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$paymentMethods');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentMethods');
             Log::notice($paymentMethods);
 
             foreach ($paymentMethods as $paymentMethod) {
                 $cardArr[] = [
-                    'card_id'              => $paymentMethod->id,
+                    'card_id' => $paymentMethod->id,
                     'card_last_four_digit' => $paymentMethod->card->last4,
-                    'card_month_expire'    => $paymentMethod->card->exp_month,
-                    'card_year_expire'     => $paymentMethod->card->exp_year,
-                    'card_brand'           => $paymentMethod->card->brand,
-                    //'default_card'       => ($defaultPaymentMethod->id == $paymentMethod->id),
-                    'name'                 => $paymentMethod->billing_details->name,
+                    'card_month_expire' => $paymentMethod->card->exp_month,
+                    'card_year_expire' => $paymentMethod->card->exp_year,
+                    'card_brand' => $paymentMethod->card->brand,
+                    // 'default_card'       => ($defaultPaymentMethod->id == $paymentMethod->id),
+                    'name' => $paymentMethod->billing_details->name,
                 ];
             }
 
@@ -238,17 +239,17 @@ class StripeController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => $message ?? __('CARD_LIST_BY_USER'), //"Card list by user.",
-                'data'    => $cardArr ?? [],
-                'intent'  => $intent->client_secret,
+                'message' => $message ?? __('CARD_LIST_BY_USER'), // "Card list by user.",
+                'data' => $cardArr ?? [],
+                'intent' => $intent->client_secret,
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8003, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8003,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8003,
                 'success' => false,
             ], 500);
         }
@@ -261,18 +262,18 @@ class StripeController extends Controller
         if (! isset($user->id)) {
             return response()->json([
                 'success' => false,
-                'message' => __('USER_NOT_FOUND'), //"User not found.",
+                'message' => __('USER_NOT_FOUND'), // "User not found.",
             ], 200);
         }
 
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$paymentMethod');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentMethod');
             Log::notice($request->card_id);
 
-            $user          = $request->user();
+            $user = $request->user();
             $paymentMethod = $user->findPaymentMethod($request->card_id);
 
             if (empty($paymentMethod)) {
@@ -294,12 +295,12 @@ class StripeController extends Controller
                 'message' => __('CARD_REMOVED_SUCCESSFULLY'),
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8006, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8006,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8006,
                 'success' => false,
             ], 500);
         }
@@ -308,7 +309,7 @@ class StripeController extends Controller
     public function simpleCharge(Request $request, $sourceOfPayment, float $price, int $bookingId = 0)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request->all());
 
             if ($request->has('fake_user_id')) {
@@ -327,8 +328,8 @@ class StripeController extends Controller
             // Build charge options for modern Stripe API
             $chargeOption = [
                 'payment_method_types' => ['card'],
-                'expand'               => ['latest_charge'],
-                'return_url'           => url('/settings/wallets'),
+                'expand' => ['latest_charge'],
+                'return_url' => url('/settings/wallets'),
             ];
 
             if ($sourceOfPayment == WalletHistory::SOURCE['BOOKING']) {
@@ -350,11 +351,11 @@ class StripeController extends Controller
                 ?? ($stripeCharge->charges->data[0] ?? null);
 
             if (! $chargeData) {
-                Log::notice(self::class . '::' . __FUNCTION__ . ' :: No charge data in response');
+                Log::notice(self::class.'::'.__FUNCTION__.' :: No charge data in response');
                 Log::notice($stripeCharge->toArray());
 
                 return [
-                    'data'    => $stripeCharge,
+                    'data' => $stripeCharge,
                     'message' => __('UNEXPECTED_RESPONSE'),
                     'success' => false,
                 ];
@@ -365,7 +366,7 @@ class StripeController extends Controller
                 ? $chargeData->amount
                 : $stripeCharge->amount;
 
-            $wallethistory = new WalletHistory();
+            $wallethistory = new WalletHistory;
             $responseFromWalletHistory = $wallethistory->addFundsInWallet(
                 $user,
                 ($chargeAmount / 100),
@@ -385,37 +386,37 @@ class StripeController extends Controller
             }
 
             return [
-                'data'    => $stripeCharge,
+                'data' => $stripeCharge,
                 'message' => $responseFromWalletHistory['message'],
                 'success' => true,
             ];
         } catch (IncompletePayment $exception) {
             $redirectUrl = match ($sourceOfPayment) {
-                WalletHistory::SOURCE['BOOKING']   => '/booking-payment',
+                WalletHistory::SOURCE['BOOKING'] => '/booking-payment',
                 WalletHistory::SOURCE['EXTENSION'] => '/talk/incall',
-                default                            => '/settings/wallets',
+                default => '/settings/wallets',
             };
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (IncompletePayment)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (IncompletePayment)::');
             Log::notice(route('cashier.payment', [$exception->payment->id, 'redirect' => $redirectUrl], false));
 
-            $wallethistory             = new WalletHistory();
+            $wallethistory = new WalletHistory;
             $responseFromWalletHistory = $wallethistory->addFundsInWallet($user, $price, WalletHistory::TYPE['CREDIT'], $bookingId, $exception->payment->id, $exception->payment, WalletHistory::STATUS['PENDING'], $sourceOfPayment);
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8008, self::class, __FUNCTION__);
 
             return [
-                'message'  => 'Error: ' . Handler::TYPE_EXCEPTION_8008,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8008,
                 'redirect' => route('cashier.payment', [$exception->payment->id, 'redirect' => $redirectUrl], false),
-                'success'  => false,
+                'success' => false,
             ];
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8008, self::class, __FUNCTION__);
 
             return [
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8008,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8008,
                 'success' => false,
             ];
         }
@@ -424,10 +425,10 @@ class StripeController extends Controller
     public function refundCharge($user, $payment)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$user');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$user');
             Log::notice($user);
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$payment');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$payment');
             Log::notice($payment);
 
             $user->refund($payment->id);
@@ -436,21 +437,21 @@ class StripeController extends Controller
                 'success' => true,
             ], 200);
         } catch (IncompletePayment $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8009, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8009,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8009,
                 'success' => false,
             ], 500);
         }
     }
 
-    public function getSetupIntent($request): \Illuminate\Http\JsonResponse
+    public function getSetupIntent($request): JsonResponse
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
             $user = $request->user();
@@ -459,20 +460,19 @@ class StripeController extends Controller
 
             return response()->json([
                 'success' => true,
-                'intent'  => $intent->client_secret,
+                'intent' => $intent->client_secret,
             ], 200);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8010, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_8010,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8010,
                 'success' => false,
             ], 500);
         }
     }
-
 
     //    public function storePaymentMethods(Int $stripeId)
     //    {
@@ -498,11 +498,10 @@ class StripeController extends Controller
     //        }
     //    }
 
-
     public function captureStripePayment($paymentIntent)
     {
         try {
-            $stripe = new \Stripe\StripeClient(
+            $stripe = new StripeClient(
                 config('services.stripe.secret')
             );
             $stripe->paymentIntents->capture(
@@ -530,7 +529,7 @@ class StripeController extends Controller
     public function cancelStripePaymentIntent($paymentIntent)
     {
         try {
-            $stripe = new \Stripe\StripeClient(
+            $stripe = new StripeClient(
                 config('services.stripe.secret')
             );
             $stripe->paymentIntents->cancel(

@@ -5,12 +5,12 @@ use App\Http\Controllers\Frontend\AffiliateController;
 use App\Http\Controllers\Frontend\BookingController;
 use App\Http\Controllers\Frontend\FavoriteController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\IdentityController;
 use App\Http\Controllers\Frontend\Jtc2Controller;
 use App\Http\Controllers\Frontend\NotificationController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\SettingsController;
 use App\Http\Controllers\Frontend\TalkDetailsController;
-
 use App\Http\Controllers\Frontend\TalksController;
 use App\Http\Controllers\Frontend\UserController;
 
@@ -37,42 +37,39 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/settings/transaction-history', [SettingsController::class, 'settings_transaction_history'])->name('settings_transaction_history');
     Route::post('/settings/delete-profile', [SettingsController::class, 'deleteProfile'])->name('settings.delete.profile');
 
-    //Notifications
+    // Notifications
     Route::get('/settings/notifications', [NotificationController::class, 'settingsNotifications'])->name('settings_notifications');
     Route::get('/notification-redirect', [NotificationController::class, 'redirectNotification'])->name('notification_redirect');
 
-
-
-    //Favorites
+    // Favorites
     Route::get('/favorites/users', [FavoriteController::class, 'favoriteUsers'])->name('favorites_users');
     Route::get('/favorites/users/{offset}', [FavoriteController::class, 'showMoreFavoriteUsers'])->name('show_morefavorites_users');
     Route::get('/favorites/talks', [FavoriteController::class, 'favoriteTalks'])->name('favorites_talks');
     Route::post('/favorites/talks-form', [FavoriteController::class, 'favorites'])->name('favorites_talks_form');
 
-    //search pages /talks, /talks/{category} , /talks/{category}/{subcategory}
+    // search pages /talks, /talks/{category} , /talks/{category}/{subcategory}
     Route::get('/search-talks', [TalksController::class, 'talks'])->name('courses')->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);
     Route::get('/search-talks-all-categories', [TalksController::class, 'talks_all'])->name('courses_all')->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);
     Route::get('/search-talks/{category}', [TalksController::class, 'talkCategory'])->name('talkCategory')->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);
     Route::get('/search-talks/{category}/{subcategory}', [TalksController::class, 'talkCategorySubcategory'])->name('talkCategorySubcategory')->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);
 
-    //jtc pages
+    // jtc pages
 
     Route::get('/jtc/welcome', [HomeController::class, 'jtc_welcome'])->name('jtc_welcome')->middleware('validationJTC');
     Route::post('/jtc/start', [HomeController::class, 'jtc_start'])->name('jtc_start')->middleware('validationJTC');
 
     Route::get('/jtc/create-your-first-talk', [Jtc2Controller::class, 'add_your_first_talk'])->name('jtc2_add_your_first_talk')->middleware('validationJTC');
     Route::get('/jtc/set-availabilities', [Jtc2Controller::class, 'set_availabilities'])->name('jtc2_set_availabilities')->middleware('validationJTC');
-    Route::get('/identity/confirm/{provider}', [\App\Http\Controllers\Frontend\IdentityController::class, 'start'])->whereIn('provider', array_keys(\App\Http\Controllers\Frontend\IdentityController::NETWORKS))->name('identity_start');
-    Route::post('/identity/remove/{provider}', [\App\Http\Controllers\Frontend\IdentityController::class, 'remove'])->whereIn('provider', array_keys(\App\Http\Controllers\Frontend\IdentityController::NETWORKS))->name('identity_remove');
-    Route::post('/identity/choose', [\App\Http\Controllers\Frontend\IdentityController::class, 'choose'])->name('identity_choose');
+    Route::get('/identity/confirm/{provider}', [IdentityController::class, 'start'])->whereIn('provider', array_keys(IdentityController::NETWORKS))->name('identity_start');
+    Route::post('/identity/remove/{provider}', [IdentityController::class, 'remove'])->whereIn('provider', array_keys(IdentityController::NETWORKS))->name('identity_remove');
+    Route::post('/identity/choose', [IdentityController::class, 'choose'])->name('identity_choose');
     Route::post('/jtc/add/calendar/yahoo', [HomeController::class, 'add_yahoo_calendar'])->middleware('throttle:10,10')->name('add_yahoo_calendar');
     Route::get('/jtc/add/calendar/{from}', [HomeController::class, 'add_jtc_calendar'])->name('add_jtc_calendar');
     Route::get('/jtc/delete-availability/{id}', [HomeController::class, 'deleteAvailability'])->name('delete-availability');
     Route::get('/jtc/verify-account', [Jtc2Controller::class, 'verify_account'])->name('jtc2_verify_account');
     Route::get('/jtc/account-created', [Jtc2Controller::class, 'account_created'])->name('jtc2_account_created');
 
-
-    //bookings
+    // bookings
     Route::get('/bookings', [BookingController::class, 'booking'])->name('booking');
     Route::get('/get-booking/{date}', [BookingController::class, 'getBookingDetail'])->name('booking_get_by_date');
     Route::get('/booking/{id}', [BookingController::class, 'booking_details'])->name('booking_details');
@@ -85,7 +82,6 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::post('/settings/deposit-coins', [BookingController::class, 'depositCoins'])->name('settings_deposit_coins');
 
     Route::get('/paypal', [HomeController::class, 'paypal'])->name('paypal');
-
 
     Route::get('/talk/incall', [HomeController::class, 'video_conference'])->name('video_conference');
     Route::get('/talk/join', [HomeController::class, 'joinVideoViaToken'])->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);

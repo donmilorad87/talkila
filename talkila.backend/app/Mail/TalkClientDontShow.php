@@ -11,19 +11,19 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Class BookingCancellationClient
- * @package App\Mail
  */
 class TalkClientDontShow extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * @var
-     */
     public $email_mentor;
+
     public $talk_name;
+
     public $date;
+
     public $type;
+
     public $price;
 
     /**
@@ -34,10 +34,10 @@ class TalkClientDontShow extends Mailable
     public function __construct($email_mentor, $talk_name, $date, $type, $price)
     {
         $this->email_mentor = $email_mentor;
-        $this->talk_name    = $talk_name;
-        $this->date         = $date;
-        $this->type         = $type;
-        $this->price        = $price;
+        $this->talk_name = $talk_name;
+        $this->date = $date;
+        $this->type = $type;
+        $this->price = $price;
     }
 
     /**
@@ -52,7 +52,7 @@ class TalkClientDontShow extends Mailable
 
         $name = 'Talkila';
 
-        $bookingsUrl = config('app.frontend_url') . '/bookings';
+        $bookingsUrl = config('app.frontend_url').'/bookings';
 
         $message = $this->getMessage($bookingsUrl);
 
@@ -63,22 +63,22 @@ class TalkClientDontShow extends Mailable
             ->subject($subject)
             ->with([
                 'bookingsUrl' => $bookingsUrl,
-                'talk_name'   => $this->talk_name,
-                'date'        => $this->date,
-                'type'        => $this->type,
-                'price'       => $this->price,
+                'talk_name' => $this->talk_name,
+                'date' => $this->date,
+                'type' => $this->type,
+                'price' => $this->price,
             ]);
     }
 
     public function getMessage($bookingsUrl = null)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.talk_client_dont_show', [
+        $html = $markdown->render('emails.talk_client_dont_show', [
             'bookingsUrl' => $bookingsUrl,
-            'talk_name'   => $this->talk_name,
-            'date'        => $this->date,
-            'type'        => $this->type,
-            'price'       => $this->price,
+            'talk_name' => $this->talk_name,
+            'date' => $this->date,
+            'type' => $this->type,
+            'price' => $this->price,
         ]);
 
         return $html;

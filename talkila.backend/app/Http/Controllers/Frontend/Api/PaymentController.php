@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
-
     public function addCards(Request $request)
     {
         if (! $request->user()) {
@@ -21,26 +20,26 @@ class PaymentController extends Controller
 
         $request->merge(['adding_card_pointer' => true]);
 
-        $addCardsObject = new CreditCardController();
-        $addCards       = $addCardsObject->addCard($request)->getData(true);
+        $addCardsObject = new CreditCardController;
+        $addCards = $addCardsObject->addCard($request)->getData(true);
 
         return $addCards;
     }
 
     public function addPayPal(Request $request)
     {
-        $pay_pal = new PayPal();
+        $pay_pal = new PayPal;
 
-        $paypal_response           = $pay_pal->connect($request->input('code'));
+        $paypal_response = $pay_pal->connect($request->input('code'));
         $paypal_user_info_response = $pay_pal->getUserInfo($paypal_response->json('access_token'));
 
-        $paypal_email         = $paypal_user_info_response->collect('emails')->pluck('value')->first();
-        $paypal_access_token  = $paypal_response->json('access_token');
+        $paypal_email = $paypal_user_info_response->collect('emails')->pluck('value')->first();
+        $paypal_access_token = $paypal_response->json('access_token');
         $paypal_refresh_token = $paypal_response->json('refresh_token');
 
         $request->user()->update([
-            'paypal_email'         => $paypal_email,
-            'paypal_access_token'  => $paypal_access_token,
+            'paypal_email' => $paypal_email,
+            'paypal_access_token' => $paypal_access_token,
             'paypal_refresh_token' => $paypal_refresh_token,
         ]);
     }
@@ -51,10 +50,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $updateDefaultCardObject = new CreditCardController();
-        $updateDefaultCard       = $updateDefaultCardObject->updateDefaultCard($request)->getData(true);
-
-
+        $updateDefaultCardObject = new CreditCardController;
+        $updateDefaultCard = $updateDefaultCardObject->updateDefaultCard($request)->getData(true);
 
         return $updateDefaultCard;
     }
@@ -65,12 +62,12 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $depositeInWalletObject = new WalletController();
-        $depositeInWallet       = $depositeInWalletObject->depositeWallet($request)->getData(true);
+        $depositeInWalletObject = new WalletController;
+        $depositeInWallet = $depositeInWalletObject->depositeWallet($request)->getData(true);
 
         return [
-            'depositeInWallet'  => $depositeInWallet,
-            'wallet_balance'    => auth()->user()->fresh()->wallet_balance,
+            'depositeInWallet' => $depositeInWallet,
+            'wallet_balance' => auth()->user()->fresh()->wallet_balance,
         ];
 
     }
@@ -81,8 +78,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $bookingsPayObject = new BookingsApiController();
-        $bookingsPay       = $bookingsPayObject->store($request)->getData(true);
+        $bookingsPayObject = new BookingsApiController;
+        $bookingsPay = $bookingsPayObject->store($request)->getData(true);
 
         return $bookingsPay;
     }
@@ -93,8 +90,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $paypalCreateOrderbject = new PayPalController();
-        $paypalCreateOrder      = $paypalCreateOrderbject->paypalCreateOrder($request)->getData(true);
+        $paypalCreateOrderbject = new PayPalController;
+        $paypalCreateOrder = $paypalCreateOrderbject->paypalCreateOrder($request)->getData(true);
 
         return $paypalCreateOrder;
     }
@@ -105,8 +102,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $paypalCaptureOrderObject = new PayPalController();
-        $paypalCaptureOrder       = $paypalCaptureOrderObject->paypalCaptureOrder($request)->getData(true);
+        $paypalCaptureOrderObject = new PayPalController;
+        $paypalCaptureOrder = $paypalCaptureOrderObject->paypalCaptureOrder($request)->getData(true);
 
         return $paypalCaptureOrder;
     }
@@ -117,8 +114,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $paypalCaptureOrderObject = new PayPalController();
-        $paypalCaptureOrder       = $paypalCaptureOrderObject->paypalAuthorizeOrder($request)->getData(true);
+        $paypalCaptureOrderObject = new PayPalController;
+        $paypalCaptureOrder = $paypalCaptureOrderObject->paypalAuthorizeOrder($request)->getData(true);
 
         return $paypalCaptureOrder;
     }
@@ -128,7 +125,8 @@ class PaymentController extends Controller
         if (! $request->user()) {
             return redirect()->route('login');
         }
-        return (new PayPalController())->paypalPayment($request);
+
+        return (new PayPalController)->paypalPayment($request);
     }
 
     public function bookExtendion(Request $request)
@@ -137,8 +135,8 @@ class PaymentController extends Controller
             return redirect()->route('login');
         }
 
-        $bookExtendionObject = new BookingsApiController();
-        $bookExtendion       = $bookExtendionObject->bookExtension($request)->getData(true);
+        $bookExtendionObject = new BookingsApiController;
+        $bookExtendion = $bookExtendionObject->bookExtension($request)->getData(true);
 
         return $bookExtendion;
     }

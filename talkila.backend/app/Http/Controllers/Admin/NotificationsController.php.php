@@ -20,12 +20,12 @@ class NotificationsController extends Controller
                 $value = $request->input('type');
             }
 
-            $newNotification            = new Notifications;
-            $newNotification->users_id  = $request->user()->id;
-            $newNotification->type      = $request->input('type');
-            $newNotification->values    = $value;
+            $newNotification = new Notifications;
+            $newNotification->users_id = $request->user()->id;
+            $newNotification->type = $request->input('type');
+            $newNotification->values = $value;
             $newNotification->pushed_at = date('Y-m-d');
-            $newNotification->state     = 1;
+            $newNotification->state = 1;
             $newNotification->save();
 
             return view('admin.pages.index');
@@ -34,8 +34,8 @@ class NotificationsController extends Controller
             Log::error(var_export($exception, true));
 
             return response()->json([
-                'message'   => 'Request failed',
-                'success'   => false
+                'message' => 'Request failed',
+                'success' => false,
             ], 500);
         }
     }

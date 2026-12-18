@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="SystemLogin",
  *     description="SystemLogin - model",
+ *
  *     @OA\Xml(
  *         name="SystemLogin"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class SystemLogin
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class SystemLogin
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,11 +40,9 @@ class SystemLogin
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $login_type;
-
 
     /**
      * @OA\Property(
@@ -56,11 +53,9 @@ class SystemLogin
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -71,11 +66,9 @@ class SystemLogin
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -86,11 +79,9 @@ class SystemLogin
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -101,11 +92,9 @@ class SystemLogin
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -116,11 +105,9 @@ class SystemLogin
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -133,8 +120,5 @@ class SystemLogin
      *
      * @var User
      */
-
     public $user;
-
-
 }

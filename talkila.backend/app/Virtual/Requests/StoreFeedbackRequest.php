@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreFeedbackRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreFeedbackRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $stars_content;
-
 
     /**
      * @OA\Property(
@@ -43,11 +38,9 @@ class StoreFeedbackRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $stars_voice_quality;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreFeedbackRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -73,11 +64,9 @@ class StoreFeedbackRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreFeedbackRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreFeedbackRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreFeedbackRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -133,11 +116,9 @@ class StoreFeedbackRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -148,11 +129,7 @@ class StoreFeedbackRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $booking_id;
-
-
-
 }

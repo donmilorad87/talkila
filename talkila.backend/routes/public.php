@@ -9,10 +9,10 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/lp/{affiliateRefereeHash}', [HomeController::class, 'affiliateRefereeHash'])->name('affiliateRefereeHash');
     Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 
-    //get rating on booking slot
+    // get rating on booking slot
     Route::get('/get-rating/{talk_id}', [BookingController::class, 'getRating'])->name('getRating');
 
-    //jtc 2
+    // jtc 2
 
     Route::get('/jtc/create-profile/', [Jtc2Controller::class, 'create_profile'])->name('jtc2_create_profile');
 

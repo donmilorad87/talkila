@@ -17,8 +17,8 @@ function initVerification() {
 
 
 
-        let nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
-        let nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
+        const nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
+        const nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
 
 
         nameInput.addEventListener("keyup", nameHandler)
@@ -28,7 +28,7 @@ function initVerification() {
 
         function nameHandler() {
             countLabelDriver({ el: nameInput, min: 4, max: 50 })
-            let check = nameCheck(nameInput.value)
+            const check = nameCheck(nameInput.value)
 
             nameStatus = check
 
@@ -57,7 +57,7 @@ function initVerification() {
         }
 
         function isUploadFilePresent() {
-            let uploadedFIle = document.getElementsByClassName("drop-area")
+            const uploadedFIle = document.getElementsByClassName("drop-area")
             for (let i = 0; i <uploadedFIle.length; i++){
                 if (window.fileUpl) {
                     uploadedFIle[i].classList.remove("error")
@@ -73,11 +73,11 @@ function initVerification() {
             nameHandler()
             isUploadFilePresent()
 
-            let postData = {
+            const postData = {
                 name: nameInput.value,
                 file: window.fileUpl
             }
-            let postStatus = {
+            const postStatus = {
                 name: nameStatus,
                 attacment: window.fileUpl
             }

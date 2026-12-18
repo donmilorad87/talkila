@@ -4,11 +4,10 @@ namespace App\Jobs;
 
 use App\Models\Booking;
 use Illuminate\Support\Facades\Log;
-use \Spatie\WebhookClient\ProcessWebhookJob as SpatieProcessWebhookJob;
+use Spatie\WebhookClient\ProcessWebhookJob as SpatieProcessWebhookJob;
 
 /**
  * Class ProcessWebsocketWebHook
- * @package App\Jobs
  */
 class ProcessWebsocketWebHook extends SpatieProcessWebhookJob
 {
@@ -24,7 +23,7 @@ class ProcessWebsocketWebHook extends SpatieProcessWebhookJob
 
         $notificationRequest = json_decode($this->webhookCall, true);
 
-        if(isset($notificationRequest['payload']["booking_id"])) {
+        if (isset($notificationRequest['payload']['booking_id'])) {
             /*$oBooking = Booking::query()->where('id', $notificationRequest['payload']["booking_id"])->withTrashed()->exists();
 
             if(!empty($oBooking)) {
@@ -33,6 +32,6 @@ class ProcessWebsocketWebHook extends SpatieProcessWebhookJob
             }*/
         }
 
-        echo "[accepted]";
+        echo '[accepted]';
     }
 }

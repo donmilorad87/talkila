@@ -35,7 +35,7 @@ class ResponseMacroServiceProvider extends ServiceProvider
             }
 
             if (is_array($payload)) {
-                $response['message'] =  $payload['message'];
+                $response['message'] = $payload['message'];
 
                 if (array_key_exists('data', $payload)) {
                     $response['data'] = $payload['data'];
@@ -56,7 +56,7 @@ class ResponseMacroServiceProvider extends ServiceProvider
             }
 
             if (is_array($payload)) {
-                $response['message'] =  $payload['message'];
+                $response['message'] = $payload['message'];
 
                 if (array_key_exists('data', $payload)) {
                     $response['data'] = $payload['data'];

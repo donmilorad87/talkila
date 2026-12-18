@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
@@ -9,10 +10,9 @@ namespace App\Virtual\Models;
  *     required={""}
  * )
  */
-
 class UpdateNotificationsRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateNotificationsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateNotificationsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -54,9 +50,7 @@ class UpdateNotificationsRequest
      *
      * @var string
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -68,9 +62,7 @@ class UpdateNotificationsRequest
      *
      * @var string
      */
-
     public $values;
-
 
     /**
      * @OA\Property(
@@ -83,9 +75,7 @@ class UpdateNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $pushed_at;
-
 
     /**
      * @OA\Property(
@@ -96,11 +86,9 @@ class UpdateNotificationsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -113,9 +101,7 @@ class UpdateNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -128,9 +114,7 @@ class UpdateNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -143,8 +127,5 @@ class UpdateNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

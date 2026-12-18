@@ -28,8 +28,6 @@ class PaypalAccounts extends Model
 
     /**
      * User that owns the PayPal account.
-     *
-     * @return BelongsTo
      */
     public function user(): BelongsTo
     {

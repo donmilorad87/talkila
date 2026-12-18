@@ -3,11 +3,11 @@ let timeZoneOffset
 
 
 
-let appLanguage = document.querySelector('meta[name="app_language"]').content
-let bearerToken = document.querySelector('meta[name="access_token"]').content
-let token = document.querySelector('meta[name="csrf-token"]').content
+const appLanguage = document.querySelector('meta[name="app_language"]').content
+const bearerToken = document.querySelector('meta[name="access_token"]').content
+const token = document.querySelector('meta[name="csrf-token"]').content
 
-let loggedIn =  document.querySelector('meta[name="user_id"]') ? (document.querySelector('meta[name="user_id"]').content ? true : false) : false
+const loggedIn =  document.querySelector('meta[name="user_id"]') ? (document.querySelector('meta[name="user_id"]').content ? true : false) : false
 
 
 window.consts = {
@@ -41,7 +41,7 @@ window.capitalizeFirstLetter = function(word){
 
 
 window.select_group_language = function(languageId){
-    let options = languageG.options
+    const options = languageG.options
 
         for (let k = 0; k < options.length; k++) {
 
@@ -57,7 +57,7 @@ window.select_group_language = function(languageId){
 
 
 window.select_language = function(languageId){
-    let options = languageP.options
+    const options = languageP.options
 
         for (let k = 0; k < options.length; k++) {
 
@@ -74,7 +74,7 @@ window.select_language = function(languageId){
 window.select_group_category_input_and_select_subcategory = function(data, category_id = 0, talk_sub_category_id = 0){
 
 
-    let options = categoryG.options
+    const options = categoryG.options
     if(category_id){
         for (let k = 0; k < options.length; k++) {
 
@@ -96,19 +96,19 @@ window.select_group_category_input_and_select_subcategory = function(data, categ
 
             //input sub category
 
-            let subcategories = data[i].subcategories
-            let option = document.createElement('option')
+            const subcategories = data[i].subcategories
+            const option = document.createElement('option')
             option.className = "dn"
             document.getElementById('subCategoryG').appendChild(option)
             for (let j = 0; j < subcategories.length; j++) {
                 const element = subcategories[j];
-                let option = document.createElement('option')
+                const option = document.createElement('option')
                 option.value = element.id
                 option.text = element.value
                 document.getElementById('subCategoryG').appendChild(option)
             }
             //select subcategory
-            let options = subCategoryG.options
+            const options = subCategoryG.options
             if(talk_sub_category_id){
                 for (let k = 0; k < options.length; k++) {
 
@@ -129,7 +129,7 @@ window.select_group_category_input_and_select_subcategory = function(data, categ
 window.select_category_input_and_select_subcategory = function(data, category_id = 0, talk_sub_category_id = 0){
 
 
-    let options = categoryP.options
+    const options = categoryP.options
     if(category_id){
         for (let k = 0; k < options.length; k++) {
 
@@ -150,19 +150,19 @@ window.select_category_input_and_select_subcategory = function(data, category_id
 
             //input sub category
 
-            let subcategories = data[i].subcategories
-            let option = document.createElement('option')
+            const subcategories = data[i].subcategories
+            const option = document.createElement('option')
             option.className = "dn"
             document.getElementById('subCategoryP').appendChild(option)
             for (let j = 0; j < subcategories.length; j++) {
                 const element = subcategories[j];
-                let option = document.createElement('option')
+                const option = document.createElement('option')
                 option.value = element.id
                 option.text = element.value
                 document.getElementById('subCategoryP').appendChild(option)
             }
             //select subcategory
-            let options = subCategoryP.options
+            const options = subCategoryP.options
             if(talk_sub_category_id){
                 for (let k = 0; k < options.length; k++) {
 
@@ -181,25 +181,25 @@ window.select_category_input_and_select_subcategory = function(data, category_id
 }
 
 window.inputGroupLanguages = function(){
-    let app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-    let languages = app_languages.data.languages
+    const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
+    const languages = app_languages.data.languages
         if(app_languages){
 
             document.getElementById('languageG').innerHTML = ''
-            let option = document.createElement('option')
+            const option = document.createElement('option')
             option.className = "dn"
             document.getElementById('languageG').appendChild(option)
 
             for (let i = 0; i < languages.length; i++) {
                 const element = languages[i];
-                let option = document.createElement('option')
+                const option = document.createElement('option')
                 option.value = element.id
                 option.text = element.value
 
                 document.getElementById('languageG').appendChild(option)
             }
 
-            let languageGOptions = document.getElementById('languageG').options
+            const languageGOptions = document.getElementById('languageG').options
 
             for (let k = 0; k < languageGOptions.length; k++) {
 
@@ -214,25 +214,25 @@ window.inputGroupLanguages = function(){
 }
 
 window.inputLanguages = function(){
-    let app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-    let languages = app_languages.data.languages
+    const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
+    const languages = app_languages.data.languages
         if(app_languages){
 
             document.getElementById('languageP').innerHTML = ''
-            let option = document.createElement('option')
+            const option = document.createElement('option')
             option.className = "dn"
             document.getElementById('languageP').appendChild(option)
 
             for (let i = 0; i < languages.length; i++) {
                 const element = languages[i];
-                let option = document.createElement('option')
+                const option = document.createElement('option')
                 option.value = element.id
                 option.text = element.value
 
                 document.getElementById('languageP').appendChild(option)
             }
 
-            let languagePOptions = document.getElementById('languageP').options
+            const languagePOptions = document.getElementById('languageP').options
 
             for (let k = 0; k < languagePOptions.length; k++) {
 
@@ -247,9 +247,9 @@ window.inputLanguages = function(){
 }
 
 window.inputGroupCategories = function(){
-    let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+    const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
 
-    let data = app_talk_categories.talk_categories.data
+    const data = app_talk_categories.talk_categories.data
 
     if (app_talk_categories) {
 
@@ -257,13 +257,13 @@ window.inputGroupCategories = function(){
         document.getElementById('categoryG').innerHTML = ''
 
 
-        let option = document.createElement('option')
+        const option = document.createElement('option')
         option.className = "dn"
         document.getElementById('categoryG').appendChild(option)
 
         for (let i = 0; i < data.length; i++) {
             const element = data[i];
-            let option = document.createElement('option')
+            const option = document.createElement('option')
             option.value = element.id
             option.text = element.value
 
@@ -274,9 +274,9 @@ window.inputGroupCategories = function(){
 }
 
 window.inputCategories = function(){
-    let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+    const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
 
-    let data = app_talk_categories.talk_categories.data
+    const data = app_talk_categories.talk_categories.data
 
     if (app_talk_categories) {
 
@@ -284,13 +284,13 @@ window.inputCategories = function(){
         document.getElementById('categoryP').innerHTML = ''
 
 
-        let option = document.createElement('option')
+        const option = document.createElement('option')
         option.className = "dn"
         document.getElementById('categoryP').appendChild(option)
 
         for (let i = 0; i < data.length; i++) {
             const element = data[i];
-            let option = document.createElement('option')
+            const option = document.createElement('option')
             option.value = element.id
             option.text = element.value
 
@@ -303,7 +303,7 @@ window.inputCategories = function(){
 window._loadedScripts = window._loadedScripts || {};
 window.loadScript = function(e, t, type) {
 
-        var scriptKey = e.split('?')[0];
+        const scriptKey = e.split('?')[0];
         if (window._loadedScripts[scriptKey]) {
             if (window._loadedScripts[scriptKey] === true) {
                 if (t) t();
@@ -314,20 +314,20 @@ window.loadScript = function(e, t, type) {
         }
         window._loadedScripts[scriptKey] = [t];
 
-        let a = document.createElement("script");
+        const a = document.createElement("script");
         (a.type = "text/javascript"),
             a.readyState ?
                 (a.onreadystatechange = function () {
                     if ("loaded" === a.readyState || "complete" === a.readyState) {
                         a.onreadystatechange = null;
-                        var callbacks = window._loadedScripts[scriptKey];
+                        const callbacks = window._loadedScripts[scriptKey];
                         window._loadedScripts[scriptKey] = true;
                         if (Array.isArray(callbacks)) { callbacks.forEach(function(cb) { if (cb) cb(); }); }
                     }
                 })
                 :
                 (a.onload = function () {
-                    var callbacks = window._loadedScripts[scriptKey];
+                    const callbacks = window._loadedScripts[scriptKey];
                     window._loadedScripts[scriptKey] = true;
                     if (Array.isArray(callbacks)) { callbacks.forEach(function(cb) { if (cb) cb(); }); }
                 }),
@@ -338,24 +338,24 @@ window.loadScript = function(e, t, type) {
 }
 
 window.loadCss = function(e) {
-    let t = document.getElementsByTagName("head")[0],
+    const t = document.getElementsByTagName("head")[0],
         a = document.createElement("link");
     (a.rel = "stylesheet"), (a.type = "text/css"), (a.href = e), (a.media = "all"), t.appendChild(a)
 }
 
 window.removeHighlightedAvailabilites = function () {
     if (document.getElementsByClassName('redFramebord')[0]) {
-        let redFramebords = document.getElementsByClassName('redFramebord')
-        let arre = []
+        const redFramebords = document.getElementsByClassName('redFramebord')
+        const arre = []
         for (let i = redFramebords.length - 1; i >= 0; i--) {
-            let highlightedItems = redFramebords[i].getElementsByClassName('divItemTransition')
+            const highlightedItems = redFramebords[i].getElementsByClassName('divItemTransition')
 
 
             for (let k = highlightedItems.length - 1; k >= 0; k--) {
                 arre.push(highlightedItems[k])
             }
 
-            let reversed = arre.reverse()
+            const reversed = arre.reverse()
 
             for (let j = 0; j < reversed.length; j++) {
 
@@ -371,10 +371,10 @@ window.removeHighlightedAvailabilites = function () {
 }
 
 window.getCookie = function (cname) {
-    var name = cname + "=";
-    var ca = document.cookie.split(';');
-    for (var i = 0; i < ca.length; i++) {
-        var c = ca[i];
+    const name = cname + "=";
+    const ca = document.cookie.split(';');
+    for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
         while (c.charAt(0) == ' ') {
             c = c.substring(1);
         }
@@ -391,21 +391,21 @@ window.deleteCookie = function (name, path = false) {
 }
 
 window.setCookie = function (cname, cvalue, seconds, path) {
-    var d = new Date();
+    const d = new Date();
     d.setTime(d.getTime() + (seconds * 1000));
-    var expires = "expires=" + d.toGMTString();
+    const expires = "expires=" + d.toGMTString();
     document.cookie = cname + "=" + cvalue + ";" + expires + ";path=" + path;
 }
 window.showMoreThreeDots = function(){
     if (document.getElementsByClassName('showMoreDesc')[0]) {
-        let showMoreDesc = document.getElementsByClassName('showMoreDesc')
+        const showMoreDesc = document.getElementsByClassName('showMoreDesc')
         for (let i = 0; i < showMoreDesc.length; i++) {
 
             showMoreDesc[i].addEventListener('click', function (e) {
                 e.preventDefault()
                 e.stopImmediatePropagation()
                 e.stopPropagation()
-                let parent = this.parentElement
+                const parent = this.parentElement
                 if (this.dataset.opened === "0") {
 
                     parent.getElementsByClassName('threeDots')[0].classList.add('dn')
@@ -551,14 +551,14 @@ window.addMinutes = function (date, minutes) {
 
 window.clearAfterDestroyCropper = function(){
     if(document.getElementsByClassName('cropper-container')[0]){
-        let croperContainers = document.getElementsByClassName('cropper-container')
+        const croperContainers = document.getElementsByClassName('cropper-container')
         for (let i = 0; i < croperContainers.length; i++) {
             croperContainers[i].remove()
 
         }
     }
     if(document.getElementsByClassName('uploadButton')[0]){
-        let uploadButtons = document.getElementsByClassName('uploadButton')
+        const uploadButtons = document.getElementsByClassName('uploadButton')
         for (let i = 0; i < uploadButtons.length; i++) {
             uploadButtons[i].style.display = 'block'
 
@@ -573,13 +573,13 @@ window.getPoTranslate = function (poTranslateStringName, poArgs = false){
         if(typeof window.i18n !== 'undefined' && typeof window.i18n === 'object'){
             if(typeof window.i18n[poTranslateStringName] !== 'undefined' && window.i18n[poTranslateStringName].length > 0){
 
-                let splitPoTag = window.i18n[poTranslateStringName].split(':')
+                const splitPoTag = window.i18n[poTranslateStringName].split(':')
                 let translatedWithArgs = ''
 
                 for (let i = 0; i < splitPoTag.length-1; i++) {
-                    let seccondSplitPoTag = splitPoTag[i+1].split(' ')
+                    const seccondSplitPoTag = splitPoTag[i+1].split(' ')
 
-                    let position = splitPoTag[i+1].indexOf(" ")
+                    const position = splitPoTag[i+1].indexOf(" ")
 
                     splitPoTag[i+1] = poArgs[seccondSplitPoTag[0]] + splitPoTag[i+1].slice(position)
                 }
@@ -613,7 +613,7 @@ window.editAvailability = function(that) {
     document.getElementById('timeSlotValidation').innerHTML = ''
     showTimePupup()
 
-    let userAvailabilites = JSON.parse(document.getElementById('userAvailabilites').value).availabilities
+    const userAvailabilites = JSON.parse(document.getElementById('userAvailabilites').value).availabilities
 
     for (let i = 0; i < userAvailabilites.length; i++) {
 
@@ -636,7 +636,7 @@ window.editAvailability = function(that) {
 
             } else {
 
-                let times = that.getElementsByTagName('small')[0].textContent.trim().split(' - ')
+                const times = that.getElementsByTagName('small')[0].textContent.trim().split(' - ')
 
                 sTime = times[0].split(':')
                 eTime = times[1].split(':')
@@ -694,7 +694,7 @@ window.removeActivePointerFromNoDeleteCardList = function (){
 }
 
 window.getBoxHeight = function(elmID) {
-    var elmHeight, elmMargin, elm = document.getElementById(elmID)
+    let elmHeight, elmMargin, elm = document.getElementById(elmID)
 
         elmHeight = elm.offsetHeight
         elmMargin = parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-top')) + parseInt(document.defaultView.getComputedStyle(elm, '').getPropertyValue('margin-bottom'))
@@ -706,19 +706,19 @@ window.getBoxHeight = function(elmID) {
 
 //global variables
 
-let mobileNavElement = document.getElementsByClassName('mobileNav')[0]
+const mobileNavElement = document.getElementsByClassName('mobileNav')[0]
 
-let version = "?v="+document.getElementById('app_version').textContent.trim()
+const version = "?v="+document.getElementById('app_version').textContent.trim()
 
-let assetsUlr = '/frontend/assets/js/app.js'
+const assetsUlr = '/frontend/assets/js/app.js'
 
 var localizationJson = JSON.parse(document.getElementById('localizationJson').textContent.trim())
 var socketServerUrl = document.getElementById('socketServerUrl').textContent.trim()
 const envAppBackendUrl = document.getElementById('beurl').textContent.trim()
 
-let isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
+const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
 
-let isIE11 = !!window.MSInputMethodContext && !!document.documentMode
+const isIE11 = !!window.MSInputMethodContext && !!document.documentMode
 
 //main bundle load
 loadScript(assetsUlr+version, function() {}, 'module')

@@ -2,11 +2,12 @@
 
 namespace App\Http\Requests\ApiRequests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class StoreBillingAddressRequest
- * @package App\Http\Requests\ApiRequests
  */
 class StoreBillingAddressRequest extends FormRequest
 {
@@ -16,26 +17,26 @@ class StoreBillingAddressRequest extends FormRequest
     public function authorize()
     {
         // TODO Removed this check because user on Jtc that is still student can create talk before we approve him
-        //abort_if(Gate::denies('billing_address_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+        // abort_if(Gate::denies('billing_address_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         return true;
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         $required = ($this->user()->type == 2 || $this->boolean('from_jtc')) ? 'required' : null;
 
         return [
-            'street'       => [$required, 'max:45'],
-            'zipcode'      => [$required, 'max:10'],
-            'city'         => [$required, 'max:30'],
+            'street' => [$required, 'max:45'],
+            'zipcode' => [$required, 'max:10'],
+            'city' => [$required, 'max:30'],
             'company_name' => [$required, 'max:40'],
-            'tax_number'   => ['max:20'],
+            'tax_number' => ['max:20'],
             'countries_id' => ['required', 'max:999'],
-            'pays_vat'     => [$required, 'boolean'],
+            'pays_vat' => [$required, 'boolean'],
         ];
     }
 
@@ -54,8 +55,7 @@ class StoreBillingAddressRequest extends FormRequest
     /**
      * Convert to boolean
      *
-     * @param $booleable
-     * @return boolean
+     * @return bool
      */
     private function toBoolean($booleable)
     {
@@ -63,18 +63,16 @@ class StoreBillingAddressRequest extends FormRequest
     }
 
     /**
-     * @param  \Illuminate\Contracts\Validation\Validator  $validator
-     *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         $response = response()->json([
-            'errors'  => $validator->errors(),
+            'errors' => $validator->errors(),
             'message' => 'Fields validation failed.',
             'success' => false,
         ], 200);
 
-        throw new \Illuminate\Validation\ValidationException($validator, $response);
+        throw new ValidationException($validator, $response);
     }
 }

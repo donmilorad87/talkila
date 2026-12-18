@@ -12,9 +12,12 @@ class GlobalCallActions implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    public $action_on; //video or voice
-    public $action; //mute or unmute
+    public $action_on; // video or voice
+
+    public $action; // mute or unmute
+
     public $room_id;
+
     /**
      * Create a new event instance.
      *
@@ -30,10 +33,10 @@ class GlobalCallActions implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("room.".$this->room_id);
+        return new Channel('room.'.$this->room_id);
     }
 }

@@ -12,7 +12,6 @@ use App\Http\Controllers\Frontend\HomeController as FrontendHomeController;
 use App\Http\Controllers\Frontend\ProfileController;
 use App\Http\Controllers\UserVerificationController;
 
-
 Route::webhooks('webhook-receiving-url', 'adyen');
 Route::webhooks('websocket-webhook-receiving-url', 'websocket');
 
@@ -22,7 +21,7 @@ Route::get('users/user-registration-verify', [AdminUsersController::class, 'regi
 Route::get('users/user-email-verify', [AdminUsersController::class, 'verification'])->name('users.user-email-verify');
 
 Route::group(['prefix' => 'profile', 'as' => 'profile.', 'middleware' => ['auth']], function () {
-// Change password
+    // Change password
     if (ChangePasswordController::class) {
         Route::get('password', [ChangePasswordController::class, 'edit'])->name('password.edit');
         Route::post('password', [ChangePasswordController::class, 'update'])->name('password.update');
@@ -38,9 +37,9 @@ Route::group(['namespace' => 'Admin'], function () {
 
 // Used to retrieve the media files
 Route::get('media/{folder}/{filename}', function ($folder, $filename) {
-    $path = storage_path('app') . '/tracks/' . $folder . '/' . $filename;
+    $path = storage_path('app').'/tracks/'.$folder.'/'.$filename;
 
-    if (!File::exists($path)) {
+    if (! File::exists($path)) {
         abort(404);
     }
 
@@ -48,7 +47,7 @@ Route::get('media/{folder}/{filename}', function ($folder, $filename) {
     $type = File::mimeType($path);
 
     $response = Response::make($file, 200);
-    $response->header("Content-Type", $type);
+    $response->header('Content-Type', $type);
 
     return $response;
 });
@@ -57,15 +56,19 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/lp/{affiliateRefereeHash}', [HomeController::class, 'affiliateRefereeHash'])->name('affiliateRefereeHash');
     Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
-    //get rating on booking slot
+    // get rating on booking slot
     Route::get('/get-rating/{talk_id}', [BookingController::class, 'getRating'])->name('getRating');
 });
 
 Route::post('/frontend/api/joinTheClubAvailability', [ApiUserController::class, 'talks'])->name('joinTheClubAvailability');
 
 // Twilio room test tool (migrated from twiliobackend)
-Route::get('/twilio-test', function () { return view('twilio-test'); });
-Route::get('/twilio-test-ali', function () { return view('twilio-test'); });
+Route::get('/twilio-test', function () {
+    return view('twilio-test');
+});
+Route::get('/twilio-test-ali', function () {
+    return view('twilio-test');
+});
 
 // User profile
 Route::group(['namespace' => 'Frontend'], function () {

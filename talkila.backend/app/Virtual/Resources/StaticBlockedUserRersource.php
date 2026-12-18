@@ -9,6 +9,7 @@ use App\Virtual\Models\StaticBlockedUser;
  *     type="object",
  *     title="StaticBlockedUserResource",
  *     description="StaticBlockedUser resource",
+ *
  *     @OA\Xml(
  *         name="StaticBlockedUserResource"
  *     )

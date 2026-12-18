@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\SuggestionsHomeScreen;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroySuggestionsHomeScreenRequest
- * @package App\Http\Requests
  */
 class MassDestroySuggestionsHomeScreenRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroySuggestionsHomeScreenRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:suggestions_home_screen,id',
         ];
     }

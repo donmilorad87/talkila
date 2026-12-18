@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\BookingsPayout;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyBookingsPayoutRequest
- * @package App\Http\Requests
  */
 class MassDestroyBookingsPayoutRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyBookingsPayoutRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:bookings_payouts,id',
         ];
     }

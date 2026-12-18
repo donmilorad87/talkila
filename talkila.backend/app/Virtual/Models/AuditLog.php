@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="AuditLog",
  *     description="AuditLog model",
+ *
  *     @OA\Xml(
  *         name="AuditLog"
  *     )
@@ -25,6 +26,7 @@ class AuditLog
      * @var string
      */
     public $description;
+
     /**
      * @OA\Property(
      *      title="Subject ID",
@@ -33,9 +35,10 @@ class AuditLog
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
     public $subject_id;
+
     /**
      * @OA\Property(
      *      title="Subject Type",
@@ -46,6 +49,7 @@ class AuditLog
      * @var string
      */
     public $subject_type;
+
     /**
      * @OA\Property(
      *      title="User ID",
@@ -54,9 +58,10 @@ class AuditLog
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
     public $user_id;
+
     /**
      * @OA\Property(
      *      title="Host",
@@ -67,6 +72,7 @@ class AuditLog
      * @var string
      */
     public $host;
+
     /**
      * @OA\Property(
      *     title="ID",
@@ -75,9 +81,10 @@ class AuditLog
      *     example=1
      * )
      *
-     * @var integer
+     * @var int
      */
     private $id;
+
     /**
      * @OA\Property(
      *     title="Created at",
@@ -87,7 +94,7 @@ class AuditLog
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $created_at;
 }

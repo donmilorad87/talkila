@@ -15,7 +15,6 @@ use App\Mail\JtcWelcome;
 use App\Mail\NewEmailAddress;
 use App\Mail\VerificationEmail;
 use App\Models\Affiliates\Affiliate;
-use App\Models\Affiliates\Affiliates;
 use App\Models\Affiliates\AffiliatesRevenue;
 use App\Models\Affiliates\Subaffiliate;
 use App\Models\AuditLog;
@@ -52,10 +51,9 @@ use SendGrid\Mail\To;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
 
-//use SendGrid\Mail\Mail;
-//use SendGrid\Mail\From;
-//use SendGrid\Mail\To;
-
+// use SendGrid\Mail\Mail;
+// use SendGrid\Mail\From;
+// use SendGrid\Mail\To;
 
 class UsersController extends Controller
 {
@@ -69,43 +67,43 @@ class UsersController extends Controller
 
         if ($request->ajax()) {
             $query = User::with(['roles', 'talks'])->select(sprintf('%s.*', (new User)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
             $table->addColumn('total_talk_income', function (User $row) {
-                return $row->talksTotalIncome() ? '$' . $row->talksTotalIncome() : '$' . '0';
+                return $row->talksTotalIncome() ? '$'.$row->talksTotalIncome() : '$'.'0';
             });
             $table->addColumn('amount_of_followers', function (User $row) {
                 return $row->followerUserUserFolloweds()->count();
             });
             $table->editColumn('actions', function ($row) {
                 $bookings_count = $row->loadCount('bookings')->bookings_count;
-                $booked_count   = $row->loadCount('booked')->booked_count;
-                $role           = $row->role()->title;
+                $booked_count = $row->loadCount('booked')->booked_count;
+                $role = $row->role()->title;
 
-                $viewGate      = 'user_show';
-                $editGate      = 'user_edit';
-                $deleteGate    = 'user_delete';
-                $hardDelete    = $bookings_count + $booked_count === 0 && $role != 'Admin';
+                $viewGate = 'user_show';
+                $editGate = 'user_edit';
+                $deleteGate = 'user_delete';
+                $hardDelete = $bookings_count + $booked_count === 0 && $role != 'Admin';
                 $crudRoutePart = 'users';
 
                 return view('partials.datatablesUserActions', compact('viewGate', 'editGate', 'deleteGate', 'hardDelete', 'crudRoutePart', 'row'));
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->editColumn('name', function ($row) {
-                return $row->name ?: "";
+                return $row->name ?: '';
             });
             $table->editColumn('email', function ($row) {
-                return $row->email ?: "";
+                return $row->email ?: '';
             });
             $table->editColumn('approved', function ($row) {
-                return '<input type="checkbox" disabled ' . ($row->approved ? 'checked' : null) . '>';
+                return '<input type="checkbox" disabled '.($row->approved ? 'checked' : null).'>';
             });
             $table->editColumn('verified', function ($row) {
-                return $row->verified ?: "";
+                return $row->verified ?: '';
             });
             $table->editColumn('roles', function ($row) {
                 $labels = [];
@@ -122,14 +120,14 @@ class UsersController extends Controller
             return $table->make(true);
         }
 
-        $roles             = Role::get()->pluck('title')->toArray();
+        $roles = Role::get()->pluck('title')->toArray();
         $nTalksTotalIncome = Talk::query()->selectRaw('SUM(price) AS total_all')->first();
-        $aTeacherUsers     = User::query()->whereHas('roles', function ($q) {
+        $aTeacherUsers = User::query()->whereHas('roles', function ($q) {
             $q->where('id', 2);
         })->count();
 
         $nTotalUsersToday = User::query()->whereDate('created_at', date('Y-m-d'))->count();
-        $totalUsers       = User::count();
+        $totalUsers = User::count();
 
         return view('admin.users.index', compact('totalUsers', 'roles', 'nTalksTotalIncome', 'nTotalUsersToday', 'aTeacherUsers'));
     }
@@ -167,23 +165,23 @@ class UsersController extends Controller
                 if ($validateImage['data']) {
                     $extension = $file->getClientOriginalExtension();
 
-                    $imageName       = "{$user->id}.{$extension}";
-                    $imagePath       = self::DIRECTORY_USER_IMAGES . $user->id;
+                    $imageName = "{$user->id}.{$extension}";
+                    $imagePath = self::DIRECTORY_USER_IMAGES.$user->id;
                     $imagePathPublic = public_path($imagePath);
 
-                    if (!is_dir($imagePathPublic)) {
+                    if (! is_dir($imagePathPublic)) {
                         mkdir($imagePathPublic, 0777, true);
                     }
 
-                    Image::decode($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+                    Image::decode($file)->resize(300, 300)->save($imagePathPublic.DIRECTORY_SEPARATOR.$imageName);
 
-                    $userImage          = new UserImages;
+                    $userImage = new UserImages;
                     $userImage->user_id = $user->id;
-                    $userImage->image   = asset('/') . $imagePath . DIRECTORY_SEPARATOR . $imageName;
-                    $userImage->state   = 1;
-                    $userImage->size    = 300;
+                    $userImage->image = asset('/').$imagePath.DIRECTORY_SEPARATOR.$imageName;
+                    $userImage->state = 1;
+                    $userImage->size = 300;
                     $userImage->save();
-//                    $user->profile_picture = $userImage->image;
+                    //                    $user->profile_picture = $userImage->image;
                 } else {
                     DB::rollBack();
                     Session::flash('error', 'Your image doesnt fit with our privacy police.');
@@ -194,11 +192,10 @@ class UsersController extends Controller
 
             $user->save();
 
-            $verificationMessage = config('app.frontend_url') . '/verification-account?id=' . $user->id . '&hash=' . $user->verification_token;
+            $verificationMessage = config('app.frontend_url').'/verification-account?id='.$user->id.'&hash='.$user->verification_token;
 
-//            EmailsHolderController::accountActivation('en', $user->email, $user->name, $user->username_url, $verificationMessage, $user->created, $user->created_at);
+            //            EmailsHolderController::accountActivation('en', $user->email, $user->name, $user->username_url, $verificationMessage, $user->created, $user->created_at);
             Mail::to($request->email)->queue(new AccountActivation($request->header('Application-Language', 'en'), $request->email, $request->name, 'moj-url', $verificationMessage, date('Y-m-d H:i:s')));
-
 
             DB::commit();
 
@@ -240,7 +237,7 @@ class UsersController extends Controller
         } else {
             $youtubeVideo = '';
 
-            if (!empty($request->input('youtube_video'))) {
+            if (! empty($request->input('youtube_video'))) {
                 Session::flash('error', 'Video need to be youtube.');
 
                 return redirect()->back();
@@ -248,19 +245,19 @@ class UsersController extends Controller
         }
 
         if ($user->email != $request->input('email')) {
-            $emailChangeRequest                    = new EmailChangeVerification;
-            $emailChangeRequest->requested_email   = $request->input('email');
-            $emailChangeRequest->user_id           = $user->id;
-            $emailChangeRequest->verification_code = Hash::make(substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$<>"), 0, 10));
-            $emailChangeRequest->status            = 0;
+            $emailChangeRequest = new EmailChangeVerification;
+            $emailChangeRequest->requested_email = $request->input('email');
+            $emailChangeRequest->user_id = $user->id;
+            $emailChangeRequest->verification_code = Hash::make(substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$<>'), 0, 10));
+            $emailChangeRequest->status = 0;
             $emailChangeRequest->save();
 
             $data = [
-                'verificationMessage' => route('users.user-email-verify', ['id' => 1, 'hash' => Hash::make(substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 6))]),
-                'message'             => 'This is message',
-                'recipient'           => $request->input('email'),
+                'verificationMessage' => route('users.user-email-verify', ['id' => 1, 'hash' => Hash::make(substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'), 0, 6))]),
+                'message' => 'This is message',
+                'recipient' => $request->input('email'),
             ];
-//            Mail::to('katic.bojan92@gmail.com')->send(new VerificationEmail($data));
+            //            Mail::to('katic.bojan92@gmail.com')->send(new VerificationEmail($data));
         }
 
         if ($request->input('state') == 3 && (empty($request->input('deactivation_reason')) || $request->input('deactivation_reason') == '')) {
@@ -299,24 +296,24 @@ class UsersController extends Controller
             ->get();
 
         // dd(EmailHistoriesLog::with('user')->where('to_user', $user->email)->get());
-        $clubStatus        = $user->jtc;
-        $billingAddress    = $user->billingAddress->count();
-        $payouts           = $user->payouts->count();
-        $booking           = $user->participiantBookings->count();
-        $talk              = $user->userTalks->count();
-        $reviews           = $user->participiantFeedback->count();
-        $blocked           = $user->userUserBlockeds->count();
-        $followed          = $user->userUserFolloweds->count();
-        $profilCv          = $user->userProfilCvs->count();
-        $reported          = $user->userUserReporteds->count();
-        $visited           = $user->userUserVisiteds->count();
+        $clubStatus = $user->jtc;
+        $billingAddress = $user->billingAddress->count();
+        $payouts = $user->payouts->count();
+        $booking = $user->participiantBookings->count();
+        $talk = $user->userTalks->count();
+        $reviews = $user->participiantFeedback->count();
+        $blocked = $user->userUserBlockeds->count();
+        $followed = $user->userUserFolloweds->count();
+        $profilCv = $user->userProfilCvs->count();
+        $reported = $user->userUserReporteds->count();
+        $visited = $user->userUserVisiteds->count();
         $userDontShowAgain = $user->userUserDontShowAgains->count();
-        $userSearch        = $user->userSearches->count();
-        $userBookTalks     = $user->userBookmarkedTalks->count();
+        $userSearch = $user->userSearches->count();
+        $userBookTalks = $user->userBookmarkedTalks->count();
         $emailHistoryCount = $user->receivedEmailHistory->count();
 
         $bookingRevenue = 0;
-        $talkRevenue    = 0;
+        $talkRevenue = 0;
 
         foreach ($user->participiantBookings as $ub) {
             $bookingRevenue += $ub->price;
@@ -407,7 +404,7 @@ class UsersController extends Controller
                 ->where('status', 0)
                 ->first();
 
-            if (!empty($emailChangeVerificationEmail)) {
+            if (! empty($emailChangeVerificationEmail)) {
                 $requested_user = User::query()->find($request->input('id'));
                 User::query()->find($request->input('id'))->update(['email' => $emailChangeVerificationEmail->requested_email]);
                 $emailChangeVerificationEmail->update(['status' => 1]);
@@ -440,13 +437,13 @@ class UsersController extends Controller
     {
         try {
             $api_call = $request->input('api_call');
-            $user     = User::query()
+            $user = User::query()
                 ->where('id', $request->input('id'))
                 ->where('verification_token', $request->input('hash'))
                 ->first();
 
-            if (!empty($user)) {
-                if (!$user->verified) {
+            if (! empty($user)) {
+                if (! $user->verified) {
                     $response = [
                         'success' => true,
                         'message' => 'User successfully verified',
@@ -457,17 +454,17 @@ class UsersController extends Controller
                     } else {
                         $user->update(['verified' => 1, 'approved' => 1, 'verified_at' => date('Y-m-d H:i:s')]);
 
-                        if (!$request->user()) {
+                        if (! $request->user()) {
                             $firebase_token = $request->input('fcm_token');
-                            $firebase_type  = $request->input('device_type');
-                            $voip_token     = $request->input('voip_token');
-                            $tokenResult    = $user->createToken('Personal Access Token');
-                            $token          = $tokenResult->token;
+                            $firebase_type = $request->input('device_type');
+                            $voip_token = $request->input('voip_token');
+                            $tokenResult = $user->createToken('Personal Access Token');
+                            $token = $tokenResult->token;
                             $token->save();
 
-                            if (!empty($firebase_type)) {
-                                if (!empty($firebase_token) && $firebase_token != $user->firebase_id) {
-                                    Log::notice("\n\n" . '::UsersController::registrationVerification::$firebase_token');
+                            if (! empty($firebase_type)) {
+                                if (! empty($firebase_token) && $firebase_token != $user->firebase_id) {
+                                    Log::notice("\n\n".'::UsersController::registrationVerification::$firebase_token');
                                     Log::notice($firebase_token);
 
                                     $user->update([
@@ -483,14 +480,14 @@ class UsersController extends Controller
                                 }
 
                                 if ($voip_token != $user->voip_token) {
-                                    Log::notice("\n\n" . '::UsersController::registrationVerification::$firebase_token');
+                                    Log::notice("\n\n".'::UsersController::registrationVerification::$firebase_token');
                                     Log::notice($voip_token);
 
                                     $user->update([
                                         'voip_token' => $voip_token,
                                     ]);
 
-                                    if (!empty($voip_token)) {
+                                    if (! empty($voip_token)) {
                                         User::query()
                                             ->where('voip_token', $voip_token)
                                             ->where('id', '!=', $user->id)
@@ -500,53 +497,53 @@ class UsersController extends Controller
                                     }
                                 }
 
-                                if (!empty($voip_token) && $firebase_type == 'ios' && $voip_token != $user->voip_token) {
+                                if (! empty($voip_token) && $firebase_type == 'ios' && $voip_token != $user->voip_token) {
                                     SocketParticipant::query()
                                         ->where('user_id', $user->id)
                                         ->update([
-                                            'firebase_id' => $voip_token
+                                            'firebase_id' => $voip_token,
                                         ]);
 
                                     SocketParticipant::query()
                                         ->where('user_id', '!=', $user->id)
                                         ->where('firebase_id', $voip_token)
                                         ->update([
-                                            'firebase_id' => null
+                                            'firebase_id' => null,
                                         ]);
-                                } elseif (!empty($firebase_token) && $firebase_type == 'android' && $firebase_token != $user->firebase_id) {
+                                } elseif (! empty($firebase_token) && $firebase_type == 'android' && $firebase_token != $user->firebase_id) {
                                     SocketParticipant::query()
                                         ->where('user_id', $user->id)
                                         ->update([
-                                            'firebase_id' => $firebase_token
+                                            'firebase_id' => $firebase_token,
                                         ]);
 
                                     SocketParticipant::query()
                                         ->where('user_id', '!=', $user->id)
                                         ->where('firebase_id', $firebase_token)
                                         ->update([
-                                            'firebase_id' => null
+                                            'firebase_id' => null,
                                         ]);
                                 }
                             }
 
-                            if (!empty($firebase_type) && $firebase_type != $user->device_type) {
-                                Log::notice("\n\n" . '::UsersController::registrationVerification::$firebase_type');
+                            if (! empty($firebase_type) && $firebase_type != $user->device_type) {
+                                Log::notice("\n\n".'::UsersController::registrationVerification::$firebase_type');
                                 Log::notice($firebase_type);
 
                                 $user->update([
-                                    'device_type' => $firebase_type
+                                    'device_type' => $firebase_type,
                                 ]);
                             }
 
-                            session()->put('access_token', 'Bearer ' . $tokenResult->accessToken);
+                            session()->put('access_token', 'Bearer '.$tokenResult->accessToken);
                             auth()->loginUsingId($user->id);
 
                             $response['data'] = [
                                 'email' => $user->email,
                                 'token' => [
                                     'access_token' => $tokenResult->accessToken,
-                                    'token_type'   => 'Bearer',
-                                    'expires_at'   => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
+                                    'token_type' => 'Bearer',
+                                    'expires_at' => Carbon::parse($tokenResult->token->expires_at)->toDateTimeString(),
                                 ],
                             ];
                         }
@@ -556,8 +553,8 @@ class UsersController extends Controller
                         ->where('users_id', '=', $user->id)
                         ->exists();
 
-                    if (!$existJoinTheClub) {
-                        $joinTheClubStepOne           = new JoinTheClub();
+                    if (! $existJoinTheClub) {
+                        $joinTheClubStepOne = new JoinTheClub;
                         $joinTheClubStepOne->users_id = $user->id;
                         $joinTheClubStepOne->save();
                     }
@@ -566,9 +563,9 @@ class UsersController extends Controller
                         ->where('user_id', '=', $user->id)
                         ->exists();
 
-                    if (!$existStaticMetric) {
-                        //Create static metric
-                        $staticMetric          = new StaticMetric();
+                    if (! $existStaticMetric) {
+                        // Create static metric
+                        $staticMetric = new StaticMetric;
                         $staticMetric->user_id = $user->id;
                         $staticMetric->save();
                     }
@@ -578,7 +575,7 @@ class UsersController extends Controller
                     $response = [
                         'success' => true,
                         'message' => 'User is already verified',
-                        'data'    => [
+                        'data' => [
                             'email' => $user->email,
                         ],
                     ];
@@ -606,7 +603,7 @@ class UsersController extends Controller
                 return response()->json($response);
             }
         } catch (\Exception $e) {
-            Log::error($e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() . "\n" . $e->getTraceAsString());
+            Log::error($e->getMessage().' in '.$e->getFile().':'.$e->getLine()."\n".$e->getTraceAsString());
 
             return response()->error(__('REQUEST_FAILED'), 500);
         }
@@ -618,7 +615,7 @@ class UsersController extends Controller
             Booking::query()->where('participant_user_id', $user->id)
                 ->where('start_call', '>', date('Y-m-d H:i:s'))
                 ->update([
-                    'state'                  => 2,
+                    'state' => 2,
                     'cancellation_reason_id' => 4,
                 ]);
 
@@ -637,7 +634,7 @@ class UsersController extends Controller
                 ->where('start_call', '>', date('Y-m-d H:i:s'))
                 ->where('start_call', '<', date('Y-m-d H:i:s', strtotime('+48 hours')))
                 ->update([
-                    'state'                  => 2,
+                    'state' => 2,
                     'cancellation_reason_id' => 4,
                 ]);
 
@@ -651,16 +648,16 @@ class UsersController extends Controller
 
     public function sendEmail($subject = null, $message = null, $recipiant = null)
     {
-        $from  = new From("mail@talkila.com", "Test User");
-        $tos   = [
+        $from = new From('mail@talkila.com', 'Test User');
+        $tos = [
             new To(
                 $recipiant,
-                "Bojan",
+                'Bojan',
                 [
                     'subject' => $subject,
                     'message' => $message,
-                    'name'    => 'Bojan',
-                    'city2'   => 'Denver',
+                    'name' => 'Bojan',
+                    'city2' => 'Denver',
                 ]
             ),
         ];
@@ -671,7 +668,7 @@ class UsersController extends Controller
 
         $email->setSubject($subject);
         $email->setTemplateId(
-            new TemplateId("d-2394f6d0066344a7a578bec47afc5637")
+            new TemplateId('d-2394f6d0066344a7a578bec47afc5637')
         );
 
         $sendgrid = new \SendGrid(config('talkila.sendgrid_api_key'));
@@ -681,27 +678,27 @@ class UsersController extends Controller
                 /**
                  * @var $emailHistoriesLog \App\Models\EmailHistoriesLog;
                  */
-                $emailHistoriesLog              = new EmailHistoriesLog();
-                $emailHistoriesLog->from_user   = "talkila@blazingsun.space";
-                $emailHistoriesLog->to_user     = $recipiant;
-                $emailHistoriesLog->subject     = $subject;
-                $emailHistoriesLog->message     = $message;
-                $emailHistoriesLog->template_id = "d-2394f6d0066344a7a578bec47afc5637";
+                $emailHistoriesLog = new EmailHistoriesLog;
+                $emailHistoriesLog->from_user = 'talkila@blazingsun.space';
+                $emailHistoriesLog->to_user = $recipiant;
+                $emailHistoriesLog->subject = $subject;
+                $emailHistoriesLog->message = $message;
+                $emailHistoriesLog->template_id = 'd-2394f6d0066344a7a578bec47afc5637';
                 $emailHistoriesLog->save();
             }
 
-            print $response->statusCode() . "\n";
+            echo $response->statusCode()."\n";
             print_r($response->headers());
-            print $response->body() . "\n";
+            echo $response->body()."\n";
         } catch (Exception $e) {
-            echo 'Caught exception: ' . $e->getMessage() . "\n";
+            echo 'Caught exception: '.$e->getMessage()."\n";
         }
     }
 
     public function checkAndUpdateInactiveUsers()
     {
         try {
-            $currentDateSevenDays = date('Y-m-d H:i:s', strtotime('-' . UserInactivityUpdate::DAYS . ' days'));
+            $currentDateSevenDays = date('Y-m-d H:i:s', strtotime('-'.UserInactivityUpdate::DAYS.' days'));
 
             $inactiveUsers = User::query()->whereNotNull('last_login')->where('last_login', '<', $currentDateSevenDays)->get()->toArray();
             DB::beginTransaction();
@@ -712,7 +709,7 @@ class UsersController extends Controller
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice("\n\n" . '::UsersController::checkAndUpdateInactiveUsers::kernel');
+            Log::notice("\n\n".'::UsersController::checkAndUpdateInactiveUsers::kernel');
             Log::notice($exception->getMessage());
         }
     }
@@ -726,7 +723,7 @@ class UsersController extends Controller
             DB::beginTransaction();
 
             foreach ($unverifiedUsers as $user) {
-                $createdUser     = strtotime($user['created_at']);
+                $createdUser = strtotime($user['created_at']);
                 $hoursDifference = abs(strtotime($currentDateSevenDays) - $createdUser) / (60 * 60);
                 if ($hoursDifference > 24) {
                     $rows = EmailChangeVerification::query()->where('user_id', $user['id'])->where('requested_email', $user['email'])->forceDelete();
@@ -781,7 +778,7 @@ class UsersController extends Controller
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice("\n\n" . '::UsersController::checkNotVerifiedUsers::kernel');
+            Log::notice("\n\n".'::UsersController::checkNotVerifiedUsers::kernel');
             Log::notice($exception->getMessage());
         }
     }
@@ -793,10 +790,10 @@ class UsersController extends Controller
         if ($request->ajax()) {
             $query = User::with(['roles', 'talks'])->whereHas(
                 'roles', function ($q) {
-                $q->where('id', 4);
-            }
+                    $q->where('id', 4);
+                }
             )->select(sprintf('%s.*', (new User)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
@@ -810,26 +807,25 @@ class UsersController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->editColumn('name', function ($row) {
-                return $row->name ? $row->name : "";
+                return $row->name ? $row->name : '';
             });
             $table->editColumn('email', function ($row) {
-                return $row->email ? $row->email : "";
+                return $row->email ? $row->email : '';
             });
 
             $table->editColumn('approved', function ($row) {
                 return $row->approved;
             });
 
-
             $table->rawColumns(['actions', 'placeholder', 'approved']);
 
             return $table->make(true);
         }
 
-        $affiliateUsers       = User::query()->whereHas(
+        $affiliateUsers = User::query()->whereHas(
             'roles',
             function ($q) {
                 $q->where('id', 4);
@@ -838,8 +834,8 @@ class UsersController extends Controller
         $clonedAffiliateusers = clone $affiliateUsers;
 
         $totalAffiliateUsers = $clonedAffiliateusers->count();
-        $totalApproved       = $clonedAffiliateusers->where('approved', true)->count();
-        $totalDisapproved    = User::query()->whereHas(
+        $totalApproved = $clonedAffiliateusers->where('approved', true)->count();
+        $totalDisapproved = User::query()->whereHas(
             'roles',
             function ($q) {
                 $q->where('id', 4);
@@ -849,14 +845,13 @@ class UsersController extends Controller
 
         $totalRevenue = AffiliatesRevenue::query()->sum('revenue');
 
-
         //  dd($totalUsers);
 
         return view('admin.users.affiliate_users', [
             'totalAffiliateUsers' => $totalAffiliateUsers,
-            'totalApproved'       => $totalApproved,
-            'totalDisapproved'    => $totalDisapproved,
-            'totalRevenue'        => $totalRevenue,
+            'totalApproved' => $totalApproved,
+            'totalDisapproved' => $totalDisapproved,
+            'totalRevenue' => $totalRevenue,
         ]);
     }
 
@@ -865,7 +860,7 @@ class UsersController extends Controller
         try {
             DB::beginTransaction();
 
-            $requestedUser  = $request->input('user');
+            $requestedUser = $request->input('user');
             $requestedState = $request->input('state');
 
             $user = User::query()->where('id', $requestedUser);
@@ -887,7 +882,7 @@ class UsersController extends Controller
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice("\n\n" . '::UsersController::insertAffiliate');
+            Log::notice("\n\n".'::UsersController::insertAffiliate');
             Log::notice($exception->getMessage());
 
             Session::flash('alert-danger', __('SOMETHING_WENT_WRONG'));
@@ -915,7 +910,7 @@ class UsersController extends Controller
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice("\n\n" . '::UsersController::insertAffiliate');
+            Log::notice("\n\n".'::UsersController::insertAffiliate');
             Log::notice($exception->getMessage());
         }
     }

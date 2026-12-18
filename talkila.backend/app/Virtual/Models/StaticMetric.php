@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="StaticMetric",
  *     description="StaticMetric - model",
+ *
  *     @OA\Xml(
  *         name="StaticMetric"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class StaticMetric
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,11 +40,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $follower;
-
 
     /**
      * @OA\Property(
@@ -56,11 +53,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $reviews;
-
 
     /**
      * @OA\Property(
@@ -73,9 +68,7 @@ class StaticMetric
      *
      * @var smallint
      */
-
     public $calls;
-
 
     /**
      * @OA\Property(
@@ -86,11 +79,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $revenue;
-
 
     /**
      * @OA\Property(
@@ -101,11 +92,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bad_reports;
-
 
     /**
      * @OA\Property(
@@ -116,11 +105,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $send_emails;
-
 
     /**
      * @OA\Property(
@@ -131,11 +118,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $searches_per_day;
-
 
     /**
      * @OA\Property(
@@ -146,11 +131,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $visited_user_profils_per_day;
-
 
     /**
      * @OA\Property(
@@ -161,11 +144,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $dont_show_again;
-
 
     /**
      * @OA\Property(
@@ -176,11 +157,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $visited;
-
 
     /**
      * @OA\Property(
@@ -191,11 +170,9 @@ class StaticMetric
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -206,11 +183,9 @@ class StaticMetric
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -221,11 +196,9 @@ class StaticMetric
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -236,11 +209,9 @@ class StaticMetric
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -253,8 +224,5 @@ class StaticMetric
      *
      * @var User
      */
-
     public $user;
-
-
 }

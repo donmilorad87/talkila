@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\BookingsPayout;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreBookingsPayoutRequest
- * @package App\Http\Requests
  */
 class StoreBookingsPayoutRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreBookingsPayoutRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -33,7 +31,7 @@ class StoreBookingsPayoutRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'bookings_id'            => [
+            'bookings_id' => [
                 'required',
                 'integer',
             ],

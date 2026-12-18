@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreStaticMetricRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $follower;
-
 
     /**
      * @OA\Property(
@@ -43,11 +38,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $reviews;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreStaticMetricRequest
      *
      * @var smallint
      */
-
     public $calls;
-
 
     /**
      * @OA\Property(
@@ -73,11 +64,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $revenue;
-
 
     /**
      * @OA\Property(
@@ -88,11 +77,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bad_reports;
-
 
     /**
      * @OA\Property(
@@ -103,11 +90,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $send_emails;
-
 
     /**
      * @OA\Property(
@@ -118,11 +103,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $searches_per_day;
-
 
     /**
      * @OA\Property(
@@ -133,11 +116,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $visited_user_profils_per_day;
-
 
     /**
      * @OA\Property(
@@ -148,11 +129,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $dont_show_again;
-
 
     /**
      * @OA\Property(
@@ -163,11 +142,9 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $visited;
-
 
     /**
      * @OA\Property(
@@ -180,9 +157,7 @@ class StoreStaticMetricRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -195,9 +170,7 @@ class StoreStaticMetricRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -210,9 +183,7 @@ class StoreStaticMetricRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -223,11 +194,7 @@ class StoreStaticMetricRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
 }

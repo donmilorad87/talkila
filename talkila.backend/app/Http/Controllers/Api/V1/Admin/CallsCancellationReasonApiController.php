@@ -11,7 +11,6 @@ use App\ModelsApi\StaticProfession;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
-
 /**
  * @OA\Tag(
  *     name="CallsCancellationReasons",
@@ -26,11 +25,14 @@ use Illuminate\Support\Facades\Log;
  *      tags={"CallsCancellationReasons"},
  *      summary="Get list of CallsCancellationReasons",
  *      description="Returns list of CallsCancellationReasons",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/CallsCancellationReasonResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -47,21 +49,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"CallsCancellationReasons"},
  *      summary="Get requested fields from form and create new CallsCancellationReason",
  *      description="Get requested fields from form and create new CallsCancellationReason",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreCallsCancellationReasonRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/CallsCancellationReason")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -71,20 +77,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"CallsCancellationReasons"},
  *      summary="Get CallsCancellationReasons information",
  *      description="Returns CallsCancellationReasons data",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="CallsCancellationReason id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/CallsCancellationReason")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -102,24 +113,31 @@ use Illuminate\Support\Facades\Log;
  *      tags={"CallsCancellationReasons"},
  *      summary="Get CallsCancellationReasons update information",
  *      description="Get requested fields from form and update requested CallsCancellationReason",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="CallsCancellationReason id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *     @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateCallsCancellationReasonRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=202,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/CallsCancellationReason")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -137,15 +155,18 @@ use Illuminate\Support\Facades\Log;
  *      tags={"CallsCancellationReason"},
  *      summary="Delete CallsCancellationReason",
  *      description="Take requested CallsCancellationReason and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="CallsCancellationReason id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=204,
  *          description="successful operation"
@@ -160,10 +181,8 @@ use Illuminate\Support\Facades\Log;
  * )
  */
 
-
 /**
  * Class CallsCancellationReasonApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class CallsCancellationReasonApiController extends Controller
 {
@@ -173,17 +192,17 @@ class CallsCancellationReasonApiController extends Controller
     public function index(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$request');
+            Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$request');
             Log::notice($request->all());
 
-            $requestTimezoneHour    = abs((int)(($request->header('Time-Zone-Offset-UTC')) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->header('Time-Zone-Offset-UTC')) % 60));
-            $requestTimezoneSign    = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
+            $requestTimezoneSign = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
 
             $todayDate = date(
                 'Y-m-d H:i:s',
                 strtotime(
-                    $requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes',
+                    $requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes',
                     strtotime(
                         date('Y-m-d H:i:s')
                     )
@@ -195,7 +214,7 @@ class CallsCancellationReasonApiController extends Controller
             $cancellationReason = CallsCancellationReason::query()
                 ->select([
                     'id',
-                    $user_language . ' as value',
+                    $user_language.' as value',
                 ])
                 ->where('state', CallsCancellationReason::STATE['valid'])
                 ->whereNotNull($user_language);
@@ -211,7 +230,7 @@ class CallsCancellationReasonApiController extends Controller
                     $todayDate = date(
                         'Y-m-d H:i:s',
                         strtotime(
-                            $requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes',
+                            $requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes',
                             strtotime(
                                 date($booking->start_call)
                             )
@@ -221,8 +240,8 @@ class CallsCancellationReasonApiController extends Controller
 
                 $activeBooking = false;
 
-                $bookingStart = date('Y-m-d H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($booking->start_call)));
-                $bookingEnd   = date('Y-m-d H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($booking->end_call)));
+                $bookingStart = date('Y-m-d H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($booking->start_call)));
+                $bookingEnd = date('Y-m-d H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($booking->end_call)));
 
                 if ($bookingStart <= $todayDate && $bookingEnd >= $todayDate) {
                     $activeBooking = true;
@@ -248,7 +267,7 @@ class CallsCancellationReasonApiController extends Controller
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+                    Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
                     Log::notice($response);
 
                     return $response;
@@ -263,29 +282,29 @@ class CallsCancellationReasonApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+                Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => $cancellationReason,
+                'data' => $cancellationReason,
                 'message' => __('LIST_OF_CANCELATION_REASONS'),
                 'success' => true,
             ]);
 
-            Log::notice("\n\n" . '::CallsCancellationReasonApiController::index::$response');
+            Log::notice("\n\n".'::CallsCancellationReasonApiController::index::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2500, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2500,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2500,
                 'success' => false,
             ], 500);
         }

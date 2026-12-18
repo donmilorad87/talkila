@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateAuditLogRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateAuditLogRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateAuditLogRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateAuditLogRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $subject_id;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateAuditLogRequest
      *
      * @var string
      */
-
     public $subject_type;
-
 
     /**
      * @OA\Property(
@@ -83,11 +75,9 @@ class UpdateAuditLogRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateAuditLogRequest
      *
      * @var string
      */
-
     public $properties;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateAuditLogRequest
      *
      * @var string
      */
-
     public $host;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateAuditLogRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -145,8 +129,5 @@ class UpdateAuditLogRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
-
 }

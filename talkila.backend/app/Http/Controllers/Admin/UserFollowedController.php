@@ -24,15 +24,15 @@ class UserFollowedController extends Controller
 
         if ($request->ajax()) {
             $query = UserFollowed::with(['user', 'follower_user'])->select(sprintf('%s.*', (new UserFollowed)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'user_followed_show';
-                $editGate      = 'user_followed_edit';
-                $deleteGate    = 'user_followed_delete';
+                $viewGate = 'user_followed_show';
+                $editGate = 'user_followed_edit';
+                $deleteGate = 'user_followed_delete';
                 $crudRoutePart = 'users-followed';
 
                 return view('partials.datatablesActions', compact(
@@ -45,7 +45,7 @@ class UserFollowedController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
@@ -56,7 +56,7 @@ class UserFollowedController extends Controller
             });
 
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user', 'follower_user']);
@@ -73,7 +73,7 @@ class UserFollowedController extends Controller
 
         $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-      //  $follower_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        //  $follower_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         return view('admin.userFolloweds.create', compact('users'));
     }
@@ -89,9 +89,9 @@ class UserFollowedController extends Controller
     {
         abort_if(Gate::denies('user_followed_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-    /*    $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        /*    $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-        $follower_users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
+            $follower_users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
 
         $userFollowed->load('user', 'follower_user');
 
@@ -101,7 +101,7 @@ class UserFollowedController extends Controller
     public function update(UpdateUserFollowedRequest $request, UserFollowed $userFollowed)
     {
         $input = $request->all();
-        //$input['state'] = 0;
+        // $input['state'] = 0;
         $userFollowed->update($input);
 
         return redirect()->route('admin.users-followed.index');
@@ -118,23 +118,24 @@ class UserFollowedController extends Controller
 
     public function userFolloweds(Request $request, $id)
     {
-      //  if ($request->ajax()) {
-            
-            $query = UserFollowed::with('user', 'follower_user')->where('user_id', $id)->get();
+        //  if ($request->ajax()) {
 
-            $table = Datatables::of($query);
+        $query = UserFollowed::with('user', 'follower_user')->where('user_id', $id)->get();
 
-            $table->addColumn('placeholder', '');
+        $table = DataTables::of($query);
 
-            $table->editColumn('follower', function ($row) {
-                if($row->follower_user !== null){
-                    return $row->follower_user->username ? $row->follower : '';
-                }
-                return "";
-            });
+        $table->addColumn('placeholder', '');
 
-            return $table->make(true);
-       // }
+        $table->editColumn('follower', function ($row) {
+            if ($row->follower_user !== null) {
+                return $row->follower_user->username ? $row->follower : '';
+            }
+
+            return '';
+        });
+
+        return $table->make(true);
+        // }
     }
 
     public function destroy(UserFollowed $userFollowed)

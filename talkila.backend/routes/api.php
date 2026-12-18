@@ -40,6 +40,8 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PartnerController;
 use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\SocketNetworkQualityController;
+use App\Http\Controllers\TwilioController;
 
 Route::group(['prefix' => 'v1', 'as' => 'api.'], function () {
     Route::get('/health', HealthController::class)->name('health');
@@ -68,7 +70,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.'], function () {
     Route::post('/profile-picture', [AuthController::class, 'storeProfilePicture'])->middleware(['auth:api']);
 
     // User Payment
-//    Route::post('/payment', 'PaymentController@payment')->name('payment');
+    //    Route::post('/payment', 'PaymentController@payment')->name('payment');
 
     Route::prefix('{partner:slug}')->group(function () {
         Route::post('account/save', [PartnerController::class, 'save']);
@@ -310,7 +312,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::post('/user-additional-info', [UserAdditionalInfoAPIController::class, 'store']);
 
     // Talk Categories
-//    Route::apiResource('talk-categories', TalkCategoriesApiController::class);
+    //    Route::apiResource('talk-categories', TalkCategoriesApiController::class);
     Route::any('talk-categories', [TalkCategoriesApiController::class, 'getTalkCategories']);
     Route::post('talk-subcategories', [TalkCategoriesApiController::class, 'getTalkSubcategories']);
 
@@ -349,7 +351,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::post('deposite-in-wallet', [WalletController::class, 'depositeWallet']);
     Route::get('get-wallet-balance', [WalletController::class, 'getWalletBalance']);
 
-//    Route::get('stripe-ouath', 'StripeOauthController@stripeOauth');
+    //    Route::get('stripe-ouath', 'StripeOauthController@stripeOauth');
 
     Route::post('charge-wallet', [WalletController::class, 'ChargeFromWallet']);
 
@@ -367,7 +369,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
 
     Route::post('cancel-call', [WalletController::class, 'cancelCall']);
     // Marko New Payment logic
-//    Route::post('charge-customer', [PaymentController::class, 'chargeCustomer']);
+    //    Route::post('charge-customer', [PaymentController::class, 'chargeCustomer']);
 
     // Route::get('vats', [\App\Http\Controllers\Api\V1\Admin\VATController::class, 'index']);
     // Route::post('country-of-residence', [\App\Http\Controllers\Api\V1\Admin\VATController::class, 'countryOfResidence']);
@@ -384,12 +386,12 @@ Route::group(['prefix' => 'v1/static', 'as' => 'api.'], function () {
 |--------------------------------------------------------------------------
 */
 // Twilio room status callback: no user session, protected by Twilio's request signature instead.
-Route::post('/api/twilio-room-event', [\App\Http\Controllers\TwilioController::class, 'roomEvent']);
+Route::post('/api/twilio-room-event', [TwilioController::class, 'roomEvent']);
 
 Route::group(['prefix' => 'api', 'middleware' => ['auth:api']], function () {
-    Route::post('/socket-event', [\App\Http\Controllers\TwilioController::class, 'handleEvents']);
-    Route::post('/room-status', [\App\Http\Controllers\TwilioController::class, 'roomStatus']);
-    Route::post('/network-quality', [\App\Http\Controllers\SocketNetworkQualityController::class, 'store']);
-    Route::post('/user-rooms', [\App\Http\Controllers\TwilioController::class, 'userRooms']);
-    Route::get('/next-talk', [\App\Http\Controllers\TwilioController::class, 'nextTalk']);
+    Route::post('/socket-event', [TwilioController::class, 'handleEvents']);
+    Route::post('/room-status', [TwilioController::class, 'roomStatus']);
+    Route::post('/network-quality', [SocketNetworkQualityController::class, 'store']);
+    Route::post('/user-rooms', [TwilioController::class, 'userRooms']);
+    Route::get('/next-talk', [TwilioController::class, 'nextTalk']);
 });

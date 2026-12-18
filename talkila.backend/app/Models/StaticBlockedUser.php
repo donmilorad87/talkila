@@ -3,18 +3,20 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\StaticBlockedUser
  *
  * @property int $id
  * @property string $email
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticBlockedUser newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticBlockedUser newQuery()
  * @method static \Illuminate\Database\Query\Builder|StaticBlockedUser onlyTrashed()
@@ -26,11 +28,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticBlockedUser whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|StaticBlockedUser withTrashed()
  * @method static \Illuminate\Database\Query\Builder|StaticBlockedUser withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class StaticBlockedUser extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'static_blocked_users';
 

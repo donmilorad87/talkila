@@ -10,9 +10,10 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|TalksCategories newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalksCategories newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalksCategories query()
+ *
  * @mixin \Eloquent
  */
-class TalksCategories extends  Model
+class TalksCategories extends Model
 {
     protected static function boot()
     {

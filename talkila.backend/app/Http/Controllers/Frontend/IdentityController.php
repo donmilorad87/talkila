@@ -30,9 +30,12 @@ class IdentityController extends Controller
     /** Network => verified_social_providers.social_providers. */
     public const NETWORK_IDS = ['facebook' => 0, 'instagram' => 1, 'linkedin' => 2, 'x' => 3, 'github' => 4];
 
-    private const FACEBOOK_PAGES_URL       = 'https://graph.facebook.com/v23.0/me/accounts';
-    private const MAX_FACEBOOK_PAGES       = 25;
-    private const MAX_SHOWN_ACCOUNTS       = 10;
+    private const FACEBOOK_PAGES_URL = 'https://graph.facebook.com/v23.0/me/accounts';
+
+    private const MAX_FACEBOOK_PAGES = 25;
+
+    private const MAX_SHOWN_ACCOUNTS = 10;
+
     private const LINKEDIN_PROFILE_PATTERN = '~^https://([a-z]{2,3}\.)?linkedin\.com/in/[A-Za-z0-9\-_%]{3,100}/?$~';
 
     /** Whether the step's login provider has credentials, i.e. whether it can be offered. */
@@ -58,7 +61,7 @@ class IdentityController extends Controller
         try {
             $accounts = $this->accounts($step, ApiAuthController::socialiteDriver(self::PROVIDERS[$step])->user());
         } catch (\Exception $e) {
-            Log::error("Identity confirmation with {$step} failed: " . $e->getMessage(), ['user' => $request->user()->id]);
+            Log::error("Identity confirmation with {$step} failed: ".$e->getMessage(), ['user' => $request->user()->id]);
             $accounts = [];
         }
 
@@ -147,7 +150,7 @@ class IdentityController extends Controller
     /** Accounts of this person on the network: [['id', 'name', 'url'], ...]; url is null only for LinkedIn. */
     private function accounts(string $step, $socialUser): array
     {
-        $id       = (string) $socialUser->getId();
+        $id = (string) $socialUser->getId();
         $nickname = (string) $socialUser->getNickname();
 
         switch ($step) {
@@ -176,7 +179,7 @@ class IdentityController extends Controller
 
         foreach (self::facebookPages($token, 'instagram_business_account{id,username}') as $page) {
             $username = (string) ($page['instagram_business_account']['username'] ?? '');
-            $id       = (string) ($page['instagram_business_account']['id'] ?? '');
+            $id = (string) ($page['instagram_business_account']['id'] ?? '');
 
             if ($id !== '' && preg_match('/^[A-Za-z0-9._]{1,30}$/', $username) && ! str_contains($username, '..')) {
                 $accounts[] = ['id' => $id, 'name' => $username, 'url' => "https://www.instagram.com/{$username}"];
@@ -207,7 +210,7 @@ class IdentityController extends Controller
     private function save(Request $request, string $network, array $accounts)
     {
         $networkId = self::NETWORK_IDS[$network];
-        $takenBy   = VerifiedSocialProviders::where('social_providers', $networkId)->whereIn('social_id', array_column($accounts, 'id'))->where('user_id', '!=', $request->user()->id)->exists();
+        $takenBy = VerifiedSocialProviders::where('social_providers', $networkId)->whereIn('social_id', array_column($accounts, 'id'))->where('user_id', '!=', $request->user()->id)->exists();
 
         // One social account vouches for one Talkila user, otherwise it proves nothing.
         if ($takenBy) {
@@ -220,9 +223,9 @@ class IdentityController extends Controller
             foreach ($accounts as $account) {
                 $request->user()->verifiedSocialProviders()->create([
                     'social_providers' => $networkId,
-                    'social_id'        => $account['id'],
-                    'social_username'  => mb_substr($account['name'], 0, 255),
-                    'profile_url'      => $account['url'],
+                    'social_id' => $account['id'],
+                    'social_username' => mb_substr($account['name'], 0, 255),
+                    'profile_url' => $account['url'],
                 ]);
             }
         });
@@ -232,7 +235,7 @@ class IdentityController extends Controller
 
     private function backToProfile(Request $request, ?string $flashKey = null, ?string $message = null)
     {
-        $redirect = redirect('/' . $request->user()->username);
+        $redirect = redirect('/'.$request->user()->username);
 
         return $flashKey ? $redirect->with($flashKey, $message) : $redirect;
     }

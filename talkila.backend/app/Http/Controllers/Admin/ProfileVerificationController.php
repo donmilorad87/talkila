@@ -25,40 +25,40 @@ class ProfileVerificationController extends Controller
     {
         if ($request->ajax()) {
             $query = UserVerificationRequests::query()->where('status', 0)->with(['user'])->select(sprintf('%s.*', (new UserVerificationRequests)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $approveVerification    = true;
+                $approveVerification = true;
                 $disapproveVerification = true;
-                $viewUser               = true;
-                $crudRoutePart          = 'profile-verifications';
+                $viewUser = true;
+                $crudRoutePart = 'profile-verifications';
 
                 return view('partials.verificationActions', compact('approveVerification', 'disapproveVerification', 'viewUser', 'crudRoutePart', 'row'));
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->editColumn('user_id', function ($row) {
-                return $row->user->name ?: "";
+                return $row->user->name ?: '';
             });
             $table->editColumn('name', function ($row) {
-                return $row->name ?: "";
+                return $row->name ?: '';
             });
             $table->editColumn('image', function ($row) {
-                return $row->image ?: "";
+                return $row->image ?: '';
             });
             $table->editColumn('request_date', function ($row) {
-                return $row->request_date ?: "";
+                return $row->request_date ?: '';
             });
             $table->editColumn('approve_date', function ($row) {
-                return $row->approve_date ?: "";
+                return $row->approve_date ?: '';
             });
             $table->editColumn('status', function ($row) {
-                return $row->status ?: "";
+                return $row->status ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -110,24 +110,24 @@ class ProfileVerificationController extends Controller
                 ->orderByDesc('id')
                 ->with(['user'])
                 ->select(sprintf('%s.*', (new UserVerificationRequests)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
 
             $table->editColumn('user_id', function ($row) {
-                return $row->user->name ? $row->user->name : "";
+                return $row->user->name ? $row->user->name : '';
             });
             $table->editColumn('name', function ($row) {
-                return $row->name ? $row->name : "";
+                return $row->name ? $row->name : '';
             });
             $table->editColumn('image', function ($row) {
-                return $row->image ? $row->image : "";
+                return $row->image ? $row->image : '';
             });
             $table->editColumn('request_date', function ($row) {
-                return $row->request_date ? $row->request_date : "";
+                return $row->request_date ? $row->request_date : '';
             });
             $table->editColumn('approve_date', function ($row) {
-                return $row->approve_date ? $row->approve_date : "";
+                return $row->approve_date ? $row->approve_date : '';
             });
             $table->editColumn('status', function ($row) {
                 return UserVerificationRequests::STATUS[$row->status];
@@ -163,9 +163,8 @@ class ProfileVerificationController extends Controller
             }
 
             $addressUser = User::query()->where('id', $verification->user_id)->first();
-            $talk        = Talk::query()->where('teacher_user_id', $addressUser->id)->with(['teacher', 'category', 'subcategory'])->first();
-            $languages   = Language::query()->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as language_name')->where('id', $talk->languages_id)->first();
-
+            $talk = Talk::query()->where('teacher_user_id', $addressUser->id)->with(['teacher', 'category', 'subcategory'])->first();
+            $languages = Language::query()->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as language_name')->where('id', $talk->languages_id)->first();
 
             Mail::to($addressUser->email)
                 ->queue(
@@ -186,8 +185,8 @@ class ProfileVerificationController extends Controller
 
             $notificationData = [
                 'user_id' => $user->id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['account_verified'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['account_verified'],
             ];
 
             NotificationsApiController::sendNotification($request, $notificationData);
@@ -232,8 +231,8 @@ class ProfileVerificationController extends Controller
 
             $notificationData = [
                 'user_id' => $userVerificationRequest->user_id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['account_not_verified'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['account_not_verified'],
             ];
 
             NotificationsApiController::sendNotification($request, $notificationData);

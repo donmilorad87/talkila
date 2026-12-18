@@ -34,11 +34,11 @@ function submitReviewXMLHttpRequestFunction() {
 
     }
 
-    let xhr = new XMLHttpRequest()
-    let pointer = window.reviewCarouselItemsCount == 1 ? 0 : window.reviewCarouselItemIndex
-    let token = document.querySelector('meta[name="csrf-token"]').content
+    const xhr = new XMLHttpRequest()
+    const pointer = window.reviewCarouselItemsCount == 1 ? 0 : window.reviewCarouselItemIndex
+    const token = document.querySelector('meta[name="csrf-token"]').content
 
-    let data = {
+    const data = {
         'user_id': call.call_type === CallTypes.GROUP ?
             call.user_type == UserTypes.PROVIDER ?
                 document.getElementsByClassName('reviewSubmitButton')[pointer].dataset.userId :
@@ -77,7 +77,7 @@ function submitReviewXMLHttpRequestFunction() {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
 
@@ -152,17 +152,17 @@ function submitReviewXMLHttpRequestFunction() {
 
 function rateLogics() {
     if (document.getElementsByClassName('rate')[0]) {
-        let rates = document.getElementsByClassName('rate')
+        const rates = document.getElementsByClassName('rate')
 
         for (let i = 0; i < rates.length; i++) {
 
-            let inputs = rates[i].getElementsByTagName('input')
+            const inputs = rates[i].getElementsByTagName('input')
 
             for (let j = 0; j < inputs.length; j++) {
 
                 inputs[j].addEventListener('click', function() {
 
-                    let parrentrateAnswer = this.parentElement.parentElement.parentElement.getElementsByClassName('rateAnswer')[0]
+                    const parrentrateAnswer = this.parentElement.parentElement.parentElement.getElementsByClassName('rateAnswer')[0]
 
                     parrentrateAnswer.textContent = rateSwitchHelper(parseInt(this.value))
                     parrentrateAnswer.dataset.rate = this.value
@@ -194,18 +194,18 @@ async function setReviewPopupups(){
 
     showLoading()
 
-    let reviewPopup = document.getElementById('reviewPopUp')
+    const reviewPopup = document.getElementById('reviewPopUp')
 
     if (call.call_type === CallTypes.ONE_TO_ONE) {
         if (call.user_type == UserTypes.CLIENT) {
-            let active_users = dataObj.active_users
+            const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type === 2) {
                     setReviewPopupupsHelper(reviewPopup, active_users[i], 1, userObj1.id)
                 }
             }
         } else if (call.user_type == UserTypes.PROVIDER) {
-            let active_users = dataObj.active_users
+            const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type === 1) {
                     setReviewPopupupsHelper(reviewPopup, active_users[i], 1, userObj1.id)
@@ -215,7 +215,7 @@ async function setReviewPopupups(){
     } else if (call.call_type === CallTypes.GROUP) {
 
         if (call.user_type == UserTypes.CLIENT) {
-            let active_users = dataObj.active_users
+            const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type == UserTypes.PROVIDER) {
                     console.log('aktivni user: ' + active_users[i], 'logged user object : ' + userObj1);
@@ -224,8 +224,8 @@ async function setReviewPopupups(){
             }
         } else if (call.user_type == UserTypes.PROVIDER) {
 
-            let active_users = dataObj.active_users
-            let groupStudents = []
+            const active_users = dataObj.active_users
+            const groupStudents = []
 
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type === UserTypes.CLIENT) {
@@ -237,13 +237,13 @@ async function setReviewPopupups(){
                 }
             }
 
-            let clonedElement = document.getElementsByClassName('innerCarouselElement')[0]
+            const clonedElement = document.getElementsByClassName('innerCarouselElement')[0]
 
             document.getElementById('reviewCarousel').innerHTML = ''
             document.getElementById('reviewCarousel').className = 'owl-carousel'
 
             for (let i = 0; i < groupStudents.length; i++) {
-                let cln = clonedElement.cloneNode(true)
+                const cln = clonedElement.cloneNode(true)
 
                 setReviewPopupupsHelper(cln, groupStudents[i], i, userObj1.id)
 
@@ -251,7 +251,7 @@ async function setReviewPopupups(){
 
             }
 
-            var owl1 = new Carousel("#reviewCarousel", {
+            const owl1 = new Carousel("#reviewCarousel", {
                 onChanged: callback,
                 items: 1,
                 dots: true,
@@ -279,9 +279,9 @@ function setReviewPopupupsHelper(reviewPopup, active_user, ratePointer, user_id)
 
     //rateUser
 
-    let rateUser = reviewPopup.getElementsByClassName('rateUser')[0]
-    let rateUserInputs = rateUser.getElementsByTagName('input')
-    let rateUserLabels = rateUser.getElementsByTagName('label')
+    const rateUser = reviewPopup.getElementsByClassName('rateUser')[0]
+    const rateUserInputs = rateUser.getElementsByTagName('input')
+    const rateUserLabels = rateUser.getElementsByTagName('label')
     console.log('ratePointer: ', ratePointer)
     for (let i = 0; i < rateUserInputs.length; i++) {
         rateUserInputs[i].id = rateUserInputs[i].id + ratePointer
@@ -291,9 +291,9 @@ function setReviewPopupupsHelper(reviewPopup, active_user, ratePointer, user_id)
 
     //rateVoiceVideo
 
-    let rateVoiceVideo = reviewPopup.getElementsByClassName('rateVoiceVideo')[0]
-    let rateVoiceVideoInputs = rateVoiceVideo.getElementsByTagName('input')
-    let rateVoiceVideoLabels = rateVoiceVideo.getElementsByTagName('label')
+    const rateVoiceVideo = reviewPopup.getElementsByClassName('rateVoiceVideo')[0]
+    const rateVoiceVideoInputs = rateVoiceVideo.getElementsByTagName('input')
+    const rateVoiceVideoLabels = rateVoiceVideo.getElementsByTagName('label')
 
     for (let i = 0; i < rateVoiceVideoInputs.length; i++) {
         rateVoiceVideoInputs[i].id = rateVoiceVideoInputs[i].id + ratePointer

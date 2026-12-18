@@ -9,6 +9,7 @@ use App\Virtual\Models\Feedback;
  *     type="object",
  *     title="FeedbackResource",
  *     description="Feedback resource",
+ *
  *     @OA\Xml(
  *         name="FeedbackResource"
  *     )

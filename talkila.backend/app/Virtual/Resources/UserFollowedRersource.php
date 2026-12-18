@@ -9,6 +9,7 @@ use App\Virtual\Models\UserFollowed;
  *     type="object",
  *     title="UserFollowedResource",
  *     description="UserFollowed resource",
+ *
  *     @OA\Xml(
  *         name="UserFollowedResource"
  *     )

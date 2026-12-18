@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StorePayoutRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StorePayoutRequest
      *
      * @var \DateTime
      */
-
     public $payout_date;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StorePayoutRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StorePayoutRequest
      *
      * @var string
      */
-
     public $invoice_number;
-
 
     /**
      * @OA\Property(
@@ -73,11 +64,9 @@ class StorePayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $sales_tax;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StorePayoutRequest
      *
      * @var string
      */
-
     public $reference;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StorePayoutRequest
      *
      * @var \DateTime
      */
-
     public $transferred_date;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StorePayoutRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StorePayoutRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -150,9 +131,7 @@ class StorePayoutRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -163,12 +142,7 @@ class StorePayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
-
-
-
 }

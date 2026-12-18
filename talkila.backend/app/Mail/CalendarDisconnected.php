@@ -29,7 +29,7 @@ class CalendarDisconnected extends Mailable
      */
     public function __construct(User $user, CalendarAccount $calendarAccount)
     {
-        $this->user            = $user;
+        $this->user = $user;
         $this->calendarAccount = $calendarAccount;
     }
 
@@ -42,16 +42,16 @@ class CalendarDisconnected extends Mailable
     {
         app()->setLocale($this->user->last_language);
 
-        $address    = 'mail@talkila.com';
-        $subject    = __('CALENDAR_DISCONNECTED_SUBJECT');
-        $name       = 'Talkila';
-        $profileUrl = config('app.frontend_url') . '/settings/profile';
+        $address = 'mail@talkila.com';
+        $subject = __('CALENDAR_DISCONNECTED_SUBJECT');
+        $name = 'Talkila';
+        $profileUrl = config('app.frontend_url').'/settings/profile';
 
         return $this->markdown('emails.calendar_disconnected')
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'profileUrl'      => $profileUrl,
+                'profileUrl' => $profileUrl,
                 'calendarAccount' => $this->calendarAccount,
             ]);
     }

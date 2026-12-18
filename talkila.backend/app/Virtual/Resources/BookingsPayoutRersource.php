@@ -9,6 +9,7 @@ use App\Virtual\Models\BookingsPayout;
  *     type="object",
  *     title="BookingsPayoutResource",
  *     description="BookingsPayout resource",
+ *
  *     @OA\Xml(
  *         name="BookingsPayoutResource"
  *     )

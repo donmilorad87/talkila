@@ -10,6 +10,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|TalksSubcategories newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalksSubcategories newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalksSubcategories query()
+ *
  * @mixin \Eloquent
  */
 class TalksSubcategories extends Models\TalksCategories

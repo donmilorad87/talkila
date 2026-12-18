@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
@@ -9,10 +10,9 @@ namespace App\Virtual\Models;
  *     required={""}
  * )
  */
-
 class UpdateBookingsPaymentDetailsRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,12 +23,9 @@ class UpdateBookingsPaymentDetailsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $booking_id;
-
-
 
     /**
      * @OA\Property(
@@ -39,11 +36,9 @@ class UpdateBookingsPaymentDetailsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $status;
-
 
     /**
      * @OA\Property(
@@ -55,9 +50,7 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var string
      */
-
     public $payment_reference;
-
 
     /**
      * @OA\Property(
@@ -70,9 +63,7 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var number
      */
-
     public $amount_value;
-
 
     /**
      * @OA\Property(
@@ -84,10 +75,7 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var string
      */
-
     public $amount_currency;
-
-
 
     /**
      * @OA\Property(
@@ -100,7 +88,6 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var \DateTime
      */
-
     public $creation_date;
 
     /**
@@ -114,9 +101,7 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -129,9 +114,7 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -144,8 +127,5 @@ class UpdateBookingsPaymentDetailsRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

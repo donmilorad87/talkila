@@ -17,5 +17,4 @@ class AddRelationshipFieldsToEmailChangeVerification extends Migration
             $table->foreign('user_id', 'user_fk_1673883')->references('id')->on('users');
         });
     }
-
 }

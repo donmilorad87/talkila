@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreUserVisitedRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreUserVisitedRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreUserVisitedRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreUserVisitedRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -73,11 +64,9 @@ class StoreUserVisitedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -88,13 +77,7 @@ class StoreUserVisitedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $visited_user_id;
-
-
-
-
-
 }

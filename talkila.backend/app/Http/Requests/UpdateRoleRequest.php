@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Role;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateRoleRequest
- * @package App\Http\Requests
  */
 class UpdateRoleRequest extends FormRequest
 {
@@ -24,18 +22,18 @@ class UpdateRoleRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'title'         => [
+            'title' => [
                 'required',
             ],
             'permissions.*' => [
                 'integer',
             ],
-            'permissions'   => [
+            'permissions' => [
                 'required',
                 'array',
             ],

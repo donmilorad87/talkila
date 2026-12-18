@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\UserReportType
@@ -24,9 +25,10 @@ use \DateTimeInterface;
  * @property string|null $bulgarian
  * @property string|null $turkish
  * @property string|null $danish
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserReportType onlyTrashed()
@@ -41,6 +43,7 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|UserReportType withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserReportType withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserReportType extends Model
@@ -78,13 +81,13 @@ class UserReportType extends Model
     ];
 
     const TYPE = [
-        'teacher_reasons'   => 1,
-        'talk_reasons'      => 2,
+        'teacher_reasons' => 1,
+        'talk_reasons' => 2,
     ];
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1',
+        'valid' => '1',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

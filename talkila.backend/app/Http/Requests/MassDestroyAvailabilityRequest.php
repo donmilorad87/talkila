@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Availability;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyAvailabilityRequest
- * @package App\Http\Requests
  */
 class MassDestroyAvailabilityRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyAvailabilityRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:availabilities,id',
         ];
     }

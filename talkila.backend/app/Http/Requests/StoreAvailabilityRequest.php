@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Availability;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreAvailabilityRequest
- * @package App\Http\Requests
  */
 class StoreAvailabilityRequest extends FormRequest
 {
@@ -24,27 +22,27 @@ class StoreAvailabilityRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'weekday'  => [
+            'weekday' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
-            'state'      => [
+            'state' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
             'start_time' => [
-                'date_format:' . config('panel.time_format'),
+                'date_format:'.config('panel.time_format'),
                 'nullable',
             ],
-            'end_time'   => [
-                'date_format:' . config('panel.time_format'),
+            'end_time' => [
+                'date_format:'.config('panel.time_format'),
                 'nullable',
             ],
         ];

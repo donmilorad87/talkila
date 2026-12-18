@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
 use App\Http\Controllers\Admin\StaticMetricsController;
+use Illuminate\Console\Command;
 
 class StaticMetric extends Command
 {
@@ -38,7 +38,7 @@ class StaticMetric extends Command
      */
     public function handle()
     {
-        $static_matric = new StaticMetricsController();
+        $static_matric = new StaticMetricsController;
         $static_matric->dailyUpdate();
     }
 }

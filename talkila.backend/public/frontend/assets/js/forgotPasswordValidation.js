@@ -3,21 +3,21 @@ function initForgotPasswordValidation() {
     let newPasswordStatus = {}
     let confirmNewPasswordStatus = {}
 
-    let passwordResetForm = document.getElementById("password_reset_form")
+    const passwordResetForm = document.getElementById("password_reset_form")
 
     if (passwordResetForm) {
 
 
 
-        let newPasswordInput = passwordResetForm.elements['password']
-        let confirmNewPasswordInput = passwordResetForm.elements['password_confirmation']
-        let submitButton = document.getElementById("forgotPasswordEdit")
+        const newPasswordInput = passwordResetForm.elements['password']
+        const confirmNewPasswordInput = passwordResetForm.elements['password_confirmation']
+        const submitButton = document.getElementById("forgotPasswordEdit")
 
-        let newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        let newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+        const newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
+        const newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
-        let confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        let confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+        const confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
+        const confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
 
         newPasswordInput.addEventListener("input", newPasswordHandler)
@@ -30,7 +30,7 @@ function initForgotPasswordValidation() {
 
             countLabelDriver({ el: newPasswordInput, min: 8, max: 50 })
 
-            let check = passwordCheck(newPasswordInput.value)
+            const check = passwordCheck(newPasswordInput.value)
 
             newPasswordStatus = check
 
@@ -68,7 +68,7 @@ function initForgotPasswordValidation() {
 
             countLabelDriver({ el: confirmNewPasswordInput, min: 8, max: 50 })
 
-            let check = passwordCheck(confirmNewPasswordInput.value)
+            const check = passwordCheck(confirmNewPasswordInput.value)
 
             confirmNewPasswordStatus = check
 
@@ -107,13 +107,13 @@ function initForgotPasswordValidation() {
             newPasswordHandler(true)
             confirmNewPasswordHandler(true)
 
-            let postData = {
+            const postData = {
 
                 new_password: newPasswordInput.value,
                 confirm_new_password: confirmNewPasswordInput.value,
             }
 
-            let postStatus = {
+            const postStatus = {
 
                 new_password: newPasswordStatus,
                 confirm_new_password: confirmNewPasswordStatus

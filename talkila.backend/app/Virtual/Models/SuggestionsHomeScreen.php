@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="SuggestionsHomeScreen",
  *     description="SuggestionsHomeScreen - model",
+ *
  *     @OA\Xml(
  *         name="SuggestionsHomeScreen"
  *     )
  * )
  */
-
 class SuggestionsHomeScreen
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - bigint",
@@ -26,11 +27,9 @@ class SuggestionsHomeScreen
      *
      * @var bigint
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="state",
      *      description="state - int",
@@ -39,13 +38,11 @@ class SuggestionsHomeScreen
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -56,11 +53,9 @@ class SuggestionsHomeScreen
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -71,11 +66,9 @@ class SuggestionsHomeScreen
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -86,11 +79,9 @@ class SuggestionsHomeScreen
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user_id",
      *      description="user_id - integer",
@@ -99,10 +90,7 @@ class SuggestionsHomeScreen
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
 }

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Payout;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StorePayoutRequest
- * @package App\Http\Requests
  */
 class StorePayoutRequest extends FormRequest
 {
@@ -24,16 +22,16 @@ class StorePayoutRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'payout_date'           => [
-                'date_format:' . config('panel.date_format') . ' ' . config('panel.time_format'),
+            'payout_date' => [
+                'date_format:'.config('panel.date_format').' '.config('panel.time_format'),
                 'nullable',
             ],
-            'price'           => [
+            'price' => [
                 'numeric',
                 'between:0,99999999.99',
                 'nullable',
@@ -47,7 +45,7 @@ class StorePayoutRequest extends FormRequest
                 'nullable',
                 'max:10',
             ],
-            'sales_tax'             => [
+            'sales_tax' => [
                 'nullable',
                 'integer',
                 'max:99',
@@ -56,8 +54,8 @@ class StorePayoutRequest extends FormRequest
                 'nullable',
                 'max:45',
             ],
-            'transferred_date'      => [
-                'date_format:' . config('panel.date_format') . ' ' . config('panel.time_format'),
+            'transferred_date' => [
+                'date_format:'.config('panel.date_format').' '.config('panel.time_format'),
                 'nullable',
             ],
         ];

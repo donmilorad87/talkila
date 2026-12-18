@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\DisposalEmail;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MassDestroyDisposalEmailRequest;
 use App\Http\Requests\StoreDisposalEmailRequest;
 use App\Http\Requests\UpdateDisposalEmailRequest;
+use App\Models\DisposalEmail;
 use Gate;
-use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class DisposalEmailsController extends Controller

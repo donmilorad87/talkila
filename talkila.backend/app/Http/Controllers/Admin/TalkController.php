@@ -22,7 +22,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TalkController extends Controller
 {
-    use MediaUploadingTrait, CsvImportTrait;
+    use CsvImportTrait, MediaUploadingTrait;
 
     public function index(Request $request)
     {
@@ -44,15 +44,15 @@ class TalkController extends Controller
                     'call_type',
                 ]);
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'talk_show';
-                $editGate      = 'talk_edit';
-                $deleteGate    = 'talk_delete';
+                $viewGate = 'talk_show';
+                $editGate = 'talk_edit';
+                $deleteGate = 'talk_delete';
                 $crudRoutePart = 'talks';
 
                 return view(
@@ -68,7 +68,7 @@ class TalkController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->addColumn('email', function ($row) {
                 return $row->email ?: '';
@@ -87,15 +87,15 @@ class TalkController extends Controller
             });
 
             $table->editColumn('headline', function ($row) {
-                return $row->headline ?: "";
+                return $row->headline ?: '';
             });
 
             $table->editColumn('duration', function ($row) {
-                return $row->duration ?: "";
+                return $row->duration ?: '';
             });
 
             $table->editColumn('price', function ($row) {
-                return $row->price ? "{$row->price}€" : "";
+                return $row->price ? "{$row->price}€" : '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -135,8 +135,8 @@ class TalkController extends Controller
             }
             // check if talk overlap with existing one
             $startCallTimeCheck = $request->input('start_time_call');
-            $endCallTimeCheck   = $request->input('end_time_call');
-            $weekday            = $request->input('weekday');
+            $endCallTimeCheck = $request->input('end_time_call');
+            $weekday = $request->input('weekday');
 
             $isTalkTaken = Talk::query()
                 ->where('teacher_user_id', $request->user()->id)
@@ -159,7 +159,7 @@ class TalkController extends Controller
 
                     $q->orWhere('start_time_call', $startCallTimeCheck)->orWhere('end_time_call', $endCallTimeCheck);
 
-                    $q->orWhere(function ($q2) use ($startCallTimeCheck, $endCallTimeCheck) {
+                    $q->orWhere(function ($q2) use ($startCallTimeCheck) {
                         /* @var $q2 \Illuminate\Database\Eloquent\Builder */
 
                         $q2->whereRaw("'{$startCallTimeCheck}' > start_time_call")->whereRaw("'{$startCallTimeCheck}' < end_time_call");
@@ -168,7 +168,7 @@ class TalkController extends Controller
                 ->first();
 
             if (! empty($isTalkTaken)) {
-                return redirect()->route('admin.talks.index')->with('message', 'Already existing talk for requested time. Existing talk start time: ' . $isTalkTaken->start_time_call . ' - end time: ' . $isTalkTaken->end_time_call);
+                return redirect()->route('admin.talks.index')->with('message', 'Already existing talk for requested time. Existing talk start time: '.$isTalkTaken->start_time_call.' - end time: '.$isTalkTaken->end_time_call);
             }
         }
 
@@ -197,7 +197,7 @@ class TalkController extends Controller
 
         $talk->load('teacher_user', 'language', 'finance_currencies', 'billing_address');
 
-        return view('admin.talks.edit', compact( 'languages', 'billing_addresses', 'talk'));
+        return view('admin.talks.edit', compact('languages', 'billing_addresses', 'talk'));
     }
 
     public function update(UpdateTalkRequest $request, Talk $talk)
@@ -221,12 +221,12 @@ class TalkController extends Controller
         if ($request->ajax()) {
             $query = Talk::with(['teacher_user', 'finance_currencies', 'billing_address', 'category', 'subcategory', 'talk_bookings.booking_payment_details'])->withCount('talk_bookings')->where('state', Talk::STATE['valid'])->where('teacher_user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
             $table->editColumn('actions', function ($row) {
-                $editGate      = 'talk_edit';
+                $editGate = 'talk_edit';
                 $crudRoutePart = 'talks';
 
                 return view(
@@ -239,19 +239,17 @@ class TalkController extends Controller
                 );
             });
 
-
             $table->addColumn('talk_categories_english', function ($row) {
                 if ($row->category) {
-                    return $row->category ? $row->category->english : "";
+                    return $row->category ? $row->category->english : '';
                 }
 
                 return '';
             });
 
-
             $table->addColumn('talk_subcategories_english', function ($row) {
                 if ($row->subcategory) {
-                    return $row->subcategory->english ? $row->subcategory->english : "";
+                    return $row->subcategory->english ? $row->subcategory->english : '';
                 }
 
                 return '';
@@ -281,10 +279,10 @@ class TalkController extends Controller
     {
         abort_if(Gate::denies('talk_create') && Gate::denies('talk_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $model         = new Talk();
-        $model->id     = $request->input('crud_id', 0);
+        $model = new Talk;
+        $model->id = $request->input('crud_id', 0);
         $model->exists = true;
-        $media         = $model->addMediaFromRequest('upload')->toMediaCollection('ck-media');
+        $media = $model->addMediaFromRequest('upload')->toMediaCollection('ck-media');
 
         return response()->json(['id' => $media->id, 'url' => $media->getUrl()], Response::HTTP_CREATED);
     }

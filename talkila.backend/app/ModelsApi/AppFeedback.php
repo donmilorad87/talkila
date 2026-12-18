@@ -11,6 +11,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback query()
+ *
  * @mixin \Eloquent
  */
 class AppFeedback extends Models\AppFeedback
@@ -20,7 +21,7 @@ class AppFeedback extends Models\AppFeedback
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

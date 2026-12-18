@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="CallsCancellationReason",
  *     description="CallsCancellationReason - model",
+ *
  *     @OA\Xml(
  *         name="CallsCancellationReason"
  *     )
  * )
  */
-
 class CallsCancellationReason
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class CallsCancellationReason
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="croatian",
      *      description="croatian - string",
@@ -40,11 +39,9 @@ class CallsCancellationReason
      *
      * @var string
      */
-
     public $croatian;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="german",
      *      description="german - string",
@@ -54,11 +51,9 @@ class CallsCancellationReason
      *
      * @var string
      */
-
     public $german;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="english",
      *      description="english - string",
@@ -68,11 +63,9 @@ class CallsCancellationReason
      *
      * @var string
      */
-
     public $english;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="state",
      *      description="state - int",
@@ -81,13 +74,11 @@ class CallsCancellationReason
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -98,11 +89,9 @@ class CallsCancellationReason
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -113,11 +102,9 @@ class CallsCancellationReason
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -128,21 +115,16 @@ class CallsCancellationReason
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="cancellationReasonBookings",
      *      description="cancellationReasonBookings - Booking",
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\Booking
+     * @var Booking
      */
-
     public $cancellationReasonBookings;
-
-
 }

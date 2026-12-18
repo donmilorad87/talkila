@@ -13,14 +13,19 @@ class CalendarAccount extends Model
     use HasFactory;
     use SoftDeletes;
 
-    const GOOGLE  = 1;
-    const OUTLOOK = 2;
-    const YAHOO   = 3;
+    const GOOGLE = 1;
 
-    const DISABLED      = 0;
-    const CLIENT_ONLY   = 1;
+    const OUTLOOK = 2;
+
+    const YAHOO = 3;
+
+    const DISABLED = 0;
+
+    const CLIENT_ONLY = 1;
+
     const SUPPLIER_ONLY = 2;
-    const BOTH          = 3;
+
+    const BOTH = 3;
 
     /**
      * The attributes that are mass assignable.
@@ -46,8 +51,6 @@ class CalendarAccount extends Model
 
     /**
      * User that owns the Calendar Account.
-     *
-     * @return BelongsTo
      */
     public function user(): BelongsTo
     {
@@ -56,8 +59,6 @@ class CalendarAccount extends Model
 
     /**
      * Calendars that belong to the Calendar Account.
-     *
-     * @return HasMany
      */
     public function calendars(): HasMany
     {

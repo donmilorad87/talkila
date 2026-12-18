@@ -25,7 +25,7 @@ class SocketCallsProtocolController extends Controller
 
             $query = SocketCallsProtocol::with('participant', 'participant.booking', 'participant.user')->where('socket_calls_protocol.socket_room_id', $room_id)->select(sprintf('%s.*', (new SocketCallsProtocol)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('supplier_user_id', function ($row) {
                 return $this->isSupplier($row) ? $row->participant->user_id : '';
@@ -100,39 +100,30 @@ class SocketCallsProtocolController extends Controller
         } catch (Exception $exception) {
             DB::rollBack();
         }
+
         return redirect()->route('index');
     }
 
     /**
      * Determine whether the user data belongs to a Supplier.
-     *
-     * @param $row
-     *
-     * @return bool
      */
-    function isSupplier($row): bool
+    public function isSupplier($row): bool
     {
         return $row->participant->user_id == $row->participant->booking->teacher_user_id;
     }
 
     /**
      * Determine whether the user data belongs to a Client.
-     *
-     * @param $row
-     *
-     * @return bool
      */
-    function isClient($row): bool
+    public function isClient($row): bool
     {
         return $row->participant->user_id != $row->participant->booking->teacher_user_id;
     }
 
     /**
-     * @param $event
-     *
      * @return string
      */
-    function getEvent($event)
+    public function getEvent($event)
     {
         switch ($event) {
             case Events::UNDEFINED:

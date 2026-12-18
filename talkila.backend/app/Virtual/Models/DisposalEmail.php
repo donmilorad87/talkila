@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="DisposalEmail",
  *     description="DisposalEmail - model",
+ *
  *     @OA\Xml(
  *         name="DisposalEmail"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class DisposalEmail
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class DisposalEmail
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class DisposalEmail
      *
      * @var string
      */
-
     public $email;
-
 
     /**
      * @OA\Property(
@@ -55,11 +52,9 @@ class DisposalEmail
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,11 +65,9 @@ class DisposalEmail
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,10 +78,7 @@ class DisposalEmail
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
-
 }

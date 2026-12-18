@@ -380,23 +380,23 @@ This files table contents are outlined below >>>>>
                 shared: false
             },
         }
-        var colors = ['#008FFB', '#00E396', '#FEB019', '#FF4560', '#775DD0', '#00D9E9', '#FF66C3'];
+        const colors = ['#008FFB', '#00E396', '#FEB019', '#FF4560', '#775DD0', '#00D9E9', '#FF66C3'];
         
         /**
          * Randomize array element order in-place.
          * Using Durstenfeld shuffle algorithm.
          */
         function shuffleArray(array) {
-            for (var i = array.length - 1; i > 0; i--) {
-                var j = Math.floor(Math.random() * (i + 1));
-                var temp = array[i];
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = array[i];
                 array[i] = array[j];
                 array[j] = temp;
             }
             return array;
         }
         
-        var arrayData = [{
+        const arrayData = [{
             y: 400,
             quarters: [{
                 x: 'Q1',
@@ -489,8 +489,8 @@ This files table contents are outlined below >>>>>
         }];
         
         function makeData() {
-            var dataSet = shuffleArray(arrayData)
-            var dataYearSeries = [{
+            const dataSet = shuffleArray(arrayData)
+            const dataYearSeries = [{
                 x: "2014",
                 y: dataSet[0].y,
                 color: colors[0],
@@ -524,7 +524,7 @@ This files table contents are outlined below >>>>>
             return dataYearSeries
         }
         
-        var optionsYear = {
+        const optionsYear = {
             chart: {
                 id: 'barYear',
                 height: 400,
@@ -600,7 +600,7 @@ This files table contents are outlined below >>>>>
             },
         }
         
-        var yearChart = new ApexCharts(
+        const yearChart = new ApexCharts(
             document.querySelector("#apex-year-results-charts"),
             optionsYear
         );
@@ -608,15 +608,15 @@ This files table contents are outlined below >>>>>
         yearChart.render();
         
         function updateQuarterChart(sourceChart, destChartIDToUpdate) {
-            var series = [];
-            var seriesIndex = 0;
-            var colors = []
+            let series = [];
+            const seriesIndex = 0;
+            const colors = []
         
             if (sourceChart.w.globals.selectedDataPoints[0]) {
-                var selectedPoints = sourceChart.w.globals.selectedDataPoints;
-                for (var i = 0; i < selectedPoints[seriesIndex].length; i++) {
-                    var selectedIndex = selectedPoints[seriesIndex][i];
-                    var yearSeries = sourceChart.w.config.series[seriesIndex];
+                const selectedPoints = sourceChart.w.globals.selectedDataPoints;
+                for (let i = 0; i < selectedPoints[seriesIndex].length; i++) {
+                    const selectedIndex = selectedPoints[seriesIndex][i];
+                    const yearSeries = sourceChart.w.config.series[seriesIndex];
                     series.push({
                         name: yearSeries.data[selectedIndex].x,
                         data: yearSeries.data[selectedIndex].quarters
@@ -638,7 +638,7 @@ This files table contents are outlined below >>>>>
             }
         }
         
-        var optionsQuarters = {
+        const optionsQuarters = {
             chart: {
                 id: 'barQuarter',
                 height: 400,
@@ -694,15 +694,15 @@ This files table contents are outlined below >>>>>
                 }
             }
         }
-        var chartQuarters = new ApexCharts(
+        const chartQuarters = new ApexCharts(
             document.querySelector("#chart-quarter"),
             optionsQuarters
         )
         chartQuarters.render();
         
         yearChart.addEventListener('dataPointSelection', function (e, chart, opts) {
-            var quarterChartEl = document.querySelector("#chart-quarter");
-            var yearChartEl = document.querySelector("#chart-year");
+            const quarterChartEl = document.querySelector("#chart-quarter");
+            const yearChartEl = document.querySelector("#chart-year");
         
             if (opts.selectedDataPoints[0].length === 1) {
                 if(quarterChartEl.classList.contains("active")) {

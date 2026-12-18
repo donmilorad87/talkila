@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Affiliate;
 use App\Http\Controllers\Controller;
 use App\Mail\AccountActivation;
 use App\Models\Affiliates\Affiliate;
-use App\Models\Affiliates\Affiliates;
 use App\Models\Affiliates\Subaffiliate;
 use App\Models\User;
 use Exception;
@@ -28,12 +27,12 @@ class RegisterController extends Controller
                 'name' => [
                     'required',
                     'string',
-                    'regex:/([a-zA-Z]+\s?\b){2,}/'
+                    'regex:/([a-zA-Z]+\s?\b){2,}/',
                 ],
                 'email' => [
                     'required',
                     'email',
-                    'unique:users'
+                    'unique:users',
                 ],
                 'password' => [
                     'required',
@@ -41,7 +40,7 @@ class RegisterController extends Controller
                     'regex:/[a-z]/',    // At least one lowercase letter
                     'regex:/[A-Z]/',    // At least one uppercase letter
                     'regex:/[0-9]/',    // At least one digit
-                    'confirmed'
+                    'confirmed',
                 ],
             ]);
 
@@ -57,7 +56,7 @@ class RegisterController extends Controller
 
             // Create an Affiliate.
             $affiliate = Affiliate::create([
-                'user_id' => $user->id
+                'user_id' => $user->id,
             ]);
 
             // Create a Subaffiliate
@@ -65,11 +64,11 @@ class RegisterController extends Controller
                 'affiliate_id' => $affiliate->id,
                 'tracking_id' => uniqid(),
                 'name' => $user->name,
-                'email' => $user->email
+                'email' => $user->email,
             ]);
 
             // Send Verification message.
-            $verificationMessage = config('app.frontend_url') . '/verification-account?id=' . $user->id . '&hash=' . $user->verification_token;
+            $verificationMessage = config('app.frontend_url').'/verification-account?id='.$user->id.'&hash='.$user->verification_token;
             Mail::to($data['email'])->queue(new AccountActivation('en', $data['email'], $data['name'], 'moj-url', $verificationMessage, date('Y-m-d H:i:s')));
 
             DB::commit();
@@ -82,5 +81,4 @@ class RegisterController extends Controller
 
         return redirect()->route('affiliate.login')->with('alert-success', 'We sent verification email, please verify your account.');
     }
-
 }

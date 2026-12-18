@@ -1,11 +1,12 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
+use App\Models\Booking;
 use App\Models\Feedback;
 use App\Models\User;
-use App\Models\Booking;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 
 $factory->define(Feedback::class, function (Faker $faker) use ($factory) {
     return [

@@ -34,8 +34,8 @@ class JtcWelcome extends Mailable
     {
         $address = 'mail@talkila.com';
         $subject = __('JTC_WELCOME_SUBJECT');
-        $name    = 'Talkila';
-        $jtcUrl  = config('app.frontend_url') . '/jtc/welcome';
+        $name = 'Talkila';
+        $jtcUrl = config('app.frontend_url').'/jtc/welcome';
         $message = $this->getMessage($jtcUrl);
 
         EmailHistoriesLogController::createHistoryEmailLog($this->requested_email, $subject, $message);
@@ -45,16 +45,16 @@ class JtcWelcome extends Mailable
             ->subject($subject)
             ->with([
                 'requested_email' => $this->requested_email,
-                'jtcUrl'          => $jtcUrl,
+                'jtcUrl' => $jtcUrl,
             ]);
     }
 
     public function getMessage($jtcUrl)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.jtc_welcome', [
+        $html = $markdown->render('emails.jtc_welcome', [
             'requested_email' => $this->requested_email,
-            'jtcUrl'          => $jtcUrl,
+            'jtcUrl' => $jtcUrl,
         ]);
 
         return $html;

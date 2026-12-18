@@ -15,7 +15,7 @@ class CreateWalletPlusTables extends Migration
     {
         Schema::create('wallets', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->nullable();;
+            $table->integer('user_id')->unsigned()->nullable();
             $table->double('raw_balance')->default(0);
             $table->timestamps();
         });

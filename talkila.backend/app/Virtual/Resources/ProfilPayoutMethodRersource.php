@@ -9,6 +9,7 @@ use App\Virtual\Models\ProfilPayoutMethod;
  *     type="object",
  *     title="ProfilPayoutMethodResource",
  *     description="ProfilPayoutMethod resource",
+ *
  *     @OA\Xml(
  *         name="ProfilPayoutMethodResource"
  *     )

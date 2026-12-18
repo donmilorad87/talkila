@@ -16,83 +16,83 @@ class PolishCancellationReasonsSeeder extends Seeder
     {
         $reasons = [
             [
-                'id'     => '1',
+                'id' => '1',
                 'polish' => 'Znalazłem/am tańszy Talk.',
             ],
             [
-                'id'     => '2',
+                'id' => '2',
                 'polish' => 'Nie jestem już zainteresowany/a.',
             ],
             [
-                'id'     => '3',
+                'id' => '3',
                 'polish' => 'Coś mi wypadło.',
             ],
             [
-                'id'     => '4',
+                'id' => '4',
                 'polish' => 'Prowadzący już mi nie odpowiada.',
             ],
             [
-                'id'     => '5',
+                'id' => '5',
                 'polish' => 'Bez powodu.',
             ],
             [
-                'id'     => '6',
+                'id' => '6',
                 'polish' => 'Talk usunięty.',
             ],
             [
-                'id'     => '7',
+                'id' => '7',
                 'polish' => 'Nie mogę przyjąć rozmowy ze względu na ograniczenia czasowe.',
             ],
             [
-                'id'     => '8',
+                'id' => '8',
                 'polish' => 'Nie chcę prowadzić rozmowy z tym uczestnikiem.',
             ],
             [
-                'id'     => '9',
+                'id' => '9',
                 'polish' => 'Bez powodu.',
             ],
             [
-                'id'     => '10',
+                'id' => '10',
                 'polish' => 'Nie mam więcej czasu i chcę wcześniej opuścić rozmowę. Uczestnik otrzymuje 100% zwrotu kosztów, a ja zrzekam się dochodu.',
             ],
             [
-                'id'     => '11',
+                'id' => '11',
                 'polish' => 'Uczestnik nie pojawił się. Składam skargę.',
             ],
             [
-                'id'     => '12',
+                'id' => '12',
                 'polish' => 'Uczestnik jest niemiły lub obraźliwy. Składam skargę.',
             ],
             [
-                'id'     => '13',
+                'id' => '13',
                 'polish' => 'Połączenie internetowa uczestnika jest słabe.',
             ],
             [
-                'id'     => '14',
+                'id' => '14',
                 'polish' => 'Bez powodu.',
             ],
             [
-                'id'     => '15',
+                'id' => '15',
                 'polish' => 'Jestem zadowolony/a z Talk-a i chcę go wcześniej zakończyć.',
             ],
             [
-                'id'     => '16',
+                'id' => '16',
                 'polish' => 'Nie mam więcej czasu i chcę zakończyć ten Talk.',
             ],
             [
-                'id'     => '17',
+                'id' => '17',
                 'polish' => 'Połączenie internetowa prowadzącego jest słabe.',
             ],
             [
-                'id'     => '18',
+                'id' => '18',
                 'polish' => 'Jestem całkowicie niezadowolony/a z jakości Talk-a. Składam skargę i chcę, aby Talk został zweryfikowany.',
             ],
             [
-                'id'     => '19',
+                'id' => '19',
                 'polish' => null,
             ],
             [
-                'id'     => '20',
+                'id' => '20',
                 'polish' => 'Bez powodu.',
             ],
         ];

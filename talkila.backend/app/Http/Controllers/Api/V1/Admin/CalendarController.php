@@ -23,10 +23,12 @@ class CalendarController extends Controller
 
     const GOOGLE = 1;
 
-    const BAD_REQUEST     = 400;
+    const BAD_REQUEST = 400;
+
     const UNAUTHENTICATED = 401;
 
-    const TALKILA_COLOR    = '#FFB805';
+    const TALKILA_COLOR = '#FFB805';
+
     const TALKIAL_CALENDAR = 'Talkila Bookings';
 
     /** Request value of "provider" => calendar_accounts.calendar_provider. No value means Google (older clients). */
@@ -34,16 +36,16 @@ class CalendarController extends Controller
 
     public function __construct()
     {
-        $this->calendar = new Calendar();
+        $this->calendar = new Calendar;
     }
 
     /** The provider's API client; all three offer the same methods and answer in Google's response shape. */
     private function service(int $provider)
     {
         return match ($provider) {
-            CalendarAccount::OUTLOOK => new OutlookCalendar(),
-            CalendarAccount::YAHOO   => new YahooCalendar(),
-            default                  => $this->calendar,
+            CalendarAccount::OUTLOOK => new OutlookCalendar,
+            CalendarAccount::YAHOO => new YahooCalendar,
+            default => $this->calendar,
         };
     }
 
@@ -56,7 +58,7 @@ class CalendarController extends Controller
             return is_string($code) && $code !== '' ? urldecode($code) : null;
         }
 
-        $email    = $request->input('email');
+        $email = $request->input('email');
         $password = $request->input('app_password');
 
         if (! is_string($email) || ! filter_var($email, FILTER_VALIDATE_EMAIL) || ! is_string($password) || $password === '') {
@@ -68,10 +70,10 @@ class CalendarController extends Controller
 
     public function connect(Request $request)
     {
-        Log::notice("\n\n" . '::CalendarController::connect::$request');
+        Log::notice("\n\n".'::CalendarController::connect::$request');
         Log::notice($request->except(['app_password'])); // never log a user's password
 
-        $user     = $request->user();
+        $user = $request->user();
         $provider = self::PROVIDERS[$request->input('provider', 'google')] ?? null;
 
         if ($provider === null) {
@@ -79,12 +81,12 @@ class CalendarController extends Controller
         }
 
         $service = $this->service($provider);
-        $code    = $this->connectInput($request, $provider);
+        $code = $this->connectInput($request, $provider);
 
         if (! $code) {
             return response()->error([
                 'message' => 'Authorization code required.',
-                'data'    => [
+                'data' => [
                     'errors' => [
                         'authorization_code' => 'Authorization code required',
                     ],
@@ -100,21 +102,21 @@ class CalendarController extends Controller
             return response()->error('Something went wrong while adding a new calendar.');
         }
 
-        $access_token  = $google_response->json('access_token');
+        $access_token = $google_response->json('access_token');
         $refresh_token = $google_response->json('refresh_token');
-        $expires_in    = $google_response->json('expires_in');
-        $expires_at    = $expires_in ? now()->addSeconds($expires_in) : null; // Yahoo app passwords do not expire
+        $expires_in = $google_response->json('expires_in');
+        $expires_at = $expires_in ? now()->addSeconds($expires_in) : null; // Yahoo app passwords do not expire
 
         $user_info = $service->token($access_token)->userInfo();
 
-        Log::notice("\n\n" . '::CalendarController::connect::$user_info');
+        Log::notice("\n\n".'::CalendarController::connect::$user_info');
         Log::notice(json_encode($user_info->json()));
 
         if ($user_info->failed() || ! $user_info->json('email')) {
             return response()->error('Something went wrong while getting User Info.');
         }
 
-        $email         = $user_info->json('email');
+        $email = $user_info->json('email');
         $calendar_list = $service->token($access_token)->calendarList();
 
         // Asked before anything is saved: for Yahoo this is the moment a wrong app password shows.
@@ -124,24 +126,24 @@ class CalendarController extends Controller
             return response()->error(__('SOMETHING_WENT_WRONG'));
         }
 
-        $from_jtc                  = $request->boolean('from_jtc');
+        $from_jtc = $request->boolean('from_jtc');
         $existing_calendar_account = CalendarAccount::where('email', $email)->where('calendar_provider', $provider)->first();
 
         if ($existing_calendar_account) {
             $data = [
-                'email'             => $email,
+                'email' => $email,
                 'calendar_provider' => $provider,
-                'access_token'      => $access_token,
-                'expires_at'        => $expires_at,
-                'refresh_token'     => $refresh_token ?: $existing_calendar_account->refresh_token,
+                'access_token' => $access_token,
+                'expires_at' => $expires_at,
+                'refresh_token' => $refresh_token ?: $existing_calendar_account->refresh_token,
             ];
         } else {
             $data = [
                 'calendar_provider' => $provider,
-                'email'             => $email,
-                'access_token'      => $access_token,
-                'refresh_token'     => $refresh_token,
-                'expires_at'        => $expires_at,
+                'email' => $email,
+                'access_token' => $access_token,
+                'refresh_token' => $refresh_token,
+                'expires_at' => $expires_at,
             ];
 
             if ($from_jtc) {
@@ -154,12 +156,12 @@ class CalendarController extends Controller
         $calendar_account = $request->user()
             ->calendarAccounts()
             ->updateOrCreate([
-                'email'             => $email,
+                'email' => $email,
                 'calendar_provider' => $provider,
             ], $data);
 
         $has_talkila_calendar = false;
-        $added_calendar       = [];
+        $added_calendar = [];
 
         foreach ($calendar_list->json('items') as $calendar) {
             if ($calendar['summary'] == self::TALKIAL_CALENDAR) {
@@ -170,14 +172,14 @@ class CalendarController extends Controller
                 ->updateOrCreate(
                     [
                         'calendar_account_id' => $calendar_account->id,
-                        'calendar_id'         => $calendar['id'],
+                        'calendar_id' => $calendar['id'],
                     ],
                     [
-                        'name'     => $calendar['summary'],
+                        'name' => $calendar['summary'],
                         'timezone' => $calendar['timeZone'] ?? null,
-                        'color'    => $calendar['summary'] == self::TALKIAL_CALENDAR ? self::TALKILA_COLOR : ($calendar['backgroundColor'] ?? null),
+                        'color' => $calendar['summary'] == self::TALKIAL_CALENDAR ? self::TALKILA_COLOR : ($calendar['backgroundColor'] ?? null),
                         // Google names the main calendar after the e-mail; Outlook and Yahoo flag theirs as primary.
-                        'state'    => ! empty($calendar['primary']) || in_array($calendar['summary'], [$email, self::TALKIAL_CALENDAR]),
+                        'state' => ! empty($calendar['primary']) || in_array($calendar['summary'], [$email, self::TALKIAL_CALENDAR]),
                     ]
                 );
 
@@ -190,15 +192,15 @@ class CalendarController extends Controller
                 ->createCalendar(self::TALKIAL_CALENDAR, $this->getTimezone($request));
 
             if ($calendar_insertion->failed()) {
-                Log::notice("\n\n" . '::CalendarController::connect::$calendar_insertion');
+                Log::notice("\n\n".'::CalendarController::connect::$calendar_insertion');
                 Log::notice(json_encode($calendar_insertion->json()));
             } else {
                 $user->calendars()->create([
                     'calendar_account_id' => $calendar_account->id,
-                    'calendar_id'         => $calendar_insertion->json('id'),
-                    'name'                => $calendar_insertion->json('summary'),
-                    'timezone'            => $calendar_insertion->json('timeZone'),
-                    'color'               => self::TALKILA_COLOR,
+                    'calendar_id' => $calendar_insertion->json('id'),
+                    'name' => $calendar_insertion->json('summary'),
+                    'timezone' => $calendar_insertion->json('timeZone'),
+                    'color' => self::TALKILA_COLOR,
                 ]);
             }
         }
@@ -223,22 +225,22 @@ class CalendarController extends Controller
 
         return response()->success([
             'message' => __('SUCCESSFULLY_ADDED_CALENDAR'),
-            'data'    => $calendar,
+            'data' => $calendar,
         ]);
     }
 
     public function disconnect(Request $request, $calendar_id)
     {
-        Log::notice("\n\n" . '::CalendarController::disconnect::$request');
+        Log::notice("\n\n".'::CalendarController::disconnect::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::disconnect::$calendar_id');
+        Log::notice("\n\n".'::CalendarController::disconnect::$calendar_id');
         Log::notice($calendar_id);
 
         try {
             DB::beginTransaction();
 
-            $user             = $request->user();
+            $user = $request->user();
             $calendar_account = CalendarAccount::find($calendar_id);
 
             // Checked before anything is touched: this used to run after other users' accounts were already deleted.
@@ -254,7 +256,7 @@ class CalendarController extends Controller
                 return response()->error(__('SOMETHING_WENT_WRONG'), 403);
             }
 
-            $service                  = $this->service((int) $calendar_account->calendar_provider);
+            $service = $this->service((int) $calendar_account->calendar_provider);
             $other_calendars_accounts = CalendarAccount::query()
                 ->where('user_id', '!=', $user->id)
                 ->where('email', $calendar_account->email)
@@ -263,7 +265,7 @@ class CalendarController extends Controller
 
             $this->handleExpiredTokens($user, $calendar_account);
 
-            $access_token             = $calendar_account->access_token;
+            $access_token = $calendar_account->access_token;
 
             if ($user->calendarAccounts->count() > 1 && $calendar_account->is_primary) {
                 DB::rollBack();
@@ -290,7 +292,7 @@ class CalendarController extends Controller
                         ->token($access_token)
                         ->unwatch($calendar);
 
-                    Log::notice("\n\n" . '::CalendarController::events::$watcher');
+                    Log::notice("\n\n".'::CalendarController::events::$watcher');
                     Log::notice(json_encode($watcher->json()));
 
                     if ($watcher->failed()) {
@@ -314,7 +316,7 @@ class CalendarController extends Controller
             ]);
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::error('::CalendarController::disconnect failed: ' . $exception->getMessage(), ['calendar_account' => $calendar_id]);
+            Log::error('::CalendarController::disconnect failed: '.$exception->getMessage(), ['calendar_account' => $calendar_id]);
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
         }
@@ -322,7 +324,7 @@ class CalendarController extends Controller
 
     public function refreshToken($user, $calendar)
     {
-        Log::notice("\n\n" . '::CalendarController::refreshToken::$calendar');
+        Log::notice("\n\n".'::CalendarController::refreshToken::$calendar');
         Log::notice(json_encode($calendar));
 
         $refresh_token = $user->getCalendarRefreshToken($calendar);
@@ -336,14 +338,14 @@ class CalendarController extends Controller
         }
 
         $calendar->update([
-            'access_token'  => $response->json('access_token'),
+            'access_token' => $response->json('access_token'),
             'refresh_token' => $response->json('refresh_token') ?: $refresh_token, // Microsoft rotates refresh tokens
-            'expires_at'    => now()->addSeconds($response->json('expires_in')),
+            'expires_at' => now()->addSeconds($response->json('expires_in')),
         ]);
 
         return response()->success([
             'message' => 'Successfully refreshed access token.',
-            'data'    => [
+            'data' => [
                 'access_token' => $response->json('access_token'),
             ],
         ]);
@@ -351,7 +353,7 @@ class CalendarController extends Controller
 
     public function calendars(Request $request)
     {
-        Log::notice("\n\n" . '::CalendarController::calendars::$request');
+        Log::notice("\n\n".'::CalendarController::calendars::$request');
         Log::notice($request->all());
 
         try {
@@ -379,7 +381,7 @@ class CalendarController extends Controller
 
             return response()->success([
                 'message' => __('LIST_CALENDAR'),
-                'data'    => [
+                'data' => [
                     'calendar_accounts' => $calendar_accounts,
                 ],
             ]);
@@ -390,20 +392,20 @@ class CalendarController extends Controller
 
     public function events(Request $request, User $user, \App\Models\Calendar $calendar)
     {
-        Log::notice("\n\n" . '::CalendarController::events::$request');
+        Log::notice("\n\n".'::CalendarController::events::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::events::$calendar');
+        Log::notice("\n\n".'::CalendarController::events::$calendar');
         Log::notice(json_encode($calendar));
 
         try {
             $this->handleExpiredTokens($user, $calendar);
 
-            $provider     = (int) $calendar->calendarAccount->calendar_provider;
+            $provider = (int) $calendar->calendarAccount->calendar_provider;
             $access_token = $user->getCalendarAccessToken($calendar->refresh());
-            $calendar_id  = urlencode($calendar->calendar_id);
-            $start_time   = $this->getEventsStartTime($request);
-            $end_time     = $this->getEventsEndTime($request);
+            $calendar_id = urlencode($calendar->calendar_id);
+            $start_time = $this->getEventsStartTime($request);
+            $end_time = $this->getEventsEndTime($request);
 
             $events = $this->service($provider)
                 ->token($access_token)
@@ -430,12 +432,12 @@ class CalendarController extends Controller
                             'event_id' => $event['id'],
                         ],
                         [
-                            'status'       => $event['status'],
-                            'name'         => $event['summary'] ?? 'No title',
-                            'start_time'   => $event['start']['dateTime'] ?? $event['start']['date'],
-                            'end_time'     => $event['end']['dateTime'] ?? $event['end']['date'],
+                            'status' => $event['status'],
+                            'name' => $event['summary'] ?? 'No title',
+                            'start_time' => $event['start']['dateTime'] ?? $event['start']['date'],
+                            'end_time' => $event['end']['dateTime'] ?? $event['end']['date'],
                             'is_whole_day' => isset($event['start']['date']) && isset($event['end']['date']),
-                            'timezone'     => $event['start']['timeZone'] ?? $calendar->timezone,
+                            'timezone' => $event['start']['timeZone'] ?? $calendar->timezone,
                         ]
                     );
 
@@ -456,7 +458,7 @@ class CalendarController extends Controller
                 ->event()
                 ->watch();
 
-            Log::notice("\n\n" . '::CalendarController::events::$watcher');
+            Log::notice("\n\n".'::CalendarController::events::$watcher');
             Log::notice(json_encode($watcher->json()));
 
             if ($watcher->failed()) {
@@ -465,12 +467,12 @@ class CalendarController extends Controller
 
             $calendar->update([
                 'resource_id' => $watcher->json('resourceId'),
-                'watcher_id'  => $watcher->json('id'),
+                'watcher_id' => $watcher->json('id'),
             ]);
 
             return $events->json();
         } catch (\Exception $exception) {
-            Log::error($exception->getFile() . ' ' . $exception->getMessage() . ' ' . $exception->getLine());
+            Log::error($exception->getFile().' '.$exception->getMessage().' '.$exception->getLine());
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
         }
@@ -478,17 +480,17 @@ class CalendarController extends Controller
 
     public function storeEvent(Request $request, User $user, \App\Models\Calendar $calendar)
     {
-        Log::notice("\n\n" . '::CalendarController::storeEvent::$request');
+        Log::notice("\n\n".'::CalendarController::storeEvent::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::storeEvent::$calendar');
+        Log::notice("\n\n".'::CalendarController::storeEvent::$calendar');
         Log::notice(json_encode($calendar));
 
         $this->handleExpiredTokens($user, $calendar);
 
         $access_token = $user->getCalendarAccessToken($calendar);
-        $calendar_id  = urlencode($calendar->calendar_id);
-        $data         = $request->input('data');
+        $calendar_id = urlencode($calendar->calendar_id);
+        $data = $request->input('data');
 
         $event = $this->calendar
             ->token($access_token)
@@ -496,7 +498,7 @@ class CalendarController extends Controller
             ->event()
             ->insert($data);
 
-        Log::notice("\n\n" . '::CalendarController::storeEvent::$event');
+        Log::notice("\n\n".'::CalendarController::storeEvent::$event');
         Log::notice(json_encode($event->json()));
 
         if ($event->failed()) {
@@ -505,26 +507,26 @@ class CalendarController extends Controller
 
         return response()->success([
             'message' => __('SUCCESSFULLY_ADDED_EVENT'),
-            'data'    => $event->json(),
+            'data' => $event->json(),
         ]);
     }
 
     public function updateEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
-        Log::notice("\n\n" . '::CalendarController::updateEvent::$request');
+        Log::notice("\n\n".'::CalendarController::updateEvent::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::updateEvent::$calendar');
+        Log::notice("\n\n".'::CalendarController::updateEvent::$calendar');
         Log::notice(json_encode($calendar));
 
-        Log::notice("\n\n" . '::CalendarController::updateEvent::$event_id');
+        Log::notice("\n\n".'::CalendarController::updateEvent::$event_id');
         Log::notice(json_encode($event_id));
 
         $this->handleExpiredTokens($user, $calendar);
 
         $access_token = $user->getCalendarAccessToken($calendar);
-        $calendar_id  = urlencode($calendar->calendar_id);
-        $data         = $request->input('data');
+        $calendar_id = urlencode($calendar->calendar_id);
+        $data = $request->input('data');
 
         $event = $this->calendar
             ->token($access_token)
@@ -532,7 +534,7 @@ class CalendarController extends Controller
             ->event($event_id)
             ->put($data);
 
-        Log::notice("\n\n" . '::CalendarController::updateEvent::$event');
+        Log::notice("\n\n".'::CalendarController::updateEvent::$event');
         Log::notice(json_encode($event->json()));
 
         if ($event->failed()) {
@@ -541,26 +543,26 @@ class CalendarController extends Controller
 
         return response()->success([
             'message' => __('SUCCESSFULLY_UPDATED_EVENT'),
-            'data'    => $event->json(),
+            'data' => $event->json(),
         ]);
     }
 
     public function patchEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
-        Log::notice("\n\n" . '::CalendarController::patchEvent::$request');
+        Log::notice("\n\n".'::CalendarController::patchEvent::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::patchEvent::$calendar');
+        Log::notice("\n\n".'::CalendarController::patchEvent::$calendar');
         Log::notice(json_encode($calendar));
 
-        Log::notice("\n\n" . '::CalendarController::patchEvent::$event_id');
+        Log::notice("\n\n".'::CalendarController::patchEvent::$event_id');
         Log::notice(json_encode($event_id));
 
         $this->handleExpiredTokens($user, $calendar);
 
         $access_token = $user->getCalendarAccessToken($calendar);
-        $calendar_id  = urlencode($calendar->calendar_id);
-        $data         = $request->input('data');
+        $calendar_id = urlencode($calendar->calendar_id);
+        $data = $request->input('data');
 
         $event = $this->calendar
             ->token($access_token)
@@ -568,7 +570,7 @@ class CalendarController extends Controller
             ->event($event_id)
             ->patch($data);
 
-        Log::notice("\n\n" . '::CalendarController::patchEvent::$event');
+        Log::notice("\n\n".'::CalendarController::patchEvent::$event');
         Log::notice(json_encode($event->json()));
 
         if ($event->failed()) {
@@ -577,28 +579,28 @@ class CalendarController extends Controller
 
         return response()->success([
             'message' => 'Successfully patched Calendar event.',
-            'data'    => $event->json(),
+            'data' => $event->json(),
         ]);
     }
 
     public function cancelEvent(Request $request, User $user, \App\Models\Calendar $calendar, $event_id)
     {
-        Log::notice("\n\n" . '::CalendarController::cancelEvent::$request');
+        Log::notice("\n\n".'::CalendarController::cancelEvent::$request');
         Log::notice($request->all());
 
-        Log::notice("\n\n" . '::CalendarController::cancelEvent::$calendar');
+        Log::notice("\n\n".'::CalendarController::cancelEvent::$calendar');
         Log::notice(json_encode($calendar));
 
-        Log::notice("\n\n" . '::CalendarController::cancelEvent::$event_id');
+        Log::notice("\n\n".'::CalendarController::cancelEvent::$event_id');
         Log::notice(json_encode($event_id));
 
         $this->handleExpiredTokens($user, $calendar);
 
         $access_token = $user->getCalendarAccessToken($calendar);
-        $calendar_id  = urlencode($calendar->calendar_id);
+        $calendar_id = urlencode($calendar->calendar_id);
 
         $data = [
-            "status" => 'cancelled',
+            'status' => 'cancelled',
         ];
 
         $event = $this->calendar
@@ -607,7 +609,7 @@ class CalendarController extends Controller
             ->event($event_id)
             ->patch($data);
 
-        Log::notice("\n\n" . '::CalendarController::cancelEvent::$event');
+        Log::notice("\n\n".'::CalendarController::cancelEvent::$event');
         Log::notice(json_encode($event->json()));
 
         if ($event->failed()) {
@@ -616,13 +618,13 @@ class CalendarController extends Controller
 
         return response()->success([
             'message' => __('SUCCESSFULLY_CANCELLED_EVENT'),
-            'data'    => $event->json(),
+            'data' => $event->json(),
         ]);
     }
 
     public function accountState(Request $request)
     {
-        Log::notice("\n\n" . '::CalendarController::accountState::$request');
+        Log::notice("\n\n".'::CalendarController::accountState::$request');
         Log::notice($request->all());
 
         try {
@@ -642,7 +644,7 @@ class CalendarController extends Controller
 
             return response()->success(__('SUCCESSFULLY SET CALENDAR ACCOUNT STATE'));
         } catch (\Exception $e) {
-            Log::notice("\n\n" . '::CalendarController::accountState::$exception');
+            Log::notice("\n\n".'::CalendarController::accountState::$exception');
             Log::notice($e->getMessage());
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
@@ -651,7 +653,7 @@ class CalendarController extends Controller
 
     public function calendarState(Request $request)
     {
-        Log::notice("\n\n" . '::CalendarController::calendarState::$request');
+        Log::notice("\n\n".'::CalendarController::calendarState::$request');
         Log::notice($request->all());
 
         try {
@@ -671,7 +673,7 @@ class CalendarController extends Controller
 
             return response()->success(__('SUCCESSFULLY_SET_CALENDAR_STATE'));
         } catch (\Exception $e) {
-            Log::notice("\n\n" . '::CalendarController::calendarState::$exception');
+            Log::notice("\n\n".'::CalendarController::calendarState::$exception');
             Log::notice($e->getMessage());
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
@@ -680,12 +682,12 @@ class CalendarController extends Controller
 
     public function setPrimaryCalendar(Request $request, $calendar_id)
     {
-        Log::notice("\n\n" . '::CalendarController::setPrimaryCalendar::$request');
+        Log::notice("\n\n".'::CalendarController::setPrimaryCalendar::$request');
         Log::notice($request->all());
 
         try {
             $calendar_account = CalendarAccount::find($calendar_id);
-            $user             = $request->user();
+            $user = $request->user();
 
             if (! $calendar_account) {
                 return response()->error(__('SOMETHING_WENT_WRONG'), 404);
@@ -707,28 +709,28 @@ class CalendarController extends Controller
 
             if (! $talkila_calendar) {
                 $this->handleExpiredTokens($user, $calendar_account);
-                $access_token       = $user->getCalendarAccessToken($calendar_account->refresh());
+                $access_token = $user->getCalendarAccessToken($calendar_account->refresh());
                 $calendar_insertion = $this->service((int) $calendar_account->calendar_provider)
                     ->token($access_token)
                     ->createCalendar(self::TALKIAL_CALENDAR, $this->getTimezone($request));
 
                 if ($calendar_insertion->failed()) {
-                    Log::notice("\n\n" . '::CalendarController::connect::$calendar_insertion');
+                    Log::notice("\n\n".'::CalendarController::connect::$calendar_insertion');
                     Log::notice(json_encode($calendar_insertion->json()));
                 } else {
                     $request->user()->calendars()->create([
                         'calendar_account_id' => $calendar_account->id,
-                        'calendar_id'         => $calendar_insertion->json('id'),
-                        'name'                => $calendar_insertion->json('summary'),
-                        'timezone'            => $calendar_insertion->json('timeZone'),
-                        'color'               => self::TALKILA_COLOR,
+                        'calendar_id' => $calendar_insertion->json('id'),
+                        'name' => $calendar_insertion->json('summary'),
+                        'timezone' => $calendar_insertion->json('timeZone'),
+                        'color' => self::TALKILA_COLOR,
                     ]);
                 }
             }
 
             return response()->success(__('SUCCESSFULLY_SET_CALENDAR_ACCOUNT_PRIMARY'));
         } catch (\Exception $e) {
-            Log::notice("\n\n" . '::CalendarController::setPrimaryCalendar::$exception');
+            Log::notice("\n\n".'::CalendarController::setPrimaryCalendar::$exception');
             Log::notice($e->getMessage());
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
@@ -738,13 +740,13 @@ class CalendarController extends Controller
     public function watch(Request $request, \App\Models\Calendar $calendar)
     {
         Log::notice('Request', $request->all());
-        Log::notice('X-Goog-Channel-ID' . ' : ' . $request->header('x-goog-channel-id'));
-        Log::notice('X-Goog-Channel-Token' . ' : ' . $request->header('x-goog-channel-token'));
-        Log::notice('X-Goog-Channel-Expiration' . ' : ' . $request->header('x-goog-channel-expiration'));
-        Log::notice('X-Goog-Resource-ID' . ' : ' . $request->header('x-goog-resource-id'));
-        Log::notice('X-Goog-Resource-URI' . ' : ' . $request->header('x-goog-resource-uri'));
-        Log::notice('X-Goog-Resource-State' . ' : ' . $request->header('x-goog-resource-state'));
-        Log::notice('X-Goog-Message-Number' . ' : ' . $request->header('x-goog-message-number'));
+        Log::notice('X-Goog-Channel-ID'.' : '.$request->header('x-goog-channel-id'));
+        Log::notice('X-Goog-Channel-Token'.' : '.$request->header('x-goog-channel-token'));
+        Log::notice('X-Goog-Channel-Expiration'.' : '.$request->header('x-goog-channel-expiration'));
+        Log::notice('X-Goog-Resource-ID'.' : '.$request->header('x-goog-resource-id'));
+        Log::notice('X-Goog-Resource-URI'.' : '.$request->header('x-goog-resource-uri'));
+        Log::notice('X-Goog-Resource-State'.' : '.$request->header('x-goog-resource-state'));
+        Log::notice('X-Goog-Message-Number'.' : '.$request->header('x-goog-message-number'));
         Log::notice('Calendar', $calendar->toArray());
         // $this->events($request, $calendar->user, $calendar);
     }
@@ -758,7 +760,7 @@ class CalendarController extends Controller
         switch (class_basename(get_class($calendar))) {
             case 'Calendar':
                 $expires_at = $calendar->calendarAccount->expires_at;
-                $calendar   = $calendar->calendarAccount;
+                $calendar = $calendar->calendarAccount;
                 break;
             case 'CalendarAccount':
                 $expires_at = $calendar->expires_at;
@@ -773,17 +775,17 @@ class CalendarController extends Controller
     protected function getTimezone(Request $request)
     {
         $timezone = $request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone;
-        $hours    = $timezone / 60;
-        $minutes  = str_pad($timezone % 60, 2, 0);
-        $seconds  = $hours * 60 * 60 + $minutes * 60;
+        $hours = $timezone / 60;
+        $minutes = str_pad($timezone % 60, 2, 0);
+        $seconds = $hours * 60 * 60 + $minutes * 60;
 
         return timezone_name_from_abbr('', $seconds, 1) ?: null;
     }
 
     protected function getPrimaryStatus($data): bool
     {
-        $is_primary        = false;
-        $user              = auth()->user();
+        $is_primary = false;
+        $user = auth()->user();
         $existing_calendar = $user->calendarAccounts()->where('email', $data['email'])->where('calendar_provider', $data['calendar_provider'])->first();
 
         if ($user->calendarAccounts()->count() == 0) {
@@ -802,6 +804,7 @@ class CalendarController extends Controller
         $start_time = $request->has('start_time')
             ? Carbon::parse($request->input('start_time'))->format('Y-m-d 00:00:00')
             : now()->format('Y-m-d 00:00:00');
+
         return $start_time;
     }
 

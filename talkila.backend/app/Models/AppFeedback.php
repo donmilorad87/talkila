@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use \DateTimeInterface;
 
 /**
  * App\Models\AppFeedback
@@ -12,6 +12,7 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AppFeedback query()
+ *
  * @mixin \Eloquent
  */
 class AppFeedback extends Model
@@ -35,13 +36,13 @@ class AppFeedback extends Model
     ];
 
     const STATE = [
-        'inactive'  => '0',
-        'active'    => '1'
+        'inactive' => '0',
+        'active' => '1',
     ];
 
     const STARS_CONTENT = [
         '0' => 'bad',
-        '1' => 'very good'
+        '1' => 'very good',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

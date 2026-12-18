@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdatePagesRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdatePagesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdatePagesRequest
      *
      * @var string
      */
-
     public $title;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdatePagesRequest
      *
      * @var string
      */
-
     public $slug;
-
 
     /**
      * @OA\Property(
@@ -68,11 +62,9 @@ class UpdatePagesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bg_img;
-
 
     /**
      * @OA\Property(
@@ -83,11 +75,9 @@ class UpdatePagesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $show_contact;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdatePagesRequest
      *
      * @var string
      */
-
     public $body;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdatePagesRequest
      *
      * @var string
      */
-
     public $meta_data;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdatePagesRequest
      *
      * @var string
      */
-
     public $template;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdatePagesRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdatePagesRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -175,8 +155,5 @@ class UpdatePagesRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

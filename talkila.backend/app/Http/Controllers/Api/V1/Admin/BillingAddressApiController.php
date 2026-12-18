@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateBillingAddressRequest;
 use App\Mail\BillingInformationChanged;
 use App\ModelsApi\BillingAddress;
 use App\ModelsApi\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -41,9 +42,7 @@ use Illuminate\Support\Facades\Mail;
  *         }
  *     },
  * )
- *
  */
-
 
 /**
  * @OA\Put(
@@ -73,19 +72,19 @@ class BillingAddressApiController extends Controller
     public function updateBillingAddress(UpdateBillingAddressRequest $request, BillingAddress $billingAddress)
     {
         try {
-            Log::notice("\n\n" . '::BillingAddressApiController::updateBillingAddress::$request');
+            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$request');
             Log::notice($request->all());
 
-            Log::notice("\n\n" . '::BillingAddressApiController::updateBillingAddress::$billingAddress');
+            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$billingAddress');
             Log::notice($billingAddress);
 
             $billingAddress->update(['state' => BillingAddress::STATE['not_valid']]);
 
             $newBillingAddress = BillingAddress::create($request->all());
 
-            $addressUser            = User::query()->where('id', $billingAddress->user_id)->first();
+            $addressUser = User::query()->where('id', $billingAddress->user_id)->first();
             $originalBillingAddress = BillingAddress::query()->where('id', $billingAddress->id)->with('countries')->first();
-            $newBillingAddress      = BillingAddress::query()->where('id', $newBillingAddress->id)->with('countries')->first();
+            $newBillingAddress = BillingAddress::query()->where('id', $newBillingAddress->id)->with('countries')->first();
 
             Mail::to($addressUser->email)->queue(
                 new BillingInformationChanged(
@@ -109,38 +108,36 @@ class BillingAddressApiController extends Controller
             );
             // Mail::to($addressUser->email)->queue(new BillingInformationChanged($request->header('Application-Language', 'en'), $addressUser->email, $originalBillingAddress->company_name, $newBillingAddress->company_name, $originalBillingAddress->street, $newBillingAddress->street, $originalBillingAddress->city, $newBillingAddress->city, $originalBillingAddress->zipcode, $newBillingAddress->zipcode, $originalBillingAddress->tax_number, $newBillingAddress->tax_number, $originalBillingAddress->countries->name, $newBillingAddress->countries->name, $billingAddress->updated_at))
             $response = response()->json([
-                'data'    => [
+                'data' => [
                     'billing_address_id' => $newBillingAddress->id,
                 ],
                 'message' => 'Previous billing address successfully deactivated and new billing address successfully added',
                 'success' => true,
             ]);
 
-            Log::notice("\n\n" . '::BillingAddressApiController::updateBillingAddress::$response');
+            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2200, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2200,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2200,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function userAccounting(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::BillingAddressApiController::userAccounting::$request');
+            Log::notice("\n\n".'::BillingAddressApiController::userAccounting::$request');
             Log::notice($request->all());
 
             $requestedUserBilling = $request->user();
@@ -158,7 +155,7 @@ class BillingAddressApiController extends Controller
 
             $userBillingAddress = BillingAddress::query()
                 ->select(['id', 'countries_id', 'street', 'street', 'zipcode', 'city', 'company_name', 'tax_number', 'iban_recipient_name', 'email', 'vat', 'pays_vat'])
-                ->selectRaw("CASE WHEN company_name IS NULL AND iban_recipient_name IS NOT NULL THEN iban_recipient_name ELSE company_name END AS company_name")
+                ->selectRaw('CASE WHEN company_name IS NULL AND iban_recipient_name IS NOT NULL THEN iban_recipient_name ELSE company_name END AS company_name')
                 ->where('state', BillingAddress::STATE['valid'])
                 ->where('id', '!=', 1)
                 ->where('user_id', $request->user()->id)
@@ -167,7 +164,7 @@ class BillingAddressApiController extends Controller
             // This will be removed at the later stage.
             if (! $userBillingAddress) {
                 $userBillingAddress = $requestedUserBilling->billingAddress()->select(['id', 'street', 'zipcode', 'city', 'tax_number', 'countries_id', 'vat', 'pays_vat'])
-                    ->selectRaw("CASE WHEN company_name IS NULL AND iban_recipient_name IS NOT NULL THEN iban_recipient_name ELSE company_name END AS company_name")
+                    ->selectRaw('CASE WHEN company_name IS NULL AND iban_recipient_name IS NOT NULL THEN iban_recipient_name ELSE company_name END AS company_name')
                     ->where(function ($query) use ($requestedUserBilling) {
                         $query->where(function ($query2) use ($requestedUserBilling) {
                             $query2->where('id', $requestedUserBilling->billing_address_id);
@@ -179,12 +176,12 @@ class BillingAddressApiController extends Controller
 
             if (! empty($userBillingAddress)) {
                 $response = response()->json([
-                    'data'    => $userBillingAddress,
+                    'data' => $userBillingAddress,
                     'message' => 'Logged in user accounting data',
                     'success' => true,
                 ]);
 
-                Log::notice("\n\n" . '::BillingAddressApiController::userAccounting::$response');
+                Log::notice("\n\n".'::BillingAddressApiController::userAccounting::$response');
                 Log::notice($response);
 
                 return $response;
@@ -195,17 +192,17 @@ class BillingAddressApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::BillingAddressApiController::userAccounting::$response');
+            Log::notice("\n\n".'::BillingAddressApiController::userAccounting::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2201, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2201,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2201,
                 'success' => false,
             ], 500);
         }

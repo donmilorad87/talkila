@@ -48,7 +48,7 @@ function initCarousels() {
     function desktopCarousels() {
 
         setTimeout(function () {
-            var owl2 = new Carousel("#slider-one", {
+            const owl2 = new Carousel("#slider-one", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -58,7 +58,7 @@ function initCarousels() {
                 autoplayHoverPause: true
             });
 
-            let carOne = document.getElementById('carousel-one').getElementsByClassName('slider-item')
+            const carOne = document.getElementById('carousel-one').getElementsByClassName('slider-item')
             document.getElementById('slider-one').style.opacity = '1'
             owl2.on('changed', function (event) {
                 owlSwitch(event.item.index, carOne)
@@ -68,7 +68,7 @@ function initCarousels() {
         }, 30)
 
         setTimeout(function () {
-            var owl3 = new Carousel("#slider-two", {
+            const owl3 = new Carousel("#slider-two", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -78,7 +78,7 @@ function initCarousels() {
 
             });
 
-            let carTwo = document.getElementById('carousel-two').getElementsByClassName('slider-item')
+            const carTwo = document.getElementById('carousel-two').getElementsByClassName('slider-item')
 
             document.getElementById('slider-two').style.opacity = '1'
             owl3.on('changed', function (event) {
@@ -108,7 +108,7 @@ function initCarousels() {
     function mobileCarousels() {
 
         setTimeout(function () {
-            var owl4 = new Carousel("#mobile-slider-one", {
+            const owl4 = new Carousel("#mobile-slider-one", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -118,7 +118,7 @@ function initCarousels() {
             document.getElementById('mobile-slider-one').style.opacity = '1'
         }, 30)
         setTimeout(function () {
-            var owl5 = new Carousel("#mobile-slider-two", {
+            const owl5 = new Carousel("#mobile-slider-two", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -153,9 +153,9 @@ function initCarousels() {
 
 export function showMoreTalks() {
 
-    let limit = 500
+    const limit = 500
 
-    let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
+    const privateShowMore = document.getElementsByClassName('profile-talks__show-more')
 
     for (let i = 0; i < privateShowMore.length; i++) {
         privateShowMore[i].addEventListener('click', function () {
@@ -164,16 +164,16 @@ export function showMoreTalks() {
         })
     }
 
-    let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
+    const privateHideMore = document.getElementsByClassName('profile-talks__show-less')
     for (let i = 0; i < privateHideMore.length; i++) {
         privateHideMore[i].addEventListener('click', function () {
 
 
-            let privateC = document.getElementsByClassName('privateC')
+            const privateC = document.getElementsByClassName('privateC')
 
             for (let i = 0; i < privateC.length; i++) {
 
-                let privateCourses = privateC[i].getElementsByClassName('privateCourseItem')
+                const privateCourses = privateC[i].getElementsByClassName('privateCourseItem')
 
                 for (let i = (privateCourses.length - 1); i >= 0; i--) {
                     if (i > 4) {
@@ -183,13 +183,13 @@ export function showMoreTalks() {
                 }
 
 
-                let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
+                const privateShowMore = document.getElementsByClassName('profile-talks__show-more')
                 for (let i = 0; i < privateShowMore.length; i++) {
                     privateShowMore[i].parentElement.style.display = 'block'
 
                 }
 
-                let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
+                const privateHideMore = document.getElementsByClassName('profile-talks__show-less')
                 for (let i = 0; i < privateHideMore.length; i++) {
                     privateHideMore[i].parentElement.style.display = 'none'
                 }
@@ -201,35 +201,35 @@ export function showMoreTalks() {
     }
 
     function displayTalks(user, type, limit) {
-        let offset = document.getElementById('profile-teacher-talks').getElementsByClassName('privateCourseItem').length
-        let xhr = new XMLHttpRequest()
-        let url = '/teacher-talks?talk_type=' + type + '&limit=' + limit + '&teacherId=' + user + '&offset=' + offset  + '&teacher_username=' + location.pathname.split('/')[1]
+        const offset = document.getElementById('profile-teacher-talks').getElementsByClassName('privateCourseItem').length
+        const xhr = new XMLHttpRequest()
+        const url = '/teacher-talks?talk_type=' + type + '&limit=' + limit + '&teacherId=' + user + '&offset=' + offset  + '&teacher_username=' + location.pathname.split('/')[1]
         xhr.onloadstart = function () {
             showLoading()
         }
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
 
                     if (type === "1") {
 
 
-                        let privateTeacherTalks = document.getElementById('profile-teacher-talks')
+                        const privateTeacherTalks = document.getElementById('profile-teacher-talks')
                         privateTeacherTalks.innerHTML += response.html
 
-                        let mobilePrivateProfileTeacherTalks = document.getElementById('mobilePrivateProfileTeacherTalks')
+                        const mobilePrivateProfileTeacherTalks = document.getElementById('mobilePrivateProfileTeacherTalks')
                         mobilePrivateProfileTeacherTalks.innerHTML += response.htmlMobile
 
-                        let privateShowMore = document.getElementsByClassName('profile-talks__show-more')
+                        const privateShowMore = document.getElementsByClassName('profile-talks__show-more')
                         for (let i = 0; i < privateShowMore.length; i++) {
                             privateShowMore[i].parentElement.style.display = 'none'
 
                         }
 
-                        let privateHideMore = document.getElementsByClassName('profile-talks__show-less')
+                        const privateHideMore = document.getElementsByClassName('profile-talks__show-less')
                         for (let i = 0; i < privateHideMore.length; i++) {
                             privateHideMore[i].parentElement.style.display = 'block'
                         }

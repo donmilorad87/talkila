@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class UserCurrencyTypePricing
  *
- * @package App\Models
  * @property int $user_id
  * @property int $weekday
  * @property int $state
@@ -21,7 +20,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $deleted_at
  * @property int $id
  * @property int|null $recurrent
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Availability newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Availability newQuery()
  * @method static \Illuminate\Database\Query\Builder|Availability onlyTrashed()
@@ -38,11 +38,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Availability whereWeekday($value)
  * @method static \Illuminate\Database\Query\Builder|Availability withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Availability withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Availability extends Model
 {
-    use SoftDeletes, Auditable, Serializable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'availabilities';
 
@@ -64,20 +65,20 @@ class Availability extends Model
     ];
 
     const WEEKDAY = [
-        '1'         => 'Monday',
-        '2'         => 'Tuesday',
-        '3'         => 'Wednesday',
-        '4'         => 'Thursday',
-        '5'         => 'Friday',
-        '6'         => 'Saturday',
-        '7'         => 'Sunday',
-        'Monday'    => '1',
-        'Tuesday'   => '2',
+        '1' => 'Monday',
+        '2' => 'Tuesday',
+        '3' => 'Wednesday',
+        '4' => 'Thursday',
+        '5' => 'Friday',
+        '6' => 'Saturday',
+        '7' => 'Sunday',
+        'Monday' => '1',
+        'Tuesday' => '2',
         'Wednesday' => '3',
-        'Thursday'  => '4',
-        'Friday'    => '5',
-        'Saturday'  => '6',
-        'Sunday'    => '7',
+        'Thursday' => '4',
+        'Friday' => '5',
+        'Saturday' => '6',
+        'Sunday' => '7',
     ];
 
     const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
@@ -184,7 +185,7 @@ class Availability extends Model
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1',
+        'valid' => '1',
     ];
 
     public function user()

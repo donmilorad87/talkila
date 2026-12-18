@@ -33,7 +33,7 @@ use Yajra\DataTables\Facades\DataTables;
 
 class FeedbackController extends Controller
 {
-    use MediaUploadingTrait, CsvImportTrait;
+    use CsvImportTrait, MediaUploadingTrait;
 
     public function index(Request $request)
     {
@@ -42,12 +42,12 @@ class FeedbackController extends Controller
         if ($request->ajax()) {
             $query = Feedback::with(['reviewer', 'calls.talk', 'calls.teacher_user'])->select(sprintf('%s.*', (new Feedback)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'feedback_show';
-                $editGate      = 'feedback_edit';
-                $deleteGate    = 'feedback_delete';
+                $viewGate = 'feedback_show';
+                $editGate = 'feedback_edit';
+                $deleteGate = 'feedback_delete';
                 $crudRoutePart = 'feedback';
 
                 return view(
@@ -63,7 +63,7 @@ class FeedbackController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
 
             $table->editColumn('participiant_email', function ($row) {
@@ -74,6 +74,7 @@ class FeedbackController extends Controller
                 if ($row->reviewer !== null) {
                     return $row->reviewer->name ? $row->reviewer->name : '';
                 }
+
                 return '';
             });
 
@@ -90,13 +91,13 @@ class FeedbackController extends Controller
             });
 
             $table->editColumn('stars_content', function ($row) {
-                return $row->stars_content ? $row->stars_content : "";
+                return $row->stars_content ? $row->stars_content : '';
             });
             $table->editColumn('stars_voice_quality', function ($row) {
-                return $row->stars_voice_quality ? $row->stars_voice_quality : "";
+                return $row->stars_voice_quality ? $row->stars_voice_quality : '';
             });
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'reviewer', 'calls.talk', 'calls.teacher_user']);
@@ -111,10 +112,10 @@ class FeedbackController extends Controller
             ->first();
 
         $feedbacks = Feedback::get();
-        $pending   = Feedback::where('state', 0)->orWhere('state', 3)->count();
-        $reviews   = $feedbacks->count();
-        $approved  = $feedbacks->where('state', 1)->count();
-        $rejected  = $feedbacks->where('state', 2)->count();
+        $pending = Feedback::where('state', 0)->orWhere('state', 3)->count();
+        $reviews = $feedbacks->count();
+        $approved = $feedbacks->where('state', 1)->count();
+        $rejected = $feedbacks->where('state', 2)->count();
 
         $stars5 = $feedbacks->where('stars_content', 5)->count();
         $stars4 = $feedbacks->where('stars_content', 4)->count();
@@ -122,7 +123,7 @@ class FeedbackController extends Controller
         $stars2 = $feedbacks->where('stars_content', 2)->count();
         $stars1 = $feedbacks->where('stars_content', 1)->count();
 
-        $users    = User::get()->pluck('email')->toArray();
+        $users = User::get()->pluck('email')->toArray();
         $bookings = Booking::get()->pluck('message')->toArray();
 
         return view('admin.feedback.index', compact('users', 'feedback', 'bookings', 'reviews', 'approved', 'pending', 'rejected', 'stars5', 'stars4', 'stars3', 'stars2', 'stars1'));
@@ -184,12 +185,12 @@ class FeedbackController extends Controller
         if ($request->ajax()) {
             $query = Feedback::with(['reviewer', 'calls.talk'])->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
             $table->editColumn('actions', function ($row) {
-                $editGate      = 'feedback_edit';
+                $editGate = 'feedback_edit';
                 $crudRoutePart = 'feedback';
 
                 return view(
@@ -226,10 +227,10 @@ class FeedbackController extends Controller
     {
         abort_if(Gate::denies('feedback_create') && Gate::denies('feedback_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $model         = new Feedback();
-        $model->id     = $request->input('crud_id', 0);
+        $model = new Feedback;
+        $model->id = $request->input('crud_id', 0);
         $model->exists = true;
-        $media         = $model->addMediaFromRequest('upload')->toMediaCollection('ck-media');
+        $media = $model->addMediaFromRequest('upload')->toMediaCollection('ck-media');
 
         return response()->json(['id' => $media->id, 'url' => $media->getUrl()], Response::HTTP_CREATED);
     }
@@ -239,8 +240,8 @@ class FeedbackController extends Controller
         /**
          * @var $oFeedback \App\Models\Feedback
          */
-        $oFeedback             = Feedback::query()->find($feedback_id);
-        $oFeedback->state      = $request->input('status');
+        $oFeedback = Feedback::query()->find($feedback_id);
+        $oFeedback->state = $request->input('status');
         $oFeedback->updated_at = now();
         $oFeedback->save();
 
@@ -258,10 +259,10 @@ class FeedbackController extends Controller
             ->first();
 
         $feedbacks = Feedback::get();
-        $pending   = Feedback::where('state', 0)->orWhere('state', 3)->count();
-        $reviews   = $feedbacks->count();
-        $approved  = $feedbacks->where('state', 1)->count();
-        $rejected  = $feedbacks->where('state', 2)->count();
+        $pending = Feedback::where('state', 0)->orWhere('state', 3)->count();
+        $reviews = $feedbacks->count();
+        $approved = $feedbacks->where('state', 1)->count();
+        $rejected = $feedbacks->where('state', 2)->count();
 
         $stars5 = $feedbacks->where('stars_content', 5)->count();
         $stars4 = $feedbacks->where('stars_content', 4)->count();
@@ -269,7 +270,7 @@ class FeedbackController extends Controller
         $stars2 = $feedbacks->where('stars_content', 2)->count();
         $stars1 = $feedbacks->where('stars_content', 1)->count();
 
-        $users    = User::get()->pluck('email')->toArray();
+        $users = User::get()->pluck('email')->toArray();
         $bookings = Booking::get()->pluck('message')->toArray();
 
         return view('admin.feedback.waitingForApproval', compact('users', 'feedback', 'bookings', 'reviews', 'approved', 'pending', 'rejected', 'stars5', 'stars4', 'stars3', 'stars2', 'stars1'));
@@ -280,8 +281,8 @@ class FeedbackController extends Controller
         abort_if(Gate::denies('feedback_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
-            $client   = User::withTrashed()->select('id', 'name')->withCount('participiantBookings as bookingsCount');
-            $talk     = Talk::query()->select('id', 'headline');
+            $client = User::withTrashed()->select('id', 'name')->withCount('participiantBookings as bookingsCount');
+            $talk = Talk::query()->select('id', 'headline');
             $bookings = Booking::query()->select('bookings.id as bookingId', 'talk_id', 'teacher_user_id', 'price', 'duration', 'talks.id as talkId', 'talks.headline as talkName', 'users.id as teacherId', 'users.name as teacherName')
                 ->leftJoinSub($talk, 'talks', function ($join) {
                     $join
@@ -307,10 +308,9 @@ class FeedbackController extends Controller
                     $join
                         ->on('users.id', '=', 'feedback.user_id');
                 })
-                ->orderBy('updated_at')//                ->get()
-            ;
+                ->orderBy('updated_at'); //                ->get()
 
-            $table = Datatables::of($feedback);
+            $table = DataTables::of($feedback);
 
             $table->editColumn('id', function ($row) {
                 return view(
@@ -336,14 +336,14 @@ class FeedbackController extends Controller
 
             $table->editColumn('participantName', function ($row) {
                 return view('admin.includes._feedback_under_review_table_user', [
-                    'id'       => $row->participantId,
+                    'id' => $row->participantId,
                     'userName' => $row->participantName,
                 ]);
             });
 
             $table->editColumn('teacherName', function ($row) {
                 return view('admin.includes._feedback_under_review_table_user', [
-                    'id'       => $row->teacherId,
+                    'id' => $row->teacherId,
                     'userName' => $row->teacherName,
                 ]);
             });
@@ -368,48 +368,47 @@ class FeedbackController extends Controller
 
     public function feedbackUnderReviewShow(Request $request, $feedbackId)
     {
-        $requestedFeedback         = Feedback::query()->where('id', $feedbackId)->first();
-        $requestedBooking          = Booking::query()->where('id', $requestedFeedback->booking_id)->first();
-        $talk                      = Talk::query()->select('id', 'headline')->where('id', $requestedBooking->talk_id)->first();
-        $talkTeacher               = User::withTrashed()->select('id', 'name', 'email', 'created_at')->withCount('participiantBookings')->where('id', $requestedBooking->teacher_user_id)->first();
-        $talkParticipant           = User::withTrashed()->select('id', 'name', 'email', 'created_at')->withCount('participiantBookings')->where('id', $requestedBooking->participant_user_id)->first();
+        $requestedFeedback = Feedback::query()->where('id', $feedbackId)->first();
+        $requestedBooking = Booking::query()->where('id', $requestedFeedback->booking_id)->first();
+        $talk = Talk::query()->select('id', 'headline')->where('id', $requestedBooking->talk_id)->first();
+        $talkTeacher = User::withTrashed()->select('id', 'name', 'email', 'created_at')->withCount('participiantBookings')->where('id', $requestedBooking->teacher_user_id)->first();
+        $talkParticipant = User::withTrashed()->select('id', 'name', 'email', 'created_at')->withCount('participiantBookings')->where('id', $requestedBooking->participant_user_id)->first();
         $socketParticipantsTeacher = SocketParticipant::query()->where('booking_id', $requestedFeedback->booking_id)->where('user_id', $talkTeacher->id)->first();
-        $socketParticipantsUser    = SocketParticipant::query()->where('booking_id', $requestedFeedback->booking_id)->where('user_id', $talkParticipant->id)->first();
+        $socketParticipantsUser = SocketParticipant::query()->where('booking_id', $requestedFeedback->booking_id)->where('user_id', $talkParticipant->id)->first();
 
-
-        $clientLastFeedback  = Feedback::query()->where('user_id', $talkParticipant->id)->orderByDesc('created_at')->with(['calls.talk.teacher_user'])->limit(10)->get();
+        $clientLastFeedback = Feedback::query()->where('user_id', $talkParticipant->id)->orderByDesc('created_at')->with(['calls.talk.teacher_user'])->limit(10)->get();
         $teacherLastFeedback = Feedback::query()->where('user_id', $talkTeacher->id)->orderByDesc('created_at')->with(['calls.talk'])->limit(10)->get();
 
-        $lastClientFeedback  = [];
+        $lastClientFeedback = [];
         $lastTeacherFeedback = [];
         foreach ($clientLastFeedback as $feedbackClient) {
             $lastClientFeedback[] = [
-                'talk_id'      => ! empty($feedbackClient['calls']['talk']) ? $feedbackClient['calls']['talk']['id'] : 'Undefined',
-                'talk_name'    => ! empty($feedbackClient['calls']['talk']) ? $feedbackClient['calls']['talk']['headline'] : 'Undefined',
+                'talk_id' => ! empty($feedbackClient['calls']['talk']) ? $feedbackClient['calls']['talk']['id'] : 'Undefined',
+                'talk_name' => ! empty($feedbackClient['calls']['talk']) ? $feedbackClient['calls']['talk']['headline'] : 'Undefined',
                 'talk_teacher' => ! empty($feedbackClient['calls']['talk']['teacher_user']) ? $feedbackClient['calls']['talk']['teacher_user']['name'] : 'Undefined',
-                'teacher_id'   => ! empty($feedbackClient['calls']['talk']['teacher_user']) ? $feedbackClient['calls']['talk']['teacher_user']['id'] : 'Undefined',
+                'teacher_id' => ! empty($feedbackClient['calls']['talk']['teacher_user']) ? $feedbackClient['calls']['talk']['teacher_user']['id'] : 'Undefined',
                 'talk_reviews' => ! empty($feedbackClient['calls']['talk']) ? round($feedbackClient['calls']['talk']['ratings'] / $feedbackClient['calls']['talk']['reviews'], 2) : 'Undefined',
             ];
         }
         foreach ($teacherLastFeedback as $feedbackTeacher) {
             $lastTeacherFeedback[] = [
-                'talk_id'      => ! empty($feedbackTeacher['calls']['talk']) ? $feedbackTeacher['calls']['talk']['id'] : 'Undefined',
-                'talk_name'    => ! empty($feedbackTeacher['calls']['talk']) ? $feedbackTeacher['calls']['talk']['headline'] : 'Undefined',
+                'talk_id' => ! empty($feedbackTeacher['calls']['talk']) ? $feedbackTeacher['calls']['talk']['id'] : 'Undefined',
+                'talk_name' => ! empty($feedbackTeacher['calls']['talk']) ? $feedbackTeacher['calls']['talk']['headline'] : 'Undefined',
                 'talk_teacher' => ! empty($feedbackTeacher['calls']['talk']['teacher_user']) ? $feedbackTeacher['calls']['talk']['teacher_user']['name'] : 'Undefined',
-                'teacher_id'   => ! empty($feedbackTeacher['calls']['talk']['teacher_user']) ? $feedbackTeacher['calls']['talk']['teacher_user']['id'] : 'Undefined',
+                'teacher_id' => ! empty($feedbackTeacher['calls']['talk']['teacher_user']) ? $feedbackTeacher['calls']['talk']['teacher_user']['id'] : 'Undefined',
                 'talk_reviews' => ! empty($feedbackTeacher['calls']['talk']) ? round($feedbackTeacher['calls']['talk']['ratings'] / $feedbackTeacher['calls']['talk']['reviews'], 2) : 'Undefined',
             ];
         }
 
         return view('admin.feedback.feedbackUnderReviewShow', [
-            'requestedFeedback'   => $requestedFeedback,
-            'requestedBooking'    => $requestedBooking,
-            'talk'                => $talk,
-            'talkTeacher'         => $talkTeacher,
-            'talkParticipant'     => $talkParticipant,
-            'participantTeacher'  => $socketParticipantsTeacher,
-            'participantUser'     => $socketParticipantsUser,
-            'clientLastFeedback'  => $lastClientFeedback,
+            'requestedFeedback' => $requestedFeedback,
+            'requestedBooking' => $requestedBooking,
+            'talk' => $talk,
+            'talkTeacher' => $talkTeacher,
+            'talkParticipant' => $talkParticipant,
+            'participantTeacher' => $socketParticipantsTeacher,
+            'participantUser' => $socketParticipantsUser,
+            'clientLastFeedback' => $lastClientFeedback,
             'teacherLastFeedback' => $lastTeacherFeedback,
         ]);
     }
@@ -423,16 +422,15 @@ class FeedbackController extends Controller
             /**
              * @var $oFeedback \App\Models\Feedback
              */
-            $oFeedback                      = Feedback::query()->find($feedback_id);
+            $oFeedback = Feedback::query()->find($feedback_id);
             $oFeedback->under_review_status = $status;
-            $oFeedback->updated_at          = now();
+            $oFeedback->updated_at = now();
             $oFeedback->save();
 
-            $feedback    = Feedback::query()->where('id', $feedback_id)->first();
-            $booking     = Booking::query()->where('id', $feedback->booking_id)->with('talk')->first();
+            $feedback = Feedback::query()->where('id', $feedback_id)->first();
+            $booking = Booking::query()->where('id', $feedback->booking_id)->with('talk')->first();
             $participant = User::withTrashed()->select('id', 'email')->where('id', $booking->participant_user_id)->first();
-            $teacher     = User::withTrashed()->select('id', 'email')->where('id', $booking->teacher_user_id)->first();
-
+            $teacher = User::withTrashed()->select('id', 'email')->where('id', $booking->teacher_user_id)->first();
 
             if ($status == 2) {
                 NotifyClientSoftRefund::dispatch($participant->id, $booking->talk->headline, Carbon::parse($booking->start_date)->format('d.m.Y'), convertToUserTimezone($booking->start_time, 'H:i'));
@@ -462,9 +460,9 @@ class FeedbackController extends Controller
                         $teacher->name,
                         $booking->talk->headline,
                         // $booking->start_call,
-                        convertToUserTimezone($booking->start_call,'d.m.Y'),
+                        convertToUserTimezone($booking->start_call, 'd.m.Y'),
                         // $booking->start_time,
-                        convertToUserTimezone($booking->start_time,'H:i'),
+                        convertToUserTimezone($booking->start_time, 'H:i'),
                         // $booking->end_time,
                         convertToUserTimezone($booking->end_time, 'H:i'),
                         $booking->duration,
@@ -519,10 +517,9 @@ class FeedbackController extends Controller
 
                 $walletLedger = WalletHistory::query()->where('booking_id', $booking->id)->where('transaction_type', 'credit')->first();
 
-
                 if ($walletLedger->card_details == 'Paid By PayPal') {
                 } elseif (! empty($walletLedger->card_details)) {
-                    $stripeController = new StripeController();
+                    $stripeController = new StripeController;
                     $stripeController->refundCharge($participant, $walletLedger->transaction_id);
                 } else {
                     $this->addFundsInWalletAfterFeedback($participant, $booking);
@@ -533,7 +530,7 @@ class FeedbackController extends Controller
             return route('feedback-under-review');
         } catch (\Exception $exception) {
             \DB::rollBack();
-            \Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            \Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2002, self::class, __FUNCTION__);
             \Session::flash('error', 'Something went wrong while updating status please check log.');
@@ -544,7 +541,7 @@ class FeedbackController extends Controller
 
     public function addFundsInWalletAfterFeedback($participant, $booking)
     {
-        $walletHistoryModel = new WalletHistory();
+        $walletHistoryModel = new WalletHistory;
         $walletHistoryModel->addFundsInWallet($participant, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
     }
 }

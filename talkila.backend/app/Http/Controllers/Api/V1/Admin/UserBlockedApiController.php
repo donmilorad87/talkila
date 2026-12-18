@@ -8,6 +8,7 @@ use App\Models\StaticMetric;
 use App\Models\UserFollowed;
 use App\ModelsApi\User;
 use App\ModelsApi\UserBlocked;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -19,7 +20,6 @@ use Illuminate\Support\Facades\Log;
  * )
  */
 
-
 /**
  * @OA\Get(
  *      path="/v1/blocked-users",
@@ -27,11 +27,14 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Blockeds"},
  *      summary="Get list of UserBlocked",
  *      description="Returns list of UserBlocked",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowedResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -41,7 +44,6 @@ use Illuminate\Support\Facades\Log;
  * Returns list of UserBlocked
  */
 
-
 /**
  * @OA\Post(
  *      path="/v1/user-block",
@@ -49,20 +51,23 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Blockeds"},
  *      summary="Add user to block list",
  *      description="Add user to block list",
+ *
  *      @OA\RequestBody(
  *          required=true,
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowed")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -72,41 +77,41 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Blockeds"},
  *      summary="Unblock user from the block list",
  *      description="Unblock user from the block list",
+ *
  *      @OA\RequestBody(
  *          required=true,
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowed")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
  * Class UserBlockedApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserBlockedApiController extends Controller
 {
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function usersBlocked(Request $request)
     {
         try {
             Log::notice("\n\n".'::UserBlockedApiController::usersBlocked::$request');
             Log::notice($request->all());
-            $loggedUser    = $request->user();
+            $loggedUser = $request->user();
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 20);
+            $displayLimit = $request->input('limit', 20);
 
             $usersBlocked = UserBlocked::query()->where('state', UserBlocked::STATE['valid'])
                 ->pluck('blocked_user_id')
@@ -136,8 +141,8 @@ class UserBlockedApiController extends Controller
 
             $response = response()->success([
                 'message' => __('LIST_BLOCKED_USERS'),
-                'data'    => [
-                    'user'       => $user,
+                'data' => [
+                    'user' => $user,
                     'user_count' => $countUser->get()->count(),
                 ],
             ]);
@@ -167,9 +172,8 @@ class UserBlockedApiController extends Controller
     }
 
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function blockRequest(Request $request)
@@ -208,26 +212,25 @@ class UserBlockedApiController extends Controller
                 Log::notice("\n\n".'::UserBlockedApiController::blockRequest::$response');
                 Log::notice($response);
 
-
                 return $response;
             } else {
 
                 DB::beginTransaction();
 
-                $state   = UserBlocked::STATE['valid'];
+                $state = UserBlocked::STATE['valid'];
                 $message = __('SUCCESSFULLY_BLOCKED_USER');
 
                 // Increment block in static metrics
                 StaticMetric::query()->where('user_id', $blocked_user_id)->increment('received_blocks');
                 StaticMetric::query()->where('user_id', $request->user()->id)->increment('my_blocked');
 
-                $blockUser                  = new UserBlocked();
-                $blockUser->state           = $state;
+                $blockUser = new UserBlocked;
+                $blockUser->state = $state;
                 $blockUser->blocked_user_id = $blocked_user_id;
-                $blockUser->created_at      = now();
+                $blockUser->created_at = now();
                 $blockUser->save();
 
-                $userFollowed      = UserFollowed::query()->where('user_id', auth()->user()->id)
+                $userFollowed = UserFollowed::query()->where('user_id', auth()->user()->id)
                     ->where('follower_user_id', $blocked_user_id)
                     ->where('state', ' != ', UserFollowed::STATE['not_valid']);
                 $userFollowedExist = clone $userFollowed;
@@ -275,11 +278,9 @@ class UserBlockedApiController extends Controller
         }
     }
 
-
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function removeBlock(Request $request)

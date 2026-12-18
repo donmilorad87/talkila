@@ -26,7 +26,6 @@ use Laravel\Socialite\Facades\Socialite;
 
 /**
  * Class LoginController
- * @package App\Http\Controllers\Auth
  */
 class LoginController extends Controller
 {
@@ -63,13 +62,11 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
-        $this->user       = new User();
+        $this->user = new User;
         $this->redirectTo = url()->previous();
     }
 
     /**
-     * @param $driver
-     *
      * @return \Symfony\Component\HttpFoundation\RedirectResponse
      */
     public function redirectToSocial($driver)
@@ -80,15 +77,13 @@ class LoginController extends Controller
     }
 
     /**
-     * @param $driver
-     *
      * @return Application|Factory|View|RedirectResponse|Redirector
      */
     public function handleSocialCallback(Request $request, $driver)
     {
         try {
             $social_user = Socialite::driver($driver)->stateless()->user();
-            $user        = User::query()->where('email', '=', $social_user->getEmail())->first();
+            $user = User::query()->where('email', '=', $social_user->getEmail())->first();
 
             if (is_null($user)) {
                 $user = User::query()->where('facebook_token', '=', $social_user->token)
@@ -96,13 +91,13 @@ class LoginController extends Controller
                     ->first();
             }
 
-            if (!is_null($user)) {
+            if (! is_null($user)) {
                 if ($user->roles[0]->title === 'Affiliate') {
                     Auth::login($user);
 
                     return redirect()->route('affiliate.home');
                 } else {
-                    $authController = new AuthController();
+                    $authController = new AuthController;
                     $request->merge([
                         'accessToken' => $social_user->token,
                     ]);
@@ -115,15 +110,14 @@ class LoginController extends Controller
                         return redirect()->route('courses');
                     }
                 }
-            } elseif (!is_null($social_user)) {
+            } elseif (! is_null($social_user)) {
                 if (session('route') == route('affiliate.login')) {
                     /**
                      * @var $newUser User;
                      */
-
-                    $newUser           = new User;
-                    $newUser->name     = $social_user->name;
-                    $newUser->email    = $social_user->email;
+                    $newUser = new User;
+                    $newUser->name = $social_user->name;
+                    $newUser->email = $social_user->email;
                     $newUser->verified = 1;
 
                     if ($driver == 'facebook') {
@@ -143,9 +137,9 @@ class LoginController extends Controller
                     // Create a Subaffiliate
                     Subaffiliate::create([
                         'affiliate_id' => $affiliate->id,
-                        'tracking_id'  => uniqid(),
-                        'name'         => $newUser->name,
-                        'email'        => $newUser->email,
+                        'tracking_id' => uniqid(),
+                        'name' => $newUser->name,
+                        'email' => $newUser->email,
                     ]);
 
                     return redirect()->route('affiliate.home');
@@ -154,12 +148,11 @@ class LoginController extends Controller
                     //  'social_user' => $newUser->id,
                     // ]);
                 } else {
-                    $authController = new AuthController();
+                    $authController = new AuthController;
                     $request->merge([
                         'accessToken' => $social_user->token,
                     ]);
                     $authController->loginWithSocialite($request, $driver);
-
 
                     if (auth()->user()->type == 2) {
                         return redirect()->route('home');
@@ -172,7 +165,7 @@ class LoginController extends Controller
                 return redirect()->back()->withErrors(trans('auth.failed'));
             }
         } catch (Exception $e) {
-            Log::notice("\n\n" . '::LoginController::handleSocialCallback::$e');
+            Log::notice("\n\n".'::LoginController::handleSocialCallback::$e');
             Log::notice($e);
 
             return redirect('home');
@@ -187,14 +180,14 @@ class LoginController extends Controller
         $dataForm = $request->all();
 
         $rules = [
-            'email'       => ['required', 'string', 'email', new Domain, new Blocked],
-            'password'    => ['required', 'string'],
+            'email' => ['required', 'string', 'email', new Domain, new Blocked],
+            'password' => ['required', 'string'],
             'remember_me' => 'boolean',
         ];
 
         $validator = Validator::make($request->only('email', 'password', 'remember_me'), [
-            'email'       => ['required', 'string', 'email', new Domain, new Blocked],
-            'password'    => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()],
+            'email' => ['required', 'string', 'email', new Domain, new Blocked],
+            'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()],
             'remember_me' => 'boolean',
         ]);
 
@@ -202,16 +195,16 @@ class LoginController extends Controller
 
         $validator = validator($dataForm, $rules);
 
-        Log::notice("\n\n" . '::AuthController::login::$validator');
+        Log::notice("\n\n".'::AuthController::login::$validator');
         Log::notice($validator->errors()->all());
 
-        if (!empty($validator->errors()->all())) {
+        if (! empty($validator->errors()->all())) {
             $response = response()->json([
-                'error'   => $validator->errors()->all(),
+                'error' => $validator->errors()->all(),
                 'success' => false,
             ], 200);
 
-            Log::notice("\n\n" . '::AuthController::login::failed_validation::$response');
+            Log::notice("\n\n".'::AuthController::login::failed_validation::$response');
             Log::notice($response);
 
             return $response;
@@ -219,22 +212,22 @@ class LoginController extends Controller
 
         $validatedEmailResponse = HelperModel::validateEmail($request->input('email'))->getData(true);
 
-        if (!$validatedEmailResponse['success']) {
+        if (! $validatedEmailResponse['success']) {
             return $validatedEmailResponse;
         }
 
         $credentials = request(['email', 'password']);
 
-        Log::notice("\n\n" . '::AuthController::login::$credentials');
+        Log::notice("\n\n".'::AuthController::login::$credentials');
         Log::notice($credentials);
 
-        if (!Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials)) {
             $response = response()->json([
                 'message' => 'Wrong email or password, please try again.',
                 'success' => false,
             ], 200);
 
-            Log::notice("\n\n" . '::AuthController::login::credentials::$response');
+            Log::notice("\n\n".'::AuthController::login::credentials::$response');
             Log::notice($response);
 
             return $response;
@@ -242,7 +235,7 @@ class LoginController extends Controller
 
         // In case the user is not verified,
         if (Auth::attempt($credentials)) {
-            if (!auth()->user()->verified) {
+            if (! auth()->user()->verified) {
                 auth()->logout();
 
                 return response()->json([
@@ -303,7 +296,7 @@ class LoginController extends Controller
             'timezone' => ($request->input('timezone_offset') ?: session()->get('timezone_offset')),
         ]);
 
-        session()->put('access_token', 'Bearer ' . $token);
+        session()->put('access_token', 'Bearer '.$token);
         session()->put('timezone_offset', $request->input('timezone_offset'));
 
         /**
@@ -312,7 +305,7 @@ class LoginController extends Controller
         $response = response()->json([
             'message' => trans('SUCCESIFUL_LOGIN'),
             'success' => true,
-            'path'    => $redirectPath,
+            'path' => $redirectPath,
         ]);
 
         $request->session()->regenerate();
@@ -329,10 +322,6 @@ class LoginController extends Controller
 
     /**
      * Return Redirect Path according to User Role.
-     *
-     * @param  string  $role
-     *
-     * @return string
      */
     protected function getRedirectPathByRole(string $role): string
     {

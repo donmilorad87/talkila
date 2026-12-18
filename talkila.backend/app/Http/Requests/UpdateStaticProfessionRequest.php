@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticProfession;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateStaticProfessionRequest
- * @package App\Http\Requests
  */
 class UpdateStaticProfessionRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateStaticProfessionRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -33,19 +31,19 @@ class UpdateStaticProfessionRequest extends FormRequest
                 'required',
                 'max:50',
             ],
-            'german'   => [
+            'german' => [
                 'required',
                 'max:45',
             ],
-            'english'  => [
+            'english' => [
                 'required',
                 'max:45',
             ],
-            'spanish'  => [
+            'spanish' => [
                 'required',
                 'max:45',
             ],
-            'french'   => [
+            'french' => [
                 'required',
                 'max:45',
             ],

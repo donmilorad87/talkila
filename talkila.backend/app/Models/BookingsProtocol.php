@@ -3,25 +3,27 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
 
 /**
  * App\Models\BookingsProtocol
  *
- * @property-read \App\Models\Booking $booking
+ * @property-read Booking $booking
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsProtocol newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsProtocol newQuery()
  * @method static \Illuminate\Database\Query\Builder|BookingsProtocol onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsProtocol query()
  * @method static \Illuminate\Database\Query\Builder|BookingsProtocol withTrashed()
  * @method static \Illuminate\Database\Query\Builder|BookingsProtocol withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class BookingsProtocol extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'bookings_protocol';
 

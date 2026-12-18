@@ -6,6 +6,7 @@ use App\Entity\CallTypes;
 use App\Traits\Auditable;
 use Carbon\Carbon;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,38 +16,39 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * App\Models\Booking
  *
- * @property int                                                                                $id
- * @property int|null                                                                           $state
- * @property int|null                                                                           $extension
- * @property int|null                                                                           $anonym
- * @property \Illuminate\Support\Carbon|null                                                    $start_call
- * @property \Illuminate\Support\Carbon|null                                                    $end_call
- * @property int|null                                                                           $duration
- * @property int|null                                                                           $pin     Random number between 1000 and 9999
- * @property string|null                                                                        $price
- * @property string|null                                                                        $message Message from fan to the organizer
- * @property string                                                                             $currency
- * @property \Illuminate\Support\Carbon|null                                                    $created_at
- * @property \Illuminate\Support\Carbon|null                                                    $updated_at
- * @property \Illuminate\Support\Carbon|null                                                    $deleted_at
- * @property int|null                                                                           $participant_user_id
- * @property int|null                                                                           $cancellation_reason_id
- * @property int|null                                                                           $course_id
- * @property int|null                                                                           $teacher_user_id
+ * @property int $id
+ * @property int|null $state
+ * @property int|null $extension
+ * @property int|null $anonym
+ * @property \Illuminate\Support\Carbon|null $start_call
+ * @property \Illuminate\Support\Carbon|null $end_call
+ * @property int|null $duration
+ * @property int|null $pin Random number between 1000 and 9999
+ * @property string|null $price
+ * @property string|null $message Message from fan to the organizer
+ * @property string $currency
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property int|null $participant_user_id
+ * @property int|null $cancellation_reason_id
+ * @property int|null $course_id
+ * @property int|null $teacher_user_id
  * @property-read Booking                                                                       $booking_parent
- * @property-read \App\Models\BookingsPaymentDetails|null                                       $booking_payment_authorization_details
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\BookingsPaymentDetails[] $booking_payment_details
+ * @property-read BookingsPaymentDetails|null                                       $booking_payment_authorization_details
+ * @property-read Collection|BookingsPaymentDetails[] $booking_payment_details
  * @property-read int|null                                                                      $booking_payment_details_count
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\BookingsProtocol[]       $booking_protocol
+ * @property-read Collection|BookingsProtocol[]       $booking_protocol
  * @property-read int|null                                                                      $booking_protocol_count
- * @property-read \App\Models\CallsCancellationReason|null                                      $cancellation_reason
- * @property-read \App\Models\FinanceCurrency                                                   $finance_currencies
- * @property-read \App\Models\User|null                                                         $participant_user
- * @property-read \App\Models\Talk                                                              $talk
- * @property-read \App\Models\BookingsPayout|null                                               $talksBookingsPayouts
- * @property-read \App\Models\Feedback|null                                                     $talksFeedback
- * @property-read \App\Models\User|null                                                         $teacher_user
- * @property-read \App\Models\Availability                                                      $user_availabilities
+ * @property-read CallsCancellationReason|null                                      $cancellation_reason
+ * @property-read FinanceCurrency                                                   $finance_currencies
+ * @property-read User|null                                                         $participant_user
+ * @property-read Talk                                                              $talk
+ * @property-read BookingsPayout|null                                               $talksBookingsPayouts
+ * @property-read Feedback|null                                                     $talksFeedback
+ * @property-read User|null                                                         $teacher_user
+ * @property-read Availability                                                      $user_availabilities
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Booking newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Booking newQuery()
  * @method static \Illuminate\Database\Query\Builder|Booking onlyTrashed()
@@ -71,11 +73,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Booking whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|Booking withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Booking withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Booking extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'bookings';
 
@@ -124,59 +127,62 @@ class Booking extends Model
     ];
 
     const STATE = [
-        'waiting'                          => '0',
-        'paid'                             => '1',
-        'rejected'                         => '2',
-        'review'                           => '3',
-        'refunded'                         => '4',
-        'completed'                        => '5',
-        'payout'                           => '6',
-        'canceled'                         => '7',
+        'waiting' => '0',
+        'paid' => '1',
+        'rejected' => '2',
+        'review' => '3',
+        'refunded' => '4',
+        'completed' => '5',
+        'payout' => '6',
+        'canceled' => '7',
         // 'waiting_adyen_capture'           => '11',
-        'canceled_without_refund'          => '11',
+        'canceled_without_refund' => '11',
         // 'waiting_cancellation_teacher'    => '12',
         // 'waiting_cancellation_client'     => '13',
-        'canceled_by_teacher'              => '12',
-        'waiting_refund'                   => '14',
-        'rejected_capture'                 => '15',
-        'rejected_refund'                  => '16',
-        'rejected_cancellation'            => '17',
-        'rejected_cancellation_or_refund'  => '18',
-        'postponed'                        => '19',
-        'postponed_to'                     => '20',
-        'captured'                         => '21',
-        'not_enough_coins'                 => '22',
-        'cancelled_due_supplier'           => '23',
-        'cancelled_due_client'             => '24',
+        'canceled_by_teacher' => '12',
+        'waiting_refund' => '14',
+        'rejected_capture' => '15',
+        'rejected_refund' => '16',
+        'rejected_cancellation' => '17',
+        'rejected_cancellation_or_refund' => '18',
+        'postponed' => '19',
+        'postponed_to' => '20',
+        'captured' => '21',
+        'not_enough_coins' => '22',
+        'cancelled_due_supplier' => '23',
+        'cancelled_due_client' => '24',
         'cancelled_due_supplier_processed' => '25',
-        'cancelled_due_client_processed'   => '26',
+        'cancelled_due_client_processed' => '26',
     ];
 
     const BOOKING_TYPE = [
-        'regular_call'  => 1,
+        'regular_call' => 1,
         'extended_call' => 2,
-        'extension'     => 3,
+        'extension' => 3,
     ];
 
     const ANONYM = [
-        'anonym'     => '1',
+        'anonym' => '1',
         'not_anonym' => '2',
     ];
 
     const CANCEL_TYPE = [
-        'client'               => '1',
-        'supplier'             => '2',
-        'active_talk_client'   => '3',
+        'client' => '1',
+        'supplier' => '2',
+        'active_talk_client' => '3',
         'active_talk_supplier' => '4',
     ];
 
     // Delay period is in minutes
     // TODO Return this value to 120 minutes when testing period of app is done
     // const DELAY_PERIOD        = 120;
-    const DELAY_PERIOD        = 0;
-    const CHANGE_PERIOD       = 48;
+    const DELAY_PERIOD = 0;
+
+    const CHANGE_PERIOD = 48;
+
     const MAX_DAYS_IN_ADVANCE = 28;
-    const COMMISSION_PERCENT  = 15;
+
+    const COMMISSION_PERCENT = 15;
 
     /**
      * The "booted" method of the model.
@@ -189,17 +195,17 @@ class Booking extends Model
         static::created(function ($booking) {
             if ($booking->state === self::STATE['paid'] && $booking->talk->call_type === CallTypes::ONE_TO_ONE) {
                 $slotDatetime = $booking->start_call;
-                $endCall      = $booking->end_call;
+                $endCall = $booking->end_call;
 
                 while ($slotDatetime <= $endCall) {
                     $tmpDate = explode(' ', $slotDatetime);
                     $booking->bookedSlots()->create([
-                        'talk_id'             => $booking->talk_id,
-                        'teacher_user_id'     => $booking->teacher_user_id,
+                        'talk_id' => $booking->talk_id,
+                        'teacher_user_id' => $booking->teacher_user_id,
                         'participant_user_id' => $booking->participant_user_id,
-                        'slot_datetime'       => $slotDatetime,
-                        'slot_date'           => $tmpDate[0],
-                        'slot_time'           => $tmpDate[1],
+                        'slot_datetime' => $slotDatetime,
+                        'slot_date' => $tmpDate[0],
+                        'slot_time' => $tmpDate[1],
                     ]);
 
                     $slotDatetime = date('Y-m-d H:i:00', strtotime('+15 minutes', strtotime($slotDatetime)));
@@ -327,8 +333,6 @@ class Booking extends Model
 
     /**
      * Return Booking's active Socket Room.
-     *
-     * @return SocketRoom|null
      */
     public function activeSocketRoom(): ?SocketRoom
     {
@@ -355,8 +359,6 @@ class Booking extends Model
 
     /**
      * Slots that the Booking is booked for.
-     *
-     * @return HasMany
      */
     public function bookedSlots(): HasMany
     {
@@ -365,22 +367,22 @@ class Booking extends Model
 
     public function getStartCallAttribute($value)
     {
-        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format') . ' ' . config('panel.time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format').' '.config('panel.time_format')) : null;
     }
 
     public function setStartCallAttribute($value)
     {
-        $this->attributes['start_call'] = $value ? Carbon::createFromFormat(config('panel.date_format') . ' ' . config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
+        $this->attributes['start_call'] = $value ? Carbon::createFromFormat(config('panel.date_format').' '.config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
     }
 
     public function getEndCallAttribute($value)
     {
-        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format') . ' ' . config('panel.time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format').' '.config('panel.time_format')) : null;
     }
 
     public function setEndCallAttribute($value)
     {
-        $this->attributes['end_call'] = $value ? Carbon::createFromFormat(config('panel.date_format') . ' ' . config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
+        $this->attributes['end_call'] = $value ? Carbon::createFromFormat(config('panel.date_format').' '.config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
     }
 
     public function finance_currencies()
@@ -405,8 +407,6 @@ class Booking extends Model
 
     /**
      * Calendar that owns the Booking.
-     *
-     * @return BelongsTo
      */
     public function calendar(): BelongsTo
     {
@@ -416,6 +416,7 @@ class Booking extends Model
     public function getBookingDetailsById($bookingId)
     {
         $data = Booking::where('id', $bookingId)->first();
+
         return $data;
     }
 
@@ -431,6 +432,7 @@ class Booking extends Model
                     return 'supplier';
                 }
             }
+
             return '';
         } else {
             return '';
@@ -439,8 +441,6 @@ class Booking extends Model
 
     /**
      * Returns Bookings' revenue.
-     *
-     * @return float
      */
     public function getRevenue(): float
     {
@@ -454,8 +454,6 @@ class Booking extends Model
 
     /**
      * Returns Bookings' commission.
-     *
-     * @return float
      */
     public function getCommission(): float
     {
@@ -464,8 +462,6 @@ class Booking extends Model
 
     /**
      * Return Supplier Payouts.
-     *
-     * @return float
      */
     public function getPayout(): float
     {
@@ -474,8 +470,6 @@ class Booking extends Model
 
     /**
      * Return Bookings' transaction count.
-     *
-     * @return int
      */
     public function getTransactionsCount(): int
     {

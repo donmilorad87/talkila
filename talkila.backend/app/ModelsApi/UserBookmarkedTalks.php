@@ -3,16 +3,20 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\Talk;
+use App\Models\User;
 use App\Scopes\UserApiScope;
 
 /**
  * App\ModelsApi\UserBookmarkedTalks
  *
- * @property-read \App\Models\Talk $talk
- * @property-read \App\Models\User $teacher
+ * @property-read Talk $talk
+ * @property-read User $teacher
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserBookmarkedTalks newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserBookmarkedTalks newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserBookmarkedTalks query()
+ *
  * @mixin \Eloquent
  */
 class UserBookmarkedTalks extends Models\UserBookmarkedTalks
@@ -22,8 +26,8 @@ class UserBookmarkedTalks extends Models\UserBookmarkedTalks
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
-            static::addGlobalScope(new UserApiScope());
+        if (! empty($user)) {
+            static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {
                 $model->user_id = auth()->user()->id;

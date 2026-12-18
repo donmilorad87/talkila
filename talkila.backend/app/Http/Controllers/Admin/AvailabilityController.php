@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Availability;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyAvailabilityRequest;
 use App\Http\Requests\StoreAvailabilityRequest;
 use App\Http\Requests\UpdateAvailabilityRequest;
+use App\Models\Availability;
 use App\Models\User;
 use Gate;
 use Illuminate\Http\Request;
@@ -24,15 +24,15 @@ class AvailabilityController extends Controller
 
         if ($request->ajax()) {
             $query = Availability::with(['user'])->select(sprintf('%s.*', (new Availability)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'availability_show';
-                $editGate      = 'availability_edit';
-                $deleteGate    = 'availability_delete';
+                $viewGate = 'availability_show';
+                $editGate = 'availability_edit';
+                $deleteGate = 'availability_delete';
                 $crudRoutePart = 'availabilities';
 
                 return view('partials.datatablesActions', compact(
@@ -45,20 +45,20 @@ class AvailabilityController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
             });
 
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
             $table->editColumn('start_time', function ($row) {
-                return $row->start_time ? $row->start_time : "";
+                return $row->start_time ? $row->start_time : '';
             });
             $table->editColumn('end_time', function ($row) {
-                return $row->end_time ? $row->end_time : "";
+                return $row->end_time ? $row->end_time : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user']);

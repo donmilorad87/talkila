@@ -5,6 +5,10 @@ namespace Tests\Feature\Web;
 use App\Models\User;
 use Database\Seeders\CountriesTableSeeder;
 use Database\Seeders\RolesTableSeeder;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Laravel\Socialite\Facades\Socialite;
@@ -31,7 +35,7 @@ class SocialLoginTest extends TestCase
         parent::setUp();
         $this->seed([RolesTableSeeder::class, CountriesTableSeeder::class]);
         $this->artisan('passport:client', ['--personal' => true, '--name' => 'test', '--provider' => 'users']);
-        $this->app->usePublicPath(sys_get_temp_dir() . '/talkila-test-public'); // keep test avatars out of real uploads
+        $this->app->usePublicPath(sys_get_temp_dir().'/talkila-test-public'); // keep test avatars out of real uploads
     }
 
     public static function providers(): array
@@ -146,8 +150,8 @@ class SocialLoginTest extends TestCase
     public function test_microsoft_driver_uses_personal_accounts_endpoint_and_maps_the_userinfo_response(): void
     {
         config(['services.microsoft' => ['client_id' => 'id', 'client_secret' => 'secret', 'redirect' => '/auth/microsoft/callback']]);
-        $http = new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create(new \GuzzleHttp\Handler\MockHandler([
-            new \GuzzleHttp\Psr7\Response(200, [], json_encode(['sub' => 'ms-123', 'name' => 'Pat Social', 'email' => 'pat@outlook.com', 'picture' => 'https://graph.microsoft.com/v1.0/me/photo/$value'])),
+        $http = new Client(['handler' => HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['sub' => 'ms-123', 'name' => 'Pat Social', 'email' => 'pat@outlook.com', 'picture' => 'https://graph.microsoft.com/v1.0/me/photo/$value'])),
         ]))]);
         $driver = Socialite::driver('microsoft');
 
@@ -171,8 +175,8 @@ class SocialLoginTest extends TestCase
     public function test_yahoo_driver_uses_the_openid_endpoints_and_maps_the_userinfo_response(): void
     {
         config(['services.yahoo' => ['client_id' => 'id', 'client_secret' => 'secret', 'redirect' => '/auth/yahoo/callback']]);
-        $http = new \GuzzleHttp\Client(['handler' => \GuzzleHttp\HandlerStack::create(new \GuzzleHttp\Handler\MockHandler([
-            new \GuzzleHttp\Psr7\Response(200, [], json_encode(['sub' => 'yh-123', 'name' => 'Pat Social', 'email' => 'pat@yahoo.com', 'email_verified' => true])),
+        $http = new Client(['handler' => HandlerStack::create(new MockHandler([
+            new Response(200, [], json_encode(['sub' => 'yh-123', 'name' => 'Pat Social', 'email' => 'pat@yahoo.com', 'email_verified' => true])),
         ]))]);
         $driver = Socialite::driver('yahoo');
 

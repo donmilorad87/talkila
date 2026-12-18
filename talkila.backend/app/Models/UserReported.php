@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\UserReported
@@ -14,14 +15,15 @@ use \DateTimeInterface;
  * @property string|null $description
  * @property int $type_id
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $reporter_user_id
  * @property int $reason_id
- * @property-read \App\Models\User|null $reporter_user
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $reporter_user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserReported newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserReported newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserReported onlyTrashed()
@@ -37,11 +39,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|UserReported whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|UserReported withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserReported withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserReported extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'user_reporteds';
 
@@ -71,7 +74,7 @@ class UserReported extends Model
 
     const STATE = [
         'not_valid' => 0,
-        'valid'     => 1,
+        'valid' => 1,
     ];
 
     protected function serializeDate(DateTimeInterface $date)

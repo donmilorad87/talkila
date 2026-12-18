@@ -1,15 +1,15 @@
 function initAddBioForm() {
 
-    let formData = {}
-    let formStatus = {}
+    const formData = {}
+    const formStatus = {}
 
     if (document.getElementById("add-bio-form")) {
 
-        let addBioForm = document.getElementById("add-bio-form").elements
+        const addBioForm = document.getElementById("add-bio-form").elements
 
         document.getElementById("bio-submit").addEventListener("click", handleSubmit)
 
-        let addBio = addBioForm["addBio"]
+        const addBio = addBioForm["addBio"]
 
         addBio.addEventListener("input", descriptionPHandler)
 
@@ -29,7 +29,7 @@ function initAddBioForm() {
             formData["addBio"] = document.getElementById('add-bio-form').elements['addBio'].value
             countLabelDriver({ el: params.el, min: params.min, max: params.max }) */
 
-            let params = { el: addBio, type: "input", min: 1, max: 1000, svg: true, warn: true, msg: false }
+            const params = { el: addBio, type: "input", min: 1, max: 1000, svg: true, warn: true, msg: false }
             formStatus["addBio"] = inputDriver(params)
             formData["addBio"] = addBio.value.trim()
             countLabelDriver({ el: addBio, min: params.min, max: params.max })
@@ -40,7 +40,7 @@ function initAddBioForm() {
 
             descriptionPHandler()
 
-            let check = Object.keys(formStatus).filter(function (el) { return !formStatus[el].isOk }).length > 0 ? false : true
+            const check = Object.keys(formStatus).filter(function (el) { return !formStatus[el].isOk }).length > 0 ? false : true
             if (check) {
                 console.log("Private Post Success", formData)
                 submitValidationForm(formData)
@@ -79,7 +79,7 @@ function initAddBioForm() {
                             //class profileBio
 
                             if(document.getElementsByClassName('profileBio')[0]){
-                                let profileBiosSpan = document.getElementsByClassName('profileBio')
+                                const profileBiosSpan = document.getElementsByClassName('profileBio')
                                 for (let i = 0; i < profileBiosSpan.length; i++) {
                                     if( profileBiosSpan[i].getElementsByTagName('span')[0]){
                                         profileBiosSpan[i].getElementsByTagName('span')[0].textContent = formData.addBio.length > 19 ? formData.addBio.substring(0,20) + '...' : formData.addBio

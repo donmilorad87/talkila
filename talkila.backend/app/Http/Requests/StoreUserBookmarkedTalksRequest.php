@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserBookmarkedTalks;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreUserBookmarkedTalksRequest
- * @package App\Http\Requests
  */
 class StoreUserBookmarkedTalksRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreUserBookmarkedTalksRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

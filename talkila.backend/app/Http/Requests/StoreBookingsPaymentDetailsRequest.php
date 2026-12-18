@@ -2,20 +2,15 @@
 
 namespace App\Http\Requests;
 
-use App\Models\BookingsPaymentDetails;
-use Gate;
 use Illuminate\Foundation\Http\FormRequest;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreBookingsPaymentDetailsRequest
- * @package App\Http\Requests
  */
 class StoreBookingsPaymentDetailsRequest extends FormRequest
 {
-
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -24,25 +19,25 @@ class StoreBookingsPaymentDetailsRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'payment_reference'   => [
+            'payment_reference' => [
                 'required',
                 'max:100',
             ],
-            'status'  => [
+            'status' => [
                 'required',
                 'max:100',
             ],
-            'amount_value'    => [
+            'amount_value' => [
                 'required',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'amount_currency'  => [
+            'amount_currency' => [
                 'required',
                 'max:45',
             ],
-            'creation_date'  => [
+            'creation_date' => [
                 'required',
                 'max:45',
             ],

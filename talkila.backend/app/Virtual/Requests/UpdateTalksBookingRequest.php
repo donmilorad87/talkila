@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateTalksBookingRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateTalksBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateTalksBookingRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateTalksBookingRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateTalksBookingRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -83,11 +75,9 @@ class UpdateTalksBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_id;
-
 
     /**
      * @OA\Property(
@@ -98,11 +88,7 @@ class UpdateTalksBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $booking_id;
-
-
-
 }

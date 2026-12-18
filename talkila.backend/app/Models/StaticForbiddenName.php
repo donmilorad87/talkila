@@ -3,18 +3,20 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\StaticForbiddenName
  *
  * @property int $id
  * @property string $name
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName newQuery()
  * @method static \Illuminate\Database\Query\Builder|StaticForbiddenName onlyTrashed()
@@ -26,11 +28,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|StaticForbiddenName withTrashed()
  * @method static \Illuminate\Database\Query\Builder|StaticForbiddenName withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class StaticForbiddenName extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'static_forbidden_names';
 

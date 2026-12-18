@@ -9,6 +9,7 @@ use App\Virtual\Models\DisposalDomain;
  *     type="object",
  *     title="DisposalDomainResource",
  *     description="DisposalDomain resource",
+ *
  *     @OA\Xml(
  *         name="DisposalDomainResource"
  *     )

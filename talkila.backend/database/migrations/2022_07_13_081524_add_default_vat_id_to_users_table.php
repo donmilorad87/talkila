@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Country;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +15,7 @@ class AddDefaultVatIdToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->unsignedInteger('vat_id')->change()->default(\App\Models\Country::GERMANY);
+            $table->unsignedInteger('vat_id')->change()->default(Country::GERMANY);
         });
     }
 

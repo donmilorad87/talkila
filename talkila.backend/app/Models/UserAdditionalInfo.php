@@ -48,14 +48,11 @@ class UserAdditionalInfo extends Model
 
     /**
      * User that the owns the Permission.
-     *
-     * @return BelongsTo
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
-
 
     /* Accessors/Mutators
        ============================== */

@@ -23,15 +23,15 @@ class UserDontShowAgainController extends Controller
         abort_if(Gate::denies('user_dont_show_again_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         if ($request->ajax()) {
             $query = UserDontShowAgain::with(['user', 'dont_show_again_user'])->select(sprintf('%s.*', (new UserDontShowAgain)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'user_dont_show_again_show';
-                $editGate      = 'user_dont_show_again_edit';
-                $deleteGate    = 'user_dont_show_again_delete';
+                $viewGate = 'user_dont_show_again_show';
+                $editGate = 'user_dont_show_again_edit';
+                $deleteGate = 'user_dont_show_again_delete';
                 $crudRoutePart = 'user-dont-show-against';
 
                 return view('partials.datatablesActions', compact(
@@ -44,7 +44,7 @@ class UserDontShowAgainController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
@@ -70,7 +70,7 @@ class UserDontShowAgainController extends Controller
 
         $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-        //$dont_show_again_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        // $dont_show_again_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         return view('admin.userDontShowAgains.create', compact('users'));
     }
@@ -114,14 +114,14 @@ class UserDontShowAgainController extends Controller
     public function userDontShowAgains(Request $request, $id)
     {
         if ($request->ajax()) {
-           $query = UserDontShowAgain::with('user', 'dont_show_again_user')->where('user_id', $id)->get();
+            $query = UserDontShowAgain::with('user', 'dont_show_again_user')->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'user_dont_show_again_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'user_dont_show_again_delete';
                 $crudRoutePart = 'user-dont-show-against';
 
                 return view('partials.datatablesActions', compact(

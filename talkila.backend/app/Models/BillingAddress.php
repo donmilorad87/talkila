@@ -4,34 +4,35 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class UserCurrencyTypePricing
  *
- * @package App\Models
- * @property int                                                              $user_id
- * @property string                                                           $street
- * @property string                                                           $zipcode
- * @property string                                                           $city
- * @property string                                                           $company_name
- * @property string                                                           $tax_number
- * @property string                                                           $email
- * @property string                                                           $tel_number
- * @property string                                                           $vat
- * @property int                                                              $state
- * @property int                                                              $countries_id
- * @property string                                                           $created_at
- * @property string                                                           $updated_at
- * @property string                                                           $deleted_at
- * @property int                                                              $id
- * @property string|null                                                      $prename
- * @property string|null                                                      $lastname
- * @property string|null                                                      $iban_recipient_name
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Talk[] $billingAddressTalks
+ * @property int $user_id
+ * @property string $street
+ * @property string $zipcode
+ * @property string $city
+ * @property string $company_name
+ * @property string $tax_number
+ * @property string $email
+ * @property string $tel_number
+ * @property string $vat
+ * @property int $state
+ * @property int $countries_id
+ * @property string $created_at
+ * @property string $updated_at
+ * @property string $deleted_at
+ * @property int $id
+ * @property string|null $prename
+ * @property string|null $lastname
+ * @property string|null $iban_recipient_name
+ * @property-read Collection|Talk[] $billingAddressTalks
  * @property-read int|null                                                    $billing_address_talks_count
- * @property-read \App\Models\Country|null                                    $countries
+ * @property-read Country|null                                    $countries
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|BillingAddress newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|BillingAddress newQuery()
  * @method static \Illuminate\Database\Query\Builder|BillingAddress onlyTrashed()
@@ -55,11 +56,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|BillingAddress whereZipcode($value)
  * @method static \Illuminate\Database\Query\Builder|BillingAddress withTrashed()
  * @method static \Illuminate\Database\Query\Builder|BillingAddress withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class BillingAddress extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'billing_addresses';
 
@@ -91,15 +93,15 @@ class BillingAddress extends Model
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1',
+        'valid' => '1',
     ];
 
-/*     const TYPE = [
-        'supplier'   => 0,
-        'client'     => 1,
-    ]; */
+    /*     const TYPE = [
+            'supplier'   => 0,
+            'client'     => 1,
+        ]; */
 
-    const DEFAULT_COUNTRY = 84; //Germany
+    const DEFAULT_COUNTRY = 84; // Germany
 
     protected function serializeDate(DateTimeInterface $date)
     {

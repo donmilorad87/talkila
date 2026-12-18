@@ -3,25 +3,29 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\StaticProfession;
+use App\Models\User;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\ProfilCv
  *
  * @property int $id
  * @property int|null $type
- * @property \Illuminate\Support\Carbon|null $start_date
- * @property \Illuminate\Support\Carbon|null $end_date
+ * @property Carbon|null $start_date
+ * @property Carbon|null $end_date
  * @property string|null $company_name
- * @property \App\Models\StaticProfession|null $profession
+ * @property StaticProfession|null $profession
  * @property string|null $location
  * @property int $work_here
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $profession_id
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv query()
@@ -38,6 +42,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv whereWorkHere($value)
+ *
  * @mixin \Eloquent
  */
 class ProfilCv extends Models\ProfilCv
@@ -48,7 +53,7 @@ class ProfilCv extends Models\ProfilCv
 
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

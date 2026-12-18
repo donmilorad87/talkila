@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateBookingRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $extension;
-
 
     /**
      * @OA\Property(
@@ -68,11 +62,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateBookingRequest
      *
      * @var \DateTime
      */
-
     public $start_call;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateBookingRequest
      *
      * @var \DateTime
      */
-
     public $end_call;
-
 
     /**
      * @OA\Property(
@@ -113,11 +101,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateBookingRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdateBookingRequest
      *
      * @var string
      */
-
     public $message;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdateBookingRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -175,9 +155,7 @@ class UpdateBookingRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -190,9 +168,7 @@ class UpdateBookingRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -203,11 +179,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $participant_user_id;
-
 
     /**
      * @OA\Property(
@@ -218,11 +192,9 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -233,11 +205,7 @@ class UpdateBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $cancellation_reason_id;
-
-
-
 }

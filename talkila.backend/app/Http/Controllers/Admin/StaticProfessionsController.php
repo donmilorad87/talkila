@@ -23,15 +23,15 @@ class StaticProfessionsController extends Controller
 
         if ($request->ajax()) {
             $query = StaticProfession::query()->select(sprintf('%s.*', (new StaticProfession)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'static_profession_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'static_profession_delete';
                 $crudRoutePart = 'static-professions';
 
                 return view('partials.datatablesActions', compact(
@@ -44,25 +44,25 @@ class StaticProfessionsController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->editColumn('croatian', function ($row) {
-                return $row->croatian ? $row->croatian : "";
+                return $row->croatian ? $row->croatian : '';
             });
             $table->editColumn('german', function ($row) {
-                return $row->german ? $row->german : "";
+                return $row->german ? $row->german : '';
             });
             $table->editColumn('english', function ($row) {
-                return $row->english ? $row->english : "";
+                return $row->english ? $row->english : '';
             });
             $table->editColumn('spanish', function ($row) {
-                return $row->spanish ? $row->spanish : "";
+                return $row->spanish ? $row->spanish : '';
             });
             $table->editColumn('french', function ($row) {
-                return $row->french ? $row->french : "";
+                return $row->french ? $row->french : '';
             });
             $table->editColumn('italien', function ($row) {
-                return $row->italien ? $row->italien : "";
+                return $row->italien ? $row->italien : '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);

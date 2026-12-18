@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Entity\CallTypes;
 use App\Entity\Notification;
 use App\Entity\RoomStates;
 use App\Entity\Twilio;
@@ -61,10 +60,10 @@ class StartNewRooms extends Command
     */
     public function startRooms()
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
 
         try {
-            $twilio        = new Twilio();
+            $twilio = new Twilio;
             $time_to_start = Carbon::now();
             $pending_rooms = SocketRoom::query()
                 ->where('state', '=', RoomStates::ROOM_PENDING)
@@ -79,20 +78,20 @@ class StartNewRooms extends Command
 
                     // Create Video Room
                     // Twilio deprecated peer-to-peer and go room types; use group for all
-                    $room_type = "group";
+                    $room_type = 'group';
 
                     // empty_room_duration - The empty room timeout specifies how long a room will remain active after the last participant leaves.
                     // unused_room_duration - Unused room timeout specifies how long a room will remain active if no one joins
                     // Reference - https://www.twilio.com/changelog/new-configurable-video-room-timeout-parameters-in-rest-api
                     $data = [
-                        "uniqueName"          => $room->id,
-                        "type"                => $room_type,
-                        "duration"            => $room->duration,
+                        'uniqueName' => $room->id,
+                        'type' => $room_type,
+                        'duration' => $room->duration,
                         // Twilio SDK option names are camelCase; snake_case keys were silently ignored, so every room
                         // closed after Twilio's 5-minute default when nobody had joined yet ("Room not found").
-                        'emptyRoomTimeout'    => 60,
-                        'unusedRoomTimeout'   => max(5, (int) $room->duration), // minutes: stay open for the whole talk
-                        "statusCallback"      => config('app.url') . "/api/twilio-room-event",
+                        'emptyRoomTimeout' => 60,
+                        'unusedRoomTimeout' => max(5, (int) $room->duration), // minutes: stay open for the whole talk
+                        'statusCallback' => config('app.url').'/api/twilio-room-event',
                     ];
 
                     $room_id = $twilio->createRoom($data);
@@ -123,12 +122,12 @@ class StartNewRooms extends Command
 
                     DB::rollBack();
 
-                    Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+                    Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
                     app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9800, self::class, __FUNCTION__);
                 }
             }
         } catch (\Throwable $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9801, self::class, __FUNCTION__);
         }
     }
@@ -138,10 +137,10 @@ class StartNewRooms extends Command
     */
     private function sendPush($participant, $room)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("participant: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('participant: ');
         Log::notice($participant);
-        Log::notice("room: ");
+        Log::notice('room: ');
         Log::notice($room);
 
         try {
@@ -167,45 +166,45 @@ class StartNewRooms extends Command
             }
 
             if ($participant->user_type == UserTypes::CLIENT) {
-                $provider   = SocketParticipant::where('socket_room_id', '=', $participant->socket_room_id)->where('user_type', '=', UserTypes::PROVIDER)->first();
-                $user_id    = $provider->user_id;
+                $provider = SocketParticipant::where('socket_room_id', '=', $participant->socket_room_id)->where('user_type', '=', UserTypes::PROVIDER)->first();
+                $user_id = $provider->user_id;
                 $user_image = $provider->user_image;
-                $user_name  = $provider->name_of_user;
+                $user_name = $provider->name_of_user;
             } else {
-                $user_id    = $participant->user_id;
+                $user_id = $participant->user_id;
                 $user_image = $participant->user_image;
-                $user_name  = 'Talkila';
+                $user_name = 'Talkila';
             }
 
-            $response                                    = [];
-            $response["click_action"]                    = 'FLUTTER_NOTIFICATION_CLICK';
-            $response["status"]                          = 'done';
-            $response["token"]                           = $participant->twilio_access_token;
-            $response['identity']                        = $user_id;
-            $response['caller_profile_image']            = $user_image;
-            $response['caller_name']                     = $user_name;
-            $response["is_mobile_native_calling_screen"] = true;
-            $response['call_ringing_duration']           = config('duration.ringing');
+            $response = [];
+            $response['click_action'] = 'FLUTTER_NOTIFICATION_CLICK';
+            $response['status'] = 'done';
+            $response['token'] = $participant->twilio_access_token;
+            $response['identity'] = $user_id;
+            $response['caller_profile_image'] = $user_image;
+            $response['caller_name'] = $user_name;
+            $response['is_mobile_native_calling_screen'] = true;
+            $response['call_ringing_duration'] = config('duration.ringing');
             // Is it really needed here?
-            $response["provider_id"] = $participant->id;
-            $response["room"]        = $room->room_name;
-            $response["room_id"]     = $room->id;
-            $response["call_type"]   = $room->call_type;
-            $response["room_type"]   = $room->talk_type;
-            $response["user_type"]   = $participant->user_type;
-            $response["duration"]    = $room->duration;
-            $response["start_time"]  = Carbon::parse($room->talk_start_time)->addMinutes((int) $participant->timezone)->toDateTimeString();
-            $response["end_time"]    = Carbon::parse($room->talk_end_time)->addMinutes((int) $participant->timezone)->toDateTimeString();
-            $response["UUID"]        = $this->GUID();
+            $response['provider_id'] = $participant->id;
+            $response['room'] = $room->room_name;
+            $response['room_id'] = $room->id;
+            $response['call_type'] = $room->call_type;
+            $response['room_type'] = $room->talk_type;
+            $response['user_type'] = $participant->user_type;
+            $response['duration'] = $room->duration;
+            $response['start_time'] = Carbon::parse($room->talk_start_time)->addMinutes((int) $participant->timezone)->toDateTimeString();
+            $response['end_time'] = Carbon::parse($room->talk_end_time)->addMinutes((int) $participant->timezone)->toDateTimeString();
+            $response['UUID'] = $this->GUID();
 
-            $notification = new Notification();
+            $notification = new Notification;
 
             if ($isValidDevice) {
                 $payload = [
                     'registration_ids' => [$participant->firebase_id],
-                    'data'             => $response,
-                    'priority'         => 'high',
-                    'time_to_live'     => ($room->duration <= 15 ? config('duration.room.short') : config('duration.room.long')) * 60,
+                    'data' => $response,
+                    'priority' => 'high',
+                    'time_to_live' => ($room->duration <= 15 ? config('duration.room.short') : config('duration.room.long')) * 60,
                 ];
                 $notification->sendPushNotification($payload);
             } else {
@@ -216,7 +215,7 @@ class StartNewRooms extends Command
                 }
             }
         } catch (\Throwable $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9802, self::class, __FUNCTION__);
         }
     }

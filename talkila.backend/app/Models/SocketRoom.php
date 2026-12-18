@@ -10,7 +10,9 @@ class SocketRoom extends Model
     use HasFactory;
 
     public $timestamps = false;
+
     public $table = 'socket_rooms';
+
     protected $fillable = [
         'id',
         'talk_id',

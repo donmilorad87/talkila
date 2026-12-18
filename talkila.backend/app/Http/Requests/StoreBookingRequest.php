@@ -6,60 +6,59 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class StoreBookingRequest
- * @package App\Http\Requests
  */
 class StoreBookingRequest extends FormRequest
 {
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'state'      => [
+            'state' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
-            'booking_type'  => [
+            'booking_type' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
-            'anonym'     => [
+            'anonym' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
-            'participant_user_id'   => [
-//                'required',
+            'participant_user_id' => [
+                //                'required',
                 'integer',
                 'max:9999',
             ],
             'start_call' => [
-                'date_format:' . config('panel.date_format') . ' ' . config('panel.time_format'),
+                'date_format:'.config('panel.date_format').' '.config('panel.time_format'),
                 'required',
             ],
-            'end_call'   => [
-                'date_format:' . config('panel.date_format') . ' ' . config('panel.time_format'),
+            'end_call' => [
+                'date_format:'.config('panel.date_format').' '.config('panel.time_format'),
                 'nullable',
             ],
-            'duration'   => [
+            'duration' => [
                 'nullable',
                 'integer',
                 'max:999',
             ],
-            'price'        => [
+            'price' => [
                 // 'required',
                 'numeric',
                 'between:10,10000',
             ],
             'currency' => [
-//                'required',
+                //                'required',
                 'integer',
                 'max:999',
             ],
-            'message'        => [
+            'message' => [
                 'nullable',
             ],
             'cancellation_reason_id' => [

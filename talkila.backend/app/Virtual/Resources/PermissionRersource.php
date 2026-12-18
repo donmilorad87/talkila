@@ -9,6 +9,7 @@ use App\Virtual\Models\Permission;
  *     type="object",
  *     title="PermissionResource",
  *     description="Permission resource",
+ *
  *     @OA\Xml(
  *         name="PermissionResource"
  *     )

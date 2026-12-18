@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Http\Controllers\Admin\EmailHistoriesLogController;
 use App\Models\Payout;
+use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Container\Container;
 use Illuminate\Mail\Mailable;
@@ -37,8 +38,8 @@ class PayoutSummaryMail extends Mailable
     public function build()
     {
         $address = 'mail@talkila.com';
-        $subject = __('PAYOUT_SUMMARY', ['date' => \Carbon\Carbon::parse($this->payout->payout_date)->format('Y F')]);
-        $name    = 'Talkila';
+        $subject = __('PAYOUT_SUMMARY', ['date' => Carbon::parse($this->payout->payout_date)->format('Y F')]);
+        $name = 'Talkila';
         $message = $this->getMessage();
 
         EmailHistoriesLogController::createHistoryEmailLog($this->payout->user->email, $subject, $message);
@@ -47,25 +48,25 @@ class PayoutSummaryMail extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'payout'        => $this->payout,
-                'user'          => $this->payout->user,
-                'billing'       => $this->payout->user->billing,
+                'payout' => $this->payout,
+                'user' => $this->payout->user,
+                'billing' => $this->payout->user->billing,
                 'payout_method' => $this->payout->user->payoutMethod,
-                'bookings'      => collect($this->payout->getBookingsSummary()),
-                'talks'         => $this->payout->getBookings(0),
+                'bookings' => collect($this->payout->getBookingsSummary()),
+                'talks' => $this->payout->getBookings(0),
             ]);
     }
 
     public function getMessage()
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.payout-summary', [
-            'payout'        => $this->payout,
-            'user'          => $this->payout->user,
-            'billing'       => $this->payout->user->billing,
+        $html = $markdown->render('emails.payout-summary', [
+            'payout' => $this->payout,
+            'user' => $this->payout->user,
+            'billing' => $this->payout->user->billing,
             'payout_method' => $this->payout->user->payoutMethod,
-            'bookings'      => collect($this->payout->getBookingsSummary()),
-            'talks'         => $this->payout->getBookings(0),
+            'bookings' => collect($this->payout->getBookingsSummary()),
+            'talks' => $this->payout->getBookings(0),
         ]);
 
         return $html;

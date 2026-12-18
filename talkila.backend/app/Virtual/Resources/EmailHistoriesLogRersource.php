@@ -9,6 +9,7 @@ use App\Virtual\Models\EmailHistoriesLog;
  *     type="object",
  *     title="EmailHistoriesLogResource",
  *     description="EmailHistoriesLog resource",
+ *
  *     @OA\Xml(
  *         name="EmailHistoriesLogResource"
  *     )

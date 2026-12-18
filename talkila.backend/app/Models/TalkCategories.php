@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 
 class TalkCategories extends Model
 {
-    use SoftDeletes, Auditable, Serializable, RoutedByName;
+    use Auditable, RoutedByName, Serializable, SoftDeletes;
 
     public $table = 'talk_categories';
 
@@ -52,7 +52,7 @@ class TalkCategories extends Model
      */
     public function __construct(array $attributes = [])
     {
-        $this->filters = new Filters();
+        $this->filters = new Filters;
 
         parent::__construct($attributes);
     }
@@ -108,11 +108,11 @@ class TalkCategories extends Model
     public function getNameAttribute()
     {
         switch (Str::upper(session('language'))) {
-            case('DE'):
+            case 'DE':
                 return $this->german;
-            case('HR'):
+            case 'HR':
                 return $this->croatian;
-            case('PL'):
+            case 'PL':
                 return $this->polish;
             default:
                 return $this->english;

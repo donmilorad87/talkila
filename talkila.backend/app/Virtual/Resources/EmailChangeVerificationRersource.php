@@ -9,6 +9,7 @@ use App\Virtual\Models\EmailChangeVerification;
  *     type="object",
  *     title="EmailChangeVerificationResource",
  *     description="EmailChangeVerification resource",
+ *
  *     @OA\Xml(
  *         name="EmailChangeVerificationResource"
  *     )

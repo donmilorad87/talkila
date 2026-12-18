@@ -3,6 +3,7 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\UserReportType
@@ -12,9 +13,10 @@ use App\Models;
  * @property string|null $croatian
  * @property string|null $english
  * @property string|null $german
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType query()
@@ -26,6 +28,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserReportType whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class UserReportType extends Models\UserReportType

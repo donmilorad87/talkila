@@ -10,7 +10,11 @@ use App\Rules\Password\Lowercase;
 use App\Rules\Password\Number;
 use App\Rules\Password\SpecialCharacter;
 use App\Rules\Password\Uppercase;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -18,7 +22,6 @@ use Illuminate\Support\Facades\Validator;
 
 /**
  * Class RegisterController
- * @package App\Http\Controllers\Auth
  */
 class RegisterController extends Controller
 {
@@ -55,7 +58,6 @@ class RegisterController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
      *
      * @return \Illuminate\Contracts\Validation\Validator
      */
@@ -63,46 +65,41 @@ class RegisterController extends Controller
     {
 
         return Validator::make($data, [
-            'name'     => ['required', 'string', 'max:255', 'regex:/([a-zA-Z]+\s?\b){2,}/'],
-            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase(), new Lowercase(), new Number(), new SpecialCharacter()],
+            'name' => ['required', 'string', 'max:255', 'regex:/([a-zA-Z]+\s?\b){2,}/'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase, new Lowercase, new Number, new SpecialCharacter],
         ], ['name.regex' => 'Only letters allowed for the name']);
     }
 
     /**
      * Create a new user instance after a valid registration.
      *
-     * @param  array  $data
      *
-     * @return \App\Models\User
+     * @return User
      */
     protected function create(array $data)
     {
         $user = User::create([
-            'name'     => $data['name'],
-            'email'    => $data['email'],
+            'name' => $data['name'],
+            'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
-        $verificationMessage = config('app.frontend_url') . '/verification-account?id=' . $user->id . '&hash=' . $user->verification_token;
+        $verificationMessage = config('app.frontend_url').'/verification-account?id='.$user->id.'&hash='.$user->verification_token;
 
-//        EmailsHolderController::accountActivation('english', $data['email'], $data['name'], 'moj-url', $verificationMessage, date('Y-m-d H:i:s'), date('Y-m-d H:i:s'));
+        //        EmailsHolderController::accountActivation('english', $data['email'], $data['name'], 'moj-url', $verificationMessage, date('Y-m-d H:i:s'), date('Y-m-d H:i:s'));
         Mail::to($data['email'])->queue(new AccountActivation('en', $data['email'], $data['name'], 'moj-url', $verificationMessage, date('Y-m-d H:i:s')));
 
         return $user;
     }
 
     /**
-     * @param  \Illuminate\Http\Request  $request
-     * @param                            $user
-     *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     * @return Application|RedirectResponse|Redirector
      */
-    public function socialiteRegister(\Illuminate\Http\Request $request, $user)
+    public function socialiteRegister(Request $request, $user)
     {
-        $requestedUser       = User::query()->find($user);
+        $requestedUser = User::query()->find($user);
         $requestedUser->name = $request->input('name');
         $requestedUser->save();
-
 
         Auth::login($requestedUser);
 

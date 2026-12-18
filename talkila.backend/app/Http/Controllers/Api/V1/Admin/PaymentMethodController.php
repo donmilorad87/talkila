@@ -13,7 +13,7 @@ class PaymentMethodController extends Controller
 {
     public function index(Request $request)
     {
-        Log::notice("\n\n" . '::PaymentMethodController::index::$request');
+        Log::notice("\n\n".'::PaymentMethodController::index::$request');
         Log::notice($request->all());
 
         $payment_methods = $this->getPaymentMethods($request);
@@ -23,11 +23,11 @@ class PaymentMethodController extends Controller
         } else {
             $response = response()->success([
                 'message' => __('SUCCESSFULLY_RETRIEVED_PAYMENT_METHODS'),
-                'data'    => $payment_methods,
+                'data' => $payment_methods,
             ]);
         }
 
-        Log::notice("\n\n" . '::WalletController::getPaymentMethods::$response');
+        Log::notice("\n\n".'::WalletController::getPaymentMethods::$response');
         Log::notice($response);
 
         return $response;
@@ -35,24 +35,24 @@ class PaymentMethodController extends Controller
 
     public function update(Request $request)
     {
-        Log::notice("\n\n" . '::PaymentMethodController::update::$request');
+        Log::notice("\n\n".'::PaymentMethodController::update::$request');
         Log::notice($request->all());
 
-        $payment_methods   = $this->getPaymentMethods($request);
+        $payment_methods = $this->getPaymentMethods($request);
         $payment_method_id = $request->input('id') ?: $request->input('card_id');
-        $account_exists    = false;
+        $account_exists = false;
 
         if (empty($payment_methods)) {
             $response = response()->error('No Payment Methods.');
 
-            Log::notice("\n\n" . '::PaymentMethodController::update::$response');
+            Log::notice("\n\n".'::PaymentMethodController::update::$response');
             Log::notice($response);
 
             return $response;
         }
 
         foreach ($payment_methods as $payment_method) {
-            if(is_array($payment_method)){
+            if (is_array($payment_method)) {
                 foreach ($payment_method as $payment_data) {
                     if (isset($payment_data['card_id']) && $payment_data['card_id'] == $payment_method_id) {
                         $account_exists = true;
@@ -74,7 +74,7 @@ class PaymentMethodController extends Controller
             $response = response()->success(__('SUCCESSFULLY_CHANGED_PAYMENT_METHODS'));
         }
 
-        Log::notice("\n\n" . '::PaymentMethodController::update::$response');
+        Log::notice("\n\n".'::PaymentMethodController::update::$response');
         Log::notice($response);
 
         return $response;
@@ -82,27 +82,27 @@ class PaymentMethodController extends Controller
 
     public function destroy(Request $request)
     {
-        Log::notice("\n\n" . '::PaymentMethodController::destroy::$request');
+        Log::notice("\n\n".'::PaymentMethodController::destroy::$request');
         Log::notice($request->all());
 
-        $payment_methods   = $this->getPaymentMethods($request);
+        $payment_methods = $this->getPaymentMethods($request);
         $payment_method_id = $request->input('id') ?: $request->input('card_id');
-        $type              = Str::startsWith($payment_method_id, 'pm') ? PaymentMethodTypes::STRIPE : PaymentMethodTypes::PAYPAL;
-        $is_default        = false;
-        $account_exists    = false;
-        $count             = 0;
+        $type = Str::startsWith($payment_method_id, 'pm') ? PaymentMethodTypes::STRIPE : PaymentMethodTypes::PAYPAL;
+        $is_default = false;
+        $account_exists = false;
+        $count = 0;
 
         if (empty($payment_methods)) {
             $response = response()->error('No Payment Methods.');
 
-            Log::notice("\n\n" . '::PaymentMethodController::destroy::$response');
+            Log::notice("\n\n".'::PaymentMethodController::destroy::$response');
             Log::notice($response);
 
             return $response;
         }
 
         foreach ($payment_methods as $payment_method) {
-            if(is_array($payment_method)){
+            if (is_array($payment_method)) {
                 foreach ($payment_method as $payment_data) {
                     if (isset($payment_data['card_id']) && $payment_data['card_id'] == $payment_method_id) {
                         $account_exists = true;
@@ -138,11 +138,11 @@ class PaymentMethodController extends Controller
                 $request->merge(['card_id' => $payment_method_id]);
             }
 
-            $response = (new StripeController())->deletePaymentMethod($request)->getData(true);
+            $response = (new StripeController)->deletePaymentMethod($request)->getData(true);
         }
 
         if ($type === PaymentMethodTypes::PAYPAL) {
-            $response = (new PayPalController())->paypalDisconnect($request, $payment_method_id)->getData(true);
+            $response = (new PayPalController)->paypalDisconnect($request, $payment_method_id)->getData(true);
         }
 
         $response = response()->json([
@@ -152,7 +152,7 @@ class PaymentMethodController extends Controller
                 : 'Oops, something went wrong.',
         ]);
 
-        Log::notice("\n\n" . '::PaymentMethodController::destroy::$response');
+        Log::notice("\n\n".'::PaymentMethodController::destroy::$response');
         Log::notice($response);
 
         return $response;
@@ -160,11 +160,11 @@ class PaymentMethodController extends Controller
 
     protected function getPaymentMethods(Request $request): array
     {
-        $credit_cards    = (new StripeController())->retrievePaymentMethods($request)->getData(true);
-        $credit_cards    = $credit_cards['success'] ? $credit_cards['data'] : [];
+        $credit_cards = (new StripeController)->retrievePaymentMethods($request)->getData(true);
+        $credit_cards = $credit_cards['success'] ? $credit_cards['data'] : [];
         $default_payment = $request->user()->default_payment_method;
         $payment_methods = [];
-        $count           = 0;
+        $count = 0;
 
         foreach ($credit_cards as $credit_card) {
             $credit_card['is_default'] = $credit_card['card_id'] == $default_payment;

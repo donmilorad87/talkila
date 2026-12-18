@@ -9,6 +9,7 @@ use App\Virtual\Models\TalkCategories;
  *     type="object",
  *     title="TalkCategoriesResource",
  *     description="TalkCategories resource",
+ *
  *     @OA\Xml(
  *         name="TalkCategoriesResource"
  *     )

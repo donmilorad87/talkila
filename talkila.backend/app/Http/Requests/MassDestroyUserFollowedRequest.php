@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserFollowed;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyUserFollowedRequest
- * @package App\Http\Requests
  */
 class MassDestroyUserFollowedRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyUserFollowedRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:user_followeds,id',
         ];
     }

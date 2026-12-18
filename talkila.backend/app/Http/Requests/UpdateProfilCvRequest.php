@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ProfilCv;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateProfilCvRequest
- * @package App\Http\Requests
  */
 class UpdateProfilCvRequest extends FormRequest
 {
@@ -24,47 +22,47 @@ class UpdateProfilCvRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'       => [
+            'user_id' => [
                 'required',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'type'       => [
+            'type' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
             'start_date' => [
-                'date_format:' . config('panel.date_format'),
+                'date_format:'.config('panel.date_format'),
                 'nullable',
             ],
-            'end_date'   => [
-                'date_format:' . config('panel.date_format'),
+            'end_date' => [
+                'date_format:'.config('panel.date_format'),
                 'nullable',
             ],
-            'company_name'   => [
-                'nullable',
-                'max:40',
-            ],
-            'profession'   => [
+            'company_name' => [
                 'nullable',
                 'max:40',
             ],
-            'profession_id'   => [
+            'profession' => [
+                'nullable',
+                'max:40',
+            ],
+            'profession_id' => [
                 'nullable',
                 'integer',
             ],
-            'location'   => [
+            'location' => [
                 'nullable',
                 'max:100',
             ],
-            'work_here'   => [
+            'work_here' => [
                 'nullable',
                 'integer',
             ],

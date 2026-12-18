@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Permission;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StorePermissionRequest
- * @package App\Http\Requests
  */
 class StorePermissionRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StorePermissionRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

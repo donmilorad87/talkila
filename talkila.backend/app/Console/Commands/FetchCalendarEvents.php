@@ -33,7 +33,7 @@ class FetchCalendarEvents extends Command
     {
         parent::__construct();
 
-        $this->calendar = new CalendarController();
+        $this->calendar = new CalendarController;
     }
 
     /**

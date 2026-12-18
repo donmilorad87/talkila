@@ -12,21 +12,17 @@ class ResendVerificationEmailRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
-        Log::notice("\n\n" . '::UsersController::resendVerificationEmail::$request');
+        Log::notice("\n\n".'::UsersController::resendVerificationEmail::$request');
         Log::notice(json_encode($this->all()));
 
-        return !auth()->check();
+        return ! auth()->check();
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -37,14 +33,12 @@ class ResendVerificationEmailRequest extends FormRequest
 
     /**
      * Get custom messages for validator errors.
-     *
-     * @return array
      */
     public function messages(): array
     {
         return [
             'email.required' => __('ATTRIBUTE_REQUIRED', ['attribute' => 'email']),
-            'email.email'    => __('ATTRIBUTE_EMAIL', ['attribute' => 'email']),
+            'email.email' => __('ATTRIBUTE_EMAIL', ['attribute' => 'email']),
         ];
     }
 
@@ -65,7 +59,6 @@ class ResendVerificationEmailRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -77,7 +70,7 @@ class ResendVerificationEmailRequest extends FormRequest
             response()->json([
                 'success' => false,
                 'message' => __('REQUEST_FAILED'),
-                'errors'  => $validator->errors(),
+                'errors' => $validator->errors(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY)
         );
     }

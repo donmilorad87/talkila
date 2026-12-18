@@ -24,15 +24,15 @@ class UserVisitedController extends Controller
 
         if ($request->ajax()) {
             $query = UserVisited::with(['user', 'visited_user'])->select(sprintf('%s.*', (new UserVisited)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'user_visited_show';
-                $editGate      = 'user_visited_edit';
-                $deleteGate    = 'user_visited_delete';
+                $viewGate = 'user_visited_show';
+                $editGate = 'user_visited_edit';
+                $deleteGate = 'user_visited_delete';
                 $crudRoutePart = 'user-visiteds';
 
                 return view('partials.datatablesActions', compact(
@@ -45,7 +45,7 @@ class UserVisitedController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
@@ -71,7 +71,7 @@ class UserVisitedController extends Controller
 
         $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-     //   $visited_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        //   $visited_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         return view('admin.userVisiteds.create', compact('users'));
     }
@@ -115,14 +115,14 @@ class UserVisitedController extends Controller
     public function userVisiteds(Request $request, $id)
     {
         if ($request->ajax()) {
-           $query = UserVisited::with('user', 'visited_user')->where('user_id', $id)->get();
+            $query = UserVisited::with('user', 'visited_user')->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'user_visited_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'user_visited_delete';
                 $crudRoutePart = 'user-visiteds';
 
                 return view('partials.datatablesActions', compact(

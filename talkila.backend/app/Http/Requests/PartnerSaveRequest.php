@@ -12,32 +12,28 @@ class PartnerSaveRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
-        Log::notice("\n\n" . '::PartnerController::save::$request');
+        Log::notice("\n\n".'::PartnerController::save::$request');
         Log::notice(json_encode($this->all()));
 
-        return !auth()->check();
+        return ! auth()->check();
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
         return [
-            'name'        => ['sometimes', 'nullable', 'string'],
-            'username'    => ['sometimes', 'nullable', 'string'],
-            'email'       => ['required', 'email'],
-            'image'       => ['sometimes', 'nullable', 'string'],
+            'name' => ['sometimes', 'nullable', 'string'],
+            'username' => ['sometimes', 'nullable', 'string'],
+            'email' => ['required', 'email'],
+            'image' => ['sometimes', 'nullable', 'string'],
             'description' => ['sometimes', 'nullable', 'string'],
-            'country'     => ['sometimes', 'nullable', 'string'],
-            'language'    => ['sometimes', 'nullable', 'string'],
+            'country' => ['sometimes', 'nullable', 'string'],
+            'language' => ['sometimes', 'nullable', 'string'],
         ];
     }
 
@@ -49,9 +45,9 @@ class PartnerSaveRequest extends FormRequest
     protected function prepareForValidation()
     {
         $this->merge([
-            'username'    => $this->get('tu'),
-            'email'       => $this->get('te'),
-            'image'       => $this->get('ti'),
+            'username' => $this->get('tu'),
+            'email' => $this->get('te'),
+            'image' => $this->get('ti'),
             'description' => $this->get('td'),
         ]);
     }
@@ -73,7 +69,6 @@ class PartnerSaveRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -85,7 +80,7 @@ class PartnerSaveRequest extends FormRequest
             response()->json([
                 'success' => false,
                 'message' => __('REQUEST_FAILED'),
-                'errors'  => $validator->errors(),
+                'errors' => $validator->errors(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY)
         );
     }

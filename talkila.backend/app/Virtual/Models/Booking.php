@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Booking",
  *     description="Booking - model",
+ *
  *     @OA\Xml(
  *         name="Booking"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Booking
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -25,11 +26,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -39,11 +38,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -53,11 +50,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $extension;
-
 
     /**
      * @OA\Property(
@@ -67,11 +62,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym;
-
 
     /**
      * @OA\Property(
@@ -82,11 +75,9 @@ class Booking
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $start_call;
-
 
     /**
      * @OA\Property(
@@ -97,11 +88,9 @@ class Booking
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $end_call;
-
 
     /**
      * @OA\Property(
@@ -112,11 +101,9 @@ class Booking
      *     type="string"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
-
 
     /**
      * @OA\Property(
@@ -128,9 +115,7 @@ class Booking
      *
      * @var number
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -142,9 +127,7 @@ class Booking
      *
      * @var string
      */
-
     public $message;
-
 
     /**
      * @OA\Property(
@@ -155,11 +138,9 @@ class Booking
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -170,11 +151,9 @@ class Booking
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -185,11 +164,9 @@ class Booking
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -200,11 +177,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $participant_user_id;
-
 
     /**
      * @OA\Property(
@@ -215,11 +190,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -230,11 +203,9 @@ class Booking
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $cancellation_reason_id;
-
 
     /**
      * @OA\Property(
@@ -245,8 +216,5 @@ class Booking
      *
      * @var BookingsPayout
      */
-
     public $talksBookingsPayouts;
-
-
 }

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\DisposalDomain;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyDisposalDomainRequest
- * @package App\Http\Requests
  */
 class MassDestroyDisposalDomainRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyDisposalDomainRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:disposal_domains,id',
         ];
     }

@@ -12,14 +12,14 @@ return [
     */
 
     'names' => [
-        'about'     => 'About me',
-        'bookings'  => 'Bookings',
+        'about' => 'About me',
+        'bookings' => 'Bookings',
         'favorites' => 'Favorites',
-        'home'      => 'Home',
-        'jtc'       => 'Join the Club',
-        'settings'  => 'Settings',
-        'summary'   => 'Summary',
-        'talks'     => 'Talks',
-        'widgets'   => 'Widgets',
+        'home' => 'Home',
+        'jtc' => 'Join the Club',
+        'settings' => 'Settings',
+        'summary' => 'Summary',
+        'talks' => 'Talks',
+        'widgets' => 'Widgets',
     ],
 ];

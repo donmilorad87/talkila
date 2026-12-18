@@ -2,27 +2,31 @@
 
 namespace App\Http\Controllers\Traits;
 
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use SpreadsheetReader;
 
 /**
  * Trait CsvImportTrait
- * @package App\Http\Controllers\Traits
  */
 trait CsvImportTrait
 {
     /**
-     * @param Request $request
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     * @return Application|RedirectResponse|Redirector
+     *
      * @throws \Exception
      */
     public function processCsvImport(Request $request)
     {
         try {
             $filename = $request->input('filename', false);
-            $path     = storage_path('app/csv_import/' . $filename);
+            $path = storage_path('app/csv_import/'.$filename);
 
             $hasHeader = $request->input('hasHeader', false);
 
@@ -30,7 +34,7 @@ trait CsvImportTrait
             $fields = array_flip(array_filter($fields));
 
             $modelName = $request->input('modelName', false);
-            $model     = "App\\" . $modelName;
+            $model = 'App\\'.$modelName;
 
             $reader = new SpreadsheetReader($path);
             $insert = [];
@@ -59,22 +63,22 @@ trait CsvImportTrait
                 $model::insert($insert_item);
             }
 
-            $rows  = count($insert);
+            $rows = count($insert);
             $table = Str::plural($modelName);
 
             File::delete($path);
 
             session()->flash('message', trans('global.app_imported_rows_to_table', ['rows' => $rows, 'table' => $table]));
 
-            return redirect($request->input("redirect"));
+            return redirect($request->input('redirect'));
         } catch (\Exception $ex) {
             throw $ex;
         }
     }
 
     /**
-     * @param Request $request
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     * @return Application|Factory|View
+     *
      * @throws \Exception
      */
     public function parseCsvImport(Request $request)
@@ -84,27 +88,27 @@ trait CsvImportTrait
             'csv_file' => 'mimes:csv,txt',
         ]);
 
-        $path      = $file->path();
+        $path = $file->path();
         $hasHeader = $request->input('header', false) ? true : false;
 
-        $reader  = new SpreadsheetReader($path);
+        $reader = new SpreadsheetReader($path);
         $headers = $reader->current();
-        $lines   = [];
+        $lines = [];
         $lines[] = $reader->next();
         $lines[] = $reader->next();
 
-        $filename = Str::random(10) . '.csv';
+        $filename = Str::random(10).'.csv';
         $file->storeAs('csv_import', $filename);
 
-        $modelName     = $request->input('model', false);
-        $fullModelName = "App\\" . $modelName;
+        $modelName = $request->input('model', false);
+        $fullModelName = 'App\\'.$modelName;
 
-        $model     = new $fullModelName();
+        $model = new $fullModelName;
         $fillables = $model->getFillable();
 
         $redirect = url()->previous();
 
-        $routeName = 'admin.' . strtolower(Str::plural(Str::kebab($modelName))) . '.processCsvImport';
+        $routeName = 'admin.'.strtolower(Str::plural(Str::kebab($modelName))).'.processCsvImport';
 
         return view('csvImport.parseInput', compact('headers', 'filename', 'fillables', 'hasHeader', 'modelName', 'lines', 'redirect', 'routeName'));
     }

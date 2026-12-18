@@ -7,9 +7,9 @@ function getPermisionsPopupLogics() {
         };
     }
 
-    var MediaDevices = [];
-    var isHTTPs = location.protocol === 'https:';
-    var canEnumerate = false;
+    let MediaDevices = [];
+    const isHTTPs = location.protocol === 'https:';
+    let canEnumerate = false;
 
     if (typeof MediaStreamTrack !== 'undefined' && 'getSources' in MediaStreamTrack) {
         canEnumerate = true;
@@ -17,12 +17,12 @@ function getPermisionsPopupLogics() {
         canEnumerate = true;
     }
 
-    var hasMicrophone = false;
-    var hasSpeakers = false;
-    var hasWebcam = false;
+    let hasMicrophone = false;
+    let hasSpeakers = false;
+    let hasWebcam = false;
 
-    var isMicrophoneAlreadyCaptured = false;
-    var isWebcamAlreadyCaptured = false;
+    let isMicrophoneAlreadyCaptured = false;
+    let isWebcamAlreadyCaptured = false;
 
     function checkDeviceSupport(callback) {
         if (!canEnumerate) {
@@ -48,8 +48,8 @@ function getPermisionsPopupLogics() {
 
         navigator.enumerateDevices(function (devices) {
             devices.forEach(function (_device) {
-                var device = {};
-                for (var d in _device) {
+                const device = {};
+                for (const d in _device) {
                     device[d] = _device[d];
                 }
 
@@ -61,7 +61,7 @@ function getPermisionsPopupLogics() {
                     device.kind = 'videoinput';
                 }
 
-                var skip;
+                let skip;
                 MediaDevices.forEach(function (d) {
                     if (d.id === device.id && d.kind === device.kind) {
                         skip = true;
@@ -160,7 +160,7 @@ function getPermisionsPopupLogics() {
             if (navigator.getUserMedia) {
                 navigator.getUserMedia(obj,
                     function (stream) {
-                        var video = document.createElement('video');
+                        const video = document.createElement('video');
                         video.srcObject = stream;
                         showLoading()
                         location.assign(location.href + '?openPopup=permision_popup')
@@ -178,7 +178,7 @@ function getPermisionsPopupLogics() {
         function checkPermision(hasDevice, hasDeviceAlreadyCaptured, domElement) {
 
             if (hasDevice) {
-                let buttonField = domElement.getElementsByClassName('buttonField')[0]
+                const buttonField = domElement.getElementsByClassName('buttonField')[0]
                 if (hasDeviceAlreadyCaptured) {
                     buttonField.getElementsByTagName('button')[0].classList.add('dn')
                     buttonField.getElementsByTagName('p')[0].classList.remove('dn')
@@ -187,7 +187,7 @@ function getPermisionsPopupLogics() {
                     buttonField.getElementsByTagName('p')[0].classList.add('dn')
                 }
             } else {
-                let hideFields = domElement.getElementsByClassName('diss')
+                const hideFields = domElement.getElementsByClassName('diss')
 
                 for (let i = 0; i < hideFields.length; i++) {
                     hideFields[i].classList.add('dn')
@@ -217,7 +217,7 @@ function getPermisionsPopupLogics() {
 
     });
 
-    let urlParam = new URLSearchParams(location.search);
+    const urlParam = new URLSearchParams(location.search);
 
     if (urlParam.get('openPopup')) {
         showLoading()

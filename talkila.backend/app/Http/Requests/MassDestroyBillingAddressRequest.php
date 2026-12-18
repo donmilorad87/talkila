@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\BillingAddress;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyBillingAddressRequest
- * @package App\Http\Requests
  */
 class MassDestroyBillingAddressRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyBillingAddressRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:billing_addresses,id',
         ];
     }

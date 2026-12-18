@@ -27,15 +27,15 @@ class BillingAddressController extends Controller
 
         if ($request->ajax()) {
             $query = BillingAddress::with(['countries'])->select(sprintf('%s.*', (new BillingAddress)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'billing_address_show';
-                $editGate      = 'billing_address_edit';
-                $deleteGate    = 'billing_address_delete';
+                $viewGate = 'billing_address_show';
+                $editGate = 'billing_address_edit';
+                $deleteGate = 'billing_address_delete';
                 $crudRoutePart = 'billing-addresses';
 
                 return view(
@@ -51,29 +51,29 @@ class BillingAddressController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
 
             $table->editColumn('street', function ($row) {
-                return $row->street ? $row->street : "";
+                return $row->street ? $row->street : '';
             });
             $table->editColumn('zipcode', function ($row) {
-                return $row->zipcode ? $row->zipcode : "";
+                return $row->zipcode ? $row->zipcode : '';
             });
             $table->editColumn('city', function ($row) {
-                return $row->city ? $row->city : "";
+                return $row->city ? $row->city : '';
             });
             $table->editColumn('company_name', function ($row) {
-                return $row->company_name ? $row->company_name : "";
+                return $row->company_name ? $row->company_name : '';
             });
             $table->editColumn('tax_number', function ($row) {
-                return $row->tax_number ? $row->tax_number : "";
+                return $row->tax_number ? $row->tax_number : '';
             });
             $table->editColumn('email', function ($row) {
-                return $row->email ? $row->email : "";
+                return $row->email ? $row->email : '';
             });
             $table->editColumn('tel_number', function ($row) {
-                return $row->tel_number ? $row->tel_number : "";
+                return $row->tel_number ? $row->tel_number : '';
             });
             $table->addColumn('countries_name', function ($row) {
                 return $row->countries ? $row->countries->name : '';
@@ -125,9 +125,9 @@ class BillingAddressController extends Controller
 
             $newBilling = BillingAddress::create($request->all());
 
-            $addressUser            = User::query()->where('id', $billingAddress->user_id)->first();
+            $addressUser = User::query()->where('id', $billingAddress->user_id)->first();
             $originalBillingAddress = \App\ModelsApi\BillingAddress::query()->where('id', $billingAddress->id)->with('countries')->first();
-            $newBillingAddress      = BillingAddress::query()->where('id', $newBilling->id)->with('countries')->first();
+            $newBillingAddress = BillingAddress::query()->where('id', $newBilling->id)->with('countries')->first();
 
             Mail::to($addressUser->email)->queue(
                 new BillingInformationChanged(
@@ -163,12 +163,12 @@ class BillingAddressController extends Controller
         if ($request->ajax()) {
             $query = BillingAddress::select(sprintf('%s.*', (new BillingAddress)->table))->where('user_id', $id);
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
             $table->editColumn('actions', function ($row) {
-                $editGate      = 'billing_addresses_edit';
+                $editGate = 'billing_addresses_edit';
                 $crudRoutePart = 'billing_addresses';
 
                 return view(

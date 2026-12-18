@@ -2,7 +2,7 @@
     "use strict";
     jQuery(document).on('ready', function() {
 
-        var options = {
+        const options = {
             chart: {
                 type: "area",
                 height: 360,
@@ -105,19 +105,19 @@
             }
         };
         
-        var chart = new ApexCharts(document.querySelector("#visitors-overview"), options);
+        const chart = new ApexCharts(document.querySelector("#visitors-overview"), options);
     
         chart.render();
     
         function generateDayWiseTimeSeries(s, count) {
-            var values = [[
+            const values = [[
                 4, 3, 10, 9, 29, 19, 25, 9, 12, 7, 19, 5, 13, 9, 17, 2, 7, 5
             ], [
                 2, 3, 8, 7, 22, 16, 23, 7, 11, 5, 12, 5, 10, 4, 15, 2, 6, 2
             ]];
-            var i = 0;
-            var series = [];
-            var x = new Date("11 Aug 2018").getTime();
+            let i = 0;
+            const series = [];
+            let x = new Date("11 Aug 2018").getTime();
             while (i < count) {
                 series.push([x, values[s][i]]);
                 x += 86400000;

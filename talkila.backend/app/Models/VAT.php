@@ -47,7 +47,7 @@ class VAT extends Model
      */
     public function getAll()
     {
-        return $this->all('id', $this->getLanguage() . ' as country', 'country_code', 'value');
+        return $this->all('id', $this->getLanguage().' as country', 'country_code', 'value');
     }
 
     /**
@@ -55,13 +55,14 @@ class VAT extends Model
      *
      * @return string
      */
-    public function getLanguage() {
+    public function getLanguage()
+    {
         switch (request()->header('Application-Language')) {
             case 'de':
                 return 'german';
             case 'hr':
                 return 'croatian';
-            default;
+            default:
                 return 'english';
         }
     }
@@ -71,11 +72,12 @@ class VAT extends Model
      *
      * @return mixed
      */
-    public function getNameAttribute() {
+    public function getNameAttribute()
+    {
         switch (Str::lower(session('language'))) {
-            case('de'):
+            case 'de':
                 return $this->german;
-            case('hr'):
+            case 'hr':
                 return $this->croatian;
             default:
                 return $this->english;

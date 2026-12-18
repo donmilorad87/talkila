@@ -3,21 +3,23 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\UserDontShowAgain
  *
  * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
  * @property int $dont_show_again_user_id
- * @property-read \App\Models\User $dont_show_again_user
- * @property-read \App\Models\User $user
+ * @property-read User $dont_show_again_user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserDontShowAgain onlyTrashed()
@@ -30,11 +32,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|UserDontShowAgain withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserDontShowAgain withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserDontShowAgain extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'user_dont_show_agains';
 

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\TalkSubcategories;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyTalkSubcategoriesRequest
- * @package App\Http\Requests
  */
 class MassDestroyTalkSubcategoriesRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyTalkSubcategoriesRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:talk_subcategories,id',
         ];
     }

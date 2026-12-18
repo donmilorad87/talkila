@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="UserBookmarkedTalks",
  *     description="UserBookmarkedTalks - model",
+ *
  *     @OA\Xml(
  *         name="UserBookmarkedTalks"
  *     )
  * )
  */
-
 class UserBookmarkedTalks
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - bigint",
@@ -26,11 +27,9 @@ class UserBookmarkedTalks
      *
      * @var bigint
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -41,11 +40,9 @@ class UserBookmarkedTalks
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -56,11 +53,9 @@ class UserBookmarkedTalks
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -71,11 +66,9 @@ class UserBookmarkedTalks
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user_id",
      *      description="user_id - integer",
@@ -84,13 +77,11 @@ class UserBookmarkedTalks
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="talks_id",
      *      description="talks_id - integer",
@@ -99,10 +90,7 @@ class UserBookmarkedTalks
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talks_id;
-
-
 }

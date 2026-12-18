@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\MassDestroyUserReportedRequest;
 use App\Http\Requests\StoreUserReportedRequest;
 use App\Http\Requests\UpdateUserReportedRequest;
-use App\Models\HelperModel;
 use App\Models\User;
 use App\Models\UserReported;
 use Gate;
@@ -16,22 +15,21 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserReportedController extends Controller
 {
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_reported_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
             $query = UserReported::with(['user', 'reporter_user'])->select(sprintf('%s.*', (new UserReported)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'user_reported_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'user_reported_delete';
                 $crudRoutePart = 'user-reporteds';
 
                 return view('partials.datatablesActions', compact(
@@ -44,7 +42,7 @@ class UserReportedController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
@@ -55,10 +53,10 @@ class UserReportedController extends Controller
             });
 
             $table->editColumn('description', function ($row) {
-                return $row->description ? $row->description : "";
+                return $row->description ? $row->description : '';
             });
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user', 'reporter_user']);
@@ -77,7 +75,7 @@ class UserReportedController extends Controller
 
         $users = User::limit(10)->get()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-      //  $reporter_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        //  $reporter_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         return view('admin.userReporteds.create', compact('users'));
     }
@@ -93,9 +91,9 @@ class UserReportedController extends Controller
     {
         abort_if(Gate::denies('user_reported_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-       /* $users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        /* $users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-        $reporter_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
+         $reporter_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
 
         $userReported->load('user', 'reporter_user');
 
@@ -121,9 +119,9 @@ class UserReportedController extends Controller
     public function userReporteds(Request $request, $id)
     {
         if ($request->ajax()) {
-           $query = UserReported::with('user', 'reporter_user')->where('user_id', $id)->get();
+            $query = UserReported::with('user', 'reporter_user')->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 

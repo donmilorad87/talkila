@@ -14,7 +14,7 @@ class UserFaq extends Model
 
     public const RULES = [
         'question' => 'required|string|max:255',
-        'answer'   => 'required|string|max:2000',
+        'answer' => 'required|string|max:2000',
     ];
 
     protected $fillable = ['question', 'answer'];

@@ -9,6 +9,7 @@ use App\Virtual\Models\UserVisited;
  *     type="object",
  *     title="UserVisitedResource",
  *     description="UserVisited resource",
+ *
  *     @OA\Xml(
  *         name="UserVisitedResource"
  *     )

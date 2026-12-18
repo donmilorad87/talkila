@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\FinanceCurrency;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MassDestroyFinanceCurrencyRequest;
 use App\Http\Requests\StoreFinanceCurrencyRequest;
 use App\Http\Requests\UpdateFinanceCurrencyRequest;
+use App\Models\FinanceCurrency;
 use Gate;
-use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class FinanceCurrenciesController extends Controller

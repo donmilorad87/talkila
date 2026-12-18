@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Country",
  *     description="Country - model",
+ *
  *     @OA\Xml(
  *         name="Country"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Country
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Country
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class Country
      *
      * @var string
      */
-
     public $short_code;
-
 
     /**
      * @OA\Property(
@@ -56,9 +53,7 @@ class Country
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -70,9 +65,7 @@ class Country
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -84,9 +77,7 @@ class Country
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -97,11 +88,9 @@ class Country
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -112,11 +101,9 @@ class Country
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -127,11 +114,9 @@ class Country
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -143,9 +128,7 @@ class Country
      *
      * @var string
      */
-
     public $shorter_code;
-
 
     /**
      * @OA\Property(
@@ -157,9 +140,7 @@ class Country
      *
      * @var string
      */
-
     public $spanish;
-
 
     /**
      * @OA\Property(
@@ -171,9 +152,7 @@ class Country
      *
      * @var string
      */
-
     public $french;
-
 
     /**
      * @OA\Property(
@@ -185,9 +164,7 @@ class Country
      *
      * @var string
      */
-
     public $italian;
-
 
     /**
      * @OA\Property(
@@ -199,9 +176,7 @@ class Country
      *
      * @var string
      */
-
     public $dutch;
-
 
     /**
      * @OA\Property(
@@ -213,9 +188,7 @@ class Country
      *
      * @var string
      */
-
     public $polish;
-
 
     /**
      * @OA\Property(
@@ -227,9 +200,7 @@ class Country
      *
      * @var string
      */
-
     public $danish;
-
 
     /**
      * @OA\Property(
@@ -241,9 +212,7 @@ class Country
      *
      * @var string
      */
-
     public $hungarian;
-
 
     /**
      * @OA\Property(
@@ -255,9 +224,7 @@ class Country
      *
      * @var string
      */
-
     public $portuguese;
-
 
     /**
      * @OA\Property(
@@ -269,9 +236,7 @@ class Country
      *
      * @var string
      */
-
     public $russian;
-
 
     /**
      * @OA\Property(
@@ -283,9 +248,7 @@ class Country
      *
      * @var string
      */
-
     public $turkish;
-
 
     /**
      * @OA\Property(
@@ -297,9 +260,7 @@ class Country
      *
      * @var string
      */
-
     public $bulgarian;
-
 
     /**
      * @OA\Property(
@@ -311,9 +272,7 @@ class Country
      *
      * @var string
      */
-
     public $romanian;
-
 
     /**
      * @OA\Property(
@@ -325,9 +284,7 @@ class Country
      *
      * @var string
      */
-
     public $slovak;
-
 
     /**
      * @OA\Property(
@@ -339,8 +296,5 @@ class Country
      *
      * @var string
      */
-
     public $czech;
-
-
 }

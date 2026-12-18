@@ -16,10 +16,15 @@ class Notify implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $message;
+
     public $roomId;
+
     public $total_duration;
+
     public $end_time;
+
     public $start_time;
+
     /**
      * Create a new event instance.
      *
@@ -37,10 +42,10 @@ class Notify implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("room.".$this->roomId);
+        return new Channel('room.'.$this->roomId);
     }
 }

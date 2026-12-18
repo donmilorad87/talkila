@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserDontShowAgain;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserDontShowAgainRequest
- * @package App\Http\Requests
  */
 class UpdateUserDontShowAgainRequest extends FormRequest
 {
@@ -24,12 +22,12 @@ class UpdateUserDontShowAgainRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'                 => [
+            'user_id' => [
                 'required',
                 'integer',
             ],

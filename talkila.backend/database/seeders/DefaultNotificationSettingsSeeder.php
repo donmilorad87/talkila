@@ -22,11 +22,11 @@ class DefaultNotificationSettingsSeeder extends Seeder
                     'user_id' => $user->id,
                 ],
                 [
-                    'bookings'   => true,
-                    'payments'   => true,
+                    'bookings' => true,
+                    'payments' => true,
                     'followings' => true,
-                    'reviews'    => true,
-                    'payouts'    => true,
+                    'reviews' => true,
+                    'payouts' => true,
                 ]
             );
         }

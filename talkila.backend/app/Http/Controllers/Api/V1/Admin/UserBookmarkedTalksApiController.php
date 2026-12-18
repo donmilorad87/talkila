@@ -17,11 +17,13 @@ use App\ModelsApi\Talk;
 use App\ModelsApi\User;
 use App\ModelsApi\UserBookmarkedTalks;
 use Gate;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
-
 
 /**
  * @OA\Tag(
@@ -37,11 +39,14 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"UserBookmarkedTalks"},
  *      summary="Get list of UserBookmarkedTalks",
  *      description="Returns list of UserBookmarkedTalks",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserBookmarkedTalksResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -58,21 +63,25 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"UserBookmarkedTalks"},
  *      summary="Get requested fields from form and create new UserBookmarkedTalk",
  *      description="Get requested fields from form and create new UserBookmarkedTalk",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreUserBookmarkedTalksRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserBookmarkedTalks")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -82,20 +91,25 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"UserBookmarkedTalks"},
  *      summary="Get UserBookmarkedTalks information",
  *      description="Returns UserBookmarkedTalks data",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="UserBookmarkedTalk id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserBookmarkedTalks")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -113,24 +127,31 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"UserBookmarkedTalks"},
  *      summary="Get UserBookmarkedTalks update information",
  *      description="Get requested fields from form and update requested UserBookmarkedTalk",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="UserBookmarkedTalk id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *     @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateUserBookmarkedTalksRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=202,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserBookmarkedTalks")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -148,15 +169,18 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"UserBookmarkedTalk"},
  *      summary="Delete UserBookmarkedTalk",
  *      description="Take requested UserBookmarkedTalk and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="UserBookmarkedTalk id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=204,
  *          description="successful operation"
@@ -170,7 +194,6 @@ use Symfony\Component\HttpFoundation\Response;
  *     },
  * )
  */
-
 
 /**
  * @OA\Post(
@@ -198,7 +221,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UserBookmarkedTalksApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserBookmarkedTalksApiController extends Controller
 {
@@ -209,19 +231,19 @@ class UserBookmarkedTalksApiController extends Controller
     {
         try {
             $bookmarkedTalk = UserBookmarkedTalks::query()->where('state', UserBookmarkedTalks::STATE['valid'])->pluck('talks_id')->toArray();
-            $talks          = Talk::query()->whereIn('id', $bookmarkedTalk);
+            $talks = Talk::query()->whereIn('id', $bookmarkedTalk);
 
             if (! empty($bookmarkedTalk)) {
                 $talksId = implode(',', $bookmarkedTalk);
                 $talks->selectRaw("CASE WHEN talks.id IN ($talksId) THEN 1 ELSE 0 END AS is_favorite");
             } else {
-                $talks->selectRaw("0 AS is_favorite");
+                $talks->selectRaw('0 AS is_favorite');
             }
 
             $talks = $talks->get()->toArray();
 
             $response = response()->json([
-                'data'    => $talks,
+                'data' => $talks,
                 'message' => 'User favorite talks with talk information.',
                 'success' => false,
             ], 200);
@@ -231,25 +253,23 @@ class UserBookmarkedTalksApiController extends Controller
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_4100, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4100,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4100,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function store(Request $request)
     {
-        Log::notice("\n\n" . '::UserBookmarkedTalksApiController::store::$response');
+        Log::notice("\n\n".'::UserBookmarkedTalksApiController::store::$response');
         Log::notice($request->all());
         try {
             $dataForm = $request->all();
@@ -264,7 +284,7 @@ class UserBookmarkedTalksApiController extends Controller
                 // 'talks_id.required' => 'The :attribute is required.',
                 'talks_id.required' => __('ATTRIBUTE_REQUIRED', ['attribute' => 'Talk ID']),
                 // 'talks_id.string'   => 'The :attribute need to be string.',
-                'talks_id.string'   => __('ATTRIBUTE_STRING', ['attribute' => 'Talk ID']),
+                'talks_id.string' => __('ATTRIBUTE_STRING', ['attribute' => 'Talk ID']),
             ];
 
             $validator = validator($dataForm, $rules, $messages);
@@ -274,7 +294,7 @@ class UserBookmarkedTalksApiController extends Controller
 
             if (! empty($validator->errors()->messages())) {
                 $response = response()->json([
-                    'errors'  => $validator->errors()->messages(),
+                    'errors' => $validator->errors()->messages(),
                     'message' => 'Fields validation failed.',
                     'success' => false,
                 ], 200);
@@ -305,48 +325,46 @@ class UserBookmarkedTalksApiController extends Controller
             $createdBookmark = Talk::query()->find($user_bookmarked_talks->talks_id)->toArray();
 
             $notificationData = [
-                'user_id'    => $request->user()->id,
-                'type'       => $createdBookmark['headline'],
+                'user_id' => $request->user()->id,
+                'type' => $createdBookmark['headline'],
                 'param_type' => 'name_of_talk',
-                'param_id'   => $createdBookmark['id'],
-                'talkName'   => $createdBookmark['headline'],
-                'value'      => Notifications::VALUE['following_talk'],
+                'param_id' => $createdBookmark['id'],
+                'talkName' => $createdBookmark['headline'],
+                'value' => Notifications::VALUE['following_talk'],
             ];
 
             $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::store::$notification');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::store::$notification');
             Log::notice($notification);
 
             $createdBookmark['is_favorite'] = 1;
 
             DB::commit();
             $response = response()->json([
-                'data'    => $createdBookmark,
+                'data' => $createdBookmark,
                 'message' => 'Successfully stored bookmark talk',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::store::$response');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::store::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_4101, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4101,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4101,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  UserBookmarkedTalks  $user_bookmarked_talks
-     *
      * @return UserBookmarkedTalksResource
      */
     public function show(UserBookmarkedTalks $user_bookmarked_talks)
@@ -357,10 +375,7 @@ class UserBookmarkedTalksApiController extends Controller
     }
 
     /**
-     * @param  UpdateUserBookmarkedTalksRequest  $request
-     * @param                                    $id
-     *
-     * @return \Illuminate\Http\JsonResponse|object
+     * @return JsonResponse|object
      */
     public function update(UpdateUserBookmarkedTalksRequest $request, $id)
     {
@@ -374,9 +389,8 @@ class UserBookmarkedTalksApiController extends Controller
     }
 
     /**
-     * @param $id
+     * @return Application|ResponseFactory|\Illuminate\Http\Response
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
      * @throws \Exception
      */
     public function destroy($id)
@@ -388,23 +402,20 @@ class UserBookmarkedTalksApiController extends Controller
         return response(null, Response::HTTP_NO_CONTENT);
     }
 
-
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function unfollowTalk(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::unfollowTalk::$request');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowTalk::$request');
             Log::notice($request->all());
 
             $talksIds = $request->input('talks_id');
 
             if (empty($talksIds)) {
                 $response = response()->json([
-                    'errors'  => ['talks_id' => 'Talk id is required.'],
+                    'errors' => ['talks_id' => 'Talk id is required.'],
                     'message' => 'Fields validation failed.',
                     'success' => false,
                 ], 200);
@@ -426,40 +437,39 @@ class UserBookmarkedTalksApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::unfollowTalk::$response');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowTalk::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_4102, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4102,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4102,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function unfollowSingleTalk(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::unfollowSingleTalk::$request');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowSingleTalk::$request');
             Log::notice($request->all());
 
             $talksId = $request->input('talks_id');
 
             if (empty($talksId)) {
                 $response = response()->json([
-                    'errors'  => ['talks_id' => 'Talk id is required.'],
+                    'errors' => ['talks_id' => 'Talk id is required.'],
                     'message' => 'Fields validation failed.',
                     'success' => false,
                 ], 200);
@@ -493,42 +503,40 @@ class UserBookmarkedTalksApiController extends Controller
             //
             //            $talk = $talk->get()->toArray();
 
-            $removedBookmark                = Talk::query()->find($talksId)->toArray();
+            $removedBookmark = Talk::query()->find($talksId)->toArray();
             $removedBookmark['is_favorite'] = 0;
 
             DB::commit();
             $response = response()->json([
-                'data'    => $removedBookmark,
+                'data' => $removedBookmark,
                 'message' => 'Talk successfully unfollowed',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::unfollowSingleTalk::$response');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::unfollowSingleTalk::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_4103, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4103,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4103,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public static function userFavoriteTalks(Request $request, $includedGroupTalks)
     {
         try {
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::userFavoriteTalks::$request');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::userFavoriteTalks::$request');
             Log::notice($request->all());
 
             if (! empty($request->user())) {
@@ -540,11 +548,11 @@ class UserBookmarkedTalksApiController extends Controller
             }
 
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 20);
+            $displayLimit = $request->input('limit', 20);
 
-            $requestTimezoneHour    = abs((int)(($request->header('Time-Zone-Offset-UTC')) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->header('Time-Zone-Offset-UTC')) % 60));
-            $requestTimezoneSign    = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
+            $requestTimezoneSign = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
 
             $bookmarkedTalks = UserBookmarkedTalks::query()
                 ->where('state', UserBookmarkedTalks::STATE['valid'])
@@ -563,7 +571,7 @@ class UserBookmarkedTalksApiController extends Controller
                 ->whereIn('talk_id', $bookmarkedTalks)
                 ->groupBy('start_call_date', 'talk_id');
 
-            $languages = Language::query()->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as language_name')
+            $languages = Language::query()->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as language_name')
                 ->orderByRaw('-order_by DESC')
                 ->orderBy('language_name');
 
@@ -596,12 +604,12 @@ class UserBookmarkedTalksApiController extends Controller
                     'finance_currencies_id',
                     'taken_slots',
                     'start_call_date',
-                    'teacher_name'            => User::select('name')->whereColumn('id', 'talks.teacher_user_id')->take(1),
+                    'teacher_name' => User::select('name')->whereColumn('id', 'talks.teacher_user_id')->take(1),
                     'teacher_profile_picture' => User::select('profile_picture')->whereColumn('id', 'talks.teacher_user_id')->take(1),
                 ])
-                ->selectRaw("DATE_FORMAT(start_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%H:%i:%s') AS end_time_call")
+                ->selectRaw("DATE_FORMAT(start_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS end_time_call")
                 ->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END  AS taken_places')
-                ->selectRaw('CASE WHEN talks.teacher_user_id = ' . $request->user()->id . ' THEN true ELSE false END  AS is_edit_enabled')
+                ->selectRaw('CASE WHEN talks.teacher_user_id = '.$request->user()->id.' THEN true ELSE false END  AS is_edit_enabled')
                 ->whereIn('talks.id', $bookmarkedTalks)
                 ->where('talks.state', Talk::STATE['valid'])
                 ->whereNotIn('talks.teacher_user_id', $blockedByUser)
@@ -610,7 +618,6 @@ class UserBookmarkedTalksApiController extends Controller
 
             if ($request->has('filter') && ! empty($request->input('filter'))) {
                 $filter = json_decode($request->input('filter'), true);
-
 
                 HelperModel::filterResults($filter, $talkDetails, $loggedUser);
             }
@@ -622,40 +629,40 @@ class UserBookmarkedTalksApiController extends Controller
             }
 
             $countTalk = clone $talkDetails;
-            //HelperModel::getSql($talkDetails);
+            // HelperModel::getSql($talkDetails);
             $talkDetails = $talkDetails->offset($displayOffset)->limit($displayLimit)->get()->toArray();
 
             if (empty($talkDetails)) {
                 $response = response()->json([
-                    'data'    => [],
+                    'data' => [],
                     'message' => 'There is no teacher favorite talks',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserBookmarkedTalksApiController::userFavoriteTalks::$response');
+                Log::notice("\n\n".'::UserBookmarkedTalksApiController::userFavoriteTalks::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'       => $talkDetails,
+                'data' => $talkDetails,
                 'talk_count' => $countTalk->get()->count(),
-                'message'    => 'Successfully get favorite talks',
-                'success'    => true,
+                'message' => 'Successfully get favorite talks',
+                'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserBookmarkedTalksApiController::userFavoriteTalks::$response');
+            Log::notice("\n\n".'::UserBookmarkedTalksApiController::userFavoriteTalks::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_4104, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4104,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4104,
                 'success' => false,
             ], 500);
         }

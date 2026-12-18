@@ -59,9 +59,9 @@ function trackSubscribed2(div, track, pointer) {
 
         } else if (call.user_type == UserTypes.CLIENT) {
             //ovde trenutno nismo, ovo ce se desavati kada teacher screen sharuje
-            let participantVideoFrame = getParticipantVideoFrame(userObj1.id)
+            const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
-            let screenShareFrame = document.createElement('div')
+            const screenShareFrame = document.createElement('div')
             screenShareFrame.className = 't03s'
 
 

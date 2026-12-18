@@ -12,6 +12,6 @@ namespace App\Virtual\Requests;
  */
 class StoreHelperModelRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
 }

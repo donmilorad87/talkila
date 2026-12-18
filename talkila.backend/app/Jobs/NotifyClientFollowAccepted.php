@@ -19,7 +19,6 @@ class NotifyClientFollowAccepted implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param $client_id
      * @return void
      */
     public function __construct($client_id)
@@ -43,11 +42,11 @@ class NotifyClientFollowAccepted implements ShouldQueue
         }
 
         $data = [
-            'user_id'               => $this->client_id ,
-            'notification_value'    => $this->client_id,
-            'type'                  => 'NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_TYPE',
-            'notification_title'    => __('NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_TITLE'),
-            'notification_body'     => __('NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_BODY'),
+            'user_id' => $this->client_id,
+            'notification_value' => $this->client_id,
+            'type' => 'NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_TYPE',
+            'notification_title' => __('NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_TITLE'),
+            'notification_body' => __('NOTIFICATION_CLIENT_FOLLOW_ACCEPTED_BODY'),
         ];
 
         HelperModel::sendPushNotification($data);

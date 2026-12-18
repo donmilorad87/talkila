@@ -14,12 +14,19 @@ class FeedbackNew extends Mailable
     use Queueable, SerializesModels;
 
     public $language;
+
     public $email_mentor;
+
     public $user_id;
+
     public $stars_content;
+
     public $description;
+
     public $courseId;
+
     public $courseName;
+
     public $feedbackUserName;
 
     /**
@@ -27,16 +34,16 @@ class FeedbackNew extends Mailable
      *
      * @return void
      */
-    public function __construct($language, $email_mentor, $user_id, $stars_content, $description , $courseId, $courseName, $feedbackUserName)
+    public function __construct($language, $email_mentor, $user_id, $stars_content, $description, $courseId, $courseName, $feedbackUserName)
     {
-        $this->language             = $language;
-        $this->email_mentor         = $email_mentor;
-        $this->user_id              = $user_id;
-        $this->stars_content        = $stars_content;
-        $this->description          = $description;
-        $this->courseId             = $courseId;
-        $this->courseName           = $courseName;
-        $this->feedbackUserName     = $feedbackUserName;
+        $this->language = $language;
+        $this->email_mentor = $email_mentor;
+        $this->user_id = $user_id;
+        $this->stars_content = $stars_content;
+        $this->description = $description;
+        $this->courseId = $courseId;
+        $this->courseName = $courseName;
+        $this->feedbackUserName = $feedbackUserName;
     }
 
     /**
@@ -46,12 +53,12 @@ class FeedbackNew extends Mailable
      */
     public function build()
     {
-        $address    = 'mail@talkila.com';
-        $subject    = __('FEEDBACK_NEW_SUBJECT', ['talk' => $this->courseName]);
-        $name       = 'Talkila';
-        $userUrl    = config('app.frontend_url').'/'. $this->feedbackUserName;
-        $courseUrl  = config('app.frontend_url').'/booking-summary/'. $this->courseId ;
-        $message    = $this->getMessage($userUrl, $courseUrl);
+        $address = 'mail@talkila.com';
+        $subject = __('FEEDBACK_NEW_SUBJECT', ['talk' => $this->courseName]);
+        $name = 'Talkila';
+        $userUrl = config('app.frontend_url').'/'.$this->feedbackUserName;
+        $courseUrl = config('app.frontend_url').'/booking-summary/'.$this->courseId;
+        $message = $this->getMessage($userUrl, $courseUrl);
 
         EmailHistoriesLogController::createHistoryEmailLog($this->email_mentor, $subject, $message);
 
@@ -59,12 +66,12 @@ class FeedbackNew extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'stars_content'     => $this->stars_content,
-                'userUrl'           => $userUrl,
-                'courseUrl'         => $courseUrl,
-                'course_name'       => $this->courseName,
-                'description'       => $this->description,
-                'feedbackUserName'  => $this->feedbackUserName,
+                'stars_content' => $this->stars_content,
+                'userUrl' => $userUrl,
+                'courseUrl' => $courseUrl,
+                'course_name' => $this->courseName,
+                'description' => $this->description,
+                'feedbackUserName' => $this->feedbackUserName,
             ]);
     }
 
@@ -72,12 +79,12 @@ class FeedbackNew extends Mailable
     {
         $markdown = Container::getInstance()->make(Markdown::class);
         $html = $markdown->render('emails.feedback_new', [
-            'stars_content'     => $this->stars_content,
-            'userUrl'           => $userUrl,
-            'courseUrl'         => $courseUrl,
-            'course_name'       => $this->courseName,
-            'description'       => $this->description,
-            'feedbackUserName'  => $this->feedbackUserName,
+            'stars_content' => $this->stars_content,
+            'userUrl' => $userUrl,
+            'courseUrl' => $courseUrl,
+            'course_name' => $this->courseName,
+            'description' => $this->description,
+            'feedbackUserName' => $this->feedbackUserName,
         ]);
 
         return $html;

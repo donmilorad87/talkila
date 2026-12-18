@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\Pages
@@ -18,9 +19,10 @@ use \DateTimeInterface;
  * @property string $body
  * @property string $meta_data
  * @property string $template
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Pages newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Pages newQuery()
  * @method static \Illuminate\Database\Query\Builder|Pages onlyTrashed()
@@ -38,11 +40,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|Pages whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|Pages withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Pages withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Pages extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'pages';
 

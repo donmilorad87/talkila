@@ -2,7 +2,7 @@
     "use strict";
     jQuery(document).on('ready', function() {
 
-        var options = {
+        const options = {
             chart: {
                 height: 400,
                 type: 'line',
@@ -119,7 +119,7 @@
             }
         }
 
-        var chart = new ApexCharts(
+        const chart = new ApexCharts(
             document.querySelector("#all-sales-and-stock-statistics"),
             options
         );

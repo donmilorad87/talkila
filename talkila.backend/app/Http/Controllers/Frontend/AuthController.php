@@ -13,26 +13,28 @@ use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
-
     public function socials(Request $request)
     {
         if ($request->has('social')) {
             if ($request->get('social') === 'facebook') {
                 session()->put('facebookSettingsVerify', 1);
-                return redirect('https://www.facebook.com/v15.0/dialog/oauth?client_id=' . config('services.facebook.client_id') . '&redirect_uri=' . config('services.facebook.redirect_url_2') . '&state=%22{st=state123abc,ds=123456789}%22&response_type=code');
+
+                return redirect('https://www.facebook.com/v15.0/dialog/oauth?client_id='.config('services.facebook.client_id').'&redirect_uri='.config('services.facebook.redirect_url_2').'&state=%22{st=state123abc,ds=123456789}%22&response_type=code');
             } else {
                 if ($request->get('social') === 'twitter') {
                     session()->put('twitterSettingsVerify', 1);
 
-                    return redirect('https://twitter.com/i/oauth2/authorize?response_type=code&client_id=' . config('services.twitter.client_id_oauth2') . '&redirect_uri=' . config('services.twitter.redirect') . '&state=state&scope=tweet.read%20users.read&code_challenge_method=plain&code_challenge=challenge&response_type=code');
+                    return redirect('https://twitter.com/i/oauth2/authorize?response_type=code&client_id='.config('services.twitter.client_id_oauth2').'&redirect_uri='.config('services.twitter.redirect').'&state=state&scope=tweet.read%20users.read&code_challenge_method=plain&code_challenge=challenge&response_type=code');
                 } else {
                     if ($request->get('social') === 'instagram') {
                         session()->put('instagramVerification', 1);
-                        return redirect('https://api.instagram.com/oauth/authorize?client_id=' . config('services.instagram.client_id') . '&redirect_uri=' . config('services.instagram.redirect') . '&scope=user_profile,user_media&response_type=code');
+
+                        return redirect('https://api.instagram.com/oauth/authorize?client_id='.config('services.instagram.client_id').'&redirect_uri='.config('services.instagram.redirect').'&scope=user_profile,user_media&response_type=code');
                     } else {
                         if ($request->get('social') === 'linkedin') {
                             session()->put('linkedinVerification', 1);
-                            return redirect('https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=' . config('services.linkedin.client_id') . '&scope=r_liteprofile%20r_emailaddress&redirect_uri=' . config('services.linkedin.redirect') . '&state=DCEeFWf45A53sdfKef424');
+
+                            return redirect('https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id='.config('services.linkedin.client_id').'&scope=r_liteprofile%20r_emailaddress&redirect_uri='.config('services.linkedin.redirect').'&state=DCEeFWf45A53sdfKef424');
                         }
                     }
                 }
@@ -42,7 +44,7 @@ class AuthController extends Controller
 
     public function addSocialVerification(Request $request)
     {
-        Log::notice("\n\n" . '::SettingsCongroller::addSocialVerification::$request');
+        Log::notice("\n\n".'::SettingsCongroller::addSocialVerification::$request');
         Log::notice($request->all());
 
         try {
@@ -51,7 +53,7 @@ class AuthController extends Controller
             if (empty($user)) {
                 $response = response()->error('There is no user with that id');
 
-                Log::notice("\n\n" . '::SettingsCongroller::addSocialVerification::$response');
+                Log::notice("\n\n".'::SettingsCongroller::addSocialVerification::$response');
                 Log::notice($response);
 
                 return $response;
@@ -59,24 +61,24 @@ class AuthController extends Controller
 
             $user->verifiedSocialProviders()->updateOrCreate([
                 'social_id' => $request->get('social_id'),
-                'user_id'   => $user->id,
+                'user_id' => $user->id,
             ], [
 
                 'social_providers' => $request->get('social_providers'),
-                'social_id'        => $request->get('social_id'),
-                'social_username'  => $request->get('social_username'),
-                'updated_at'       => now(),
+                'social_id' => $request->get('social_id'),
+                'social_username' => $request->get('social_username'),
+                'updated_at' => now(),
             ]);
 
             $response = response()->success(__('SUCCESSFULLY_VERIFIED_SOCIAL'));
 
-            Log::notice("\n\n" . '::CountriesApiController::index::$response');
+            Log::notice("\n\n".'::CountriesApiController::index::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             \DB::rollBack();
-            \Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            \Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], 77101, self::class, __FUNCTION__);
             \Session::flash('error', 'Something went wrong while adding item to verifiedSocialProviders; please check log.');
@@ -87,7 +89,7 @@ class AuthController extends Controller
 
     public function deleteSocialVerification(Request $request)
     {
-        Log::notice("\n\n" . '::SettingsCongroller::deleteSocialVerification::$request');
+        Log::notice("\n\n".'::SettingsCongroller::deleteSocialVerification::$request');
         Log::notice($request->all());
 
         try {
@@ -96,7 +98,7 @@ class AuthController extends Controller
             if (empty($user)) {
                 $response = response()->error(__('NO_USER'));
 
-                Log::notice("\n\n" . '::SettingsController::addSocialVerification::$response');
+                Log::notice("\n\n".'::SettingsController::addSocialVerification::$response');
                 Log::notice($response);
 
                 return $response;
@@ -106,21 +108,21 @@ class AuthController extends Controller
                 VerifiedSocialProviders::find($request->get('socialVerifyId'))->delete();
                 $response = response()->success(__('SUCCESSFULLY_DELETED_SOCIAL'));
 
-                Log::notice("\n\n" . '::CountriesApiController::index::$response');
+                Log::notice("\n\n".'::CountriesApiController::index::$response');
                 Log::notice($response);
 
                 return $response;
             } else {
                 $response = response()->error(__('ATTRIBUTE_REQUIRED', ['attribute' => 'Verify ID']));
 
-                Log::notice("\n\n" . '::SettingsController::addSocialVerification::$response');
+                Log::notice("\n\n".'::SettingsController::addSocialVerification::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
             \DB::rollBack();
-            \Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            \Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], 77102, self::class, __FUNCTION__);
             \Session::flash('error', 'Something went wrong while adding item to deleteSocialVerification; please check log.');
@@ -129,9 +131,7 @@ class AuthController extends Controller
         }
     }
 
-    public function getSocialVerification()
-    {
-    }
+    public function getSocialVerification() {}
 
     public function verifyFacebook()
     {
@@ -223,10 +223,10 @@ class AuthController extends Controller
                 return redirect()->route('login');
             }
 
-            $result = (new ApiAuthController())->loginWithSocialite($request, $driver)->getData(true);
+            $result = (new ApiAuthController)->loginWithSocialite($request, $driver)->getData(true);
 
             if (empty($result['success'])) {
-                Log::warning("{$providerName} login rejected: " . ($result['message'] ?? 'no message'));
+                Log::warning("{$providerName} login rejected: ".($result['message'] ?? 'no message'));
                 Session::flash('alert-danger', $result['message'] ?? "{$providerName} login failed, please try again.");
 
                 return redirect()->route('login');
@@ -247,7 +247,7 @@ class AuthController extends Controller
     {
         $providerName = ucfirst($driver);
 
-        Log::error("{$providerName} login callback failed: " . $e->getMessage(), ['exception' => $e]);
+        Log::error("{$providerName} login callback failed: ".$e->getMessage(), ['exception' => $e]);
         Session::flash('alert-danger', "{$providerName} login failed, please try again.");
 
         return redirect()->route('login');
@@ -275,25 +275,25 @@ class AuthController extends Controller
     /** Hands the code to the page the user started from; that page calls CalendarController::connect(). */
     private function finishCalendarCallback(Request $request, string $provider)
     {
-        if($request->has('error')) {
+        if ($request->has('error')) {
             return redirect('/settings/profile')->with('alert-danger', 'Access denied.');
         }
 
         if ($request->has('code')) {
             if (session()->get('addCalendarFromJtc') === 1) {
                 return redirect()->route('jtc_set_availability', [
-                    'code'     => $request->input('code'),
+                    'code' => $request->input('code'),
                     'provider' => $provider,
                 ]);
             } else {
                 if (session()->get('addCalendarFromHome') === 1) {
                     return redirect()->route('home', [
-                        'code'     => $request->input('code'),
+                        'code' => $request->input('code'),
                         'provider' => $provider,
                     ]);
                 } else {
                     return redirect()->route('settings_profile', [
-                        'code'     => $request->input('code'),
+                        'code' => $request->input('code'),
                         'provider' => $provider,
                     ]);
                 }

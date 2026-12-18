@@ -22,7 +22,7 @@ export function isPresent() {
     }
 
     if (document.getElementsByClassName('jtc2_submit')[0]) {
-        let jtc_submits = document.getElementsByClassName('jtc2_submit')
+        const jtc_submits = document.getElementsByClassName('jtc2_submit')
         for (let i = 0; i < jtc_submits.length; i++) {
 
             jtc_submits[i].addEventListener('click', function () {
@@ -50,8 +50,8 @@ export function isPresent() {
 
             clearGroupForm(document.getElementById('group-talk-form'))
 
-            let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
-            let data = app_talk_categories.talk_categories.data
+            const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+            const data = app_talk_categories.talk_categories.data
 
             inputGroupCategories()
 
@@ -68,7 +68,7 @@ export function isPresent() {
 
             document.getElementById('groupSubmit').parentElement.parentElement.classList.add('dn')
             document.getElementById('groupSubmit').textContent = getPoTranslate('ADD_GALLERY_TALK')
-            let pageTitlePoperAva = document.getElementById('addGroupTalk').getElementsByClassName('pageTitlePoperAva')
+            const pageTitlePoperAva = document.getElementById('addGroupTalk').getElementsByClassName('pageTitlePoperAva')
 
             for (let i = 0; i < pageTitlePoperAva.length; i++) {
                 pageTitlePoperAva[i].textContent = getPoTranslate('ADD_GALLERY_TALK')
@@ -90,8 +90,8 @@ export function isPresent() {
 
             clearForm(document.getElementById('private-talk-form'))
 
-            let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
-            let data = app_talk_categories.talk_categories.data
+            const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+            const data = app_talk_categories.talk_categories.data
 
             inputCategories()
 
@@ -115,12 +115,12 @@ export function isPresent() {
     }
 
     window.jtc2StepComplete = function (step, redirect) {
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
 
-        let url = envAppBackendUrl + '/jtc/complete'
+        const url = envAppBackendUrl + '/jtc/complete'
 
-        let params = {
+        const params = {
 
             'step': parseInt(step)
         }
@@ -128,7 +128,7 @@ export function isPresent() {
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
                     showLoading()
@@ -167,19 +167,19 @@ export function isPresent() {
     //social verificaiton flow
 
     if (document.getElementsByClassName('removeSocialVerification')[0]) {
-        let removeSocialVerification = document.getElementsByClassName('removeSocialVerification')
+        const removeSocialVerification = document.getElementsByClassName('removeSocialVerification')
 
         for (let i = 0; i < removeSocialVerification.length; i++) {
             removeSocialVerification[i].addEventListener('click', function (e) {
-                let that = this
+                const that = this
                 e.preventDefault()
                 showLoading()
-                let xhr = new XMLHttpRequest()
+                const xhr = new XMLHttpRequest()
 
 
-                let url = '/delete/social/verification'
+                const url = '/delete/social/verification'
 
-                let params = {
+                const params = {
                     '_token': token,
                     'socialVerifyId': that.dataset.verifiedId
                 }
@@ -187,7 +187,7 @@ export function isPresent() {
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
+                        const response = JSON.parse(this.response)
 
                         if (response.success === true) {
                             toastify(response.message)
@@ -254,23 +254,23 @@ export function isPresent() {
     // calendar flow
     if (document.getElementsByClassName('removeCalendar')[0]) {
 
-        let removeCalendar = document.getElementsByClassName('removeCalendar')
+        const removeCalendar = document.getElementsByClassName('removeCalendar')
 
         for (let i = 0; i < removeCalendar.length; i++) {
             removeCalendar[i].addEventListener('click', function (e) {
                 e.preventDefault()
                 showLoading()
-                let xhr = new XMLHttpRequest()
-                let url = envAppBackendUrl + '/disconnect-calendar/' + e.currentTarget.dataset.calendarId
+                const xhr = new XMLHttpRequest()
+                const url = envAppBackendUrl + '/disconnect-calendar/' + e.currentTarget.dataset.calendarId
 
-                let params = {
+                const params = {
                     '_token': token
                 }
 
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
+                        const response = JSON.parse(this.response)
 
                         if (response.success === true) {
                             toastify(response.message)
@@ -279,7 +279,7 @@ export function isPresent() {
                             setTimeout(function () {
                                 removeCalendar[i].parentElement.parentElement.remove()
 
-                                let rCalendar = document.getElementsByClassName('removeCalendar')
+                                const rCalendar = document.getElementsByClassName('removeCalendar')
 
                                 if (rCalendar.length === 1) {
                                     rCalendar[0].classList.remove('dn')
@@ -349,17 +349,17 @@ export function isPresent() {
 
     if (document.getElementsByClassName('unblockUser')[0]) {
 
-        let unblockUser = document.getElementsByClassName('unblockUser')
+        const unblockUser = document.getElementsByClassName('unblockUser')
 
         for (let i = 0; i < unblockUser.length; i++) {
 
             unblockUser[i].addEventListener('click', function (e) {
                 e.preventDefault()
                 showLoading()
-                let xhr = new XMLHttpRequest()
-                let url = envAppBackendUrl + '/user-unblock'
+                const xhr = new XMLHttpRequest()
+                const url = envAppBackendUrl + '/user-unblock'
 
-                let params = {
+                const params = {
                     '_token': token,
                     'teacher_id': parseInt(e.currentTarget.dataset.userId)
                 }
@@ -367,12 +367,12 @@ export function isPresent() {
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
+                        const response = JSON.parse(this.response)
 
                         if (response.success === true) {
                             toastify(response.message)
 
-                            let parent = unblockUser[i].parentElement.parentElement.parentElement
+                            const parent = unblockUser[i].parentElement.parentElement.parentElement
                             parent.style.scale = '0'
                             parent.style.opacity = '0'
                             setTimeout(function () {
@@ -381,7 +381,7 @@ export function isPresent() {
                                 if (!document.getElementById('blockedUsersPopup').getElementsByClassName('followRequestContainer')[0]) {
 
                                     closePopup('blockedUsersPopup')
-                                    let showBlockUserPopupButton = document.getElementById('showBlockUserPopupButton')
+                                    const showBlockUserPopupButton = document.getElementById('showBlockUserPopupButton')
                                     showBlockUserPopupButton.style.scale = '0'
                                     setTimeout(function () {
                                         showBlockUserPopupButton.remove()
@@ -435,9 +435,9 @@ export function isPresent() {
     }
 
     // redirect after adding paypall flow
-    let queryString = window.location.search
-    let urlParams = new URLSearchParams(queryString)
-    let code = urlParams.get('code')
+    const queryString = window.location.search
+    const urlParams = new URLSearchParams(queryString)
+    const code = urlParams.get('code')
 
     if (code) {
         if (
@@ -455,29 +455,29 @@ export function isPresent() {
     //CancelPendingFallowingRequestUser on 'settings_profile' page and 'settings_following' page
     if (document.getElementsByClassName('follow-request__cancel')[0]) {
         if (document.body.className === 'settings_profile' || document.body.className === 'settings_following') {
-            let cancelRequest = document.getElementsByClassName('follow-request__cancel')
+            const cancelRequest = document.getElementsByClassName('follow-request__cancel')
 
             for (let i = 0; i < cancelRequest.length; i++) {
 
                 cancelRequest[i].addEventListener('click', function (e) {
                     e.preventDefault()
                     showLoading()
-                    let xhr = new XMLHttpRequest()
-                    let url = envAppBackendUrl + '/cancel-follow-request/' + e.currentTarget.dataset.user
+                    const xhr = new XMLHttpRequest()
+                    const url = envAppBackendUrl + '/cancel-follow-request/' + e.currentTarget.dataset.user
 
-                    let params = {
+                    const params = {
                         '_token': token
                     }
-                    let that = this
+                    const that = this
                     xhr.onreadystatechange = function () {
 
                         if (this.readyState == 4 && this.status == 200) {
-                            let response = JSON.parse(this.response)
+                            const response = JSON.parse(this.response)
 
                             if (response.success === true) {
                                 toastify(response.message)
 
-                                let parent = cancelRequest[i].parentElement.parentElement.parentElement
+                                const parent = cancelRequest[i].parentElement.parentElement.parentElement
                                 parent.style.scale = '0'
                                 parent.style.opacity = '0'
                                 setTimeout(function () {
@@ -536,29 +536,29 @@ export function isPresent() {
 
 
     if (document.getElementsByClassName('removeFollower')[0]) {
-        let removeFolower = document.getElementsByClassName('removeFollower')
+        const removeFolower = document.getElementsByClassName('removeFollower')
 
         for (let i = 0; i < removeFolower.length; i++) {
 
             removeFolower[i].addEventListener('click', function (e) {
                 e.preventDefault()
                 showLoading()
-                let xhr = new XMLHttpRequest()
-                let url = envAppBackendUrl + '/cancel-follow-request/' + e.currentTarget.dataset.userId
+                const xhr = new XMLHttpRequest()
+                const url = envAppBackendUrl + '/cancel-follow-request/' + e.currentTarget.dataset.userId
 
-                let params = {
+                const params = {
                     '_token': token
                 }
-                let that = this
+                const that = this
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
+                        const response = JSON.parse(this.response)
 
                         if (response.success === true) {
                             toastify(response.message)
 
-                            let parent = removeFolower[i].parentElement.parentElement.parentElement
+                            const parent = removeFolower[i].parentElement.parentElement.parentElement
                             parent.style.scale = '0'
                             parent.style.opacity = '0'
                             setTimeout(function () {
@@ -618,7 +618,7 @@ export function isPresent() {
 
     if (document.getElementsByClassName('closeAddTalkFunnel')[0]) {
 
-        let closeSpanPupups = document.getElementsByClassName('closeAddTalkFunnel')
+        const closeSpanPupups = document.getElementsByClassName('closeAddTalkFunnel')
 
         for (let i = 0; i < closeSpanPupups.length; i++) {
             closeSpanPupups[i].addEventListener('click', function () {
@@ -653,7 +653,7 @@ export function isPresent() {
     if (document.getElementById('newFilterSubmit')) {
         window.newFilterIsOpened = 0
         window.filterOpened = 0
-        let newFilterSubmit = document.getElementById('newFilterSubmit')
+        const newFilterSubmit = document.getElementById('newFilterSubmit')
         if (document.getElementsByClassName('filterOpener')[0]) {
 
             document.getElementById('newFilterPopup').addEventListener('click', function () {
@@ -721,7 +721,7 @@ export function isPresent() {
 
     if (document.getElementById('showMoreLanguagesButton')) {
         document.getElementById('showMoreLanguagesButton').addEventListener('click', function () {
-            let hiddenCheckboxes = this.parentElement.getElementsByClassName('dno0s0')
+            const hiddenCheckboxes = this.parentElement.getElementsByClassName('dno0s0')
 
             for (let i = 0; i < hiddenCheckboxes.length; i++) {
                 hiddenCheckboxes[i].style.transitionDelay = i * 0.05 + 's'
@@ -739,7 +739,7 @@ export function isPresent() {
 
     if (document.getElementsByClassName('filterTypeBadge')[0]) {
 
-        let filterTypeBadge = document.getElementsByClassName('filterTypeBadge')
+        const filterTypeBadge = document.getElementsByClassName('filterTypeBadge')
         for (let i = 0; i < filterTypeBadge.length; i++) {
             filterTypeBadge[i].addEventListener('click', function () {
                 if (this.dataset.clicked === "0") {
@@ -772,7 +772,7 @@ export function isPresent() {
 
         if (document.getElementsByClassName('filterLengthBadge')[0]) {
 
-            let filterLengthBadge = document.getElementsByClassName('filterLengthBadge')
+            const filterLengthBadge = document.getElementsByClassName('filterLengthBadge')
             for (let i = 0; i < filterLengthBadge.length; i++) {
                 filterLengthBadge[i].addEventListener('click', function () {
                     if (this.dataset.checked === "0") {
@@ -792,7 +792,7 @@ export function isPresent() {
 
     if (document.getElementsByClassName('filterAvailability')[0]) {
 
-        let filterAvailability = document.getElementsByClassName('filterAvailability')[0].getElementsByClassName('filterDayBadge')
+        const filterAvailability = document.getElementsByClassName('filterAvailability')[0].getElementsByClassName('filterDayBadge')
         for (let i = 0; i < filterAvailability.length; i++) {
             filterAvailability[i].addEventListener('click', function () {
                 if (this.dataset.checked === "0") {
@@ -811,7 +811,7 @@ export function isPresent() {
     if (document.getElementsByClassName('burgerItemMenu')[0]) {
         document.getElementsByClassName('burgerItemMenu')[0].addEventListener('click', function () {
             if (this.dataset.opened === '0') {
-                let appendStyle = document.createElement('div')
+                const appendStyle = document.createElement('div')
                 appendStyle.id = 'appendStyle'
                 appendStyle.innerHTML = '<style>.menuIcon:before{transform: translateY(6px) rotate(135deg)!important;}.menuIcon:after{transform: translateY(-6px) rotate(-135deg)!important;}.menuIcon div{transform: scale(0)!important;}</style>'
 
@@ -834,7 +834,7 @@ export function isPresent() {
     }
 
     if (document.getElementsByClassName('cz')[0]) {
-        let closePopupButtons = document.getElementsByClassName('cz')
+        const closePopupButtons = document.getElementsByClassName('cz')
         for (let i = 0; i < closePopupButtons.length; i++) {
             closePopupButtons[i].addEventListener('click', function () {
                 if (this.dataset.closePopup) {
@@ -845,7 +845,7 @@ export function isPresent() {
     }
 
     if (document.getElementsByClassName('chch')[0]) {
-        let checkers = document.getElementsByClassName('chch')
+        const checkers = document.getElementsByClassName('chch')
         for (let i = 0; i < checkers.length; i++) {
             checkers[i].addEventListener('click', function () {
 
@@ -899,9 +899,9 @@ export function isPresent() {
     if (document.getElementById('jtcCarousel')) {
 
 
-        let jtcCarousel = document.getElementById('jtcCarousel')
+        const jtcCarousel = document.getElementById('jtcCarousel')
 
-        let jtcCarousel2 = new Carousel("#jtcCarousel", {
+        const jtcCarousel2 = new Carousel("#jtcCarousel", {
 
             dots: true,
             nav: false,
@@ -919,7 +919,7 @@ export function isPresent() {
 
         function onChangedfunct(event) {
 
-            var item = event.item.index + 1
+            const item = event.item.index + 1
 
             if (item === 3) {
                 document.getElementsByClassName('nextCarousel')[0].style.display = 'none'
@@ -943,8 +943,8 @@ export function isPresent() {
 
         function counter(event) {
 
-            var items = event.item.count
-            var item = event.item.index + 1
+            const items = event.item.count
+            let item = event.item.index + 1
 
             if (item > items) {
                 item = item - items
@@ -960,7 +960,7 @@ export function isPresent() {
 
     if (document.getElementById('other-teachers-carousel')) {
 
-        let testimonialAboutMeProfile = document.getElementById('other-teachers-carousel')
+        const testimonialAboutMeProfile = document.getElementById('other-teachers-carousel')
 
 
         var owl1 = new Carousel(testimonialAboutMeProfile, {
@@ -987,7 +987,7 @@ export function isPresent() {
 
     if (document.getElementById('testimonialAboutMeProfile')) {
 
-        let testimonialAboutMeProfile = document.getElementById('testimonialAboutMeProfile')
+        const testimonialAboutMeProfile = document.getElementById('testimonialAboutMeProfile')
 
 
         var owl1 = new Carousel(testimonialAboutMeProfile, {
@@ -1014,7 +1014,7 @@ export function isPresent() {
 
     if (document.getElementsByClassName('testimonialAboutMe')[0]) {
         if (document.body.className !== 'profile') {
-            let testimonialAboutMe = document.getElementsByClassName('testimonialAboutMe')
+            const testimonialAboutMe = document.getElementsByClassName('testimonialAboutMe')
             for (let i = 0; i < testimonialAboutMe.length; i++) {
 
                 var owl1 = new Carousel(testimonialAboutMe[i], {
@@ -1084,10 +1084,10 @@ export function isPresent() {
 
     if (document.getElementsByClassName('copyText')[0]) {
 
-        let copyTexts = document.getElementsByClassName('copyText')
+        const copyTexts = document.getElementsByClassName('copyText')
         for (let i = 0; i < copyTexts.length; i++) {
             copyTexts[i].addEventListener('click', function copyTextToClipboard() {
-                let copyText = this.parentElement.getElementsByTagName('input')[0]
+                const copyText = this.parentElement.getElementsByTagName('input')[0]
 
                 copyText.select();
                 copyText.setSelectionRange(0, 99999)
@@ -1118,7 +1118,7 @@ export function isPresent() {
 
 
     if (document.getElementsByClassName('backButtonings')[0]) {
-        let backButtonings = document.getElementsByClassName('backButtonings')
+        const backButtonings = document.getElementsByClassName('backButtonings')
         for (let i = 0; i < backButtonings.length; i++) {
             backButtonings[i].addEventListener('click', function () {
                 history.back()
@@ -1127,7 +1127,7 @@ export function isPresent() {
     }
 
     if (document.getElementsByClassName('backButtonings2')[0]) {
-        let backButtonings = document.getElementsByClassName('backButtonings2')
+        const backButtonings = document.getElementsByClassName('backButtonings2')
         for (let i = 0; i < backButtonings.length; i++) {
             backButtonings[i].addEventListener('click', function () {
                 closePopup(this.dataset.close)
@@ -1224,7 +1224,7 @@ export function isPresent() {
     }
 
     if (document.getElementById('firstHeader')) {
-        let heightBefore = document.getElementById('textCont').offsetHeight + 'px'
+        const heightBefore = document.getElementById('textCont').offsetHeight + 'px'
 
         document.getElementById('textCont').style.height = heightBefore
 
@@ -1234,7 +1234,7 @@ export function isPresent() {
             }
         }
 
-        var handleIntersection = function handleIntersection(entries) {
+        const handleIntersection = function handleIntersection(entries) {
 
             entries.map(function (entry) {
                 if (entry.isIntersecting) {
@@ -1287,10 +1287,10 @@ export function isPresent() {
             targi = document.getElementById('intersectActivator').getElementsByClassName('h3DownloadAppNow')[0]
         }
 
-        var target = targi
+        const target = targi
 
         if (target) {
-            var observer = new IntersectionObserver(handleIntersection);
+            const observer = new IntersectionObserver(handleIntersection);
             observer.observe(target);
         }
 
@@ -1306,8 +1306,8 @@ export function isPresent() {
 
 
                         document.getElementById('jtcStep1FormContainer') ? document.getElementById('jtcStep1FormContainer').style.marginTop = '0px' : document.getElementById('intersectActivator').style.marginTop = '0px'
-                        let headerText = document.getElementById('textCont')
-                        let elementalHeight = (headerText.getElementsByTagName('h4')[0].offsetHeight + headerText.getElementsByTagName('p')[0].offsetHeight + 8)
+                        const headerText = document.getElementById('textCont')
+                        const elementalHeight = (headerText.getElementsByTagName('h4')[0].offsetHeight + headerText.getElementsByTagName('p')[0].offsetHeight + 8)
 
                         document.getElementById('firstHeader').style.height = (32 + document.getElementById('logoContainers').offsetHeight + elementalHeight) + 'px'
 
@@ -1315,8 +1315,8 @@ export function isPresent() {
                     } else if (window.innerWidth < 768) {
 
 
-                        let headerText = document.getElementById('textCont')
-                        let elementalHeight = (headerText.getElementsByTagName('h4')[0].offsetHeight + headerText.getElementsByTagName('p')[0].offsetHeight + 8)
+                        const headerText = document.getElementById('textCont')
+                        const elementalHeight = (headerText.getElementsByTagName('h4')[0].offsetHeight + headerText.getElementsByTagName('p')[0].offsetHeight + 8)
                         headerText.style.height = elementalHeight + 'px'
 
 
@@ -1335,21 +1335,21 @@ export function isPresent() {
         document.getElementsByClassName('takePictureWithWebCam')[0].addEventListener('click', function () {
 
             if (document.getElementsByClassName('icon-deletes')[0]) {
-                let iconDeletes = document.getElementsByClassName('icon-deletes')
+                const iconDeletes = document.getElementsByClassName('icon-deletes')
                 for (let i = 0; i < iconDeletes.length; i++) {
                     iconDeletes[i].click()
                 }
             }
 
-            let width = 320
+            const width = 320
             let height = 0
             let streaming = false
 
-            let video = document.getElementById('video')
-            var canvas = document.getElementById('canvas')
-            let photo = document.getElementById('photo')
-            let photo2 = document.getElementById('photo2')
-            let startbutton = document.getElementById('startbutton')
+            const video = document.getElementById('video')
+            const canvas = document.getElementById('canvas')
+            const photo = document.getElementById('photo')
+            const photo2 = document.getElementById('photo2')
+            const startbutton = document.getElementById('startbutton')
 
             const videoElement = document.getElementById('video')
             //const audioInputSelect = document.querySelector('select#audioSource')
@@ -1470,11 +1470,11 @@ export function isPresent() {
 
             function clearphoto(e) {
 
-                var context = canvas.getContext('2d')
+                const context = canvas.getContext('2d')
                 context.fillStyle = "#AAA"
                 context.fillRect(0, 0, canvas.width, canvas.height)
 
-                var data = canvas.toDataURL('image/jpeg')
+                const data = canvas.toDataURL('image/jpeg')
                 photo.setAttribute('src', data)
             }
 
@@ -1495,7 +1495,7 @@ export function isPresent() {
             window.takePictureAgainFunction = function (e) {
 
                 if (document.getElementsByClassName('takePictureAgain')[0]) {
-                    let takePictureAgainButtons = document.getElementsByClassName('takePictureAgain')
+                    const takePictureAgainButtons = document.getElementsByClassName('takePictureAgain')
                     for (let i = 0; i < takePictureAgainButtons.length; i++) {
                         takePictureAgainButtons[i].dataset.event = '0'
                     }
@@ -1542,7 +1542,7 @@ export function isPresent() {
             // drawing that to the screen, we can change its size and/or apply
             // other changes before drawing it.
             if (document.getElementsByClassName('webCampPopup')[0]) {
-                let webCampPopups = document.getElementsByClassName('webCampPopup')
+                const webCampPopups = document.getElementsByClassName('webCampPopup')
                 for (let i = 0; i < webCampPopups.length; i++) {
                     webCampPopups[i].addEventListener('click', closeWebcam)
                 }
@@ -1550,7 +1550,7 @@ export function isPresent() {
 
             function closeWebcam(e) {
 
-                let webCampPopups = document.getElementsByClassName('webCampPopup')
+                const webCampPopups = document.getElementsByClassName('webCampPopup')
                 for (let i = 0; i < webCampPopups.length; i++) {
                     webCampPopups[i].removeEventListener('click', closeWebcam)
                 }
@@ -1586,7 +1586,7 @@ export function isPresent() {
             function takepicture() {
 
 
-                var context = canvas.getContext('2d');
+                const context = canvas.getContext('2d');
                 if (width && height) {
 
                     canvas.width = document.getElementById('video').offsetWidth
@@ -1596,7 +1596,7 @@ export function isPresent() {
 
                     canvas.toBlob(function (blob) {
 
-                        var newImg = document.createElement('img'),
+                        const newImg = document.createElement('img'),
                             url = URL.createObjectURL(blob);
 
                         window.blobObj = blob
@@ -1610,16 +1610,16 @@ export function isPresent() {
 
 
 
-                        let croppero = new Cropper(document.getElementById('photo2'), {
+                        const croppero = new Cropper(document.getElementById('photo2'), {
                             aspectRatio: 1 / 1,
                             minCropBoxWidth: 300,
                             minCropBoxHeight: 300,
                             crop(event) {
 
-                                let kr = croppero.getCroppedCanvas()
+                                const kr = croppero.getCroppedCanvas()
 
                                 if (kr) {
-                                    let initialAvatarURL = kr.toBlob(function (blobObject) {
+                                    const initialAvatarURL = kr.toBlob(function (blobObject) {
 
                                         window.blobObj = blobObject
                                     })
@@ -1691,7 +1691,7 @@ export function isPresent() {
 
             if (document.getElementsByClassName('shbt')[0]) {
 
-                let shbts = document.getElementsByClassName('shbt')
+                const shbts = document.getElementsByClassName('shbt')
                 for (let i = 0; i < shbts.length; i++) {
                     shbts[i].addEventListener('click', function () {
 
@@ -1738,17 +1738,17 @@ export function isPresent() {
 
 
 
-            let k1ffs = document.getElementsByClassName('k1ff')
+            const k1ffs = document.getElementsByClassName('k1ff')
             for (let i = 0; i < k1ffs.length; i++) {
                 k1ffs[i].classList.remove('dn')
 
             }
 
-            let qrCodes = document.getElementsByClassName('qrGeneration')
+            const qrCodes = document.getElementsByClassName('qrGeneration')
             for (let i = 0; i < qrCodes.length; i++) {
                 qrCodes[i].addEventListener('click', function () {
 
-                    let parent = qrCodes[i].parentElement.parentElement.parentElement.parentElement.parentElement
+                    const parent = qrCodes[i].parentElement.parentElement.parentElement.parentElement.parentElement
 
 
                     parent.getElementsByClassName('qrCodeDiv')[0].classList.remove('dn')
@@ -1763,7 +1763,7 @@ export function isPresent() {
                         qrPoint = 'qrcode4'
                     }
 
-                    let QR_CODE = new QRCode(qrPoint, {
+                    const QR_CODE = new QRCode(qrPoint, {
                         width: 260,
                         height: 260,
                         colorDark: "#000000",
@@ -1773,18 +1773,18 @@ export function isPresent() {
 
                     parent.getElementsByClassName('qrCodeDiv')[0].getElementsByClassName('realQr')[0].classList.add('dn')
 
-                    let k1ffs = document.getElementsByClassName('k1ff')
+                    const k1ffs = document.getElementsByClassName('k1ff')
 
                     for (let i = 0; i < k1ffs.length; i++) {
                         k1ffs[i].classList.add('dn')
                     }
 
-                    let closeQRs = document.getElementsByClassName('closeQR')
+                    const closeQRs = document.getElementsByClassName('closeQR')
                     for (let i = 0; i < closeQRs.length; i++) {
                         closeQRs[i].classList.add('dn')
                     }
 
-                    let closeQR = parent.getElementsByClassName('closeQR')[0]
+                    const closeQR = parent.getElementsByClassName('closeQR')[0]
 
                     if (window.addCompletedTalkToAvailability === 1) {
 
@@ -1792,7 +1792,7 @@ export function isPresent() {
 
                         closeQR.addEventListener('click', function () {
 
-                            let that = this
+                            const that = this
 
 
                             closeQR.classList.add('dn')
@@ -1818,7 +1818,7 @@ export function isPresent() {
                         if (typeof closeQR.dataset.added === 'undefined') {
                             closeQR.addEventListener('click', function () {
 
-                                let that = this
+                                const that = this
 
                                 closeQR.dataset.added = '1'
                                 closeQR.classList.add('dn')
@@ -1850,7 +1850,7 @@ export function isPresent() {
 
                             closeQR.addEventListener('click', function () {
 
-                                let that = this
+                                const that = this
 
                                 closeQR.classList.add('dn')
                                 that.parentElement.parentElement.parentElement.getElementsByClassName('secerr')[0]?.classList.remove('dn')
@@ -1863,7 +1863,7 @@ export function isPresent() {
                                     if (document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')[0]) {
 
 
-                                        let kifs = document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')
+                                        const kifs = document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')
                                         for (let i = 0; i < kifs.length; i++) {
                                             kifs[i].classList.remove('dn')
                                         }
@@ -1891,7 +1891,7 @@ export function isPresent() {
 
                             closeQR.addEventListener('click', function () {
 
-                                let that = this
+                                const that = this
 
                                 closeQR.classList.add('dn')
                                 that.parentElement.parentElement.parentElement.getElementsByClassName('secerr')[0]?.classList.remove('dn')
@@ -1904,7 +1904,7 @@ export function isPresent() {
                                     if (document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')[0]) {
 
 
-                                        let kifs = document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')
+                                        const kifs = document.getElementsByClassName('fisterkano')[0].getElementsByClassName('k1ff')
                                         for (let i = 0; i < kifs.length; i++) {
                                             kifs[i].classList.remove('dn')
                                         }
@@ -1932,11 +1932,11 @@ export function isPresent() {
 
                             closeQR.addEventListener('click', function () {
 
-                                let that = this
+                                const that = this
 
                                 closeQR.classList.add('dn')
 
-                                let firsterShares = document.getElementById('shareProfilePopUp24').getElementsByClassName('firsterShare')
+                                const firsterShares = document.getElementById('shareProfilePopUp24').getElementsByClassName('firsterShare')
                                 for (let i = 0; i < firsterShares.length; i++) {
                                     firsterShares[i].classList.remove('dn')
 
@@ -2057,11 +2057,11 @@ export function isPresent() {
 
     if (document.getElementsByClassName('date-scheduler-wrap')[0]) {
 
-        let dateSchedulerWrap = document.getElementsByClassName('date-scheduler-wrap')
+        const dateSchedulerWrap = document.getElementsByClassName('date-scheduler-wrap')
 
         for (let i = 0; i < dateSchedulerWrap.length; i++) {
 
-            let date7DaysTA = dateSchedulerWrap[i].getElementsByTagName('div')
+            const date7DaysTA = dateSchedulerWrap[i].getElementsByTagName('div')
             for (let i = 0; i < date7DaysTA.length; i++) {
                 date7DaysTA[i].addEventListener('click', function () {
                     for (let i = 0; i < date7DaysTA.length; i++) {
@@ -2072,7 +2072,7 @@ export function isPresent() {
             }
         }
 
-        let date7DaysTA = document.getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
+        const date7DaysTA = document.getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
         for (let i = 0; i < date7DaysTA.length; i++) {
             date7DaysTA[i].addEventListener('click', function () {
                 for (let i = 0; i < date7DaysTA.length; i++) {
@@ -2098,9 +2098,9 @@ export function isPresent() {
 
     if (document.getElementById('categoryCarousel')) {
 
-        let categoryCarousel = document.getElementById('categoryCarousel')
+        const categoryCarousel = document.getElementById('categoryCarousel')
 
-        let defaultCarousel = new Carousel(categoryCarousel, {
+        const defaultCarousel = new Carousel(categoryCarousel, {
 
             loop: false,
             nav: false,
@@ -2134,7 +2134,7 @@ export function isPresent() {
         });
 
         setTimeout(function () {
-            let w3000 = document.getElementsByClassName('width3000')
+            const w3000 = document.getElementsByClassName('width3000')
 
             for (let i = 0; i < w3000.length; i++) {
                 w3000[i].classList.remove('width3000')
@@ -2152,9 +2152,9 @@ export function isPresent() {
 
 
     if (document.getElementsByClassName('defaultCarousel')[0]) {
-        let defaultCarousels = document.getElementsByClassName('defaultCarousel')
+        const defaultCarousels = document.getElementsByClassName('defaultCarousel')
         for (let i = 0; i < defaultCarousels.length; i++) {
-            let defaultCarousel = new Carousel(defaultCarousels[i], {
+            const defaultCarousel = new Carousel(defaultCarousels[i], {
 
                 // autoplay: true,
 
@@ -2214,8 +2214,8 @@ export function isPresent() {
         if (document.getElementById('stripeerCont') && document.getElementById('paypalerCont')) {
             if (document.getElementById('stripeerButton') && document.getElementById('paypalerButton')) {
 
-                let payPallTabButton = document.getElementById('paypalerButton')
-                let stripeTabButton = document.getElementById('stripeerButton')
+                const payPallTabButton = document.getElementById('paypalerButton')
+                const stripeTabButton = document.getElementById('stripeerButton')
 
                 payPallTabButton.addEventListener('click', function () {
                     document.getElementById('stripeerCont').classList.add('dn')
@@ -2353,7 +2353,7 @@ export function isPresent() {
 }
 
 function openFilter() {
-    let background = document.createElement('div')
+    const background = document.createElement('div')
     background.className = 'popupBase'
     background.id = 'bgFilter'
     background.style.cssText = 'left:-1250px; display:block; opacity:1; transition:0.6s; z-index:99999;'

@@ -40,8 +40,6 @@ class PartnerDashboard extends Model
 
     /**
      * Get the Partner that owns the Dashboard.
-     *
-     * @return BelongsTo
      */
     public function partner(): BelongsTo
     {
@@ -50,8 +48,6 @@ class PartnerDashboard extends Model
 
     /**
      * Get the Weekly Dashboard that belongs to the Dashboard.
-     *
-     * @return HasOne
      */
     public function weekly(): HasOne
     {

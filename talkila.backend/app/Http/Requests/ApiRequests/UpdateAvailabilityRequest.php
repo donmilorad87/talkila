@@ -3,12 +3,13 @@
 namespace App\Http\Requests\ApiRequests;
 
 use Gate;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateAvailabilityRequest
- * @package App\Http\Requests\ApiRequests
  */
 class UpdateAvailabilityRequest extends FormRequest
 {
@@ -23,45 +24,43 @@ class UpdateAvailabilityRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'weekday'  => [
+            'weekday' => [
                 'required_without_all:state,start_time,end_time',
                 'integer',
                 'max:9',
             ],
-            'state'      => [
+            'state' => [
                 'required_without_all:weekday,start_time,end_time',
                 'integer',
                 'max:9',
             ],
             'start_time' => [
-                'date_format:' . config('panel.time_format'),
+                'date_format:'.config('panel.time_format'),
                 'required_without_all:weekday,state,end_time',
             ],
-            'end_time'   => [
-                'date_format:' . config('panel.time_format'),
+            'end_time' => [
+                'date_format:'.config('panel.time_format'),
                 'required_without_all:weekday,state,start_time',
             ],
         ];
     }
 
-
     /**
-     * @param \Illuminate\Contracts\Validation\Validator $validator
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         $response = response()->json([
-            'errors'    => $validator->errors(),
-            'message'   => __('FAILED_FIELDS'),
-            'success'   => false
+            'errors' => $validator->errors(),
+            'message' => __('FAILED_FIELDS'),
+            'success' => false,
         ], 200);
 
-        throw new \Illuminate\Validation\ValidationException($validator, $response);
+        throw new ValidationException($validator, $response);
     }
 }

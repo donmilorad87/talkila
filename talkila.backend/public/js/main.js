@@ -46,7 +46,7 @@ $(function () {
 
     if (document.getElementsByClassName('select-all')[0]) {
         $('.select-all').on('click', function () {
-            let $select2 = $(this).parent().siblings('.select2')
+            const $select2 = $(this).parent().siblings('.select2')
             $select2.find('option').prop('selected', 'selected')
             $select2.trigger('change')
         })
@@ -54,7 +54,7 @@ $(function () {
 
     if (document.getElementsByClassName('deselect-all')[0]) {
         $('.deselect-all').on('click', function () {
-            let $select2 = $(this).parent().siblings('.select2')
+            const $select2 = $(this).parent().siblings('.select2')
             $select2.find('option').prop('selected', '')
             $select2.trigger('change')
         })
@@ -66,7 +66,7 @@ $(function () {
 
     if (document.getElementsByClassName('treeview')[0]) {
         $('.treeview').each(function () {
-            var shouldExpand = false
+            let shouldExpand = false
             $(this).find('li').each(function () {
                 if ($(this).hasClass('active')) {
                     shouldExpand = true

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ProfilPayoutMethod;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreProfilPayoutMethodRequest
- * @package App\Http\Requests
  */
 class StoreProfilPayoutMethodRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreProfilPayoutMethodRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -33,16 +31,16 @@ class StoreProfilPayoutMethodRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'method'  => [
+            'method' => [
                 'nullable',
                 'integer',
                 'max:99',
             ],
-            'value'  => [
+            'value' => [
                 'nullable',
                 'max:45',
             ],
-            'state'   => [
+            'state' => [
                 'nullable',
                 'integer',
                 'max:9',

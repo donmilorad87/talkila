@@ -16,19 +16,19 @@ class BillingAddressesTableSeeder extends Seeder
     {
         $reasons = [
             [
-                "user_id"             => "1",
-                "countries_id"        => "1",
-                "email"               => "holder@address.com",
-                "company_name"        => "",
-                "street"              => "",
-                "zipcode"             => "",
-                "city"                => "",
-                "iban_recipient_name" => "",
-                "tax_number"          => "",
-                "tel_number"          => "",
-                "vat"                 => null,
-                "pays_vat"            => "0",
-                "state"               => "1",
+                'user_id' => '1',
+                'countries_id' => '1',
+                'email' => 'holder@address.com',
+                'company_name' => '',
+                'street' => '',
+                'zipcode' => '',
+                'city' => '',
+                'iban_recipient_name' => '',
+                'tax_number' => '',
+                'tel_number' => '',
+                'vat' => null,
+                'pays_vat' => '0',
+                'state' => '1',
             ],
         ];
 

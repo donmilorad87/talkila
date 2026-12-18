@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateTalkCategoriesRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateTalkCategoriesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateTalkCategoriesRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateTalkCategoriesRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateTalkCategoriesRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateTalkCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateTalkCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -115,8 +103,5 @@ class UpdateTalkCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

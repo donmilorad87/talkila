@@ -17,7 +17,7 @@ function initStep3Validation() {
 
     if (document.getElementById("step3-form")) {
 
-        let submitBtn = document.getElementById("submit-btn")
+        const submitBtn = document.getElementById("submit-btn")
         submitBtn.addEventListener("click", handleSubmit)
 
         function handleSubmit(e) {
@@ -25,10 +25,10 @@ function initStep3Validation() {
             e.preventDefault()
             showLoading()
 
-            let startTime = document.getElementById('time-slot-popup').getElementsByClassName("startTime")[0].textContent.trim()
-            let endTime = document.getElementById('time-slot-popup').getElementsByClassName("endTime")[0].textContent.trim()
+            const startTime = document.getElementById('time-slot-popup').getElementsByClassName("startTime")[0].textContent.trim()
+            const endTime = document.getElementById('time-slot-popup').getElementsByClassName("endTime")[0].textContent.trim()
 
-            let postData = {
+            const postData = {
 
                 dayIndex: document.getElementById('time-slot-popup').getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].dataset.index,
                 available: true,
@@ -38,13 +38,13 @@ function initStep3Validation() {
 
             }
 
-            let postStatus = {}
+            const postStatus = {}
 
             endTimeHandler()
 
             function endTimeHandler() {
-                let element = document.getElementsByClassName("endTime")[0]
-                let params = { element: element, startTime: startTime.replace(/\D/g, ''), endTime: endTime.replace(/\D/g, '') }
+                const element = document.getElementsByClassName("endTime")[0]
+                const params = { element: element, startTime: startTime.replace(/\D/g, ''), endTime: endTime.replace(/\D/g, '') }
                 postStatus["timeStatus"] = timeCheck(params)
             }
 

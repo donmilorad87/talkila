@@ -26,19 +26,16 @@ class SpecialCharacter implements Rule
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
      */
     public function passes($attribute, $value): bool
     {
         $this->attribute = $attribute;
 
-        return ((bool) preg_match('/[^A-Za-z0-9]+/', $value));
+        return (bool) preg_match('/[^A-Za-z0-9]+/', $value);
     }
 
     /**
      * Get the validation error message.
-     *
-     * @return string
      */
     public function message(): string
     {

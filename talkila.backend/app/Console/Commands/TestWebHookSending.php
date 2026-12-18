@@ -39,10 +39,10 @@ class TestWebHookSending extends Command
      */
     public function handle()
     {
-//        $homepage = file_get_contents('http://127.0.0.1:8000/admin/adyen-refund-payment-tmp');
-//        echo $homepage;
+        //        $homepage = file_get_contents('http://127.0.0.1:8000/admin/adyen-refund-payment-tmp');
+        //        echo $homepage;
 
-//        ProcessAdyenWebHook::dispatchNow();
+        //        ProcessAdyenWebHook::dispatchNow();
 
         WebhookCall::create()
             ->url('http://127.0.0.1/local.talkila.com/laravel/public/webhook-receiving-url')

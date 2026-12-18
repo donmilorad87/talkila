@@ -1,9 +1,6 @@
 <?php
 
-
 namespace App\Http\Controllers\Frontend;
-
-
 
 use App\Http\Controllers\Api\V1\Admin\AvailabilityApiController;
 use App\Http\Controllers\Api\V1\Admin\BillingAddressApiController;
@@ -21,35 +18,31 @@ use App\ModelsApi\Feedback;
 use DateInterval;
 use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 
-use Illuminate\Support\Carbon;
-
 class BookingController extends Controller
 {
-
-
     public function booking(Request $request)
     {
-        $userBookingsListDataObject = new UserProfileApiController();
-        $userBookingsListData       = $userBookingsListDataObject->getLoggedUserBookings($request)->getData(true);
+        $userBookingsListDataObject = new UserProfileApiController;
+        $userBookingsListData = $userBookingsListDataObject->getLoggedUserBookings($request)->getData(true);
 
         return view('frontend.pages.booking', [
-            'page_name'        => __('BOOKINGS'),
+            'page_name' => __('BOOKINGS'),
             'userBookingsList' => $userBookingsListData['data'] ?? [],
 
         ]);
     }
 
-
     public static function compareBookingTime($start_time)
     {
         $date = new DateTime($start_time);
-        $now  = new DateTime();
-        $now->add(new DateInterval('PT' . abs((int)(auth()->user()->timezone)) . 'M'));
+        $now = new DateTime;
+        $now->add(new DateInterval('PT'.abs((int) (auth()->user()->timezone)).'M'));
 
         if ($date < $now) {
             return true;
@@ -60,9 +53,9 @@ class BookingController extends Controller
 
     public static function showPostpone($start_time)
     {
-        $now = new DateTime();
+        $now = new DateTime;
 
-        $now->add(new DateInterval('PT' . abs((int)(auth()->user()->timezone)) . 'M'));
+        $now->add(new DateInterval('PT'.abs((int) (auth()->user()->timezone)).'M'));
 
         if (floatval(config('talkila.postpone_time')) < round((strtotime($start_time) - strtotime($now->format('Y-m-d H:i:s'))) / 3600, 2)) {
             return true;
@@ -71,15 +64,14 @@ class BookingController extends Controller
         }
     }
 
-
     public static function activePointer($start_call, $end_call)
     {
-        $now = new DateTime();
+        $now = new DateTime;
 
         $start = strtotime($start_call);
-        $end   = strtotime($end_call);
+        $end = strtotime($end_call);
 
-        $now->add(new DateInterval('PT' . abs((int)(auth()->user()->timezone)) . 'M'));
+        $now->add(new DateInterval('PT'.abs((int) (auth()->user()->timezone)).'M'));
         $userTimeZoneTime = strtotime($now->format('Y-m-d H:i:s'));
 
         if ($userTimeZoneTime >= $start && $userTimeZoneTime <= $end) {
@@ -89,57 +81,56 @@ class BookingController extends Controller
         return false;
     }
 
-
     public static function bookingSwitchBadge($bookingStatus)
     {
         switch ($bookingStatus) {
             case 7:
                 return [
                     'badgePointer' => 7,
-                    'itemClass'    => 'canceledBookingStudent',
-                    'itemText'     => __('CANCELED_BY_CLIENT') //'Canceled By Student. Refund:true.'
+                    'itemClass' => 'canceledBookingStudent',
+                    'itemText' => __('CANCELED_BY_CLIENT'), // 'Canceled By Student. Refund:true.'
                 ];
                 break;
             case 11:
                 return [
                     'badgePointer' => 11,
-                    'itemClass'    => 'canceledBookingStudent',
-                    'itemText'     => __('CANCELED_BY_CLIENT') //'Canceled By Student. Refund:false.'
+                    'itemClass' => 'canceledBookingStudent',
+                    'itemText' => __('CANCELED_BY_CLIENT'), // 'Canceled By Student. Refund:false.'
                 ];
                 break;
             case 12:
                 return [
                     'badgePointer' => 12,
-                    'itemClass'    => 'canceledBookingProfesor',
-                    'itemText'     => __('CANCELED_BY_SUPPLIER'),
+                    'itemClass' => 'canceledBookingProfesor',
+                    'itemText' => __('CANCELED_BY_SUPPLIER'),
                 ];
                 break;
             case 13:
                 return [
                     'badgePointer' => 13,
-                    'itemClass'    => 'canceledBookingStudent',
-                    'itemText'     => __('CANCELED_BY_CLIENT'),
+                    'itemClass' => 'canceledBookingStudent',
+                    'itemText' => __('CANCELED_BY_CLIENT'),
                 ];
                 break;
             case 19:
                 return [
                     'badgePointer' => 19,
-                    'itemClass'    => 'postponedBooking',
-                    'itemText'     => __('POSTPONED'),
+                    'itemClass' => 'postponedBooking',
+                    'itemText' => __('POSTPONED'),
                 ];
                 break;
             case 23:
                 return [
                     'badgePointer' => 23,
-                    'itemClass'    => 'canceledBookingProfesor',
-                    'itemText'     => __('CANCELED_BY_SUPPLIER'),
+                    'itemClass' => 'canceledBookingProfesor',
+                    'itemText' => __('CANCELED_BY_SUPPLIER'),
                 ];
                 break;
             case 24:
                 return [
                     'badgePointer' => 24,
-                    'itemClass'    => 'canceledBookingStudent',
-                    'itemText'     => __('CANCELED_BY_CLIENT'),
+                    'itemClass' => 'canceledBookingStudent',
+                    'itemText' => __('CANCELED_BY_CLIENT'),
                 ];
                 break;
             default:
@@ -149,32 +140,31 @@ class BookingController extends Controller
         }
     }
 
-
     public function getBookingDetail(Request $request, $date)
     {
 
-        $userBookingDataByDateObject = new BookingsApiController();
-        $userBookingDataByDate       = $userBookingDataByDateObject->getBookings($request, $date)->getData(true);
+        $userBookingDataByDateObject = new BookingsApiController;
+        $userBookingDataByDate = $userBookingDataByDateObject->getBookings($request, $date)->getData(true);
 
         return view('frontend.partials.pages.booking.booking-render', [
 
-            'page_name'             => __('BOOKINGS'),
+            'page_name' => __('BOOKINGS'),
             'userBookingDataByDate' => $userBookingDataByDate,
         ]);
     }
 
     public function setBookingNotification(Request $request)
     {
-        if (!empty($request->input('booking_id'))) {
+        if (! empty($request->input('booking_id'))) {
             $request->merge(['booking_id' => $request->input('booking_id')]);
         }
 
-        if (!empty($request->input('notification_state'))) {
+        if (! empty($request->input('notification_state'))) {
             $request->merge(['notification_state' => $request->input('notification_state')]);
         }
 
-        $setBookingNotificationObject = new BookingsApiController();
-        $setBookingNotification       = $setBookingNotificationObject->setBookingNotification($request)->getData(true);
+        $setBookingNotificationObject = new BookingsApiController;
+        $setBookingNotification = $setBookingNotificationObject->setBookingNotification($request)->getData(true);
 
         return response()->json($setBookingNotification);
     }
@@ -183,8 +173,8 @@ class BookingController extends Controller
     {
         $data = $request->all();
 
-        $cancelBookingObject = new BookingsApiController();
-        $cancelBooking       = $cancelBookingObject->cancelBooking($request, $data['booking_id'])->getData(true);
+        $cancelBookingObject = new BookingsApiController;
+        $cancelBooking = $cancelBookingObject->cancelBooking($request, $data['booking_id'])->getData(true);
 
         return $cancelBooking ?? [];
     }
@@ -194,22 +184,21 @@ class BookingController extends Controller
         $loggedUserData = UserController::loggedUserData($request);
         $request->merge(['user_id' => $loggedUserData['data']['id']]);
 
-
-        if (!$request->has('limit')) {
+        if (! $request->has('limit')) {
             $request->merge(['limit' => 2]);
         }
-        if (!$request->has('offset')) {
+        if (! $request->has('offset')) {
             $request->merge(['offset' => 0]);
         }
 
-        if (!$request->has('stars_rating')) {
+        if (! $request->has('stars_rating')) {
             $request->merge(['stars_rating' => 5]);
         }
         $request->merge(['user_id' => $user_id]);
         $request->merge(['feedback_type' => Feedback::TYPE['received']]);
 
-        $teacherFeedbackObject = new UserProfileApiController();
-        $teacherFeedback       = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
+        $teacherFeedbackObject = new UserProfileApiController;
+        $teacherFeedback = $teacherFeedbackObject->getTeacherRating($request)->getData(true);
 
         return view('frontend.partials.pages.profile.wrapper-review2', [
             'teacherFeedback' => $teacherFeedback['data'] ?? [],
@@ -218,47 +207,45 @@ class BookingController extends Controller
 
     public function bookSlot(Request $request, $talkId)
     {
-        if (isset($_COOKIE['postponeDateTime']) && !empty($_COOKIE['postponeDateTime'])) {
+        if (isset($_COOKIE['postponeDateTime']) && ! empty($_COOKIE['postponeDateTime'])) {
             $postponeTime = $_COOKIE['postponeDateTime'];
         }
 
-        $teacherUserObject = new UserProfileApiController();
-        $teacherUser       = $teacherUserObject->getTalkUserData($request, $talkId)->getData(true);
+        $teacherUserObject = new UserProfileApiController;
+        $teacherUser = $teacherUserObject->getTalkUserData($request, $talkId)->getData(true);
 
-        if (!auth()->user()) {
+        if (! auth()->user()) {
             return redirect()->route('courses');
         }
 
         if (auth()->user()->id === $teacherUser['data']['id']) {
-            //ovde treba da postoji stranica koja kaze korisniku da funneluje svoje kurseve
+            // ovde treba da postoji stranica koja kaze korisniku da funneluje svoje kurseve
             return redirect()->route('courses');
         }
 
-
-        $userObject = new UserProfileApiController();
-        $user       = $userObject->show($request, $teacherUser['data']['id'])->getData(true);
+        $userObject = new UserProfileApiController;
+        $user = $userObject->show($request, $teacherUser['data']['id'])->getData(true);
 
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
 
         $request->merge(['talk_id' => $talkId]);
-        $teacherAvailabilityObject = new UserProfileApiController();
-        $teacherAvailability       = $teacherAvailabilityObject->getTeacherAvailability($request, $talkId)->getData(true);
-
+        $teacherAvailabilityObject = new UserProfileApiController;
+        $teacherAvailability = $teacherAvailabilityObject->getTeacherAvailability($request, $talkId)->getData(true);
 
         $bookingObj = [];
 
-        if (!empty($teacherUser['data']['talk'])) {
-            $talkData   = $teacherUser['data']['talk'];
+        if (! empty($teacherUser['data']['talk'])) {
+            $talkData = $teacherUser['data']['talk'];
             $bookingObj = [
-                'bookingDate'      => $talkData['start_call_date'] ?? null,
-                'bookingTime'      => [
+                'bookingDate' => $talkData['start_call_date'] ?? null,
+                'bookingTime' => [
                     'start_time' => $talkData['start_time_call'],
-                    'end_time'   => $talkData['end_time_call'],
+                    'end_time' => $talkData['end_time_call'],
                 ],
-                'bookingPrice'     => $talkData['price'],
+                'bookingPrice' => $talkData['price'],
                 'anonymousMeeting' => $talkData['anonym_call'],
-                'id'               => $talkData['id'],
-                'bookingDateTime'  => $talkData['start_call_date'] ?? null . " " . $talkData['start_time_call'] . ":00",
+                'id' => $talkData['id'],
+                'bookingDateTime' => $talkData['start_call_date'] ?? null.' '.$talkData['start_time_call'].':00',
             ];
         }
 
@@ -266,14 +253,13 @@ class BookingController extends Controller
             $booking_postpone_pointer = $request->input('id');
         }
 
-
         $talkData = $teacherUser['data']['talk'] ?? [];
 
         if (request()->route()->getName() === 'booking') {
             $availabilityTimes = $teacherAvailability['data'] ?? [];
         } elseif (request()->route()->getName() === 'book_slot') {
             /* Call Type Change */
-           if ($talkData['call_type'] === 2) {
+            if ($talkData['call_type'] === 2) {
 
                 switch ($talkData['weekday']) {
                     case 1:
@@ -301,105 +287,103 @@ class BookingController extends Controller
             }
         }
 
+        $newTeacherAvailability = new AvailabilityApiController;
+        $newTeacherAvailabilityData = $newTeacherAvailability->getSupplierAvailability($request, $talkId)->getData(true);
 
-        $newTeacherAvailability         = new AvailabilityApiController();
-        $newTeacherAvailabilityData     = $newTeacherAvailability->getSupplierAvailability($request, $talkId)->getData(true);
-
-        $calendars        = new CalendarController();
-        $calendarsData    = $calendars->calendars($request)->getData(true);
+        $calendars = new CalendarController;
+        $calendarsData = $calendars->calendars($request)->getData(true);
 
         return view('frontend.pages.book_slot', [
-            'bookingObj'               => $bookingObj,
-            'userData'                 => $user['data'] ?? [],
-            'talkData'                 => $teacherUser['data']['talk'] ?? [],
-            'page_name'                => __('SUMMARY'),
-            'teacherAvailability'      => $availabilityTimes ?? [],
-            'newTeacherAvailability'   => $talkData['call_type'] ===  1 ? ($newTeacherAvailabilityData['data'] ?? []) : $availabilityTimes['data'] ?? [],
-            'booking_id'               => $request->input('id', null),
+            'bookingObj' => $bookingObj,
+            'userData' => $user['data'] ?? [],
+            'talkData' => $teacherUser['data']['talk'] ?? [],
+            'page_name' => __('SUMMARY'),
+            'teacherAvailability' => $availabilityTimes ?? [],
+            'newTeacherAvailability' => $talkData['call_type'] === 1 ? ($newTeacherAvailabilityData['data'] ?? []) : $availabilityTimes['data'] ?? [],
+            'booking_id' => $request->input('id', null),
             'booking_postpone_pointer' => $booking_postpone_pointer ?? 0,
-            'postponeTime'             => $postponeTime ?? false,
-            'calendarsData'            => $calendarsData['data'] ?? []
+            'postponeTime' => $postponeTime ?? false,
+            'calendarsData' => $calendarsData['data'] ?? [],
         ]);
     }
-
-
 
     public function getTimeAvailabilites($day, $startTime)
     {
 
         if ($day === date('l')) {
 
-            $to = Carbon::createFromFormat('H:i:s', date("H:i:s",time()));
+            $to = Carbon::createFromFormat('H:i:s', date('H:i:s', time()));
             $from = Carbon::createFromFormat('H:i:s', $startTime);
 
             $checkToday = true;
-            if($to < $from){
-                if($to->diffInMinutes($from, true) > 120){
+            if ($to < $from) {
+                if ($to->diffInMinutes($from, true) > 120) {
                     $checkToday = false;
                 }
             }
 
             $availabilityTimesArray = $this->getTimeAvailabilitesHelper(date('Y-m-d'), $startTime);
 
-            if($checkToday){
+            if ($checkToday) {
                 array_shift($availabilityTimesArray);
             }
 
             return [
-                "success"   => true,
-                "message"   => __('SUPPLIER_AVAILABILITIES'),
-                "data"      => [
-                    "availabilities" => $availabilityTimesArray
-                ]
+                'success' => true,
+                'message' => __('SUPPLIER_AVAILABILITIES'),
+                'data' => [
+                    'availabilities' => $availabilityTimesArray,
+                ],
             ];
 
         } else {
 
-            $nextDay = date('Y-m-d', strtotime('next ' . $day));
+            $nextDay = date('Y-m-d', strtotime('next '.$day));
             $availabilityTimesArray = $this->getTimeAvailabilitesHelper($nextDay, $startTime);
 
             return [
-                "success"   => true,
-                "message"   => __('SUPPLIER_AVAILABILITIES'),
-                "data"      => [
-                    "availabilities" => $availabilityTimesArray
-                ]
+                'success' => true,
+                'message' => __('SUPPLIER_AVAILABILITIES'),
+                'data' => [
+                    'availabilities' => $availabilityTimesArray,
+                ],
             ];
         }
     }
 
-    public function getTimeAvailabilitesHelper($nextDay, $startTime){
+    public function getTimeAvailabilitesHelper($nextDay, $startTime)
+    {
         return [
             [
-                "date"  =>  $nextDay,
-                "time_slots" => [
+                'date' => $nextDay,
+                'time_slots' => [
                     [
-                        "time"  => $nextDay . ' ' . $startTime
-                    ]
+                        'time' => $nextDay.' '.$startTime,
+                    ],
                 ],
             ],
             [
-                "date"  =>  date('Y-m-d', strtotime('+7 day', strtotime($nextDay))),
-                "time_slots" => [
+                'date' => date('Y-m-d', strtotime('+7 day', strtotime($nextDay))),
+                'time_slots' => [
                     [
-                        "time"  => date('Y-m-d', strtotime('+7 day', strtotime($nextDay))) . ' ' . $startTime
-                    ]
+                        'time' => date('Y-m-d', strtotime('+7 day', strtotime($nextDay))).' '.$startTime,
+                    ],
                 ],
             ],
             [
-                "date"  =>  date('Y-m-d', strtotime('+14 day', strtotime($nextDay))),
-                "time_slots" => [
+                'date' => date('Y-m-d', strtotime('+14 day', strtotime($nextDay))),
+                'time_slots' => [
                     [
-                        "time"  => date('Y-m-d', strtotime('+14 day', strtotime($nextDay))) . ' ' . $startTime
-                    ]
+                        'time' => date('Y-m-d', strtotime('+14 day', strtotime($nextDay))).' '.$startTime,
+                    ],
                 ],
             ],
             [
-                "date"  =>  date('Y-m-d', strtotime('+21 day', strtotime($nextDay))),
-                "time_slots" => [
+                'date' => date('Y-m-d', strtotime('+21 day', strtotime($nextDay))),
+                'time_slots' => [
                     [
-                        "time"  => date('Y-m-d', strtotime('+21 day', strtotime($nextDay))) . ' ' . $startTime
-                    ]
+                        'time' => date('Y-m-d', strtotime('+21 day', strtotime($nextDay))).' '.$startTime,
+                    ],
                 ],
             ],
         ];
@@ -410,76 +394,76 @@ class BookingController extends Controller
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
         $request->headers->set('Application-Language', strtolower(App::getLocale()));
 
-        if (!auth()->user()->id) {
+        if (! auth()->user()->id) {
             return redirect()->route('login');
         }
 
         if (session()->has('extension_time')) {
             $request->merge([
-                'order_id'       => session()->get('order_id'),
-                'payment_type'   => session()->get('payment_type'),
-                'amount'            => session()->get('amount'),
-                'start_call'     => session()->get('start_call'),
-                'extension_time' => session()->get('extension_time')
+                'order_id' => session()->get('order_id'),
+                'payment_type' => session()->get('payment_type'),
+                'amount' => session()->get('amount'),
+                'start_call' => session()->get('start_call'),
+                'extension_time' => session()->get('extension_time'),
             ]);
 
             session()->forget('extension_time');
 
-            return (new BookingsApiController())->bookExtension($request)->getData(true);
+            return (new BookingsApiController)->bookExtension($request)->getData(true);
         }
 
         $bookingObj = [];
-        $realBO     = [];
+        $realBO = [];
 
         // kreiramo booking objekat na prethodnoj booking summery stranici i snimamo ga u cookie
         // snimljeni objekat se koristi na payment stranici za ispisivanje vremena i bookinga
 
-        if (isset($_COOKIE['bookingObj']) && !empty($_COOKIE['bookingObj'])) {
+        if (isset($_COOKIE['bookingObj']) && ! empty($_COOKIE['bookingObj'])) {
             $bookingObj = json_decode($_COOKIE['bookingObj']);
 
             $realBO = [
-                'bookingDate'      => $bookingObj->bookingDate ?? 0,
-                'bookingTime'      => [
+                'bookingDate' => $bookingObj->bookingDate ?? 0,
+                'bookingTime' => [
                     'start_time' => $bookingObj->bookingTime[0] ?? '10:00',
-                    'end_time'   => $bookingObj->bookingTime[1] ?? '11:00',
+                    'end_time' => $bookingObj->bookingTime[1] ?? '11:00',
                 ],
-                'bookingPrice'     => $bookingObj->bookingPrice ?? 0,
+                'bookingPrice' => $bookingObj->bookingPrice ?? 0,
                 'anonymousMeeting' => $bookingObj->anonymousMeeting ?? 0,
-                'id'               => $bookingObj->id ?? 0,
-                'bookingDateTime'  => $bookingObj->bookingDate ?? "1987-25-07" . " " . $bookingObj->bookingTime[0] ?? '10:00' . ":00",
+                'id' => $bookingObj->id ?? 0,
+                'bookingDateTime' => $bookingObj->bookingDate ?? '1987-25-07'.' '.$bookingObj->bookingTime[0] ?? '10:00'.':00',
             ];
         } else {
-            //ukoliko ne postoji objekat koji je potrebno kreirati na prethodnoj sranici, redirektujemo korisnika na search stranicu
+            // ukoliko ne postoji objekat koji je potrebno kreirati na prethodnoj sranici, redirektujemo korisnika na search stranicu
             return redirect()->route('courses');
         }
 
         if ($request->has('token') && $request->has('PayerID')) {
             $request->merge([
-                'order_id'     => $request->input('token'),
-                'amount'       => $realBO['bookingPrice'],
+                'order_id' => $request->input('token'),
+                'amount' => $realBO['bookingPrice'],
                 'payment_type' => 'paypal',
-                'start_call'   => $realBO['bookingDateTime'] . ' ' . $realBO['bookingTime']['start_time'],
-                'talk_id'      => $realBO['id'],
-                'vat_id'       => $request->input('vat_id') ?: Country::GERMANY,
+                'start_call' => $realBO['bookingDateTime'].' '.$realBO['bookingTime']['start_time'],
+                'talk_id' => $realBO['id'],
+                'vat_id' => $request->input('vat_id') ?: Country::GERMANY,
             ]);
 
-            $bookingsPayObject = new BookingsApiController();
-            $bookingsPay       = $bookingsPayObject->store($request)->getData(true);
+            $bookingsPayObject = new BookingsApiController;
+            $bookingsPay = $bookingsPayObject->store($request)->getData(true);
 
             if ($bookingsPay['success']) {
-                return redirect('/booking-thank-you'); //Redirect to thank you page
-            };
+                return redirect('/booking-thank-you'); // Redirect to thank you page
+            }
         }
 
-        $teacherUserObject = new UserProfileApiController();
-        $teacherUser       = $teacherUserObject->getTalkUserData($request, $bookingObj->id)->getData(true);
-        $userObject = new UserProfileApiController();
-        $user       = $userObject->show($request, $teacherUser['data']['id'])->getData(true);
+        $teacherUserObject = new UserProfileApiController;
+        $teacherUser = $teacherUserObject->getTalkUserData($request, $bookingObj->id)->getData(true);
+        $userObject = new UserProfileApiController;
+        $user = $userObject->show($request, $teacherUser['data']['id'])->getData(true);
 
         $request->merge(['talk_id' => $bookingObj->id]);
-        $userTalkDataObject = new UserProfileApiController();
-        $userTalkData       = $userTalkDataObject->teacherTalks($request, $user['data']['id'])->getData(true);
-        if (!isset($userTalkData['data'])) {
+        $userTalkDataObject = new UserProfileApiController;
+        $userTalkData = $userTalkDataObject->teacherTalks($request, $user['data']['id'])->getData(true);
+        if (! isset($userTalkData['data'])) {
             return redirect()->route('courses');
         }
 
@@ -487,40 +471,40 @@ class BookingController extends Controller
 
         $message = $request->get('message');
 
-        if ($message != "") {
-            $bookingData               = [
-                'talk_id'           => $realBO['id'],
-                'teacher_id'        => $teacherUser['data']['id'],
+        if ($message != '') {
+            $bookingData = [
+                'talk_id' => $realBO['id'],
+                'teacher_id' => $teacherUser['data']['id'],
                 'booking_date_time' => $realBO['bookingDateTime'],
-                'anonym'            => $realBO['anonymousMeeting'],
+                'anonym' => $realBO['anonymousMeeting'],
             ];
             $bookingData['user']['id'] = $userID;
 
             $request->merge($bookingData);
 
-            $bookingResponse           = $this->bookingTransactionProcess($request);
+            $bookingResponse = $this->bookingTransactionProcess($request);
 
             if ($bookingResponse->original['success']) {
-                return redirect('/booking-thank-you'); //Redirect to thank you page
+                return redirect('/booking-thank-you'); // Redirect to thank you page
             }
         }
 
-        $countriesDataObject = new VATController();
-        $countriesData       = $countriesDataObject->index($request)->getData(true);
+        $countriesDataObject = new VATController;
+        $countriesData = $countriesDataObject->index($request)->getData(true);
 
-        $userAccountingObject = new BillingAddressApiController();
-        $userAccounting       = $userAccountingObject->userAccounting($request)->getData(true);
+        $userAccountingObject = new BillingAddressApiController;
+        $userAccounting = $userAccountingObject->userAccounting($request)->getData(true);
 
-        $newCards       = new PaymentMethodController();
-        $newCardsData   = $newCards->index($request)->getData(true);
+        $newCards = new PaymentMethodController;
+        $newCardsData = $newCards->index($request)->getData(true);
 
-        $userCardsObject = new CreditCardController();
-        $userCards        = $userCardsObject->cardList($request)->getData(true);
+        $userCardsObject = new CreditCardController;
+        $userCards = $userCardsObject->cardList($request)->getData(true);
 
         $threeDSuccessPointer = false;
 
         if ($request->has('success')) {
-            if ($request->get('success') === "true") {
+            if ($request->get('success') === 'true') {
                 $threeDSuccessPointer = true;
             } else {
                 $threeDSuccessPointer = false;
@@ -528,74 +512,74 @@ class BookingController extends Controller
         }
 
         return view('frontend.pages.book_slot_payment', [
-            'userAccounting'        => $userAccounting['data'] ?? [],
-            'countries'             => $countriesData['data'] ?? [],
-            'taxes'                 => Country::whereHasVAT()->get(),
-            'userData'              => $user['data'] ?? [],
-            'talkData'              => $userTalkData['data'][0] ?? [],
-            'page_name'             => __('SETTINGS'),
-            'bookingObj'            => $realBO,
-            'walletData'            => auth()->user()->wallet_balance,
-            'threeDSuccessPointer'  => $threeDSuccessPointer,
-            'user_id'               => $userID,
-            'teacher_id'            => $teacherUser['data']['id'] ?? [],
-            'teacher'               => $teacherUser['data'],
-            'cards_data'            => $newCardsData['data'] ?? [],
-            'user_cards'            => $userCards ?? [],
+            'userAccounting' => $userAccounting['data'] ?? [],
+            'countries' => $countriesData['data'] ?? [],
+            'taxes' => Country::whereHasVAT()->get(),
+            'userData' => $user['data'] ?? [],
+            'talkData' => $userTalkData['data'][0] ?? [],
+            'page_name' => __('SETTINGS'),
+            'bookingObj' => $realBO,
+            'walletData' => auth()->user()->wallet_balance,
+            'threeDSuccessPointer' => $threeDSuccessPointer,
+            'user_id' => $userID,
+            'teacher_id' => $teacherUser['data']['id'] ?? [],
+            'teacher' => $teacherUser['data'],
+            'cards_data' => $newCardsData['data'] ?? [],
+            'user_cards' => $userCards ?? [],
         ]);
     }
 
     public function bookingPostpone(Request $request)
     {
 
-        if (!auth()->user()->id) {
+        if (! auth()->user()->id) {
             return redirect()->route('login');
         }
 
-        //get cookie
+        // get cookie
 
-        $realBO         = [];
+        $realBO = [];
         $bookingSuccess = false;
-        $errMessage     = '';
+        $errMessage = '';
 
-        if (isset($_COOKIE['bookingObj']) && !empty($_COOKIE['bookingObj'])) {
+        if (isset($_COOKIE['bookingObj']) && ! empty($_COOKIE['bookingObj'])) {
             $bookingObj = json_decode($_COOKIE['bookingObj']);
-            $realBO     = [
-                'bookingDate'      => $bookingObj->bookingDate,
-                'bookingTime'      => [
+            $realBO = [
+                'bookingDate' => $bookingObj->bookingDate,
+                'bookingTime' => [
                     'start_time' => $bookingObj->bookingTime[0],
-                    'end_time'   => $bookingObj->bookingTime[1],
+                    'end_time' => $bookingObj->bookingTime[1],
                 ],
-                'bookingPrice'     => $bookingObj->bookingPrice,
+                'bookingPrice' => $bookingObj->bookingPrice,
                 'anonymousMeeting' => $bookingObj->anonymousMeeting,
-                'id'               => $bookingObj->id,
-                'bookingDateTime'  => $bookingObj->bookingDate . " " . $bookingObj->bookingTime[0] . ":00",
-                'bookingId'        => $bookingObj->bookingId,
+                'id' => $bookingObj->id,
+                'bookingDateTime' => $bookingObj->bookingDate.' '.$bookingObj->bookingTime[0].':00',
+                'bookingId' => $bookingObj->bookingId,
             ];
         }
 
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
         $request->merge([
             'start_call' => $realBO['bookingDateTime'],
-            'anonym'     => $realBO['anonymousMeeting'] ? 1 : 0,
-            'talk_id'    => $realBO['id'],
+            'anonym' => $realBO['anonymousMeeting'] ? 1 : 0,
+            'talk_id' => $realBO['id'],
             'booking_id' => $realBO['bookingId'],
         ]);
 
-        $bookingDataObject = new BookingsApiController();
-        $bookingData       = $bookingDataObject->store($request)->getData(true);
+        $bookingDataObject = new BookingsApiController;
+        $bookingData = $bookingDataObject->store($request)->getData(true);
 
         if ($bookingData['success'] && isset($bookingData['data']['booking_id'])) {
             $bookingData['data']['booking_id'];
 
             $request->merge([
-                'user_id'    => auth()->user()->id,
+                'user_id' => auth()->user()->id,
                 'booking_id' => $bookingData['data']['booking_id'],
             ]);
             $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
 
-            $transactionDataObject = new WalletController();
-            $transactionData       = $transactionDataObject->addBookTransaction($request)->getData(true);
+            $transactionDataObject = new WalletController;
+            $transactionData = $transactionDataObject->addBookTransaction($request)->getData(true);
 
             if ($transactionData['success']) {
                 $bookingSuccess = true;
@@ -608,6 +592,7 @@ class BookingController extends Controller
             return redirect()->route('booking_thank_you', ['id' => auth()->user()->id]);
         } else {
             Session::flash('alert-danger', $errMessage);
+
             return redirect()->back();
         }
     }
@@ -624,13 +609,13 @@ class BookingController extends Controller
         $talkId = $data['talk_id'];
 
         $startTime = $data['booking_date_time'];
-        $anonym    = ($data['anonym'] == 1 ? 1 : 0);
+        $anonym = ($data['anonym'] == 1 ? 1 : 0);
 
         $request->merge(['talk_id' => $talkId]);
-        $userTalkDataObject = new UserProfileApiController();
-        $userTalkData       = $userTalkDataObject->teacherTalks($request, $data['teacher_id'])->getData(true);
+        $userTalkDataObject = new UserProfileApiController;
+        $userTalkData = $userTalkDataObject->teacherTalks($request, $data['teacher_id'])->getData(true);
 
-        $bookingPrice   = $userTalkData['data'][0]['price'];
+        $bookingPrice = $userTalkData['data'][0]['price'];
         $loggedUserData = UserController::loggedUserData($request);
 
         $availableBalance = floatval(preg_replace('/[^\d.]/', '', $loggedUserData['data']['wallet_balance']));
@@ -644,14 +629,15 @@ class BookingController extends Controller
 
         $request->merge([
             'start_call' => $startTime,
-            'anonym'     => $anonym,
-            'talk_id'    => $talkId,
+            'anonym' => $anonym,
+            'talk_id' => $talkId,
             'booking_id' => '',
         ]);
 
-        $bookingDataObject = new BookingsApiController();
+        $bookingDataObject = new BookingsApiController;
 
         $bookingData = $bookingDataObject->store($request)->getData(true);
+
         return response()->json([
             'success' => true,
             'message' => $bookingData['message'],
@@ -660,23 +646,23 @@ class BookingController extends Controller
 
     public function depositCoins(Request $request)
     {
-        $data        = $request->all();
-        $tokenType   = session('token_type');
+        $data = $request->all();
+        $tokenType = session('token_type');
         $accessToken = session('access_token');
-        $userId      = $data['user']['id'];
-        $amount      = $data['coins'];
-        $webURL      = $data['web_url'];
+        $userId = $data['user']['id'];
+        $amount = $data['coins'];
+        $webURL = $data['web_url'];
 
         $depositData = Http::withHeaders([
-            'Accept'               => 'application/json',
-            'Authorization'        => "$tokenType $accessToken",
+            'Accept' => 'application/json',
+            'Authorization' => "$tokenType $accessToken",
             'Application-Language' => strtolower(App::getLocale()),
             'Time-Zone-Offset-UTC' => getLocalTimeZone(),
-        ])->post(config('app.appBackendServerUrl', '') . '/deposite-in-wallet', [
-            'user_id'  => $userId,
-            'amount'   => $amount,
+        ])->post(config('app.appBackendServerUrl', '').'/deposite-in-wallet', [
+            'user_id' => $userId,
+            'amount' => $amount,
             'currency' => 'eur',
-            'web_url'  => $webURL,
+            'web_url' => $webURL,
         ]);
 
         return response()->json($depositData->json());
@@ -684,13 +670,13 @@ class BookingController extends Controller
 
     public function bookingThankYou(Request $request)
     {
-        if (!auth()->user()->id) {
+        if (! auth()->user()->id) {
             return redirect()->route('login');
         }
 
         $request->merge(['user_id' => auth()->user()->id]);
-        $lastBookingDataObject = new BookingsApiController();
-        $lastBookingData       = $lastBookingDataObject->getUserLastBooking($request)->getData(true);
+        $lastBookingDataObject = new BookingsApiController;
+        $lastBookingData = $lastBookingDataObject->getUserLastBooking($request)->getData(true);
 
         $lastBooking = $lastBookingData['data'];
 
@@ -698,21 +684,21 @@ class BookingController extends Controller
             return redirect()->route('home');
         }
 
-        if (!empty($lastBooking['bookingData'])) {
+        if (! empty($lastBooking['bookingData'])) {
             $bookingData = $lastBooking['bookingData'];
 
             $bookingObj = [
-                'bookingDate'                       => $bookingData['start_date'],
-                'bookingTime'                       => [
+                'bookingDate' => $bookingData['start_date'],
+                'bookingTime' => [
                     'start_time' => $bookingData['start_time'],
-                    'end_time'   => $bookingData['end_time'],
+                    'end_time' => $bookingData['end_time'],
                 ],
-                'bookingPrice'                      => $bookingData['price'],
-                'anonymousMeeting'                  => $bookingData['anonym'],
-                'id'                                => $bookingData['id'],
-                'bookingDateTime'                   => $bookingData['start_date'] . " " . $bookingData['start_time'],
-                'postpone_pointer'                  => $lastBooking['parentBooking'] ? true : false,
-                'talk_name_from_last_booking'       => $lastBooking['talkData']['headline'] ?? false,
+                'bookingPrice' => $bookingData['price'],
+                'anonymousMeeting' => $bookingData['anonym'],
+                'id' => $bookingData['id'],
+                'bookingDateTime' => $bookingData['start_date'].' '.$bookingData['start_time'],
+                'postpone_pointer' => $lastBooking['parentBooking'] ? true : false,
+                'talk_name_from_last_booking' => $lastBooking['talkData']['headline'] ?? false,
                 'talk_start_date_from_last_booking' => $lastBooking['parentBooking']['start_date'] ?? false,
                 'talk_start_time_from_last_booking' => $lastBooking['parentBooking']['start_time'] ?? false,
             ];
@@ -722,7 +708,7 @@ class BookingController extends Controller
             'frontend.pages.book_slot_thankyou',
             [
                 'bookingObj' => $bookingObj,
-                'talkData'   => $lastBooking['talkData'] ?? [],
+                'talkData' => $lastBooking['talkData'] ?? [],
             ]
         );
     }
@@ -731,31 +717,30 @@ class BookingController extends Controller
     {
         $booking = Booking::find($bookingId);
 
-        if (!(in_array(auth()->id(), [$booking->participant_user_id, $booking->teacher_user_id]))) {
+        if (! (in_array(auth()->id(), [$booking->participant_user_id, $booking->teacher_user_id]))) {
             return abort(403);
         }
 
         $bookingPaymentTypeObject = $booking->payment()->whereNotNull('transaction_id')->first();
-        $bookingPaymentType       = Str::startsWith($bookingPaymentTypeObject->transaction_id, ['ch', 'pi']) ? 'Credit Card' : 'PayPal';
-
-
+        $bookingPaymentType = Str::startsWith($bookingPaymentTypeObject->transaction_id, ['ch', 'pi']) ? 'Credit Card' : 'PayPal';
 
         // requested booking data
-        $bookingDetailsObject = new BookingsApiController();
-        $bookingDetails       = $bookingDetailsObject->getBookingData($request, $bookingId);
+        $bookingDetailsObject = new BookingsApiController;
+        $bookingDetails = $bookingDetailsObject->getBookingData($request, $bookingId);
 
-        $paymentDate = changeDateFormatLocale('Y-m-d H:i:s', $bookingDetails['data'][0]['paid_at'], true) . ' ' . strtolower(__('AT')) . ' ' . date(
+        $paymentDate = changeDateFormatLocale('Y-m-d H:i:s', $bookingDetails['data'][0]['paid_at'], true).' '.strtolower(__('AT')).' '.date(
             'H:i',
 
             strtotime($bookingDetails['data'][0]['paid_at'])
 
         );
+
         return view('frontend.pages.booking_details', [
 
-            'bookingDetails'      => $bookingDetails['data'][0] ?? [],
-            'page_name'           => __('BOOKINGS'),
-            'bookingPaymentType'  => $bookingPaymentType,
-            'paymentDate'         => $paymentDate
+            'bookingDetails' => $bookingDetails['data'][0] ?? [],
+            'page_name' => __('BOOKINGS'),
+            'bookingPaymentType' => $bookingPaymentType,
+            'paymentDate' => $paymentDate,
 
         ]);
     }

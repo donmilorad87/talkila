@@ -12,7 +12,6 @@ use Illuminate\Http\Response;
 
 /**
  * Class UpdatePasswordRequest
- * @package App\Http\Requests
  */
 class UpdatePasswordRequest extends FormRequest
 {
@@ -36,8 +35,8 @@ class UpdatePasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . auth()->id()],
-            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase(), new Lowercase(), new Number(), new SpecialCharacter()],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,'.auth()->id()],
+            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase, new Lowercase, new Number, new SpecialCharacter],
         ];
     }
 }

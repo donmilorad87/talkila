@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StorePagesRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StorePagesRequest
      *
      * @var string
      */
-
     public $title;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StorePagesRequest
      *
      * @var string
      */
-
     public $slug;
-
 
     /**
      * @OA\Property(
@@ -58,11 +51,9 @@ class StorePagesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bg_img;
-
 
     /**
      * @OA\Property(
@@ -73,11 +64,9 @@ class StorePagesRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $show_contact;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StorePagesRequest
      *
      * @var string
      */
-
     public $body;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StorePagesRequest
      *
      * @var string
      */
-
     public $meta_data;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StorePagesRequest
      *
      * @var string
      */
-
     public $template;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StorePagesRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -150,9 +131,7 @@ class StorePagesRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -165,8 +144,5 @@ class StorePagesRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

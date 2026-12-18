@@ -2,7 +2,6 @@
 
 namespace App\Helpers;
 
-
 use App\Http\Controllers\Api\V1\Admin\TalkCategoriesApiController;
 use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use DateInterval;
@@ -19,25 +18,28 @@ class Helpers
         $timezone = $_COOKIE['timezone'];
 
         if ($timezone > 0) {
-            $time->add(new DateInterval('PT' . $timezone . 'M'));
+            $time->add(new DateInterval('PT'.$timezone.'M'));
         } else {
-            $time->sub(new DateInterval('PT' . abs($timezone) . 'M'));
+            $time->sub(new DateInterval('PT'.abs($timezone).'M'));
         }
 
         $date = $time->format($returnFormat);
+
         return $date;
     }
 
-    public static function createAffiliateReferralLink(Request $request) {
-        return config('talkila.app_url_string') . '/lp/'. $request->user()->affiliate->subaffiliates->first()->tracking_id;
+    public static function createAffiliateReferralLink(Request $request)
+    {
+        return config('talkila.app_url_string').'/lp/'.$request->user()->affiliate->subaffiliates->first()->tracking_id;
     }
 
     public static function isLoggedIn()
     {
 
-        if(!isset(\auth()->user()->id)) {
+        if (! isset(\auth()->user()->id)) {
             return false;
         }
+
         return true;
     }
 
@@ -57,16 +59,17 @@ class Helpers
 
     }
 
-    public static function getCategories(Request $request){
+    public static function getCategories(Request $request)
+    {
 
         /* $tokenType      = session('token_type');
         $accessToken    = session('access_token'); */
 
-        if(!auth()->user()) {
+        if (! auth()->user()) {
             return redirect()->route('login');
         }
 
-        $talkCategoriesDataObject = new TalkCategoriesApiController();
+        $talkCategoriesDataObject = new TalkCategoriesApiController;
         $talkCategoriesData = $talkCategoriesDataObject->getTalkCategories($request)->getData(true);
 
         /* $talkCategoriesData = Http::withHeaders([
@@ -81,51 +84,49 @@ class Helpers
         return $talkCategoriesData;
     }
 
-
     public static function getUserAvailability(Request $request)
     {
 
-        $userAvailabilityObject = new UserProfileApiController();
+        $userAvailabilityObject = new UserProfileApiController;
         $userAvailability = $userAvailabilityObject->getUserAvailability($request)->getData(true);
 
-
-        $start      = strtotime('00:00');
-        $end        = strtotime('23:45');
+        $start = strtotime('00:00');
+        $end = strtotime('23:45');
         $lowestTime = null;
-        $highestTime= null;
-        $takenTime  = [];
+        $highestTime = null;
+        $takenTime = [];
 
-        if(!empty($userAvailability['data'])) {
+        if (! empty($userAvailability['data'])) {
             foreach ($userAvailability['data'] as $availability) {
 
                 $weekday = [];
-                if(!$availability['state']) {
+                if (! $availability['state']) {
                     continue;
                 }
-                if(empty($takenTime[$availability['weekday']])) {
+                if (empty($takenTime[$availability['weekday']])) {
                     for ($i = $start; $i <= $end; $i = $i + 15 * 60) {
                         $time = date('H:i:s', $i);
                         array_push($weekday, $time);
                     }
                     $takenTime[$availability['weekday']] = $weekday;
                 }
-                if(empty($lowestTime)) {
+                if (empty($lowestTime)) {
                     $lowestTime = $availability['start_time'];
                 } else {
-                    if(strtotime($availability['start_time']) < strtotime($lowestTime)) {
+                    if (strtotime($availability['start_time']) < strtotime($lowestTime)) {
                         $lowestTime = $availability['start_time'];
                     }
                 }
 
-                if(empty($highestTime)) {
+                if (empty($highestTime)) {
                     $highestTime = $availability['end_time'];
                 } else {
-                    if(strtotime($availability['end_time']) > strtotime($highestTime)) {
+                    if (strtotime($availability['end_time']) > strtotime($highestTime)) {
                         $highestTime = $availability['end_time'];
                     }
                 }
-                foreach($takenTime[$availability['weekday']] as $key => $day) {
-                    if(strtotime($day) >= strtotime($availability['start_time']) && strtotime($day) <= strtotime($availability['end_time'])) {
+                foreach ($takenTime[$availability['weekday']] as $key => $day) {
+                    if (strtotime($day) >= strtotime($availability['start_time']) && strtotime($day) <= strtotime($availability['end_time'])) {
                         unset($takenTime[$availability['weekday']][$key]);
 
                     }
@@ -134,11 +135,10 @@ class Helpers
         }
 
         return response()->json([
-           'availability'   => $userAvailability['data'] ?? [],
-           'takenTime'      => $takenTime,
-           'lowestTime'     => $lowestTime != '00:00:00' ? date('H:i', strtotime("-15 minutes", strtotime($lowestTime))) : date('H:i', strtotime($lowestTime)),
-           'highestTime'    => $highestTime != '00:00:00' ? date('H:i', strtotime("+15 minutes", strtotime($highestTime))) : date('H:i', strtotime($highestTime)),
+            'availability' => $userAvailability['data'] ?? [],
+            'takenTime' => $takenTime,
+            'lowestTime' => $lowestTime != '00:00:00' ? date('H:i', strtotime('-15 minutes', strtotime($lowestTime))) : date('H:i', strtotime($lowestTime)),
+            'highestTime' => $highestTime != '00:00:00' ? date('H:i', strtotime('+15 minutes', strtotime($highestTime))) : date('H:i', strtotime($highestTime)),
         ]);
     }
-
 }

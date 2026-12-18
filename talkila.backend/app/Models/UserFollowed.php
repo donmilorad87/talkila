@@ -10,16 +10,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class User
  *
- * @package App\Models
- * @property int                   $state
- * @property int                   $user_id
- * @property int                   $follower_user_id
- * @property string                $created_at
- * @property string                $updated_at
- * @property string                $deleted_at
- * @property int                   $id
- * @property-read \App\Models\User $follower_user
- * @property-read \App\Models\User $user
+ * @property int $state
+ * @property int $user_id
+ * @property int $follower_user_id
+ * @property string $created_at
+ * @property string $updated_at
+ * @property string $deleted_at
+ * @property int $id
+ * @property-read User $follower_user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserFollowed onlyTrashed()
@@ -33,11 +33,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|UserFollowed whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|UserFollowed withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserFollowed withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserFollowed extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'user_followeds';
 
@@ -58,7 +59,7 @@ class UserFollowed extends Model
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1',
+        'valid' => '1',
         'requested' => '2',
     ];
 

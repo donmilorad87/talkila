@@ -16,22 +16,21 @@ use Yajra\DataTables\Facades\DataTables;
 
 class UserBlockedController extends Controller
 {
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('user_blocked_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
             $query = UserBlocked::with(['user', 'blocked_user'])->select(sprintf('%s.*', (new UserBlocked)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'user_blocked_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'user_blocked_delete';
                 $crudRoutePart = 'users-blocked';
 
                 return view('partials.datatablesActions', compact(
@@ -44,7 +43,7 @@ class UserBlockedController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
@@ -55,7 +54,7 @@ class UserBlockedController extends Controller
             });
 
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user', 'blocked_user']);
@@ -88,9 +87,9 @@ class UserBlockedController extends Controller
     {
         abort_if(Gate::denies('user_blocked_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-       /* $users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
+        /* $users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-        $blocked_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
+         $blocked_users = User::all()->pluck('email', 'id')->prepend(trans('global.pleaseSelect'), '');*/
 
         $userBlocked->load('user', 'blocked_user');
 
@@ -119,11 +118,11 @@ class UserBlockedController extends Controller
     public function userBlocked(Request $request, User $user)
     {
         if ($request->ajax()) {
-            $timezone               = $user->timezone ?: 0;
-            $requestTimezoneHour    = abs($timezone / 60);
+            $timezone = $user->timezone ?: 0;
+            $requestTimezoneHour = abs($timezone / 60);
             $requestTimezoneMinutes = abs($timezone % 60);
-            $requestTimezoneSign    = $timezone < 0 ? '+' : '-';
-            $timezoneDifference     = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
+            $requestTimezoneSign = $timezone < 0 ? '+' : '-';
+            $timezoneDifference = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
 
             $query = $user->blockedUsers()
                 ->join('users', 'user_blockeds.blocked_user_id', '=', 'users.id')
@@ -137,7 +136,7 @@ class UserBlockedController extends Controller
                 ->selectRaw("DATE_FORMAT(user_blockeds.created_at + INTERVAL '{$timezoneDifference}' HOUR_MINUTE, '%d.%m.%Y %H:%i:%s') AS created_at")
                 ->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
@@ -150,7 +149,7 @@ class UserBlockedController extends Controller
         dd($id);
         $userBlocked = UserBlocked::create([
             'user_id' => Auth::user()->id,
-            'blocked_user_id' => $id
+            'blocked_user_id' => $id,
         ]);
 
         return redirect()->back();

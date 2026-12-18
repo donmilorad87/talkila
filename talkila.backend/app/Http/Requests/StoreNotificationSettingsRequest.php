@@ -27,18 +27,17 @@ class StoreNotificationSettingsRequest extends FormRequest
     public function rules()
     {
         return [
-            'bookings'   => ['sometimes', 'required', 'boolean'],
-            'payments'   => ['sometimes', 'required', 'boolean'],
+            'bookings' => ['sometimes', 'required', 'boolean'],
+            'payments' => ['sometimes', 'required', 'boolean'],
             'followings' => ['sometimes', 'required', 'boolean'],
-            'reviews'    => ['sometimes', 'required', 'boolean'],
-            'payouts'    => ['sometimes', 'required', 'boolean'],
+            'reviews' => ['sometimes', 'required', 'boolean'],
+            'payouts' => ['sometimes', 'required', 'boolean'],
         ];
     }
 
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      * @return void
      *
      * @throws ValidationException
@@ -50,7 +49,7 @@ class StoreNotificationSettingsRequest extends FormRequest
         throw new HttpResponseException(
             response()->error([
                 'message' => __('SOMETHING_WENT_WRONG'),
-                'data'    => [
+                'data' => [
                     'errors' => $errors,
                 ],
             ])

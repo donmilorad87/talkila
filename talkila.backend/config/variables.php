@@ -2,7 +2,6 @@
 
 use App\Entity\CallTypes;
 use App\Entity\TalkTypes;
-use App\Models\Auth\User;
 
 return [
 
@@ -19,8 +18,8 @@ return [
     */
 
     'filter' => [
-        'type'         => [
-            'field'  => 'call_type',
+        'type' => [
+            'field' => 'call_type',
             'values' => [
                 /* Talk Type Change */
                 // 'private'   => [
@@ -31,7 +30,7 @@ return [
                 // ],
                 'private' => [
                     [
-                        'value'    => CallTypes::ONE_TO_ONE,
+                        'value' => CallTypes::ONE_TO_ONE,
                         'operator' => '=',
                     ],
                 ],
@@ -44,106 +43,106 @@ return [
                 // ]
                 'group' => [
                     [
-                        'value'    => CallTypes::GROUP,
+                        'value' => CallTypes::GROUP,
                         'operator' => '=',
                     ],
                 ],
             ],
         ],
-        'priceRange'   => [
-            'field'  => 'talks.price',
+        'priceRange' => [
+            'field' => 'talks.price',
             'values' => [
-                '1_10'    => [
+                '1_10' => [
                     [
-                        'value'    => 1,
+                        'value' => 1,
                         'operator' => '>=',
                     ],
                     [
-                        'value'    => 10,
+                        'value' => 10,
                         'operator' => '<=',
                     ],
                 ],
-                '10_50'   => [
+                '10_50' => [
                     [
-                        'value'    => 10,
+                        'value' => 10,
                         'operator' => '>=',
                     ],
                     [
-                        'value'    => 50,
+                        'value' => 50,
                         'operator' => '<=',
                     ],
                 ],
-                'over50'  => [
+                'over50' => [
                     [
-                        'value'    => 50,
+                        'value' => 50,
                         'operator' => '>=',
                     ],
                 ],
                 'over100' => [
                     [
-                        'value'    => 100,
+                        'value' => 100,
                         'operator' => '>=',
                     ],
                 ],
             ],
         ],
-        'duration'     => [
-            'field'  => 'duration',
+        'duration' => [
+            'field' => 'duration',
             'values' => [],
         ],
         'availability' => [
-            'field'  => 'weekday',
+            'field' => 'weekday',
             'values' => [
-                'monday'    => [
+                'monday' => [
                     [
-                        'value'    => 1,
+                        'value' => 1,
                         'operator' => '=',
                     ],
                 ],
-                'tuesday'   => [
+                'tuesday' => [
                     [
-                        'value'    => 2,
+                        'value' => 2,
                         'operator' => '=',
                     ],
                 ],
                 'wednesday' => [
                     [
-                        'value'    => 3,
+                        'value' => 3,
                         'operator' => '=',
                     ],
                 ],
-                'thursday'  => [
+                'thursday' => [
                     [
-                        'value'    => 4,
+                        'value' => 4,
                         'operator' => '=',
                     ],
                 ],
-                'friday'    => [
+                'friday' => [
                     [
-                        'value'    => 5,
+                        'value' => 5,
                         'operator' => '=',
                     ],
                 ],
-                'saturday'  => [
+                'saturday' => [
                     [
-                        'value'    => 6,
+                        'value' => 6,
                         'operator' => '=',
                     ],
                 ],
-                'sunday'    => [
+                'sunday' => [
                     [
-                        'value'    => 7,
+                        'value' => 7,
                         'operator' => '=',
                     ],
                 ],
             ],
         ],
-        'anonTalks'    => [
-            'field'  => 'anonym_call',
+        'anonTalks' => [
+            'field' => 'anonym_call',
             'values' => [],
         ],
-        'talks'        => [
-            'field'  => 'talk_type',
+        'talks' => [
+            'field' => 'talk_type',
             'values' => [
                 /* Call Type Change */
                 // 'voice'   => [
@@ -154,7 +153,7 @@ return [
                 // ],
                 'voice' => [
                     [
-                        'value'    => TalkTypes::VOICE_CALL,
+                        'value' => TalkTypes::VOICE_CALL,
                         'operator' => '=',
                     ],
                 ],
@@ -167,14 +166,14 @@ return [
                 // ]
                 'video' => [
                     [
-                        'value'    => TalkTypes::VIDEO_CALL,
+                        'value' => TalkTypes::VIDEO_CALL,
                         'operator' => '=',
                     ],
                 ],
             ],
         ],
-        'language_id'  => [
-            'field'  => 'languages_id',
+        'language_id' => [
+            'field' => 'languages_id',
             'values' => [],
         ],
     ],

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Language;
 use Illuminate\Database\Seeder;
 
 class LanguagesSeeder extends Seeder
@@ -13,7 +14,7 @@ class LanguagesSeeder extends Seeder
      */
     public function run()
     {
-        $languages  = [
+        $languages = [
             [
                 'code' => 'aar',
                 'order_by' => 100,
@@ -2731,6 +2732,6 @@ class LanguagesSeeder extends Seeder
             ],
         ];
 
-        \App\Models\Language::insert($languages);
+        Language::insert($languages);
     }
 }

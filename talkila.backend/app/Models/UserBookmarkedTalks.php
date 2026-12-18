@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UserBookmarkedTalks extends Model
 {
-    use SoftDeletes, Auditable, Serializable, SoftDeletes;
+    use Auditable, Serializable, SoftDeletes, SoftDeletes;
 
     public $table = 'user_bookmarked_talks';
 
@@ -30,7 +30,7 @@ class UserBookmarkedTalks extends Model
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1'
+        'valid' => '1',
     ];
 
     public function user()

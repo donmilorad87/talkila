@@ -2,19 +2,17 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Pages;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyPagesRequest;
 use App\Http\Requests\StorePagesRequest;
 use App\Http\Requests\UpdatePagesRequest;
+use App\Models\Pages;
 use App\Models\StaticProfession;
-use App\ModelsApi\Language;
 use Gate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Yajra\DataTables\Facades\DataTables;
 
 class PageController extends Controller
@@ -27,15 +25,15 @@ class PageController extends Controller
 
         if ($request->ajax()) {
             $query = Pages::query()->select(sprintf('%s.*', (new Pages)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'page_show';
-                $editGate      = 'page_edit';
-                $deleteGate    = 'page_delete';
+                $viewGate = 'page_show';
+                $editGate = 'page_edit';
+                $deleteGate = 'page_delete';
                 $crudRoutePart = 'cms';
 
                 return view('partials.datatablesActions', compact(
@@ -48,22 +46,22 @@ class PageController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->editColumn('title', function ($row) {
-                return $row->title ? $row->title : "";
+                return $row->title ? $row->title : '';
             });
             $table->editColumn('slug', function ($row) {
-                return $row->slug ? $row->slug : "";
+                return $row->slug ? $row->slug : '';
             });
             $table->editColumn('body', function ($row) {
-                return $row->body ? $row->body : "";
+                return $row->body ? $row->body : '';
             });
             $table->editColumn('meta_data', function ($row) {
-                return $row->meta_data ? $row->meta_data : "";
+                return $row->meta_data ? $row->meta_data : '';
             });
             $table->editColumn('language', function ($row) {
-                return $row->language ? StaticProfession::DATABASE_LANGUAGE[$row->language] : "";
+                return $row->language ? StaticProfession::DATABASE_LANGUAGE[$row->language] : '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -94,7 +92,7 @@ class PageController extends Controller
 
         $pages = Pages::find($id);
 
-        return view('admin.pages.edit', compact( 'pages'));
+        return view('admin.pages.edit', compact('pages'));
     }
 
     public function update(UpdatePagesRequest $request, Pages $pages, $id)
@@ -146,15 +144,15 @@ class PageController extends Controller
                 ->get()->toArray();
 
             return response()->json([
-                'content'   => $content,
-                'success'    => true
+                'content' => $content,
+                'success' => true,
             ], 200);
         } catch (\Exception $e) {
             Log::error(var_export($e, true));
 
             return response()->json([
-                'message'   => 'Page not found',
-                'success'   => false
+                'message' => 'Page not found',
+                'success' => false,
             ], 400);
         }
     }

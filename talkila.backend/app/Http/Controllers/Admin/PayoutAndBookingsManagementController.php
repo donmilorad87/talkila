@@ -1,13 +1,10 @@
 <?php
 
-
 namespace App\Http\Controllers\Admin;
-
 
 use App\Exceptions\Handler;
 use App\Models\Booking;
 use App\Models\BookingsPayout;
-use App\Models\Payment;
 use App\Models\Payout;
 use App\Models\WalletHistory;
 use App\ModelsApi\User;
@@ -24,8 +21,8 @@ class PayoutAndBookingsManagementController
         try {
             DB::beginTransaction();
 
-            $dTodayDate   = date('Y-m-d 00:00:00');
-            $dCaptureDate = date('Y-m-d H:i:00', strtotime("-2 days"));
+            $dTodayDate = date('Y-m-d 00:00:00');
+            $dCaptureDate = date('Y-m-d H:i:00', strtotime('-2 days'));
 
             $oBookings = Booking::query()
                 ->select('id', 'price', 'start_call', 'state')
@@ -33,12 +30,10 @@ class PayoutAndBookingsManagementController
                 ->where('start_call', '<', $dTodayDate)
                 ->with('talksFeedback:id,stars_content');
 
-
             $oBookings->chunk(50, function ($batch) use ($dCaptureDate) {
                 /**
                  * @var $oBookingItem \App\Models\Booking
                  */
-
                 foreach ($batch as $oBookingItem) {
                     if (isset($oBookingItem->talksFeedback->stars_content) &&
                         $oBookingItem->talksFeedback->stars_content < 2 &&
@@ -64,7 +59,7 @@ class PayoutAndBookingsManagementController
             DB::commit();
         } catch (\Throwable $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_1001, self::class, __FUNCTION__);
         }
@@ -76,11 +71,11 @@ class PayoutAndBookingsManagementController
             DB::beginTransaction();
 
             $dFromPayoutDate = date('Y-m-25 00:00:00', strtotime('-1 month'));
-            $dToPayoutDate   = date('Y-m-25 00:00:00');
+            $dToPayoutDate = date('Y-m-25 00:00:00');
 
             $oBookings = Booking::query()
-                ->select("bookings.id", "talk_id", "teacher_user_id", "currency", "state", "price", "vat_id", "vat")
-                ->where(function ($q) use ($dToPayoutDate, $dFromPayoutDate) {
+                ->select('bookings.id', 'talk_id', 'teacher_user_id', 'currency', 'state', 'price', 'vat_id', 'vat')
+                ->where(function ($q) use ($dToPayoutDate) {
                     /* @var $q \Illuminate\Database\Eloquent\Builder */
 
                     $q->where(function ($q2) use ($dToPayoutDate) {
@@ -97,15 +92,14 @@ class PayoutAndBookingsManagementController
 
             $teacherUserId = 0;
             $teachersWithPayouts = [];
-            $oPayout       = [];
+            $oPayout = [];
             $bookingsForUpdate = [];
 
             $batch = $oBookings->limit(50)->get();
-            while(count($batch) > 0) {
+            while (count($batch) > 0) {
                 /**
                  * @var $oBookingItem \App\Models\Booking
                  */
-
                 foreach ($batch as $oBookingItem) {
                     if ($teacherUserId != $oBookingItem->teacher_user_id) {
                         // Commented out doing payout in wallet
@@ -114,16 +108,16 @@ class PayoutAndBookingsManagementController
                             $responseFromWalletHistory = $wallethistory->addFundsInWallet($teacherUser, $oPayout->price, WalletHistory::TYPE['CREDIT'], 0, $dToPayoutDate, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['PAYOUT']);
                         }*/
 
-                        $uuid = (string)Str::uuid();
+                        $uuid = (string) Str::uuid();
 
-                        $oPayout = new Payout();
+                        $oPayout = new Payout;
 
-                        $oPayout->user_id               = $oBookingItem->teacher_user_id;
+                        $oPayout->user_id = $oBookingItem->teacher_user_id;
                         $oPayout->finance_currencies_id = $oBookingItem->currency;
-                        $oPayout->payout_date           = $dToPayoutDate;
-                        $oPayout->price                 = 0;
-                        $oPayout->sales_tax             = [];
-                        $oPayout->reference             = $uuid;
+                        $oPayout->payout_date = $dToPayoutDate;
+                        $oPayout->price = 0;
+                        $oPayout->sales_tax = [];
+                        $oPayout->reference = $uuid;
                         $oPayout->save();
 
                         $teacherUserId = $oBookingItem->teacher_user_id;
@@ -131,25 +125,24 @@ class PayoutAndBookingsManagementController
 
                     $teachersWithPayouts[$oBookingItem->teacher_user_id] = $oBookingItem->teacher_user_id;
 
-                    $oBookingPayouts = new BookingsPayout();
+                    $oBookingPayouts = new BookingsPayout;
 
-                    $oBookingPayouts->payouts_id  = $oPayout->id;
+                    $oBookingPayouts->payouts_id = $oPayout->id;
                     $oBookingPayouts->bookings_id = $oBookingItem->id;
 
-                    if(in_array($oBookingItem->state, [Booking::STATE['completed'], Booking::STATE['canceled_without_refund']])) {
+                    if (in_array($oBookingItem->state, [Booking::STATE['completed'], Booking::STATE['canceled_without_refund']])) {
                         $billingAddressVat = $oBookingItem->vat;
-                        $billingAddressVatId = (int)$oBookingItem->vat_id;
+                        $billingAddressVatId = (int) $oBookingItem->vat_id;
                         $gross2 = $oBookingItem->price * self::TALKILA_COMMISSION;
 
                         $oPayout->price += $gross2;
 
                         $vatNew = $gross2 - ($gross2 / (1 + ($billingAddressVat / 100)));
 
-
                         $salesTax = $oPayout->sales_tax;
-                        $vatOld = $salesTax[$billingAddressVatId]["" . $billingAddressVat . ""]['tax'] ?? 0;
+                        $vatOld = $salesTax[$billingAddressVatId][''.$billingAddressVat.'']['tax'] ?? 0;
 
-                        $salesTax[$billingAddressVatId]["" . $billingAddressVat . ""]['tax'] = $vatOld + $vatNew;
+                        $salesTax[$billingAddressVatId][''.$billingAddressVat.'']['tax'] = $vatOld + $vatNew;
                         $salesTax[$billingAddressVatId][$billingAddressVat]['bookings'] = ($salesTax[$billingAddressVatId][$billingAddressVat]['bookings'] ?? 0) + 1;
                         $salesTax[$billingAddressVatId][$billingAddressVat]['revenue'] = ($salesTax[$billingAddressVatId][$billingAddressVat]['revenue'] ?? 0) + $oBookingItem->price;
                         $salesTax[$billingAddressVatId][$billingAddressVat]['payout'] = ($salesTax[$billingAddressVatId][$billingAddressVat]['payout'] ?? 0) + $gross2;
@@ -163,8 +156,8 @@ class PayoutAndBookingsManagementController
                         $talkilaVatNew = $talkilaRevenue - ($talkilaRevenue / (1 + ($billingAddressVat / 100)));
 
                         $talkilaSalesTax = $oPayout->talkila_sales_tax;
-                        $talkilaVatOld = $talkilaSalesTax[$billingAddressVatId]["" . $billingAddressVat . ""]['tax'] ?? 0;
-                        $talkilaSalesTax[$billingAddressVatId]["" . $billingAddressVat . ""]['tax'] = $talkilaVatOld + $talkilaVatNew;
+                        $talkilaVatOld = $talkilaSalesTax[$billingAddressVatId][''.$billingAddressVat.'']['tax'] ?? 0;
+                        $talkilaSalesTax[$billingAddressVatId][''.$billingAddressVat.'']['tax'] = $talkilaVatOld + $talkilaVatNew;
                         $talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['bookings'] = ($talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['bookings'] ?? 0) + 1;
                         $talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['revenue'] = ($talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['revenue'] ?? 0) + $oBookingItem->price;
                         $talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['payout'] = ($talkilaSalesTax[$billingAddressVatId][$billingAddressVat]['payout'] ?? 0) + $talkilaRevenue;
@@ -176,23 +169,23 @@ class PayoutAndBookingsManagementController
 
                     BookingsController::createBookingProtocolEvent($oBookingItem->id, Booking::STATE['payout']);
 
-//                    $oBookingItem->state     = Booking::STATE['payout'];
+                    //                    $oBookingItem->state     = Booking::STATE['payout'];
                     $bookingsForUpdate[$oBookingItem->id] = $oPayout->id;
-                    $oBookingItem->payout_id     = $oPayout->id;
+                    $oBookingItem->payout_id = $oPayout->id;
                     $oBookingItem->save();
 
                     // TODO: Talk with Jure About this case:
                     //  Solution 1: In admin panel report
                     // Solution 2: Talkila takes all revenue and VAT
-//                    $teacherUser = User::query()->find($oBookingItem->teacher_user_id);
+                    //                    $teacherUser = User::query()->find($oBookingItem->teacher_user_id);
 
-//                    if($oBookingItem->state == Booking::STATE['completed']) {
-//                        if(!empty($teacherUser->affiliates_sub_id) && !$teacherUser->affiliate_revenue_limit_reached && isset($teacherUser->wallet_balance)) {
-//                            dd($teacherUser);
-//                            $affiliatesController = New AffiliatesController();
-//                            $affiliatesController->assignRevenueToAffiliate($teacherUser, $oBookingItem);
-//                        }
-//                    }
+                    //                    if($oBookingItem->state == Booking::STATE['completed']) {
+                    //                        if(!empty($teacherUser->affiliates_sub_id) && !$teacherUser->affiliate_revenue_limit_reached && isset($teacherUser->wallet_balance)) {
+                    //                            dd($teacherUser);
+                    //                            $affiliatesController = New AffiliatesController();
+                    //                            $affiliatesController->assignRevenueToAffiliate($teacherUser, $oBookingItem);
+                    //                        }
+                    //                    }
                     $oBookingPayouts->save();
 
                     unset($oBookingPayouts);
@@ -204,7 +197,7 @@ class PayoutAndBookingsManagementController
                     $responseFromWalletHistory = $wallethistory->addFundsInWallet($teacherUser, $oPayout->price, WalletHistory::TYPE['CREDIT'], null, $dToPayoutDate, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['PAYOUT']);
                 }*/
                 $batch = $oBookings->limit(50)->get();
-            };
+            }
 
             // Get all teachers that don't have any bookings
             $teachers_without_payouts = User::where('type', User::TYPE['supplier'])->whereNotIn('id', $teachersWithPayouts)->get();
@@ -213,17 +206,17 @@ class PayoutAndBookingsManagementController
             foreach ($teachers_without_payouts as $teacher) {
                 $teacher->payouts()->create([
                     'finance_currencies_id' => 1,
-                    'payout_date'           => $dToPayoutDate,
-                    'price'                 => 0,
-                    'talkila_revenue'       => 0,
-                    'reference'             => (string)Str::uuid(),
+                    'payout_date' => $dToPayoutDate,
+                    'price' => 0,
+                    'talkila_revenue' => 0,
+                    'reference' => (string) Str::uuid(),
                 ]);
-            };
+            }
 
             DB::commit();
         } catch (\Throwable $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_1002, self::class, __FUNCTION__);
         }

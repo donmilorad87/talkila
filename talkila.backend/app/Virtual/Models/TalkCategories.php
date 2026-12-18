@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="TalkCategories",
  *     description="TalkCategories - model",
+ *
  *     @OA\Xml(
  *         name="TalkCategories"
  *     )
  * )
  */
-
 class TalkCategories
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - int",
@@ -24,13 +25,11 @@ class TalkCategories
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="croatian",
      *      description="croatian - string",
@@ -40,11 +39,9 @@ class TalkCategories
      *
      * @var string
      */
-
     public $croatian;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="german",
      *      description="german - string",
@@ -54,11 +51,9 @@ class TalkCategories
      *
      * @var string
      */
-
     public $german;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="english",
      *      description="english - string",
@@ -68,11 +63,9 @@ class TalkCategories
      *
      * @var string
      */
-
     public $english;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -83,11 +76,9 @@ class TalkCategories
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -98,11 +89,9 @@ class TalkCategories
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -113,8 +102,5 @@ class TalkCategories
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

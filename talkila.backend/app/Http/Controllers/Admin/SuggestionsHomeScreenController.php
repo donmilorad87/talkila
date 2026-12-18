@@ -32,13 +32,13 @@ class SuggestionsHomeScreenController extends Controller
                 $query->where('id', 2);
             })->select(sprintf('%s.*', (new SuggestionsHomeScreen)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', function ($row) {
-                $addGate       = '';
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'user_delete';
+                $addGate = '';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'user_delete';
                 $crudRoutePart = 'suggestions-home-screen';
 
                 return view('partials.datatablesActions', compact('addGate', 'viewGate', 'editGate', 'deleteGate', 'crudRoutePart', 'row'));
@@ -46,25 +46,25 @@ class SuggestionsHomeScreenController extends Controller
 
             $table->editColumn('visibility', function ($row) {
                 if ($row->users !== null) {
-                    return $row->users->visibility ? $row->visibility : "";
+                    return $row->users->visibility ? $row->visibility : '';
                 } else {
-                    return "";
+                    return '';
                 }
             });
 
             $table->editColumn('verified', function ($row) {
                 if ($row->users !== null) {
-                    return $row->users->verified ? $row->verified : "";
+                    return $row->users->verified ? $row->verified : '';
                 } else {
-                    return "";
+                    return '';
                 }
             });
 
             $table->addColumn('username', function ($row) {
                 if ($row->users !== null) {
-                    return $row->users->username ? $row->username : "";
+                    return $row->users->username ? $row->username : '';
                 } else {
-                    return "";
+                    return '';
                 }
             });
 
@@ -72,19 +72,20 @@ class SuggestionsHomeScreenController extends Controller
                 if ($row->users !== null) {
                     if ($row->users->userTalks->count()) {
                         if ($row->users->userTalks[0]->category) {
-                            return $row->users->userTalks[0]->category->english ?: "";
+                            return $row->users->userTalks[0]->category->english ?: '';
                         }
                     }
                 }
-                return "";
+
+                return '';
             });
 
             $table->addColumn('followers', function ($row) {
-                 if ($row->users !== null) {
-                     if ($row->users->userUserFolloweds !== null) {
-                         return $row->users->userUserFolloweds->count();
-                     }
-                 }
+                if ($row->users !== null) {
+                    if ($row->users->userUserFolloweds !== null) {
+                        return $row->users->userUserFolloweds->count();
+                    }
+                }
             });
 
             $table->addColumn('bookings', function ($row) {
@@ -116,29 +117,29 @@ class SuggestionsHomeScreenController extends Controller
                 })
                 ->where('state', '=', 1)->select(sprintf('%s.*', (new User)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $addGate       = 'user_show';
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = '';
+                $addGate = 'user_show';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = '';
                 $crudRoutePart = 'suggestions-home-screen';
 
-                return view('partials.datatablesActionsAdd', compact('addGate','viewGate', 'editGate', 'deleteGate', 'crudRoutePart', 'row'));
+                return view('partials.datatablesActionsAdd', compact('addGate', 'viewGate', 'editGate', 'deleteGate', 'crudRoutePart', 'row'));
             });
 
             $table->addColumn('username', function ($row) {
-                return $row->username ?: "";
+                return $row->username ?: '';
             });
 
             $table->addColumn('talk_category', function ($row) {
                 if ($row->userTalks->count()) {
                     if ($row->userTalks[0]->category) {
-                        return $row->userTalks[0]->category->english ?: "";
+                        return $row->userTalks[0]->category->english ?: '';
                     }
                 }
             });
@@ -152,11 +153,11 @@ class SuggestionsHomeScreenController extends Controller
             });
 
             $table->editColumn('visibility', function ($row) {
-                return $row->visibility ?: "";
+                return $row->visibility ?: '';
             });
 
             $table->editColumn('verified', function ($row) {
-                return $row->verified ?: "";
+                return $row->verified ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'userUserFolloweds', 'participiantFeedback', 'suggestionsHomeScreen']);

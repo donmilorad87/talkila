@@ -17,6 +17,7 @@ class CompleteBookings extends Command
     /**
      * The console command description.
      * IMPORTANT: NEED TO RUN EVERY DAY AT 00:10
+     *
      * @var string
      */
     protected $description = 'Bookings State Management';
@@ -38,7 +39,7 @@ class CompleteBookings extends Command
      */
     public function handle()
     {
-        $static_matric = new PayoutAndBookingsManagementController();
+        $static_matric = new PayoutAndBookingsManagementController;
         $static_matric->processCompletedBookings();
     }
 }

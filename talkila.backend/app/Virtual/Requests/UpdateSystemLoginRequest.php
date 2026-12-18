@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateSystemLoginRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $login_type;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -113,10 +101,7 @@ class UpdateSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
 }

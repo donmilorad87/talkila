@@ -23,22 +23,22 @@ class SocketParticipantController extends Controller
 
             $query = SocketParticipant::with('user')->where('socket_room_id', $room_id)->select(sprintf('%s.*', (new SocketParticipant)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('user_id', function ($row) {
-                return $row->user_id ?: "";
+                return $row->user_id ?: '';
             });
 
             $table->editColumn('name_of_user', function ($row) {
-                return optional($row->user)->name ?: "";
+                return optional($row->user)->name ?: '';
             });
 
             $table->editColumn('username', function ($row) {
-                return optional($row->user)->username ?: "No username";
+                return optional($row->user)->username ?: 'No username';
             });
 
             $table->editColumn('firebase_id', function ($row) {
-                return $row->firebase_id ?: "";
+                return $row->firebase_id ?: '';
             });
 
             $table->editColumn('is_active', function ($row) {
@@ -58,11 +58,11 @@ class SocketParticipantController extends Controller
             });
 
             $table->editColumn('room_joined', function ($row) {
-                return $row->room_joined ?: "";
+                return $row->room_joined ?: '';
             });
 
             $table->editColumn('room_end', function ($row) {
-                return $row->room_end ?: "";
+                return $row->room_end ?: '';
             });
 
             return $table->make(true);
@@ -77,9 +77,10 @@ class SocketParticipantController extends Controller
             DB::commit();
 
             return $socketParticipant;
-        } catch(Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
         }
+
         return redirect()->route('index');
     }
 }

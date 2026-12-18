@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreTalksCategoriesRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreTalksCategoriesRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreTalksCategoriesRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreTalksCategoriesRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreTalksCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreTalksCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -105,8 +92,5 @@ class StoreTalksCategoriesRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

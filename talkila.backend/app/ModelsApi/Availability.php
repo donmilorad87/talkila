@@ -3,7 +3,9 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\Availability
@@ -14,11 +16,12 @@ use App\Scopes\UserApiScope;
  * @property int|null $state
  * @property string|null $start_time
  * @property string|null $end_time
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Availability newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Availability newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Availability query()
@@ -32,6 +35,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|Availability whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Availability whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Availability whereWeekday($value)
+ *
  * @mixin \Eloquent
  */
 class Availability extends Models\Availability
@@ -41,7 +45,7 @@ class Availability extends Models\Availability
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

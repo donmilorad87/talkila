@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Pages;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyPagesRequest
- * @package App\Http\Requests
  */
 class MassDestroyPagesRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyPagesRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:languages_profils,id',
         ];
     }

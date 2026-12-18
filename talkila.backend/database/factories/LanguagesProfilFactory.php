@@ -1,11 +1,12 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
+use App\Models\Language;
 use App\Models\LanguagesProfil;
 use App\Models\User;
-use App\Models\Language;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 
 $factory->define(LanguagesProfil::class, function (Faker $faker) use ($factory) {
     return [

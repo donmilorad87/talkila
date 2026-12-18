@@ -17,7 +17,7 @@ function openAcc(accordionElement) {
     accordionElement.getElementsByTagName('p')[0].addEventListener('mouseup', openAccHelper2)
     accordionElement.getElementsByTagName('p')[0].addEventListener('dblclick', openAccHelper3)
 
-    let accordionElementP = accordionElement.getElementsByTagName('p')[0]
+    const accordionElementP = accordionElement.getElementsByTagName('p')[0]
 
     function throttle(f, delay) {
         let timer = 0;

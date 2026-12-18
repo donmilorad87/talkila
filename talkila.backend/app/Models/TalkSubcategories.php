@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 
 class TalkSubcategories extends Model
 {
-    use SoftDeletes, Auditable, Serializable, RoutedByName, Searchable, Filterable;
+    use Auditable, Filterable, RoutedByName, Searchable, Serializable, SoftDeletes;
 
     public $table = 'talk_subcategories';
 
@@ -55,7 +55,7 @@ class TalkSubcategories extends Model
      */
     public function __construct(array $attributes = [])
     {
-        $this->filters = new Filters();
+        $this->filters = new Filters;
 
         parent::__construct($attributes);
     }
@@ -73,7 +73,6 @@ class TalkSubcategories extends Model
         return $this->belongsTo(TalkCategories::class, 'talk_categories_id', 'id');
     }
 
-
     /* Methods
        ============================== */
 
@@ -85,13 +84,14 @@ class TalkSubcategories extends Model
      *
      * @return mixed
      */
-    public function getNameAttribute() {
+    public function getNameAttribute()
+    {
         switch (Str::upper(session('language'))) {
-            case('DE'):
+            case 'DE':
                 return $this->german;
-            case('HR'):
+            case 'HR':
                 return $this->croatian;
-            case('PL'):
+            case 'PL':
                 return $this->polish;
             default:
                 return $this->english;

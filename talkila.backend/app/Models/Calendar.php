@@ -12,12 +12,16 @@ class Calendar extends Model
 {
     use HasFactory, SoftDeletes;
 
-    const GOOGLE  = 1;
+    const GOOGLE = 1;
+
     const OUTLOOK = 2;
-    const YAHOO   = 3;
+
+    const YAHOO = 3;
 
     const INACTIVE = 0;
-    const ACTIVE   = 1;
+
+    const ACTIVE = 1;
+
     /**
      * The attributes that are mass assignable.
      */
@@ -40,8 +44,6 @@ class Calendar extends Model
 
     /**
      * User that owns the Calendars.
-     *
-     * @return BelongsTo
      */
     public function user(): BelongsTo
     {
@@ -50,8 +52,6 @@ class Calendar extends Model
 
     /**
      * Calendar Account that owns the Calendars.
-     *
-     * @return BelongsTo
      */
     public function calendarAccount(): BelongsTo
     {
@@ -60,8 +60,6 @@ class Calendar extends Model
 
     /**
      * Events associated with the Calendar.
-     *
-     * @return BelongsToMany
      */
     public function events(): BelongsToMany
     {

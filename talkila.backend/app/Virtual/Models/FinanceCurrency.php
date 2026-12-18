@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="FinanceCurrency",
  *     description="FinanceCurrency - model",
+ *
  *     @OA\Xml(
  *         name="FinanceCurrency"
  *     )
  * )
  */
-
 class FinanceCurrency
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - int",
@@ -24,13 +25,11 @@ class FinanceCurrency
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="iso_code",
      *      description="iso_code - string",
@@ -40,11 +39,9 @@ class FinanceCurrency
      *
      * @var string
      */
-
     public $iso_code;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="short_code",
      *      description="short_code - string",
@@ -54,11 +51,9 @@ class FinanceCurrency
      *
      * @var string
      */
-
     public $short_code;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="name",
      *      description="name - string",
@@ -68,11 +63,9 @@ class FinanceCurrency
      *
      * @var string
      */
-
     public $name;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="value",
      *      description="value - string",
@@ -82,11 +75,9 @@ class FinanceCurrency
      *
      * @var string
      */
-
     public $value;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="symbol",
      *      description="symbol - string",
@@ -96,11 +87,9 @@ class FinanceCurrency
      *
      * @var string
      */
-
     public $symbol;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -111,11 +100,9 @@ class FinanceCurrency
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -126,11 +113,9 @@ class FinanceCurrency
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -141,21 +126,16 @@ class FinanceCurrency
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="financeCurrenciesPayouts",
      *      description="financeCurrenciesPayouts - Payout",
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\Payout
+     * @var Payout
      */
-
     public $financeCurrenciesPayouts;
-
-
 }

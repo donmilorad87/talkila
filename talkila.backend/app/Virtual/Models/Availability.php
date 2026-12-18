@@ -9,6 +9,7 @@ use Time;
  * @OA\Schema(
  *     title="Availability",
  *     description="Availability model",
+ *
  *     @OA\Xml(
  *         name="Availability"
  *     )
@@ -16,7 +17,6 @@ use Time;
  */
 class Availability
 {
-
     /**
      * @OA\Property(
      *      title="User ID",
@@ -25,9 +25,10 @@ class Availability
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
     public $user_id;
+
     /**
      * @OA\Property(
      *      title="Weekday",
@@ -36,10 +37,10 @@ class Availability
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $weekday;
+
     /**
      * @OA\Property(
      *      title="State",
@@ -48,10 +49,10 @@ class Availability
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
+
     /**
      * @OA\Property(
      *     title="ID",
@@ -60,9 +61,10 @@ class Availability
      *     example=1
      * )
      *
-     * @var integer
+     * @var int
      */
     private $id;
+
     /**
      * @OA\Property(
      *     title="User",
@@ -72,6 +74,7 @@ class Availability
      * @var User
      */
     private $user;
+
     /**
      * @OA\Property(
      *     title="Start time",
@@ -107,7 +110,7 @@ class Availability
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $created_at;
 
@@ -120,7 +123,7 @@ class Availability
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $updated_at;
 
@@ -133,8 +136,7 @@ class Availability
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $deleted_at;
-
 }

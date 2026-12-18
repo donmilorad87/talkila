@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticBlockedUser;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreStaticBlockedUserRequest
- * @package App\Http\Requests
  */
 class StoreStaticBlockedUserRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreStaticBlockedUserRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

@@ -25,15 +25,15 @@ class ProfilCvController extends Controller
 
         if ($request->ajax()) {
             $query = ProfilCv::with(['user', 'profession'])->select(sprintf('%s.*', (new ProfilCv)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'profil_cv_show';
-                $editGate      = 'profil_cv_edit';
-                $deleteGate    = 'profil_cv_delete';
+                $viewGate = 'profil_cv_show';
+                $editGate = 'profil_cv_edit';
+                $deleteGate = 'profil_cv_delete';
                 $crudRoutePart = 'profile-cvs';
 
                 return view('partials.datatablesActions', compact(
@@ -46,18 +46,18 @@ class ProfilCvController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
             });
 
             $table->editColumn('type', function ($row) {
-                return $row->type ? $row->type : "";
+                return $row->type ? $row->type : '';
             });
 
             $table->editColumn('company_name', function ($row) {
-                return $row->company_name ? $row->company_name : "";
+                return $row->company_name ? $row->company_name : '';
             });
             $table->addColumn('profession_english', function ($row) {
                 return $row->profession ? $row->profession->english : '';
@@ -68,7 +68,7 @@ class ProfilCvController extends Controller
             return $table->make(true);
         }
 
-        $users              = User::get()->pluck('email')->toArray();
+        $users = User::get()->pluck('email')->toArray();
         $static_professions = StaticProfession::get()->pluck('english')->toArray();
 
         return view('admin.profilCvs.index', compact('users', 'static_professions'));
@@ -87,7 +87,7 @@ class ProfilCvController extends Controller
 
     public function store(StoreProfilCvRequest $request)
     {
-            $profilCv       = ProfilCv::create($request->all());
+        $profilCv = ProfilCv::create($request->all());
 
         return redirect()->route('admin.profile-cvs.index');
     }
@@ -127,12 +127,12 @@ class ProfilCvController extends Controller
 
             $query = ProfilCv::where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'profil_cv_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'profil_cv_delete';
                 $crudRoutePart = 'profile-cvs';
 
                 return view('partials.datatablesActions', compact(

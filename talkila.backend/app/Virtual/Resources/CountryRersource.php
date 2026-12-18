@@ -9,6 +9,7 @@ use App\Virtual\Models\Country;
  *     type="object",
  *     title="CountryResource",
  *     description="Country resource",
+ *
  *     @OA\Xml(
  *         name="CountryResource"
  *     )

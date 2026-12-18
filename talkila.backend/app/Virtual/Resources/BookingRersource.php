@@ -9,6 +9,7 @@ use App\Virtual\Models\Booking;
  *     type="object",
  *     title="BookingResource",
  *     description="Booking resource",
+ *
  *     @OA\Xml(
  *         name="BookingResource"
  *     )

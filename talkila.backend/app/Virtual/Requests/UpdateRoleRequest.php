@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateRoleRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateRoleRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateRoleRequest
      *
      * @var string
      */
-
     public $title;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateRoleRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateRoleRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,10 +77,5 @@ class UpdateRoleRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
 }

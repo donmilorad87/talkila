@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserReportType;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyUserReportTypeRequest
- * @package App\Http\Requests
  */
 class MassDestroyUserReportTypeRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyUserReportTypeRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:user_report_types,id',
         ];
     }

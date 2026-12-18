@@ -48,24 +48,20 @@ class PayoutsController extends Controller
      */
     public function __construct()
     {
-        $this->user    = new User();
-        $this->booking = new Booking();
-        $this->payout  = new Payout();
+        $this->user = new User;
+        $this->booking = new Booking;
+        $this->payout = new Payout;
     }
 
     /**
      * Display a listing of the resource.
-     *
-     * @param  Request  $request
-     *
-     * @return View
      */
     public function index(Request $request): View
     {
         return view('admin.payout.index', [
-            'revenue'     => $this->getNumberFormat($this->payout->getRevenue()),
-            'commission'  => $this->getNumberFormat($this->payout->getCommission()),
-            'payout'      => $this->getNumberFormat($this->payout->getPayout()),
+            'revenue' => $this->getNumberFormat($this->payout->getRevenue()),
+            'commission' => $this->getNumberFormat($this->payout->getCommission()),
+            'payout' => $this->getNumberFormat($this->payout->getPayout()),
             'transaction' => $this->payout->getTransactionsCount(),
         ]);
     }
@@ -109,9 +105,9 @@ class PayoutsController extends Controller
     public function details()
     {
         return view('admin.payout.details', [
-            'revenue'     => $this->getNumberFormat($this->payout->getRevenue()),
-            'commission'  => $this->getNumberFormat($this->payout->getCommission()),
-            'payout'      => $this->getNumberFormat($this->payout->getPayout()),
+            'revenue' => $this->getNumberFormat($this->payout->getRevenue()),
+            'commission' => $this->getNumberFormat($this->payout->getCommission()),
+            'payout' => $this->getNumberFormat($this->payout->getPayout()),
             'transaction' => $this->payout->getTransactionsCount(),
         ]);
     }
@@ -119,14 +115,14 @@ class PayoutsController extends Controller
     public function show(Payout $payout): View
     {
         return view('admin.payout.show', [
-            'user'            => auth()->user(),
-            'payout'          => $payout,
-            'bookings'        => $payout->getBookingsForAdminPage(),
-            'user_payouts'    => $payout->getPayoutData(),
-            'user_revenue'    => $this->getNumberFormat($payout->getPayoutRevenue()),
+            'user' => auth()->user(),
+            'payout' => $payout,
+            'bookings' => $payout->getBookingsForAdminPage(),
+            'user_payouts' => $payout->getPayoutData(),
+            'user_revenue' => $this->getNumberFormat($payout->getPayoutRevenue()),
             'user_commission' => $this->getNumberFormat($payout->getPayoutCommission()),
-            'user_payout'     => $this->getNumberFormat($payout->getBookingsPayout()),
-            'transaction'     => $payout->getBookingsCount(),
+            'user_payout' => $this->getNumberFormat($payout->getBookingsPayout()),
+            'transaction' => $payout->getBookingsCount(),
         ]);
     }
 
@@ -168,10 +164,6 @@ class PayoutsController extends Controller
 
     /**
      * Returns formatted number in EU format.
-     *
-     * @param $number
-     *
-     * @return string
      */
     protected function getNumberFormat($number): string
     {
@@ -181,9 +173,9 @@ class PayoutsController extends Controller
     /**
      * Returns JSON of all Payouts grouped by Month.
      *
-     * @param  Request  $request
      *
      * @return void
+     *
      * @throws Exception
      */
     public function fetchPayoutsByMonth(Request $request)
@@ -191,7 +183,7 @@ class PayoutsController extends Controller
         if ($request->ajax()) {
             $query = $this->payout->getPayoutsByMonth();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('id', function ($row) {
                 return $row->id;
@@ -238,9 +230,9 @@ class PayoutsController extends Controller
     /**
      * Returns JSON of all Suppliers
      *
-     * @param  Request  $request
      *
      * @return void
+     *
      * @throws Exception
      */
     public function fetchSuppliers(Request $request)
@@ -248,7 +240,7 @@ class PayoutsController extends Controller
         if ($request->ajax()) {
             $query = $this->payout->getSuppliers();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('id', function ($row) {
                 return $row->id;
@@ -287,9 +279,9 @@ class PayoutsController extends Controller
     /**
      * Returns JSON of all Suppliers
      *
-     * @param  Request  $request
      *
      * @return void
+     *
      * @throws Exception
      */
     public function fetchSuppliersByMonth(Request $request)
@@ -297,7 +289,7 @@ class PayoutsController extends Controller
         if ($request->ajax()) {
             $query = $this->payout->getSuppliersByMonth($request->input('month'));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('id', function ($row) {
                 return $row->id;
@@ -336,10 +328,9 @@ class PayoutsController extends Controller
     /**
      * Returns JSON of Supplier Payouts by Country.
      *
-     * @param  Payout   $payout
-     * @param  Request  $request
      *
      * @return void
+     *
      * @throws Exception
      */
     public function fetchSupplierPayoutsByCountry(Payout $payout, Request $request)
@@ -347,14 +338,14 @@ class PayoutsController extends Controller
         if ($request->ajax()) {
             $query = $payout->getPayoutData();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('country_of_residence', function ($row) {
                 return $row['country_of_residence'];
             });
 
             $table->editColumn('vat_value', function ($row) {
-                return $row['vat_value'] . '%';
+                return $row['vat_value'].'%';
             });
 
             $table->editColumn('bookings_count', function ($row) {
@@ -390,10 +381,9 @@ class PayoutsController extends Controller
     /**
      * Returns JSON of all Supplier Bookings.
      *
-     * @param  Payout   $payout
-     * @param  Request  $request
      *
      * @return void
+     *
      * @throws Exception
      */
     public function fetchSupplierBookings(Payout $payout, Request $request)
@@ -401,14 +391,14 @@ class PayoutsController extends Controller
         if ($request->ajax()) {
             $query = $payout->getBookingsForAdminPage();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('date', function ($row) {
                 return $row->date;
             });
 
             $table->editColumn('talk', function ($row) {
-                return $row->talk . ($row->parent_id ? " - Extend ({$row->parent_id})" : '');
+                return $row->talk.($row->parent_id ? " - Extend ({$row->parent_id})" : '');
             });
 
             $table->editColumn('revenue', function ($row) {

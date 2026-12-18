@@ -11,10 +11,6 @@ trait Searchable
      * Get all talks for a given category.
      *
      * @param  null  $columns
-     * @param  int   $offset
-     * @param  int   $limit
-     *
-     * @return array
      */
     public function getTalks($columns = null, int $offset = 0, int $limit = 5): array
     {
@@ -33,8 +29,8 @@ trait Searchable
 
         return [
             'talks_count' => count($talks->get()),
-            'filters'     => $this->filters->active($talks->get()),
-            'data'        => $talks->offset($offset)->limit($limit)->get(),
+            'filters' => $this->filters->active($talks->get()),
+            'data' => $talks->offset($offset)->limit($limit)->get(),
         ];
     }
 }

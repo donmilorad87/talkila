@@ -9,6 +9,7 @@ use App\Virtual\Models\Availability;
  *     type="object",
  *     title="AvailabilityResource",
  *     description="Availability resource",
+ *
  *     @OA\Xml(
  *         name="AvailabilityResource"
  *     )

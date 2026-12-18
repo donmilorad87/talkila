@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class SocketRoomErrorRequest
- * @package App\Http\Requests
  */
 class SocketRoomErrorRequest extends FormRequest
 {

@@ -17,6 +17,7 @@ class PayoutProcess extends Command
     /**
      * The console command description.
      * IMPORTANT: NEED TO RUN AT 27 day of every month
+     *
      * @var string
      */
     protected $description = 'Bookings State Management';
@@ -38,7 +39,7 @@ class PayoutProcess extends Command
      */
     public function handle()
     {
-        $static_matric = new PayoutAndBookingsManagementController();
+        $static_matric = new PayoutAndBookingsManagementController;
         $static_matric->processPayoutPerMonth();
     }
 }

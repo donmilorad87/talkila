@@ -19,8 +19,6 @@ class PartnerController extends Controller
 {
     /**
      * User model.
-     *
-     * @var User
      */
     protected User $user;
 
@@ -29,15 +27,13 @@ class PartnerController extends Controller
      */
     public function __construct()
     {
-        $this->user = new User();
+        $this->user = new User;
     }
 
     /**
      * Retrieve Partner via identifier.
      *
      * @param  string|int  $identifier
-     *
-     * @return JsonResponse
      */
     public function show($identifier): JsonResponse
     {
@@ -49,17 +45,17 @@ class PartnerController extends Controller
                 'name',
                 'slug',
                 'logo',
-                'url'
+                'url',
             ])
             ->first();
 
         if (! $partner) {
-            throw new ModelNotFoundException();
+            throw new ModelNotFoundException;
         }
 
         return response()->success([
             'message' => 'Partner retrieved successfully.',
-            'data'    => $partner,
+            'data' => $partner,
         ]);
     }
 
@@ -74,7 +70,7 @@ class PartnerController extends Controller
 
     public function logout(PartnerLogoutRequest $request)
     {
-        if (!$request->user('partner')) {
+        if (! $request->user('partner')) {
             return response()->error('Unauthorized.', 401);
         }
 
@@ -91,59 +87,56 @@ class PartnerController extends Controller
     /**
      * Save the user data to Partner Users table.
      *
-     * @param  PartnerSaveRequest  $request
-     * @param  Partner             $partner
      *
-     * @return JsonResponse
      * @throws Throwable
      */
     public function save(PartnerSaveRequest $request, Partner $partner): JsonResponse
     {
         try {
-            $email            = $request->input('email');
-            $username         = $request->input('username');
-            $isVerified       = $this->user->isVerified($email);
-            $isUniqueEmail    = $this->user->hasUniqueEmail($email);
+            $email = $request->input('email');
+            $username = $request->input('username');
+            $isVerified = $this->user->isVerified($email);
+            $isUniqueEmail = $this->user->hasUniqueEmail($email);
             $isUniqueUsername = $this->user->hasUniqueUsername($username);
-            $type             = $isUniqueEmail
+            $type = $isUniqueEmail
                 ? Partner::NEW_ACCOUNT
                 : ($isVerified ? Partner::HAS_ACCOUNT_VERIFIED : Partner::HAS_ACCOUNT_NOT_VERIFIED);
-            $errors           = [];
-            $response         = [
+            $errors = [];
+            $response = [
                 'success' => true,
                 'message' => 'Partner account saved.',
-                'data'    => [
+                'data' => [
                     'type' => $type,
                 ],
             ];
 
             if ($type === Partner::NEW_ACCOUNT) {
-                if (!$username) {
+                if (! $username) {
                     $errors['username'] = [
                         __('ATTRIBUTE_REQUIRED', ['attribute' => 'username']),
                     ];
                 }
 
-                if (!$isUniqueUsername) {
-                    $errors['username']            = [
+                if (! $isUniqueUsername) {
+                    $errors['username'] = [
                         __('ATTRIBUTE_UNIQUE', ['attribute' => 'username']),
                     ];
                     $response['data']['suggested'] = $this->user->generateUsername($username, 5);
                 }
             }
 
-            if (!empty($errors) && $type === Partner::NEW_ACCOUNT) {
+            if (! empty($errors) && $type === Partner::NEW_ACCOUNT) {
                 $response['data']['errors'] = $errors;
             }
 
             $partner->createAccount($request->validated(), $isUniqueEmail);
 
-            Log::notice("\n\n" . '::PartnerController::save::$response');
+            Log::notice("\n\n".'::PartnerController::save::$response');
             Log::notice(json_encode($response));
 
             return response()->json($response);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_12000, self::class, __FUNCTION__);
 
             return response()->error(__('SOMETHING_WENT_WRONG'));
@@ -153,13 +146,11 @@ class PartnerController extends Controller
     /**
      * Create a new User and attach it to the Partner if possible.
      *
-     * @param  PartnerCreateRequest  $request
-     * @param  Partner               $partner
      *
      * @return mixed
      */
     public function create(PartnerCreateRequest $request, Partner $partner)
     {
-        return (new AuthController())->register($request);
+        return (new AuthController)->register($request);
     }
 }

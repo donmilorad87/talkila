@@ -23,19 +23,19 @@ function initStep3Validation() {
 
     if (document.getElementById("step3-form")) {
 
-        let submitBtn = document.getElementById("submit-btn")
+        const submitBtn = document.getElementById("submit-btn")
         submitBtn.addEventListener("click", handleSubmit)
 
         function handleSubmit(e) {
             e.preventDefault()
             showLoading()
-            let days = document.getElementsByClassName("date-scheduler-wrap")[0].children
-            let available = document.getElementById("availableCheckbox")
-            let startTime = document.getElementsByClassName("startTime")[0].textContent.trim()
-            let endTime = document.getElementsByClassName("endTime")[0].textContent.trim()
+            const days = document.getElementsByClassName("date-scheduler-wrap")[0].children
+            const available = document.getElementById("availableCheckbox")
+            const startTime = document.getElementsByClassName("startTime")[0].textContent.trim()
+            const endTime = document.getElementsByClassName("endTime")[0].textContent.trim()
 
             function getCurrentDay() {
-                let day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+                const day = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
                 for (let i = 0; i < days.length; i++) {
                     if (days[i].classList.contains("active")) {
                         return { day: day[days[i].dataset.index], dayIndex: days[i].dataset.index }
@@ -44,7 +44,7 @@ function initStep3Validation() {
             }
 
 
-            let postData = {
+            const postData = {
                 dayIndex: getCurrentDay().dayIndex,
                 available: true,
                 startTime: startTime,
@@ -53,13 +53,13 @@ function initStep3Validation() {
 
             }
 
-            let postStatus = {}
+            const postStatus = {}
 
             endTimeHandler()
 
             function endTimeHandler() {
-                let element = document.getElementsByClassName("endTime")[0]
-                let params = { element: element, startTime: startTime.replace(/\D/g, ''), endTime: endTime.replace(/\D/g, '') }
+                const element = document.getElementsByClassName("endTime")[0]
+                const params = { element: element, startTime: startTime.replace(/\D/g, ''), endTime: endTime.replace(/\D/g, '') }
                 postStatus["timeStatus"] = timeCheck(params)
             }
 
@@ -92,7 +92,7 @@ function initStep3Validation() {
                 if (window.addAvailabilityPointer === 1) {
                     state = 1
                 } else if (window.addAvailabilityPointer === 2) {
-                    let states = document.getElementById('availabilitesInnerCont').getElementsByClassName('date-time')
+                    const states = document.getElementById('availabilitesInnerCont').getElementsByClassName('date-time')
 
 
 

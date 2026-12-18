@@ -3,7 +3,7 @@ export function pauseTalks() {
 
         if (document.getElementById('categorySubcategoryTalksTable').getElementsByClassName('switcher')[0]) {
 
-            let switches = document.getElementById('categorySubcategoryTalksTable').getElementsByClassName('switcher')
+            const switches = document.getElementById('categorySubcategoryTalksTable').getElementsByClassName('switcher')
             for (let i = 0; i < switches.length; i++) {
 
                 switches[i].getElementsByTagName('input')[0].addEventListener('change', function () {
@@ -36,15 +36,15 @@ export function pauseTalks() {
     }
 
     function pauseTalk(talkId, parent = false, pauseStateBefore) {
-        let url = '/frontend/api/pause-talk/' + talkId
-        let params = {
+        const url = '/frontend/api/pause-talk/' + talkId
+        const params = {
             _token: document.querySelector("meta[name='csrf-token']").getAttribute("content")
         }
-        let xhr = new XMLHttpRequest();
+        const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.responseText)
+                const response = JSON.parse(this.responseText)
 
                 if (response.success == true) {
                     toastify(response.message)
@@ -81,15 +81,15 @@ export function pauseTalks() {
     }
 
     function unPauseTalk(talkId, parent = false, pauseStateBefore) {
-        let url = '/frontend/api/unpause-talk/' + talkId
-        let params = {
+        const url = '/frontend/api/unpause-talk/' + talkId
+        const params = {
             _token: document.querySelector("meta[name='csrf-token']").getAttribute("content")
         }
-        let xhr = new XMLHttpRequest();
+        const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.responseText)
+                const response = JSON.parse(this.responseText)
 
                 if (response.success == true) {
 
@@ -167,19 +167,19 @@ export function deleteTalk() {
             function removeCourse() {
 
                 try {
-                    let courseId = document.getElementById('acceptRemovingCourse').dataset.talkId
+                    const courseId = document.getElementById('acceptRemovingCourse').dataset.talkId
 
                     let cancelFutureBookingState = ''
                     if (document.getElementById('cancel_bookings').checked) {
                         cancelFutureBookingState = '?cancel_bookings=true'
                     }
 
-                    let xhr = new XMLHttpRequest()
+                    const xhr = new XMLHttpRequest()
 
                     xhr.onreadystatechange = function () {
                         if (this.readyState == 4 && this.status == 200) {
 
-                            let response = JSON.parse(this.responseText)
+                            const response = JSON.parse(this.responseText)
 
                             if (response.success == true) {
 

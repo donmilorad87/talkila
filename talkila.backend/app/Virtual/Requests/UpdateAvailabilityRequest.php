@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateAvailabilityRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $weekday;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateAvailabilityRequest
      *
      * @var time
      */
-
     public $start_time;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateAvailabilityRequest
      *
      * @var time
      */
-
     public $end_time;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -143,10 +127,7 @@ class UpdateAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
 }

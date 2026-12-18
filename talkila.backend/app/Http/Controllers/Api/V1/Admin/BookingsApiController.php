@@ -20,7 +20,6 @@ use App\Jobs\NotifyClientTalkCanceled;
 use App\Jobs\NotifyTeacherTalkBooked;
 use App\Jobs\NotifyTeacherTalkCanceled;
 use App\Jobs\NotifyTeacherTalkPostpond;
-use App\Mail\BookingCancellation;
 use App\Mail\BookingCancellationClient;
 use App\Mail\BookingCancellationSupplier;
 use App\Mail\BookingConfirmationClient;
@@ -46,7 +45,9 @@ use App\ModelsApi\Talk;
 use App\ModelsApi\User;
 use Carbon\Carbon;
 use Gate;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -69,6 +70,7 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Get list of Bookings",
  *      description="Returns list of Bookings",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -89,15 +91,20 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Get requested fields from form and create new Booking",
  *      description="Get requested fields from form and create new Booking",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreBookingRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/Booking")
  *       ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -107,7 +114,6 @@ use Symfony\Component\HttpFoundation\Response;
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -117,15 +123,18 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Get Booking information",
  *      description="Returns Booking data",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Booking id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -147,19 +156,24 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Get Booking update information",
  *      description="Get requested fields from form and update requested Booking",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Booking id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateBookingRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -181,15 +195,18 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Delete Booking",
  *      description="Take requested Booking and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Booking id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -211,6 +228,7 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Delete Bookings",
  *      description="Take requested Bookings and delete it from system",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -225,7 +243,6 @@ use Symfony\Component\HttpFoundation\Response;
  * )
  */
 
-
 /**
  * @OA\Post(
  *      path="/v1/api/v1/future-bookings/{id}",
@@ -233,15 +250,18 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"Bookings"},
  *      summary="Get Future bookings for requested user for next two month",
  *      description="Get Future bookings for requested user for next two month",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Id of requested user",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -466,7 +486,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class BookingsApiController extends Controller
 {
-    const JURE          = 228;
+    const JURE = 228;
+
     const ALLOWED_USERS = [
         229,
         230,
@@ -482,14 +503,12 @@ class BookingsApiController extends Controller
     ];
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function index(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::BookingsApiController::index::$request');
+            Log::notice("\n\n".'::BookingsApiController::index::$request');
             Log::notice($request->all());
 
             $userBookings = Talk::query()
@@ -509,29 +528,29 @@ class BookingsApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::index::$request');
+                Log::notice("\n\n".'::BookingsApiController::index::$request');
                 Log::notice($request->all());
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => $bookings,
+                'data' => $bookings,
                 'message' => 'List of all bookings',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::BookingsApiController::index::$response');
+            Log::notice("\n\n".'::BookingsApiController::index::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2300, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2300,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2300,
                 'success' => false,
             ], 500);
         }
@@ -539,38 +558,37 @@ class BookingsApiController extends Controller
 
     /**
      * @param  StoreBookingRequest  $request
-     * @param                       $socketBooking
      */
     public function store(Request $request, $socketBooking = false)
     {
         DB::beginTransaction();
         try {
-            Log::notice("\n\n" . '::BookingApiController::store::$request');
+            Log::notice("\n\n".'::BookingApiController::store::$request');
             Log::notice($request->all());
             $newBookingData = $request->all();
 
-            if (!empty($newBookingData['start_call_time'])) {
-                $startCallRequest = $request->input('start_call') . ' ' . $request->input('start_call_time') . ':00';
+            if (! empty($newBookingData['start_call_time'])) {
+                $startCallRequest = $request->input('start_call').' '.$request->input('start_call_time').':00';
             } else {
                 $startCallRequest = $request->input('start_call');
             }
 
-            $timezone               = $request->input('timezone_offset') * -1 ?: ($request->user()->timezone != '' ? $request->user()->timezone : $request->header('Time-Zone-Offset-UTC'));
-            $requestTimezoneHour    = abs((int)(($timezone) / 60));
-            $requestTimezoneMinutes = abs((int)(($timezone) % 60));
-            $requestTimezoneSign    = $timezone < 0 ? '+' : '-';
-            $talkId                 = $request->input('talk_id');
+            $timezone = $request->input('timezone_offset') * -1 ?: ($request->user()->timezone != '' ? $request->user()->timezone : $request->header('Time-Zone-Offset-UTC'));
+            $requestTimezoneHour = abs((int) (($timezone) / 60));
+            $requestTimezoneMinutes = abs((int) (($timezone) % 60));
+            $requestTimezoneSign = $timezone < 0 ? '+' : '-';
+            $talkId = $request->input('talk_id');
 
-            $date                         = date('Y-m-d H:i:00', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime(str_replace('/', '-', $startCallRequest))));
+            $date = date('Y-m-d H:i:00', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime(str_replace('/', '-', $startCallRequest))));
             $newBookingData['start_call'] = $startCall = $date;
 
-            $anonym    = $request->input('anonym');
+            $anonym = $request->input('anonym');
             $bookingId = $request->input('booking_id');
 
             if ($request->has('fake_user_id')) {
                 $users = \App\Models\User::query()->find($request->input('fake_user_id'));
 
-                if (!$users instanceof Collection) {
+                if (! $users instanceof Collection) {
                     $users = [$users];
                 }
             } else {
@@ -582,14 +600,14 @@ class BookingsApiController extends Controller
 
                 if (empty($talkId)) {
                     $response = response()->json([
-                        'errors'  => [
+                        'errors' => [
                             'talk_id' => 'Talk id is required for field.',
                         ],
                         'message' => 'Talk id is required for booking store.',
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                    Log::notice("\n\n".'::BookingsApiController::store::$response');
                     Log::notice($response);
 
                     return $response;
@@ -599,7 +617,7 @@ class BookingsApiController extends Controller
                 if (Talk::find($talkId)->supplier->id != self::JURE && in_array($request->user()->id, self::ALLOWED_USERS)) {
                     return response()->error([
                         'message' => __('TEST_ACCOUNT_BOOKING_ERROR'),
-                        'errors'  => [
+                        'errors' => [
                             'booking_restriction' => [
                                 __('TEST_ACCOUNT_BOOKING_ERROR'),
                             ],
@@ -612,19 +630,19 @@ class BookingsApiController extends Controller
                     ->where('state', Talk::STATE['valid'])
                     ->first();
 
-                if (!empty($request->input('duration'))) {
+                if (! empty($request->input('duration'))) {
                     $duration = $request->input('duration');
                 } else {
                     $duration = $talk['duration'];
                 }
 
-                if (!isset($talk['anonym_call'])) {
+                if (! isset($talk['anonym_call'])) {
                     $response = response()->json([
-                        'message' => 'No Talk Found for talk_id: ' . $talkId,
+                        'message' => 'No Talk Found for talk_id: '.$talkId,
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                    Log::notice("\n\n".'::BookingsApiController::store::$response');
                     Log::notice($response);
 
                     return $response;
@@ -638,7 +656,7 @@ class BookingsApiController extends Controller
                         'success' => true,
                     ], 200);
 
-                    Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                    Log::notice("\n\n".'::BookingsApiController::store::$response');
                     Log::notice($response);
 
                     return $response;
@@ -647,33 +665,33 @@ class BookingsApiController extends Controller
                 // if ($talk['talk_type'] == Talk::TALK_TYPE['group']) {
                 if ($talk['call_type'] == CallTypes::GROUP) {
                     if ($request->has('admin_panel')) {
-                        $endCallTime                = date('Y-m-d H:i:00', strtotime('+' . $duration . ' minutes', strtotime($startCall)));
+                        $endCallTime = date('Y-m-d H:i:00', strtotime('+'.$duration.' minutes', strtotime($startCall)));
                         $newBookingData['end_call'] = $endCallTime;
                     } else {
-                        $endCallTime                = $talk['end_time_call'];
-                        $startCallDate              = date('Y-m-d', strtotime($startCall));
-                        $newBookingData['end_call'] = $startCallDate . ' ' . $endCallTime;
+                        $endCallTime = $talk['end_time_call'];
+                        $startCallDate = date('Y-m-d', strtotime($startCall));
+                        $newBookingData['end_call'] = $startCallDate.' '.$endCallTime;
                     }
                 } else {
                     $startCallTime = $startCall;
-                    $endCallTime   = date('Y-m-d H:i:00', strtotime('+' . $duration . ' minutes', strtotime($startCallTime)));
+                    $endCallTime = date('Y-m-d H:i:00', strtotime('+'.$duration.' minutes', strtotime($startCallTime)));
 
                     $newBookingData['end_call'] = $endCallTime;
                 }
 
-                if ($request->has('socket_room_booking') && !empty($request->input('socket_room_booking'))) {
+                if ($request->has('socket_room_booking') && ! empty($request->input('socket_room_booking'))) {
                     $delayMinutes = 0;
                 } else {
                     $delayMinutes = 15;
                 }
 
                 $newBookingData['start_date'] = date('Y-m-d', strtotime($newBookingData['start_call']));
-                $newBookingData['end_date']   = date('Y-m-d', strtotime($newBookingData['end_call']));
+                $newBookingData['end_date'] = date('Y-m-d', strtotime($newBookingData['end_call']));
                 $newBookingData['start_time'] = date('H:i:s', strtotime($newBookingData['start_call']));
-                $newBookingData['end_time']   = date('H:i:s', strtotime($newBookingData['end_call']));
+                $newBookingData['end_time'] = date('H:i:s', strtotime($newBookingData['end_call']));
 
-                $startCallTimeCheck = date('Y-m-d H:i:00', strtotime('-' . $delayMinutes . ' minutes', strtotime($newBookingData['start_call'])));
-                $endCallTimeCheck   = date('Y-m-d H:i:00', strtotime('+' . $delayMinutes . ' minutes', strtotime($newBookingData['end_call'])));
+                $startCallTimeCheck = date('Y-m-d H:i:00', strtotime('-'.$delayMinutes.' minutes', strtotime($newBookingData['start_call'])));
+                $endCallTimeCheck = date('Y-m-d H:i:00', strtotime('+'.$delayMinutes.' minutes', strtotime($newBookingData['end_call'])));
 
                 $isBookingBooked = Booking::query()
                     ->where('teacher_user_id', $talk['teacher_user_id'])
@@ -689,25 +707,25 @@ class BookingsApiController extends Controller
 
                         $q->orWhere('start_call', $startCallTimeCheck)->orWhere('end_call', $endCallTimeCheck);
 
-                        $q->orWhere(function ($q2) use ($startCallTimeCheck, $endCallTimeCheck) {
+                        $q->orWhere(function ($q2) use ($startCallTimeCheck) {
                             $q2->whereRaw("'{$startCallTimeCheck}' > start_call")->whereRaw("'{$startCallTimeCheck}' < end_call");
                         });
                     });
 
-                if (!empty($bookingId)) {
+                if (! empty($bookingId)) {
                     $isBookingBooked->where('id', '!=', $bookingId);
                 }
 
                 // Check for available slots if talks is for group talk
 
                 $copiedBookingBooked = clone $isBookingBooked;
-                $isBookingBooked     = $isBookingBooked->exists();
-                $bookedTalksCount    = 0;
+                $isBookingBooked = $isBookingBooked->exists();
+                $bookedTalksCount = 0;
 
                 /* Call Type Change */
                 // if ($talk['talk_type'] == Talk::TALK_TYPE['group']) {
                 if ($talk['call_type'] == CallTypes::GROUP) {
-                    $bookedTalksCount    = Booking::query()->where('talk_id', $talk)->whereDate('start_date', $newBookingData['start_date'])->get()->count();
+                    $bookedTalksCount = Booking::query()->where('talk_id', $talk)->whereDate('start_date', $newBookingData['start_date'])->get()->count();
                     $copiedBookingBooked = $copiedBookingBooked->where('participant_user_id', $participantUserId)->exists();
 
                     if ($copiedBookingBooked) {
@@ -716,7 +734,7 @@ class BookingsApiController extends Controller
                             'success' => false,
                         ], 200);
 
-                        Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                        Log::notice("\n\n".'::BookingsApiController::store::$response');
                         Log::notice($response);
 
                         return $response;
@@ -725,13 +743,13 @@ class BookingsApiController extends Controller
 
                 /* Call Type Change */
                 // if (($talk['talk_type'] == Talk::TALK_TYPE['group'] && $bookedTalksCount >= $talk['max_participiants']) || ($talk['talk_type'] == Talk::TALK_TYPE['face_to_face'] && $isBookingBooked)) {
-                if (($talk['call_type'] == CallTypes::GROUP && $bookedTalksCount >= $talk['max_participiants']) || ($talk['call_type'] == CallTypes::ONE_TO_ONE && $isBookingBooked && !$request->input('admin_panel'))) {
+                if (($talk['call_type'] == CallTypes::GROUP && $bookedTalksCount >= $talk['max_participiants']) || ($talk['call_type'] == CallTypes::ONE_TO_ONE && $isBookingBooked && ! $request->input('admin_panel'))) {
                     $response = response()->json([
                         'message' => 'No free time for booking',
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                    Log::notice("\n\n".'::BookingsApiController::store::$response');
                     Log::notice($response);
 
                     return $response;
@@ -739,11 +757,11 @@ class BookingsApiController extends Controller
 
                 if ($anonym == 1 && $talk['anonym_call'] != Talk::ANONYM_CALL['allowed']) {
                     $response = response()->json([
-                        'message' => 'Anonymous call is not allowed for talk_id: ' . $talkId,
+                        'message' => 'Anonymous call is not allowed for talk_id: '.$talkId,
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                    Log::notice("\n\n".'::BookingsApiController::store::$response');
                     Log::notice($response);
 
                     return $response;
@@ -767,26 +785,26 @@ class BookingsApiController extends Controller
                 $this->updateDefaultPaymentMethod($request);
 
                 if ($talk['call_type'] == CallTypes::GROUP) {
-                    $this->setTalkTokens((int)$participantUserId, (int)$talk['teacher_user_id']);
+                    $this->setTalkTokens((int) $participantUserId, (int) $talk['teacher_user_id']);
                 }
 
-                $billing   = $request->user()->billing;
-                $vat_id    = $vat_id ?? $billing->countries_id;
+                $billing = $request->user()->billing;
+                $vat_id = $vat_id ?? $billing->countries_id;
                 $vat_value = Country::find($vat_id ?? $billing->countries_id)->vat_value;
 
-                $newBookingData['state']                       = Booking::STATE['paid'];
-                $newBookingData['participant_user_id']         = $participantUserId;
-                $newBookingData['teacher_user_id']             = $talk['teacher_user_id'];
-                $newBookingData['currency']                    = $talk['finance_currencies_id'];
-                $newBookingData['price']                       = $talk['price'];
-                $newBookingData['duration']                    = $duration;
+                $newBookingData['state'] = Booking::STATE['paid'];
+                $newBookingData['participant_user_id'] = $participantUserId;
+                $newBookingData['teacher_user_id'] = $talk['teacher_user_id'];
+                $newBookingData['currency'] = $talk['finance_currencies_id'];
+                $newBookingData['price'] = $talk['price'];
+                $newBookingData['duration'] = $duration;
                 $newBookingData['supplier_billing_address_id'] = $courseTeacher->billing_address_id;
-                $newBookingData['client_billing_address_id']   = $billing->id;
-                $newBookingData['vat_id']                      = $vat_id;
-                $newBookingData['vat']                         = $vat_value;
+                $newBookingData['client_billing_address_id'] = $billing->id;
+                $newBookingData['vat_id'] = $vat_id;
+                $newBookingData['vat'] = $vat_value;
 
                 $newBooking = Booking::create($newBookingData);
-                $partner    = $newBooking->supplier->partner;
+                $partner = $newBooking->supplier->partner;
 
                 if ($partner) {
                     $dashboard = $partner->dashboard();
@@ -796,10 +814,10 @@ class BookingsApiController extends Controller
                      * 1. Update 'total_bookings'
                      * 2. Update 'total_revenue'
                      */
-                    if (!$bookingId) {
+                    if (! $bookingId) {
                         $dashboard->update([
                             'total_bookings' => DB::raw('total_bookings + 1'),
-                            'total_revenue'  => DB::raw("total_revenue + $newBooking->price"),
+                            'total_revenue' => DB::raw("total_revenue + $newBooking->price"),
                         ]);
                     }
 
@@ -821,47 +839,46 @@ class BookingsApiController extends Controller
                         $this->createCalendarEvent($request, $calendar_account, $bookingId, $newBooking);
                     }
                 } catch (\Exception $exception) {
-                    Log::notice("Error while creating Calendar Event");
-                    Log::notice("{$exception->getFile()} {$exception->getMessage()} {$exception->getLine()}",);
+                    Log::notice('Error while creating Calendar Event');
+                    Log::notice("{$exception->getFile()} {$exception->getMessage()} {$exception->getLine()}");
                 }
 
                 $notificationData = [
-                    'user_id'    => $newBooking->participant_user_id,
-                    'type'       => $talk['headline'],
+                    'user_id' => $newBooking->participant_user_id,
+                    'type' => $talk['headline'],
                     'param_type' => 'name_of_talk',
-                    'param_id'   => $newBooking->id,
-                    'talkName'   => $talk['headline'],
-                    'value'      => Notifications::VALUE['new_booking'],
+                    'param_id' => $newBooking->id,
+                    'talkName' => $talk['headline'],
+                    'value' => Notifications::VALUE['new_booking'],
                 ];
-                $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+                $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
                 // The teacher gets the same in-app notification ("You have a new booking: …").
                 $notificationData['user_id'] = $newBooking->teacher_user_id;
                 NotificationsApiController::sendNotification($request, $notificationData);
 
-                Log::notice("\n\n" . '::BookingsApiController::store::$notification');
+                Log::notice("\n\n".'::BookingsApiController::store::$notification');
                 Log::notice($notification);
 
                 if ($bookingId > 0) {
                     $requestedBooking = Booking::query()->where('id', $bookingId)->first();
 
-                    if ($request->has('socket_room_booking') && !empty($request->input('socket_room_booking'))) {
+                    if ($request->has('socket_room_booking') && ! empty($request->input('socket_room_booking'))) {
                         $delayPeriod = 0;
                     } else {
                         $delayPeriod = Booking::CHANGE_PERIOD;
                     }
 
-
                     $aValidation = $this->validateBookingAction($user, $requestedBooking, $delayPeriod);
 
-                    if (!$aValidation['success']) {
+                    if (! $aValidation['success']) {
                         DB::rollBack();
                         $response = response()->json([
                             'message' => $aValidation['message'],
                             'success' => $aValidation['success'],
                         ], 200);
 
-                        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                         Log::notice($response);
 
                         return $response;
@@ -870,11 +887,11 @@ class BookingsApiController extends Controller
                     if ($requestedBooking->state != Booking::STATE['paid']) {
                         DB::rollBack();
                         $response = response()->json([
-                            'message' => __('BOOKING_ALREADY_POSTPONED'), //'Booking already cancelled',
+                            'message' => __('BOOKING_ALREADY_POSTPONED'), // 'Booking already cancelled',
                             'success' => false,
                         ], 200);
 
-                        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                         Log::notice($response);
 
                         return $response;
@@ -898,8 +915,8 @@ class BookingsApiController extends Controller
                         }
 
                         $originBooking = Booking::query()->find($bookingId);
-                        $teacherData   = User::query()->find($originBooking['teacher_user_id']);
-                        $clientData    = User::query()->find($originBooking['participant_user_id']);
+                        $teacherData = User::query()->find($originBooking['teacher_user_id']);
+                        $clientData = User::query()->find($originBooking['participant_user_id']);
 
                         $talkType = $talk['talk_type'] == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
 
@@ -963,7 +980,7 @@ class BookingsApiController extends Controller
 
                         BookingsController::createBookingProtocolEvent($newBooking->id, Booking::STATE['postponed_to']);
 
-                        $wallethistory             = new WalletHistory();
+                        $wallethistory = new WalletHistory;
                         $responseFromWalletHistory = $wallethistory->addFundsInWallet($user, $newBooking->price, WalletHistory::TYPE['CREDIT'], $bookingId, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['POSTPONE']);
 
                         if ($responseFromWalletHistory['success'] == false) {
@@ -1014,7 +1031,7 @@ class BookingsApiController extends Controller
 
                 // Booking create socket room
                 $teacherData = \App\Models\User::query()->find($newBooking->teacher_user_id);
-                $clientData  = \App\Models\User::query()->find($newBooking->participant_user_id);
+                $clientData = \App\Models\User::query()->find($newBooking->participant_user_id);
 
                 // Create socket room if not exist
                 $socketRoom = SocketRoom::query()
@@ -1026,56 +1043,56 @@ class BookingsApiController extends Controller
 
                 if (empty($socketRoom)) {
                     if ($talk['call_type'] == CallTypes::ONE_TO_ONE) {
-                        $room_name = 'tkp_room_' . $talk['id'] . '_' . $newBooking->id . '_' . date('Y-m-d');
+                        $room_name = 'tkp_room_'.$talk['id'].'_'.$newBooking->id.'_'.date('Y-m-d');
                     } else {
-                        $room_name = 'tkg_room_' . $talk['id'] . '_' . $newBooking->id . '_' . date('Y-m-d');
+                        $room_name = 'tkg_room_'.$talk['id'].'_'.$newBooking->id.'_'.date('Y-m-d');
                     }
 
-                    $socketRoomRequest              = [];
-                    $socketRoomRequest['talk_id']   = $talk['id'];
+                    $socketRoomRequest = [];
+                    $socketRoomRequest['talk_id'] = $talk['id'];
                     $socketRoomRequest['room_name'] = $room_name;
-                    $socketRoomRequest['duration']  = $duration;
+                    $socketRoomRequest['duration'] = $duration;
                     /* Call Type Change */
                     // $socketRoomRequest['call_type']         = $talk['talk_type'];
-                    $socketRoomRequest['call_type']       = $talk['call_type'];
-                    $socketRoomRequest['talk_type']       = $request->input('admin_panel') ? $request->input('talk_type') : $talk['talk_type'];
+                    $socketRoomRequest['call_type'] = $talk['call_type'];
+                    $socketRoomRequest['talk_type'] = $request->input('admin_panel') ? $request->input('talk_type') : $talk['talk_type'];
                     $socketRoomRequest['talk_start_time'] = date('Y-m-d H:i:00', strtotime('-1 minutes', strtotime($newBooking->start_call)));
-                    $socketRoomRequest['talk_end_time']   = $newBooking->end_call;
-                    $socketRoomRequest['state']           = RoomStates::ROOM_PENDING;
-                    $socketRoomRequest['booking_id']      = $newBooking->id;
+                    $socketRoomRequest['talk_end_time'] = $newBooking->end_call;
+                    $socketRoomRequest['state'] = RoomStates::ROOM_PENDING;
+                    $socketRoomRequest['booking_id'] = $newBooking->id;
 
                     $socketRoom = SocketRoom::create($socketRoomRequest);
 
-                    //Populate Socket Room with Teacher
-                    $socketParticipantRequest                        = [];
-                    $socketParticipantRequest['socket_room_id']      = $socketRoom->id;
-                    $socketParticipantRequest['booking_id']          = $newBooking->id;
-                    $socketParticipantRequest['user_id']             = $teacherData->id;
-                    $socketParticipantRequest['name_of_user']        = $teacherData->name;
-                    $socketParticipantRequest['user_image']          = $teacherData->profile_picture;
-                    $socketParticipantRequest['firebase_id']         = (($teacherData->device_type == 'ios') ? $teacherData->voip_token : $teacherData->firebase_id);
+                    // Populate Socket Room with Teacher
+                    $socketParticipantRequest = [];
+                    $socketParticipantRequest['socket_room_id'] = $socketRoom->id;
+                    $socketParticipantRequest['booking_id'] = $newBooking->id;
+                    $socketParticipantRequest['user_id'] = $teacherData->id;
+                    $socketParticipantRequest['name_of_user'] = $teacherData->name;
+                    $socketParticipantRequest['user_image'] = $teacherData->profile_picture;
+                    $socketParticipantRequest['firebase_id'] = (($teacherData->device_type == 'ios') ? $teacherData->voip_token : $teacherData->firebase_id);
                     $socketParticipantRequest['twilio_access_token'] = null;
-                    $socketParticipantRequest['is_active']           = ParticipantStates::INACTIVE;
-                    $socketParticipantRequest['is_anonym']           = false;
-                    $socketParticipantRequest['user_type']           = UserTypes::PROVIDER;
-                    $socketParticipantRequest['room_end']            = $newBooking->end_call;
+                    $socketParticipantRequest['is_active'] = ParticipantStates::INACTIVE;
+                    $socketParticipantRequest['is_anonym'] = false;
+                    $socketParticipantRequest['user_type'] = UserTypes::PROVIDER;
+                    $socketParticipantRequest['room_end'] = $newBooking->end_call;
 
                     SocketParticipant::create($socketParticipantRequest);
                 }
 
-                //Populate Socket Room with participant
-                $socketParticipantTwoRequest                        = [];
-                $socketParticipantTwoRequest['socket_room_id']      = $socketRoom->id;
-                $socketParticipantTwoRequest['booking_id']          = $newBooking->id;
-                $socketParticipantTwoRequest['user_id']             = $clientData->id;
-                $socketParticipantTwoRequest['name_of_user']        = $talk['anonym_call'] ? 'Anonym' : $clientData->name;
-                $socketParticipantTwoRequest['user_image']          = $talk['anonym_call'] ? config('app.default_image') : $clientData->profile_picture;
-                $socketParticipantTwoRequest['firebase_id']         = (($clientData->device_type == 'ios') ? $clientData->voip_token : $clientData->firebase_id);
+                // Populate Socket Room with participant
+                $socketParticipantTwoRequest = [];
+                $socketParticipantTwoRequest['socket_room_id'] = $socketRoom->id;
+                $socketParticipantTwoRequest['booking_id'] = $newBooking->id;
+                $socketParticipantTwoRequest['user_id'] = $clientData->id;
+                $socketParticipantTwoRequest['name_of_user'] = $talk['anonym_call'] ? 'Anonym' : $clientData->name;
+                $socketParticipantTwoRequest['user_image'] = $talk['anonym_call'] ? config('app.default_image') : $clientData->profile_picture;
+                $socketParticipantTwoRequest['firebase_id'] = (($clientData->device_type == 'ios') ? $clientData->voip_token : $clientData->firebase_id);
                 $socketParticipantTwoRequest['twilio_access_token'] = null;
-                $socketParticipantTwoRequest['is_active']           = ParticipantStates::INACTIVE;
-                $socketParticipantTwoRequest['is_anonym']           = $anonym == 1;
-                $socketParticipantTwoRequest['user_type']           = UserTypes::CLIENT;
-                $socketParticipantTwoRequest['room_end']            = $socketRoom->talk_end_time;
+                $socketParticipantTwoRequest['is_active'] = ParticipantStates::INACTIVE;
+                $socketParticipantTwoRequest['is_anonym'] = $anonym == 1;
+                $socketParticipantTwoRequest['user_type'] = UserTypes::CLIENT;
+                $socketParticipantTwoRequest['room_end'] = $socketRoom->talk_end_time;
                 SocketParticipant::create($socketParticipantTwoRequest);
 
                 StaticMetric::query()->where('user_id', $newBooking->teacher_user_id)->increment('received_emails');
@@ -1101,12 +1118,12 @@ class BookingsApiController extends Controller
                     $checkDidSuccessfulPaymentHappened = false;
 
                     if ($user->wallet_balance - $newBooking->price < 0) {
-                        $payment            = new PaymentController();
+                        $payment = new PaymentController;
                         $responseFromCharge = $payment->chargeCustomer($request, WalletHistory::SOURCE['BOOKING'], ($newBooking->price - $user->wallet_balance), $newBooking->id);
                         Log::notice('$responseFromCharge');
                         Log::notice($responseFromCharge);
 
-                        if ($responseFromCharge['success'] == false && !empty($responseFromCharge['data']['redirect'])) {
+                        if ($responseFromCharge['success'] == false && ! empty($responseFromCharge['data']['redirect'])) {
                             BookingsController::createBookingProtocolEvent($newBooking->id, Booking::STATE['waiting']);
                             $newBooking->state = Booking::STATE['waiting'];
                             $newBooking->save();
@@ -1117,7 +1134,7 @@ class BookingsApiController extends Controller
 
                             return response()->json([
                                 'message' => $responseFromCharge['message'],
-                                'data'    => [
+                                'data' => [
                                     'redirect' => $responseFromCharge['data']['redirect'],
                                 ],
                                 'success' => true,
@@ -1134,12 +1151,12 @@ class BookingsApiController extends Controller
                             }
                         }
 
-                        $user                              = User::query()->where('id', $user->id)->first();
+                        $user = User::query()->where('id', $user->id)->first();
                         $checkDidSuccessfulPaymentHappened = true;
                     }
 
                     if ($user->wallet_balance - $newBooking->price >= 0) {
-                        $wallethistory             = new WalletHistory();
+                        $wallethistory = new WalletHistory;
                         $responseFromWalletHistory = $wallethistory->removeFundsFromWallet($user, $newBooking->id, $newBooking->price);
 
                         if ($responseFromWalletHistory['success'] == false) {
@@ -1170,14 +1187,14 @@ class BookingsApiController extends Controller
                             'success' => false,
                         ], 200);
 
-                        Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                        Log::notice("\n\n".'::BookingsApiController::store::$response');
                         Log::notice($response);
 
                         return $response;
                     }
                 }
 
-//            StaticMetric::query()->where('user_id1', $newBooking->teacher_user_id)->get();
+                //            StaticMetric::query()->where('user_id1', $newBooking->teacher_user_id)->get();
 
                 if (isset($responseFromCharge['success']) && $responseFromCharge['success'] == true) {
                     $responseFromCapture = $payment->capturePayment($responseFromCharge['data']['paymentId'], $request->payment_type, WalletHistory::SOURCE['BOOKING'], $bookingId);
@@ -1196,77 +1213,73 @@ class BookingsApiController extends Controller
                 DB::commit();
 
                 $response = response()->json([
-                    'data'    => [
-                        'booking_id'       => $newBooking->id,
-                        'booking_price'    => (int)$newBooking->price,
+                    'data' => [
+                        'booking_id' => $newBooking->id,
+                        'booking_price' => (int) $newBooking->price,
                         'booking_currency' => $currency['iso_code'],
                     ],
                     'message' => 'Booking successfully created',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::store::$response');
+                Log::notice("\n\n".'::BookingsApiController::store::$response');
                 Log::notice($response);
             }
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR------------)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR------------)::');
             Log::notice($exception);
-            if (isset($responseFromCharge['success'])/* && $responseFromCharge['success'] == true*/) {
+            if (isset($responseFromCharge['success'])/* && $responseFromCharge['success'] == true */) {
                 $responseFromCancel = $payment->cancelPayment($request, $responseFromCharge['data']['paymentId'], $request->payment_type, WalletHistory::SOURCE['BOOKING'], $bookingId);
             }
 
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2301, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2301,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2301,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Booking  $booking
-     *
-     * @return BookingResource|\Illuminate\Http\JsonResponse
+     * @return BookingResource|JsonResponse
      */
     public function show(Booking $booking)
     {
-        Log::notice("\n\n" . '::BookingsApiController::show::$booking');
+        Log::notice("\n\n".'::BookingsApiController::show::$booking');
         Log::notice($booking);
 
         try {
             return new BookingResource($booking->load(['participant_user', 'finance_currencies', 'cancellation_reason']));
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2302, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2302,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2302,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  UpdateBookingRequest  $request
-     * @param  Booking               $booking
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function update(UpdateBookingRequest $request, Booking $booking)
     {
         try {
-            Log::notice("\n\n" . '::BookingsApiController::update::$request');
+            Log::notice("\n\n".'::BookingsApiController::update::$request');
             Log::notice($request->all());
 
-            Log::notice("\n\n" . '::BookingsApiController::update::$booking');
+            Log::notice("\n\n".'::BookingsApiController::update::$booking');
             Log::notice($booking);
 
             DB::beginTransaction();
@@ -1280,27 +1293,26 @@ class BookingsApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::BookingsApiController::update::$response');
+            Log::notice("\n\n".'::BookingsApiController::update::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2303, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2303,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2303,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Booking  $booking
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function destroy(Booking $booking)
@@ -1318,26 +1330,24 @@ class BookingsApiController extends Controller
             ], 200);
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2304, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2304,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2304,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getLoggedUserBookings(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::BookingsApiController::getLoggedUserBookings::$request');
+            Log::notice("\n\n".'::BookingsApiController::getLoggedUserBookings::$request');
             Log::notice($request->all());
 
             if ($request->user()) {
@@ -1352,9 +1362,9 @@ class BookingsApiController extends Controller
 
             $requestedDate = $request->input('requested_date');
             //            $user                   = User::where('id', '=', $userId)->first();
-            $requestTimezoneHour    = abs((int)(($request->user()->timezone) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->user()->timezone) % 60));
-            $requestTimezoneSign    = $request->user()->timezone < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->user()->timezone) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->user()->timezone) % 60));
+            $requestTimezoneSign = $request->user()->timezone < 0 ? '-' : '+';
 
             if (is_null($userId)) {
                 return response()->json([
@@ -1363,9 +1373,9 @@ class BookingsApiController extends Controller
                 ], 500);
             }
 
-            $firstDate       = null;
+            $firstDate = null;
             $firstActiveDate = null;
-            $todayDate       = date('Y-m-d', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime(date('Y-m-d'))));
+            $todayDate = date('Y-m-d', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime(date('Y-m-d'))));
 
             $bookings = Booking::query()
                 ->where(function ($query) use ($userId) {
@@ -1378,15 +1388,15 @@ class BookingsApiController extends Controller
                 ->get();
 
             foreach ($bookings as $key => $booking) {
-                if (!is_null($booking->parent_id) && Booking::find($booking->parent_id)->state != 19) {
+                if (! is_null($booking->parent_id) && Booking::find($booking->parent_id)->state != 19) {
                     $bookings->forget($key);
                 }
             }
 
             $oBookings = Booking::query()
                 ->whereIn('id', $bookings->pluck('id'))
-                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%Y-%m-%d') as date_period, count(*) as count, MAX(state = '" . Booking::STATE['paid'] . "') as has_paid")
-                ->groupByRaw("date_period")
+                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%Y-%m-%d') as date_period, count(*) as count, MAX(state = '".Booking::STATE['paid']."') as has_paid")
+                ->groupByRaw('date_period')
                 ->orderBy('date_period')
                 ->get()
                 ->mapWithKeys(function ($item) use (&$firstDate, &$firstActiveDate, $todayDate) {
@@ -1403,7 +1413,7 @@ class BookingsApiController extends Controller
                     return [$item['date_period'] => $item['count']];
                 });
 
-            $data['has_active_booking_in_future']       = $request->user()->hasActiveBookings();
+            $data['has_active_booking_in_future'] = $request->user()->hasActiveBookings();
             $data['first_upcoming_booking'][$todayDate] = [];
 
             if (count($oBookings) == 0) {
@@ -1413,12 +1423,12 @@ class BookingsApiController extends Controller
                 }
 
                 $response = response()->json([
-                    'data'    => $data,
+                    'data' => $data,
                     'message' => 'There is no user bookings data',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::getLoggedUserBookings::$response');
+                Log::notice("\n\n".'::BookingsApiController::getLoggedUserBookings::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1437,7 +1447,7 @@ class BookingsApiController extends Controller
                 }
             } else {
                 if (isset($firstDate)) {
-                    if (!empty($firstActiveDate)) {
+                    if (! empty($firstActiveDate)) {
                         $firstDate = $firstActiveDate;
                     }
                     $tmpResponse = $this->getBookings($request, $firstDate)->getData(true);
@@ -1458,52 +1468,49 @@ class BookingsApiController extends Controller
 
             $response = response()->json([
                 'success' => true,
-                'data'    => $data,
+                'data' => $data,
             ]);
 
-            Log::notice("\n\n" . '::BookingsApiController::getLoggedUserBookings::$response');
+            Log::notice("\n\n".'::BookingsApiController::getLoggedUserBookings::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2305, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2305,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2305,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $requestedDayDate
-     * @param  null     $bookingId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param  null  $bookingId
+     * @return JsonResponse
      */
     public function getBookings(Request $request, $requestedDayDate, $bookingId = null)
     {
         try {
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request->all());
 
-            $requestTimezoneHour    = abs((int)(($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) % 60));
-            $requestTimezoneSign    = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone) % 60));
+            $requestTimezoneSign = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
 
-            $todayDateTime          = date('Y-m-d H:i:s');
-            $sCurrentTimePlusChange = date('Y-m-d H:i:s', strtotime('+' . Booking::CHANGE_PERIOD . ' hours'));
-            $loggedUser             = $request->user();
+            $todayDateTime = date('Y-m-d H:i:s');
+            $sCurrentTimePlusChange = date('Y-m-d H:i:s', strtotime('+'.Booking::CHANGE_PERIOD.' hours'));
+            $loggedUser = $request->user();
 
             $teacher = User::query()
                 ->withTrashed()
                 ->select('users.id AS teacher_id', 'username AS teacher_username', 'name AS teacher_name')
                 ->selectRaw("CASE WHEN users.id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture");
 
-            $talks      = Talk::query()
+            $talks = Talk::query()
                 ->withTrashed()
                 ->withGroup()
                 ->select(['id AS talk_id', 'headline', 'call_type', 'talk_type', 'max_participiants', 'description', 'state', 'talk_categories_id', 'talk_subcategories_id']);
@@ -1514,43 +1521,43 @@ class BookingsApiController extends Controller
 
             $oBookings = Booking::query()
                 ->select([
-                    "bookings.id",
-                    "bookings.id AS booking_id",
-                    "bookings.anonym",
-                    "bookings.state AS booking_status",
-                    "socket_rooms.state AS room_status",
+                    'bookings.id',
+                    'bookings.id AS booking_id',
+                    'bookings.anonym',
+                    'bookings.state AS booking_status',
+                    'socket_rooms.state AS room_status',
                     "calls_cancellation_reasons.{$language} AS cancellation_reason",
-                    "bookings.duration",
-                    "bookings.participant_user_id",
-                    'talk_categories.' . $language . ' as category',
-                    'talk_subcategories.' . $language . ' as subcategory',
+                    'bookings.duration',
+                    'bookings.participant_user_id',
+                    'talk_categories.'.$language.' as category',
+                    'talk_subcategories.'.$language.' as subcategory',
                     'billing_addresses.pays_vat',
                     'bookings.vat_id',
                     'bookings.vat as vat_value',
                 ])
-                ->selectRaw("start_call AS database_start_time")
-                ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
-                ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
-                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
+                ->selectRaw('start_call AS database_start_time')
+                ->selectRaw("start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS start_call")
+                ->selectRaw("end_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS end_call")
+                ->selectRaw("wallet_ledgers.created_at + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS paid_at")
                 ->selectRaw("CASE WHEN '$todayDateTime' < start_call THEN 1 ELSE 0 END AS upcoming_lesson")
-                ->selectRaw("notification_before_meeting AS notification_before_meeting")
+                ->selectRaw('notification_before_meeting AS notification_before_meeting')
                 ->selectRaw("CASE WHEN talk_data.state = $validTalks THEN 1 ELSE 0 END AS book_again")
-                ->selectRaw("teacher_data.teacher_id, teacher_data.profile_picture, teacher_data.teacher_username, teacher_data.teacher_name")
+                ->selectRaw('teacher_data.teacher_id, teacher_data.profile_picture, teacher_data.teacher_username, teacher_data.teacher_name')
                 ->selectRaw("CASE WHEN '$sCurrentTimePlusChange' > start_call THEN 0 ELSE 1 END AS cancellation_refundable")
-                ->selectRaw("CASE WHEN bookings.cancel_type = 1 THEN bookings.created_at ELSE NULL END + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS cancellation_date")
-                ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
+                ->selectRaw("CASE WHEN bookings.cancel_type = 1 THEN bookings.created_at ELSE NULL END + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS cancellation_date")
+                ->selectRaw("wallet_ledgers.created_at + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS paid_at")
                 ->selectRaw(
                     "
-                        CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::PAYPAL . "
-                        WHEN wallet_ledgers.card_details != '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::STRIPE . "
-                        WHEN wallet_ledgers.card_details IS NULL THEN " . PaymentMethodTypes::WALLET . "
+                        CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN ".PaymentMethodTypes::PAYPAL."
+                        WHEN wallet_ledgers.card_details != '\"Paid By PayPal\"' THEN ".PaymentMethodTypes::STRIPE.'
+                        WHEN wallet_ledgers.card_details IS NULL THEN '.PaymentMethodTypes::WALLET.'
                         END as payment_type
-                    "
+                    '
                 )
-                ->selectRaw("bookings.price as gross_price")
-                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price")
-                ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax")
-                ->selectRaw("talk_data.*")
+                ->selectRaw('bookings.price as gross_price')
+                ->selectRaw('CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price')
+                ->selectRaw('CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax')
+                ->selectRaw('talk_data.*')
                 ->where(function ($query) {
                     $query->where('bookings.state', '!=', Booking::STATE['waiting']);
                     $query->orWhere('bookings.state', '!=', Booking::STATE['not_enough_coins']);
@@ -1570,20 +1577,20 @@ class BookingsApiController extends Controller
                 ->with('booking_protocol:id,booking_id,state,created_at')
                 ->orderBy('start_call');
 
-            if (!empty($bookingId)) {
+            if (! empty($bookingId)) {
                 $oBookings->where('bookings.id', $bookingId);
 
                 $requestedBooking = clone $oBookings;
-                $bookingCheck     = $requestedBooking->first();
+                $bookingCheck = $requestedBooking->first();
 
                 if ($bookingCheck->teacher_id == $loggedUser->id || $bookingCheck->participant_user_id == $loggedUser->id) {
                 } else {
                     $response = response()->json([
-                        'message' => __('UNAUTHORIZED_ACCESS'), //'There is no user bookings data',
+                        'message' => __('UNAUTHORIZED_ACCESS'), // 'There is no user bookings data',
                         'success' => true,
                     ], 200);
 
-                    Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                    Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                     Log::notice($response);
 
                     return $response;
@@ -1594,7 +1601,7 @@ class BookingsApiController extends Controller
                     $query->where('participant_user_id', $userId);
                     $query->orWhere('teacher_user_id', $userId);
                 });
-                $oBookings->whereRaw("DATE_FORMAT(start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE, '%Y-%m-%d') = '$requestedDayDate'");
+                $oBookings->whereRaw("DATE_FORMAT(start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%Y-%m-%d') = '$requestedDayDate'");
             }
             //            $oBookings->groupBy(['talk_id'/*, 'start_call'*/]);
 
@@ -1602,30 +1609,30 @@ class BookingsApiController extends Controller
 
             foreach ($bookingsData as $booking) {
                 if ($booking->booking_status == 19) {
-                    $postponed_booking             = Booking::where('parent_id', $booking->id)
-                        ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
-                        ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
+                    $postponed_booking = Booking::where('parent_id', $booking->id)
+                        ->selectRaw("start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS start_call")
+                        ->selectRaw("end_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS end_call")
                         ->first();
                     $booking->postponed_start_call = $postponed_booking->start_call;
-                    $booking->postponed_end_call   = $postponed_booking->end_call;
+                    $booking->postponed_end_call = $postponed_booking->end_call;
                 }
                 $extends = Booking::query()
                     ->where('parent_id', $booking->id)
                     ->select(['bookings.id', 'parent_id', 'duration', 'billing_addresses.pays_vat', 'bookings.vat_id', 'bookings.vat as vat_value'])
-                    ->selectRaw("start_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS start_call")
-                    ->selectRaw("end_call + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS end_call")
-                    ->selectRaw("wallet_ledgers.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE AS paid_at")
+                    ->selectRaw("start_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS start_call")
+                    ->selectRaw("end_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS end_call")
+                    ->selectRaw("wallet_ledgers.created_at + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE AS paid_at")
                     ->selectRaw(
                         "
-                        CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::PAYPAL . "
-                        WHEN wallet_ledgers.card_details != '\"Paid By PayPal\"' THEN " . PaymentMethodTypes::STRIPE . "
-                        WHEN wallet_ledgers.card_details IS NULL THEN " . PaymentMethodTypes::WALLET . "
+                        CASE WHEN wallet_ledgers.card_details = '\"Paid By PayPal\"' THEN ".PaymentMethodTypes::PAYPAL."
+                        WHEN wallet_ledgers.card_details != '\"Paid By PayPal\"' THEN ".PaymentMethodTypes::STRIPE.'
+                        WHEN wallet_ledgers.card_details IS NULL THEN '.PaymentMethodTypes::WALLET.'
                         END as payment_type
-                    "
+                    '
                     )
-                    ->selectRaw("bookings.price as gross_price")
-                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price")
-                    ->selectRaw("CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax")
+                    ->selectRaw('bookings.price as gross_price')
+                    ->selectRaw('CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price / (1 + bookings.vat / 100)), 2) AS CHAR) ELSE null END as net_price')
+                    ->selectRaw('CASE WHEN billing_addresses.pays_vat = true THEN CAST(ROUND((price - (price / (1 + bookings.vat / 100))), 2) AS CHAR) ELSE null END as tax')
                     ->join('billing_addresses', 'bookings.supplier_billing_address_id', '=', 'billing_addresses.id')
                     ->leftJoin('wallet_ledgers', 'bookings.id', '=', 'wallet_ledgers.booking_id')
                     ->groupBy('bookings.id', 'parent_id', 'duration', 'billing_addresses.pays_vat', 'bookings.vat_id', 'bookings.vat', 'bookings.price', 'bookings.supplier_billing_address_id', 'billing_addresses.id', 'wallet_ledgers.created_at', 'wallet_ledgers.card_details', 'wallet_ledgers.booking_id', 'bookings.start_call', 'bookings.end_call')
@@ -1646,7 +1653,7 @@ class BookingsApiController extends Controller
                     ->where('feedback.user_id', $booking->participant_user_id)
                     ->join('socket_participants', 'feedback.user_id', '=', 'socket_participants.user_id')
                     ->select(['socket_participants.name_of_user as name', 'feedback.description', 'feedback.stars_content', 'feedback.stars_voice_quality'])
-                    ->selectRaw("feedback.created_at + INTERVAL '" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "' HOUR_MINUTE as created_at")
+                    ->selectRaw("feedback.created_at + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE as created_at")
                     ->first();
 
                 if ($feedback) {
@@ -1662,9 +1669,9 @@ class BookingsApiController extends Controller
                 foreach ($booking->toArray()['booking_protocol'] as $booking_protocol) {
                     $bookingsDataArray[$booking->id]['booking_protocol_data'][] =
                         [
-                            'state'   => $booking_protocol['state'],
-                            'date'    => date('d.m.Y H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($booking_protocol['created_at']))),
-                            'message' => __('BOOKING_PROTOCOL_' . $booking_protocol['state']),
+                            'state' => $booking_protocol['state'],
+                            'date' => date('d.m.Y H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($booking_protocol['created_at']))),
+                            'message' => __('BOOKING_PROTOCOL_'.$booking_protocol['state']),
                         ];
                 }
 
@@ -1675,7 +1682,7 @@ class BookingsApiController extends Controller
 
                     if ($participantBooking['anonym']) {
                         $profile_picture = config('app.default_image');
-                        $profile_name    = 'Anonymous';
+                        $profile_name = 'Anonymous';
                     } else {
                         if (empty($participant->profile_picture)) {
                             $profile_picture = config('app.default_image');
@@ -1685,8 +1692,8 @@ class BookingsApiController extends Controller
                         $profile_name = $participant->name;
                     }
                     $bookingsDataArray[$booking->id]['booking_participants'][] = [
-                        'profile_id'      => $participant->id,
-                        'profile_name'    => $profile_name,
+                        'profile_id' => $participant->id,
+                        'profile_name' => $profile_name,
                         'profile_picture' => $profile_picture,
                     ];
                 }
@@ -1694,83 +1701,77 @@ class BookingsApiController extends Controller
 
             if (count($bookingsDataArray) == 0) {
                 $response = response()->json([
-                    'message' => __('BOOKING_NO_DATA'), //'There is no user bookings data',
+                    'message' => __('BOOKING_NO_DATA'), // 'There is no user bookings data',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
             }
             $response = response()->json([
-                'data'    => array_values($bookingsDataArray),
+                'data' => array_values($bookingsDataArray),
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2306, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2306,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2306,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $bookingId
-     *
-     * @return \Illuminate\Http\JsonResponse|mixed
+     * @return JsonResponse|mixed
      */
     public function getBookingData(Request $request, $bookingId)
     {
         try {
             $tmpResponse = $this->getBookings($request, null, $bookingId)->getData(true);
 
-
-            Log::notice("\n\n" . '::BookingsApiController::getBookingData::$tmpResponse');
+            Log::notice("\n\n".'::BookingsApiController::getBookingData::$tmpResponse');
             Log::notice($tmpResponse);
 
             return $tmpResponse;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2307, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2307,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2307,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param  null     $nBookingId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param  null  $nBookingId
+     * @return JsonResponse
      */
     public function getAvailableExtensions(Request $request)
     {
         try {
             $nBookingId = $request->input('booking_id', null);
-            Log::notice("\n\n" . '::BookingsApiController::getAvailableExtensions::$nBookingId');
+            Log::notice("\n\n".'::BookingsApiController::getAvailableExtensions::$nBookingId');
             Log::notice($nBookingId);
 
             if (empty($nBookingId)) {
-                $user    = $request->user();
+                $user = $request->user();
                 $user_id = $user->id;
 
                 $feedback_time = date('Y-m-d H:i:s');
-                $booking       = Booking::query()
+                $booking = Booking::query()
                     ->where(function ($query) use ($user_id) {
                         $query->where('participant_user_id', $user_id);
                         $query->orWhere('teacher_user_id', $user_id);
@@ -1782,23 +1783,23 @@ class BookingsApiController extends Controller
                     ->orderBy('end_call', 'DESC')
                     ->first();
 
-                if (!empty($booking->id)) {
+                if (! empty($booking->id)) {
                     $nBookingId = $booking->id;
                 } else {
                     return response()->json([
-                        'message' => __('BOOKING_NO_AVAILABLE_BOOKING_FOR_EXTENSION'), //'There is no available booking for time extension',
+                        'message' => __('BOOKING_NO_AVAILABLE_BOOKING_FOR_EXTENSION'), // 'There is no available booking for time extension',
                         'success' => true,
                     ], 200);
                 }
             }
 
             $return = [
-                'extension_of_15'  => $this->makeCallExtension($request, $nBookingId, 15)->getData(true),
-                'extension_of_30'  => $this->makeCallExtension($request, $nBookingId, 30)->getData(true),
-                'extension_of_45'  => $this->makeCallExtension($request, $nBookingId, 45)->getData(true),
-                'extension_of_60'  => $this->makeCallExtension($request, $nBookingId, 60)->getData(true),
-                'extension_of_75'  => $this->makeCallExtension($request, $nBookingId, 75)->getData(true),
-                'extension_of_90'  => $this->makeCallExtension($request, $nBookingId, 90)->getData(true),
+                'extension_of_15' => $this->makeCallExtension($request, $nBookingId, 15)->getData(true),
+                'extension_of_30' => $this->makeCallExtension($request, $nBookingId, 30)->getData(true),
+                'extension_of_45' => $this->makeCallExtension($request, $nBookingId, 45)->getData(true),
+                'extension_of_60' => $this->makeCallExtension($request, $nBookingId, 60)->getData(true),
+                'extension_of_75' => $this->makeCallExtension($request, $nBookingId, 75)->getData(true),
+                'extension_of_90' => $this->makeCallExtension($request, $nBookingId, 90)->getData(true),
                 'extension_of_105' => $this->makeCallExtension($request, $nBookingId, 105)->getData(true),
                 'extension_of_120' => $this->makeCallExtension($request, $nBookingId, 120)->getData(true),
             ];
@@ -1812,14 +1813,14 @@ class BookingsApiController extends Controller
                 $return['extension_of_105']['success'] ||
                 $return['extension_of_120']['success']
             ) {
-                $message  = __('BOOKING_AVAILABLE_EXTENSION'); //'Available extensions for this call',
+                $message = __('BOOKING_AVAILABLE_EXTENSION'); // 'Available extensions for this call',
                 $response = response()->json([
-                    'data'    => $return,
+                    'data' => $return,
                     'message' => $message,
                     'success' => true,
                 ], 200);
             } else {
-                $message  = __('BOOKING_DONT_HAVE_AVAILABLE_EXTENSION'); //'Dont have available extensions for this call',
+                $message = __('BOOKING_DONT_HAVE_AVAILABLE_EXTENSION'); // 'Dont have available extensions for this call',
                 $response = response()->json([
                     'message' => $message,
                     'success' => true,
@@ -1827,17 +1828,17 @@ class BookingsApiController extends Controller
                 // $this->emitExtensionCancelledEvent($request);
             }
 
-            Log::notice("\n\n" . '::BookingsApiController::getAvailableExtensions::$response');
+            Log::notice("\n\n".'::BookingsApiController::getAvailableExtensions::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2308, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2308,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2308,
                 'success' => false,
             ], 500);
         }
@@ -1846,14 +1847,14 @@ class BookingsApiController extends Controller
     public function bookExtension(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request);
 
-            $user    = $request->user();
+            $user = $request->user();
             $user_id = $user->id;
 
             $feedback_time = date('Y-m-d H:i:s');
-            $booking       = Booking::query()
+            $booking = Booking::query()
                 ->where(function ($query) use ($user_id) {
                     $query->where('participant_user_id', $user_id);
                     $query->orWhere('teacher_user_id', $user_id);
@@ -1868,14 +1869,13 @@ class BookingsApiController extends Controller
                 ->orderBy('id', 'DESC')
                 ->first();
 
-
-            if (!empty($booking->id)) {
+            if (! empty($booking->id)) {
                 $nBookingId = $booking->id;
             } else {
                 $this->emitExtensionCancelledEvent($request);
 
                 return response()->json([
-                    'message' => __('BOOKING_NO_AVAILABLE_BOOKING_FOR_EXTENSION'), //'There is no available booking for time extension',
+                    'message' => __('BOOKING_NO_AVAILABLE_BOOKING_FOR_EXTENSION'), // 'There is no available booking for time extension',
                     'success' => true,
                 ], 200);
             }
@@ -1887,45 +1887,42 @@ class BookingsApiController extends Controller
             Log::notice($response);
 
             return response()->json([
-                'message' => $response['message'] ?? 'Error: ' . Handler::TYPE_EXCEPTION_2309,
-                'data'    => [
+                'message' => $response['message'] ?? 'Error: '.Handler::TYPE_EXCEPTION_2309,
+                'data' => [
                     'redirect' => $response['data']['redirect'] ?? null,
                 ],
                 'success' => $response['success'],
             ], 200);
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2309, self::class, __FUNCTION__);
 
             $this->emitExtensionCancelledEvent($request);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2309,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2309,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param $nBookingId
-     * @param $nRequestedExtension
-     *
-     * @return bool|\Illuminate\Http\JsonResponse
+     * @return bool|JsonResponse
      */
     public function makeCallExtension($request, $nBookingId, $nRequestedExtension, $createExtension = false)
     {
-        Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$nBookingId');
+        Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$nBookingId');
         Log::notice($nBookingId);
 
-        Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$nRequestedExtension');
+        Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$nRequestedExtension');
         Log::notice($nRequestedExtension);
 
         DB::beginTransaction();
         try {
             // Add 15 minutes on requested time to make pause between next call
-            $nOriginalExtension  = $nRequestedExtension;
+            $nOriginalExtension = $nRequestedExtension;
             $nRequestedExtension = $nRequestedExtension + 15;
 
             // $oBooking = Booking::query()->where('id', $nBookingId)->first();
@@ -1939,10 +1936,10 @@ class BookingsApiController extends Controller
             // Last  - Parent
             $oBooking = $oBookings->first();
 
-            $sRequestedExtensionTimeFull = date('Y-m-d H:i:00', strtotime($oBooking->end_call . '+' . $nRequestedExtension . ' minutes'));
+            $sRequestedExtensionTimeFull = date('Y-m-d H:i:00', strtotime($oBooking->end_call.'+'.$nRequestedExtension.' minutes'));
 
-            $sRequestedOriginalTime     = date('H:i', strtotime($oBooking->end_call . '+' . $nOriginalExtension . ' minutes'));
-            $sRequestedOriginalTimeFull = date('Y-m-d H:i:00', strtotime($oBooking->end_call . '+' . $nOriginalExtension . ' minutes'));
+            $sRequestedOriginalTime = date('H:i', strtotime($oBooking->end_call.'+'.$nOriginalExtension.' minutes'));
+            $sRequestedOriginalTimeFull = date('Y-m-d H:i:00', strtotime($oBooking->end_call.'+'.$nOriginalExtension.' minutes'));
 
             $aTeacherTalks = Talk::query()->where('teacher_user_id', $oBooking->teacher_user_id)->pluck('id')->toArray();
 
@@ -1954,7 +1951,7 @@ class BookingsApiController extends Controller
                 ->where('start_call', '>', $oBooking->end_call)
                 ->exists();
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$iNextBooking');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$iNextBooking');
             Log::notice($iNextBooking ? 'Exists' : 'Not Exists');
 
             $iStudentBooking = Booking::query()->where('id', '!=', $oBooking->id)
@@ -1968,7 +1965,7 @@ class BookingsApiController extends Controller
                 })
                 ->exists();
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$iStudentBooking');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$iStudentBooking');
             Log::notice($iStudentBooking ? 'Exists' : 'Not Exists');
 
             $TeacherBooking = Booking::query()->where('id', '!=', $oBooking->id)
@@ -1982,7 +1979,7 @@ class BookingsApiController extends Controller
                 })
                 ->exists();
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$TeacherBooking');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$TeacherBooking');
             Log::notice($TeacherBooking ? 'Exists' : 'Not Exists');
 
             $iAvailability = \App\Models\Availability::query()->whereRaw("end_time > '$sRequestedOriginalTime' AND start_time < '$sRequestedOriginalTime'")
@@ -1991,61 +1988,60 @@ class BookingsApiController extends Controller
                 ->where('weekday', date('N', strtotime($sRequestedOriginalTimeFull)))
                 ->exists();
 
-            Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$iAvailability');
+            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$iAvailability');
             Log::notice($iAvailability ? 'Exists' : 'Not Exists');
 
             $extensionPrice = round(($oBooking->price / $oBooking->duration) * $nOriginalExtension, 2, PHP_ROUND_HALF_UP);
 
             // $iAvailability = true;
 
-            if (!$iNextBooking && !$iStudentBooking && !$TeacherBooking && $iAvailability) {
+            if (! $iNextBooking && ! $iStudentBooking && ! $TeacherBooking && $iAvailability) {
                 if ($createExtension) {
                     $responseFromExtension = $this->createExtensionInDb($request, $oBookings, $extensionPrice, $nOriginalExtension, $sRequestedOriginalTimeFull, $nOriginalExtension);
 
                     return response()->json([
                         'message' => $responseFromExtension['message'],
-                        'data'    => [
+                        'data' => [
                             'redirect' => $responseFromExtension['data']['redirect'] ?? null,
                         ],
                         'success' => $responseFromExtension['success'],
                     ], 200);
                 } else {
                     return response()->json([
-                        'price'   => $extensionPrice,
+                        'price' => $extensionPrice,
                         'success' => true,
                     ], 200);
                 }
             } else {
                 return response()->json([
-                    'price'   => $extensionPrice,
+                    'price' => $extensionPrice,
                     'success' => false,
                 ], 200);
             }
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2310, self::class, __FUNCTION__);
 
             $this->emitExtensionCancelledEvent($request);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2310,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2310,
                 'success' => false,
             ], 500);
         }
     }
 
-
     public function createExtensionInDb($request, $oBookings, $extensionPrice, $nOriginalExtension, $sRequestedOriginalTimeFull)
     {
-        $user                        = $request->user();
-        $oBooking                    = $oBookings->first();
-        $parentBooking               = $oBookings->last();
-        $newBookingData              = $oBooking->toArray();
+        $user = $request->user();
+        $oBooking = $oBookings->first();
+        $parentBooking = $oBookings->last();
+        $newBookingData = $oBooking->toArray();
         $newBookingData['parent_id'] = $parentBooking->id;
-        $newBookingData['price']     = round($extensionPrice, 2, PHP_ROUND_HALF_UP);
-        $newBookingData['duration']  = $nOriginalExtension;
+        $newBookingData['price'] = round($extensionPrice, 2, PHP_ROUND_HALF_UP);
+        $newBookingData['duration'] = $nOriginalExtension;
 
         $oBookingSlots = BookingsBookedSlots::query()
             ->where('talk_id', $newBookingData['talk_id'])
@@ -2069,12 +2065,12 @@ class BookingsApiController extends Controller
         }
 
         $newBookingData['start_call'] = $newBookingData['end_call'];
-        $newBookingData['end_call']   = $sRequestedOriginalTimeFull;
+        $newBookingData['end_call'] = $sRequestedOriginalTimeFull;
 
         $newBookingData['start_date'] = date('Y-m-d', strtotime($newBookingData['start_call']));
-        $newBookingData['end_date']   = date('Y-m-d', strtotime($newBookingData['end_call']));
+        $newBookingData['end_date'] = date('Y-m-d', strtotime($newBookingData['end_call']));
         $newBookingData['start_time'] = date('H:i:s', strtotime($newBookingData['start_call']));
-        $newBookingData['end_time']   = date('H:i:s', strtotime($newBookingData['end_call']));
+        $newBookingData['end_time'] = date('H:i:s', strtotime($newBookingData['end_call']));
 
         $newBooking = Booking::create($newBookingData);
 
@@ -2088,12 +2084,12 @@ class BookingsApiController extends Controller
         }
 
         if ($user->wallet_balance - $newBooking->price < 0) {
-            $payment            = new PaymentController();
+            $payment = new PaymentController;
             $responseFromCharge = $payment->chargeCustomer($request, WalletHistory::SOURCE['EXTENSION'], ($newBooking->price - $user->wallet_balance), $newBooking->id);
             Log::notice('$responseFromCharge');
             Log::notice($responseFromCharge);
 
-            if ($responseFromCharge['success'] == false && !empty($responseFromCharge['data']['redirect'])) {
+            if ($responseFromCharge['success'] == false && ! empty($responseFromCharge['data']['redirect'])) {
                 BookingsController::createBookingProtocolEvent($newBooking->id, Booking::STATE['waiting']);
                 $newBooking->state = Booking::STATE['waiting'];
                 $newBooking->save();
@@ -2102,7 +2098,7 @@ class BookingsApiController extends Controller
 
                 return [
                     'message' => $responseFromCharge['message'],
-                    'data'    => [
+                    'data' => [
                         'redirect' => $responseFromCharge['data']['redirect'],
                     ],
                     'success' => true,
@@ -2126,7 +2122,7 @@ class BookingsApiController extends Controller
         }
 
         if ($user->wallet_balance - $newBooking->price >= 0) {
-            $wallethistory             = new WalletHistory();
+            $wallethistory = new WalletHistory;
             $responseFromWalletHistory = $wallethistory->removeFundsFromWallet($user, $newBooking->id, $newBooking->price);
 
             if ($responseFromWalletHistory['success'] == false) {
@@ -2207,7 +2203,7 @@ class BookingsApiController extends Controller
             ->first();
 
         $socket_room_id = $room_info->id;
-        $user_id        = $user->id;
+        $user_id = $user->id;
 
         $participant = SocketParticipant::where('socket_room_id', '=', $socket_room_id)
             ->where('user_id', '=', $user_id)
@@ -2244,18 +2240,16 @@ class BookingsApiController extends Controller
     }
 
     /**
-     * @param $id
-     *
-     * @return Booking[]|\Illuminate\Database\Eloquent\Builder[]|\Illuminate\Database\Eloquent\Collection|\Illuminate\Database\Query\Builder[]|\Illuminate\Http\JsonResponse|\Illuminate\Support\Collection
+     * @return Booking[]|Builder[]|Collection|\Illuminate\Database\Query\Builder[]|JsonResponse|\Illuminate\Support\Collection
      */
     public function getFutureBookings($id)
     {
-        Log::notice("\n\n" . '::BookingsApiController::getFutureBookings::$id');
+        Log::notice("\n\n".'::BookingsApiController::getFutureBookings::$id');
         Log::notice($id);
         try {
             $sCurrentDate = date('Y-m-d H:i:s');
-            $sFutureDate  = date('Y-m-d H:i:s', strtotime('+2 months'));
-            $aBookingsId  = [];
+            $sFutureDate = date('Y-m-d H:i:s', strtotime('+2 months'));
+            $aBookingsId = [];
 
             $oTalks = Talk::query()
                 ->withGroup()
@@ -2276,30 +2270,29 @@ class BookingsApiController extends Controller
 
             return $oFutureBookings;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2311, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2311,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2311,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function setBookingNotification(Request $request)
     {
-        Log::notice("\n\n" . '::BookingsApiController::setBookingNotification::$id');
+        Log::notice("\n\n".'::BookingsApiController::setBookingNotification::$id');
         Log::notice($request->all());
         try {
-            $bookingId  = $request->input('booking_id');
-            $state      = $request->input('notification_state');
+            $bookingId = $request->input('booking_id');
+            $state = $request->input('notification_state');
             $dataErrors = [];
 
             if (empty($bookingId)) {
@@ -2308,20 +2301,20 @@ class BookingsApiController extends Controller
                 ];
             }
 
-            if (!isset($state) || (!is_numeric($state) && isset($state))) {
+            if (! isset($state) || (! is_numeric($state) && isset($state))) {
                 $dataErrors['notification_state'] = [
                     'The Notification state is required.',
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'message' => 'These fields are required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::setBookingNotification::$response');
+                Log::notice("\n\n".'::BookingsApiController::setBookingNotification::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2336,7 +2329,7 @@ class BookingsApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::setBookingNotification::$response');
+                Log::notice("\n\n".'::BookingsApiController::setBookingNotification::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2352,39 +2345,37 @@ class BookingsApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::BookingsApiController::setBookingNotification::$response');
+            Log::notice("\n\n".'::BookingsApiController::setBookingNotification::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2312, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2312,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2312,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $booking
-     * @param  null     $reasonId
-     * @param  false    $teacherRequest
+     * @param  null  $reasonId
+     * @param  false  $teacherRequest
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function cancelBooking(Request $request, $booking, $reasonId = null, $teacherRequest = false)
     {
         try {
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request->all());
 
-            $user               = $request->user();
+            $user = $request->user();
             $cancellationReason = $request->input('reason_id');
 
             if (is_null($user)) {
@@ -2393,7 +2384,7 @@ class BookingsApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2404,14 +2395,14 @@ class BookingsApiController extends Controller
                     $cancellationReason = $reasonId;
                 } else {
                     $response = response()->json([
-                        'errors'  => [
+                        'errors' => [
                             'reason_id' => ['Reason is required for Booking cancellation.'],
                         ],
                         'message' => 'Reason is required for Booking cancellation.',
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                    Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                     Log::notice($response);
 
                     return $response;
@@ -2455,11 +2446,11 @@ class BookingsApiController extends Controller
             foreach ($requestedCancelBookings as $oBookings) {
                 if ($oBookings->state == Booking::STATE['canceled'] || $oBookings->state == Booking::STATE['canceled_by_teacher'] || $oBookings->state == Booking::STATE['canceled_without_refund']) {
                     $response = response()->json([
-                        'message' => __('BOOKING_ALREADY_CANCELED'), //'Booking already cancelled',
+                        'message' => __('BOOKING_ALREADY_CANCELED'), // 'Booking already cancelled',
                         'success' => true,
                     ], 200);
 
-                    Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                    Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                     Log::notice($response);
 
                     return $response;
@@ -2469,37 +2460,37 @@ class BookingsApiController extends Controller
 
                 $aValidation = $this->validateBookingAction($user, $oBookings);
 
-                if (!$aValidation['success'] && $aValidation['message'] != __('NON_REFUND')) {
+                if (! $aValidation['success'] && $aValidation['message'] != __('NON_REFUND')) {
                     $response = response()->json([
                         'message' => $aValidation['message'],
                         'success' => $aValidation['success'],
                     ], 200);
 
-                    Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                    Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                     Log::notice($response);
 
                     return $response;
                 }
 
                 $notificationData = [
-                    'user_id'      => $oBookings->participant_user_id,
-                    'supplier_id'  => $oBookings->teacher_user_id ?? null,
-                    'type'         => !empty($talk->headline) ? $talk->headline : '',
-                    'param_type'   => 'name_of_talk',
-                    'param_id'     => $oBookings->id,
-                    'talkName'     => $talk->headline,
-                    'talkDate'     => Carbon::parse($oBookings->start_call)->format('d.m.Y'),
-                    'talkTime'     => convertToUserTimezone($oBookings->start_call, 'H:i'),
+                    'user_id' => $oBookings->participant_user_id,
+                    'supplier_id' => $oBookings->teacher_user_id ?? null,
+                    'type' => ! empty($talk->headline) ? $talk->headline : '',
+                    'param_type' => 'name_of_talk',
+                    'param_id' => $oBookings->id,
+                    'talkName' => $talk->headline,
+                    'talkDate' => Carbon::parse($oBookings->start_call)->format('d.m.Y'),
+                    'talkTime' => convertToUserTimezone($oBookings->start_call, 'H:i'),
                     'talkSupplier' => $oBookings->supplier->username,
-                    'value'        => Notifications::VALUE['canceled_by_supplier'],
+                    'value' => Notifications::VALUE['canceled_by_supplier'],
                 ];
 
                 $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$notification');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$notification');
                 Log::notice($notification);
 
-                //Send Email here
+                // Send Email here
 
                 $oCancelReason = CallsCancellationReason::query()->select('id')->find($cancellationReason);
 
@@ -2529,14 +2520,14 @@ class BookingsApiController extends Controller
                 } else {
                     if ($teacherRequest) {
                         $protocolEvent = Booking::STATE['canceled_by_teacher'];
-                        $user          = User::withTrashed()->find($oBookings->participant_user_id);
+                        $user = User::withTrashed()->find($oBookings->participant_user_id);
                     } else {
                         $protocolEvent = Booking::STATE['canceled'];
                     }
 
                     BookingsController::createBookingProtocolEvent($oBookings->id, $protocolEvent);
 
-                    $wallethistory             = new WalletHistory();
+                    $wallethistory = new WalletHistory;
                     $responseFromWalletHistory = $wallethistory->addFundsInWallet($user, $oBookings->price, WalletHistory::TYPE['CREDIT'], $oBookings->id, Str::uuid()->toString(), null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
 
                     if ($responseFromWalletHistory['success'] == false) {
@@ -2568,14 +2559,14 @@ class BookingsApiController extends Controller
                 // }
 
                 $teacherData = \App\Models\User::query()->find($oBookings['teacher_user_id']);
-                $clientData  = \App\Models\User::query()->find($oBookings['participant_user_id']);
-                $partner     = $teacherData->partner;
+                $clientData = \App\Models\User::query()->find($oBookings['participant_user_id']);
+                $partner = $teacherData->partner;
 
                 if ($partner) {
                     $dashboard = $partner->dashboard();
                     $dashboard->update([
                         'total_bookings' => DB::raw('total_bookings - 1'),
-                        'total_revenue'  => DB::raw("total_revenue - {$oBookings['price']}"),
+                        'total_revenue' => DB::raw("total_revenue - {$oBookings['price']}"),
                     ]);
                 }
 
@@ -2663,34 +2654,32 @@ class BookingsApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2313, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2313,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2313,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $booking
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function postponeBooking(Request $request, $booking)
     {
         try {
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
             Log::notice($request->all());
 
             $oBookings = Booking::query()->select('id', 'participant_user_id', 'teacher_user_id', 'start_call', 'talk_id', 'cancellation_reason_id', 'state', 'duration')
@@ -2699,13 +2688,13 @@ class BookingsApiController extends Controller
 
             $aValidation = $this->validateBookingAction($request->user(), $oBookings);
 
-            if (!$aValidation['success']) {
+            if (! $aValidation['success']) {
                 $response = response()->json([
                     'message' => $aValidation['message'],
                     'success' => $aValidation['success'],
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2714,16 +2703,16 @@ class BookingsApiController extends Controller
             DB::beginTransaction();
 
             $notificationData = [
-                'user_id'    => $oBookings->participant_user_id,
-                'type'       => !empty($oBookings->talk->headline) ? $oBookings->talk->headline : '',
+                'user_id' => $oBookings->participant_user_id,
+                'type' => ! empty($oBookings->talk->headline) ? $oBookings->talk->headline : '',
                 'param_type' => 'name_of_talk',
-                'param_id'   => $oBookings->id,
-                'talkName'   => !empty($oBookings->talk->headline) ? $oBookings->talk->headline : '',
-                'value'      => Notifications::VALUE['booking_postponed'],
+                'param_id' => $oBookings->id,
+                'talkName' => ! empty($oBookings->talk->headline) ? $oBookings->talk->headline : '',
+                'value' => Notifications::VALUE['booking_postponed'],
             ];
-            $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+            $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$notification');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$notification');
             Log::notice($notification);
 
             // Decrement bookings in static metrics
@@ -2745,50 +2734,46 @@ class BookingsApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2314, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2314,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2314,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param $user
-     * @param $oBookings
-     * @param $changePeriod
-     *
-     * @return array|\Illuminate\Http\JsonResponse
+     * @return array|JsonResponse
      */
     public function validateBookingAction($user, $oBookings, $changePeriod = Booking::CHANGE_PERIOD)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$user');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$user');
         Log::notice($user);
 
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$oBookings');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$oBookings');
         Log::notice($oBookings);
 
         try {
-            $sCurrentTime = date('Y-m-d H:i:s', strtotime('+' . $changePeriod . ' hours'));
-            $status       = true;
-            $message      = '';
+            $sCurrentTime = date('Y-m-d H:i:s', strtotime('+'.$changePeriod.' hours'));
+            $status = true;
+            $message = '';
 
-            if (!in_array($user->id, [$oBookings->participant_user_id, $oBookings->teacher_user_id])) {
+            if (! in_array($user->id, [$oBookings->participant_user_id, $oBookings->teacher_user_id])) {
                 $message = 'Cannot cancel requested booking, you dont have required permissions.';
-                $status  = false;
+                $status = false;
             } else {
                 if ($sCurrentTime > $oBookings->start_call) {
                     $message = __('NON_REFUND');
-                    $status  = false;
+                    $status = false;
                 }
             }
 
@@ -2797,36 +2782,35 @@ class BookingsApiController extends Controller
                 'success' => $status,
             ];
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2315, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2315,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2315,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
+     * @return array|JsonResponse
      *
-     * @return array|\Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function setBookingMessage(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::BookingsApiController::setBookingMessage::$request');
+            Log::notice("\n\n".'::BookingsApiController::setBookingMessage::$request');
             Log::notice($request);
 
             $booking_id = $request->input('booking_id');
-            $message    = $request->input('message');
+            $message = $request->input('message');
             $dataErrors = [];
 
             if (empty($booking_id)) {
@@ -2840,14 +2824,14 @@ class BookingsApiController extends Controller
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
                     'message' => 'The given data was invalid.',
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::BookingsApiController::setBookingMessage::$response');
+                Log::notice("\n\n".'::BookingsApiController::setBookingMessage::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2861,9 +2845,9 @@ class BookingsApiController extends Controller
             if ($booking->exists()) {
                 $booking->update(['message' => $message]);
 
-                $booking        = $booking->first();
+                $booking = $booking->first();
                 $bookingTeacher = User::query()->find($booking->teacher_user_id);
-                $bookingTalk    = Talk::query()->withGroup()->find($booking->talk_id);
+                $bookingTalk = Talk::query()->withGroup()->find($booking->talk_id);
 
                 Mail::to($bookingTeacher->email)->queue(
                     new BookingMessage(
@@ -2887,7 +2871,7 @@ class BookingsApiController extends Controller
                     'success' => false,
                 ];
 
-                Log::notice("\n\n" . '::BookingsApiController::setBookingMessage::$response');
+                Log::notice("\n\n".'::BookingsApiController::setBookingMessage::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2900,27 +2884,26 @@ class BookingsApiController extends Controller
                 'success' => true,
             ];
 
-            Log::notice("\n\n" . '::BookingsApiController::setBookingMessage::$response');
+            Log::notice("\n\n".'::BookingsApiController::setBookingMessage::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2316, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2316,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2316,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param $talkId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param  $talkId
+     * @return JsonResponse
      */
     public function removeParticipants($socketId)
     {
@@ -2939,11 +2922,11 @@ class BookingsApiController extends Controller
 
             if (empty($socketRoomParticipants)) {
                 $response = response()->json([
-                    'message' => __('BOOKING_REMOVED_PARTICIPANT_NOT_EXIST'), //'Requested participant not exists',
+                    'message' => __('BOOKING_REMOVED_PARTICIPANT_NOT_EXIST'), // 'Requested participant not exists',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2979,17 +2962,17 @@ class BookingsApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2317, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2317,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2317,
                 'success' => false,
             ], 500);
         }
@@ -3006,22 +2989,22 @@ class BookingsApiController extends Controller
                 $loggedUserId = $logged_user->id;
             }
 
-            $parentBooking          = null;
-            $timezone               = $request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone;
-            $requestTimezoneHour    = abs((int)(($timezone) / 60));
-            $requestTimezoneMinutes = abs((int)(($timezone) % 60));
-            $requestTimezoneSign    = $timezone > 0 ? '+' : '-';
-            $caluclated_timezone    = $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes;
+            $parentBooking = null;
+            $timezone = $request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone;
+            $requestTimezoneHour = abs((int) (($timezone) / 60));
+            $requestTimezoneMinutes = abs((int) (($timezone) % 60));
+            $requestTimezoneSign = $timezone > 0 ? '+' : '-';
+            $caluclated_timezone = $requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes;
 
             $booking = Booking::query()
                 ->where('participant_user_id', $loggedUserId)
                 ->select('*')
-                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS start_call")
-                ->selectRaw("DATE_FORMAT(end_call + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS end_call")
-                ->selectRaw("DATE_FORMAT(start_date + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d') AS start_date")
-                ->selectRaw("DATE_FORMAT(end_date + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%Y-%m-%d') AS end_date")
-                ->selectRaw("DATE_FORMAT(start_time + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%H:%i:%s') AS start_time")
-                ->selectRaw("DATE_FORMAT(end_time + INTERVAL '" . $caluclated_timezone . "' HOUR_MINUTE, '%H:%i:%s') AS end_time")
+                ->selectRaw("DATE_FORMAT(start_call + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS start_call")
+                ->selectRaw("DATE_FORMAT(end_call + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%Y-%m-%d %H:%i:%s') AS end_call")
+                ->selectRaw("DATE_FORMAT(start_date + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%Y-%m-%d') AS start_date")
+                ->selectRaw("DATE_FORMAT(end_date + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%Y-%m-%d') AS end_date")
+                ->selectRaw("DATE_FORMAT(start_time + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%H:%i:%s') AS start_time")
+                ->selectRaw("DATE_FORMAT(end_time + INTERVAL '".$caluclated_timezone."' HOUR_MINUTE, '%H:%i:%s') AS end_time")
                 ->orderByDesc('id')
                 ->first();
 
@@ -3035,31 +3018,30 @@ class BookingsApiController extends Controller
                 'username'
             )->where('id', $booking->teacher_user_id)->first()->toArray();
 
-
-            if (!empty($booking->parent_id)) {
+            if (! empty($booking->parent_id)) {
                 $parentBooking = Booking::query()->select('id', 'talk_id', 'start_date', 'end_date', 'start_time', 'end_time')->where('id', $booking->parent_id)->with('talk:id,headline')->first();
             }
 
-            $talkByIdData = new TalksApiController();
+            $talkByIdData = new TalksApiController;
             $request->merge(['talk_id' => $booking->talk_id]);
             $request->merge(['talk_type' => $talk->talk_type]);
 
-            $talkRequestData  = $talkByIdData->teacherTalks($request, $booking->teacher_user_id)->getData(true);
-            $talkData         = $talkRequestData['data'][0] ?? [];
+            $talkRequestData = $talkByIdData->teacherTalks($request, $booking->teacher_user_id)->getData(true);
+            $talkData = $talkRequestData['data'][0] ?? [];
             $talkData['user'] = $user;
 
-            if (!empty($talkData)) {
+            if (! empty($talkData)) {
                 $response = response()->json([
-                    'data'    => [
-                        'talkData'      => $talkData,
-                        'bookingData'   => $booking,
+                    'data' => [
+                        'talkData' => $talkData,
+                        'bookingData' => $booking,
                         'parentBooking' => $parentBooking,
                     ],
                     'message' => 'Last booked talk',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
@@ -3069,18 +3051,18 @@ class BookingsApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2318, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2318,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2318,
                 'success' => false,
             ], 500);
         }
@@ -3106,14 +3088,14 @@ class BookingsApiController extends Controller
                 ->orderBy('start_call')
                 ->first();
 
-            if (!empty($booking)) {
+            if (! empty($booking)) {
                 $response = response()->json([
-                    'data'    => $booking,
+                    'data' => $booking,
                     'message' => 'First upcoming booking',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
@@ -3123,18 +3105,18 @@ class BookingsApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2319, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2319,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2319,
                 'success' => false,
             ], 500);
         }
@@ -3144,14 +3126,14 @@ class BookingsApiController extends Controller
     {
         $billing = $request->user()->billing;
 
-        if (!is_null($request->input('vat_id')) && $request->input('vat_id') != $request->user()->vat_id) {
-            $old_billing               = $new_billing = clone $billing;
+        if (! is_null($request->input('vat_id')) && $request->input('vat_id') != $request->user()->vat_id) {
+            $old_billing = $new_billing = clone $billing;
             $new_billing->countries_id = $request->input('vat_id');
 
             $billing = $request->user()->billingAddress()->create($new_billing->toArray());
 
             $request->user()->update([
-                'vat_id'             => $request->input('vat_id'),
+                'vat_id' => $request->input('vat_id'),
                 'billing_address_id' => $billing->id,
             ]);
 
@@ -3165,7 +3147,7 @@ class BookingsApiController extends Controller
 
     protected function getCalendarAccount($client, $supplier)
     {
-        $client_calendar_accounts   = $client->calendarAccounts;
+        $client_calendar_accounts = $client->calendarAccounts;
         $supplier_calendar_accounts = $supplier->calendarAccounts;
 
         if ($client_calendar_accounts->isNotEmpty()) {
@@ -3181,37 +3163,37 @@ class BookingsApiController extends Controller
 
     protected function createCalendarEvent($request, $calendar_account, $existing_booking_id, $booking)
     {
-        $calendar      = $calendar_account->talkila();
+        $calendar = $calendar_account->talkila();
         $calendar_user = $calendar_account->user;
-        $url           = config('app.frontend_url') . '/booking/' . $booking->id;
+        $url = config('app.frontend_url').'/booking/'.$booking->id;
 
         $request->merge([
             'data' => [
-                'summary'     => $booking->talk->headline,
+                'summary' => $booking->talk->headline,
                 'description' => "{$booking->talk->description} \n\n More details: {$url}",
-                'status'      => 'confirmed',
-                'start'       => [
+                'status' => 'confirmed',
+                'start' => [
                     'dateTime' => Carbon::parse($booking->start_call)->toDateTimeLocalString(),
                     'timeZone' => 'UTC',
                 ],
-                'end'         => [
+                'end' => [
                     'dateTime' => Carbon::parse($booking->end_call)->toDateTimeLocalString(),
                     'timeZone' => 'UTC',
                 ],
-                'attendees'   => [
+                'attendees' => [
                     [
-                        'email'       => $booking->supplier->email,
+                        'email' => $booking->supplier->email,
                         'displayName' => $booking->supplier->name,
                     ],
                     [
-                        'email'       => $booking->client->email,
+                        'email' => $booking->client->email,
                         'displayName' => $booking->client->name,
                     ],
                 ],
-                'visibility'  => 'private',
-                'source'      => [
+                'visibility' => 'private',
+                'source' => [
                     'title' => 'Talkila Booking',
-                    'url'   => $url,
+                    'url' => $url,
                 ],
             ],
         ]);
@@ -3220,10 +3202,10 @@ class BookingsApiController extends Controller
             $initial_booking = Booking::find($existing_booking_id);
 
             if ($initial_booking->event_id) {
-                $event = (new CalendarController())->updateEvent($request, $calendar_user, $calendar, $initial_booking->event_id)->getData(true);
+                $event = (new CalendarController)->updateEvent($request, $calendar_user, $calendar, $initial_booking->event_id)->getData(true);
             }
         } else {
-            $event = (new CalendarController())->storeEvent($request, $calendar_user, $calendar)->getData(true);
+            $event = (new CalendarController)->storeEvent($request, $calendar_user, $calendar)->getData(true);
         }
 
         $request->request->remove('data');
@@ -3231,14 +3213,14 @@ class BookingsApiController extends Controller
         if ($event['success']) {
             $booking->update([
                 'calendar_id' => $calendar->id,
-                'event_id'    => $event['data']['id'],
+                'event_id' => $event['data']['id'],
             ]);
         }
     }
 
     protected function updateDefaultPaymentMethod($request)
     {
-        if ($request->has('selected_card_data') && !empty($request->input('selected_card_data'))) {
+        if ($request->has('selected_card_data') && ! empty($request->input('selected_card_data'))) {
             $payment_method = $request->input('selected_card_data')['card_id'];
         }
 
@@ -3246,7 +3228,7 @@ class BookingsApiController extends Controller
             $payment_method = $request->input('account_id');
         }
 
-        if (!$request->has('admin_panel') && isset($payment_method)) {
+        if (! $request->has('admin_panel') && isset($payment_method)) {
             return $request->user()->update([
                 'default_payment_method' => $payment_method,
             ]);
@@ -3256,11 +3238,11 @@ class BookingsApiController extends Controller
     protected function emitExtensionCancelledEvent(Request $request)
     {
         $socket_server_url = config('app.socket_url');
-        $body              = json_encode(['event' => 58]);
-        $cancelEvent       = Http::withHeaders(['Authorization' => session()->get('access_token') ?? $request->header('authorization')])
+        $body = json_encode(['event' => 58]);
+        $cancelEvent = Http::withHeaders(['Authorization' => session()->get('access_token') ?? $request->header('authorization')])
             ->post("$socket_server_url/api/socket-event?event=58");
 
-        Log::notice("\n\n" . '::' . self::class . '::' . __FUNCTION__ . '::$cancelEvent');
+        Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$cancelEvent');
         Log::notice(json_encode($cancelEvent->json()));
 
         return $cancelEvent;
@@ -3309,24 +3291,22 @@ class BookingsApiController extends Controller
     /**
      * Set Talk Token for Supplier and the Client which will be used when redirecting from the Mobile App to the Web app.
      *
-     * @param  int  $clientId    Booking Client ID.
+     * @param  int  $clientId  Booking Client ID.
      * @param  int  $supplierId  Booking Supplier ID.
-     *
-     * @return void
      */
     protected function setTalkTokens(int $clientId, int $supplierId): void
     {
         User::query()
             ->find($clientId)
             ->update([
-                'talk_token'         => Str::random(40),
+                'talk_token' => Str::random(40),
                 'talk_token_used_at' => null,
             ]);
 
         User::query()
             ->find($supplierId)
             ->update([
-                'talk_token'         => Str::random(40),
+                'talk_token' => Str::random(40),
                 'talk_token_used_at' => null,
             ]);
     }

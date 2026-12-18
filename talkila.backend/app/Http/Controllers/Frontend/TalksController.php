@@ -9,6 +9,7 @@ use App\Models\TalkCategories;
 use App\Models\TalkSubcategories;
 use App\ModelsApi\StaticProfession;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class TalksController extends Controller
 {
@@ -24,42 +25,42 @@ class TalksController extends Controller
      */
     public function __construct()
     {
-        $this->pages   = config('pages.names');
-        $this->talks_api   = new TalksApiController();
+        $this->pages = config('pages.names');
+        $this->talks_api = new TalksApiController;
 
     }
 
     /**
      * Show all Talks.
      *
-     * @return \Illuminate\View\View
+     * @return View
      */
     public function talks(Request $request)
     {
 
-        if (!isset($_COOKIE['jtc2redirect'])) {
+        if (! isset($_COOKIE['jtc2redirect'])) {
             $user = auth()->user();
-            if($user && $user->jtc){
+            if ($user && $user->jtc) {
                 $array = [
                     'step_1' => $user->jtc?->step_1,
                     'step_2' => $user->jtc?->step_2,
                     'step_3' => $user->jtc?->step_3,
                     'step_4' => $user->jtc?->step_4,
                 ];
-    
+
                 $step = '';
-    
+
                 foreach ($array as $key => $item) {
-                    if (!$item) {
+                    if (! $item) {
                         $step = $key;
                         break;
                     }
                 }
                 setcookie('jtc2redirect', 'true', time() + 86400 * 30, '/');
-    
+
                 switch ($step) {
                     case 'step_2':
-    
+
                         return redirect()->route('jtc2_add_your_first_talk');
                         break;
                     case 'step_3':
@@ -69,28 +70,27 @@ class TalksController extends Controller
                         return redirect()->route('jtc2_verify_account');
                         break;
                 }
-    
+
             }
-           
 
         }
 
-        $talkCategoriesObject = new TalkCategoriesApiController();
-        $categories           = $talkCategoriesObject->getTalkCategories($request)->getData(true);
+        $talkCategoriesObject = new TalkCategoriesApiController;
+        $categories = $talkCategoriesObject->getTalkCategories($request)->getData(true);
 
         return view('frontend.pages.talks', [
-            'page_name'  => $this->pages['talks'],
+            'page_name' => $this->pages['talks'],
             'categories' => $categories['data'] ?? [],
         ]);
     }
 
     public function talks_all(Request $request)
     {
-        $talkCategoriesObject = new TalkCategoriesApiController();
-        $categories           = $talkCategoriesObject->getTalkCategories($request)->getData(true);
+        $talkCategoriesObject = new TalkCategoriesApiController;
+        $categories = $talkCategoriesObject->getTalkCategories($request)->getData(true);
 
         return view('frontend.pages.talks_all', [
-            'page_name'  => $this->pages['talks'],
+            'page_name' => $this->pages['talks'],
             'categories' => $categories['data'] ?? [],
         ]);
     }
@@ -107,7 +107,7 @@ class TalksController extends Controller
             $request->merge(['offset' => 0]);
         }
 
-        $user_language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language: 'en')];
+        $user_language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language : 'en')];
 
         // Talks for a given Category.
         // $talks = $category->getTalks('*', $request->offset, $request->limit);
@@ -126,35 +126,36 @@ class TalksController extends Controller
 
         if ($request->ajax()) {
             // Get filtered Talks.
-            $talks = $this->talks_api->getTalkSearch($request, $category[$user_language], null)->getData(true);;
+            $talks = $this->talks_api->getTalkSearch($request, $category[$user_language], null)->getData(true);
 
             return [
-                'html'        => view('frontend.partials.pages.courses._paginate_new_talks', [
-                    'category'      => $category->load('subcategories')->loadCount('talks'),
+                'html' => view('frontend.partials.pages.courses._paginate_new_talks', [
+                    'category' => $category->load('subcategories')->loadCount('talks'),
                     'subcategories' => $subcategories,
-                    'talks'         => $talks['data'],
-                    'filters'       => $activeFilters['data'],
-                    'page_name'     => $this->pages['talks'],
+                    'talks' => $talks['data'],
+                    'filters' => $activeFilters['data'],
+                    'page_name' => $this->pages['talks'],
                 ])->render(),
-                'htmlMobile'  => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
-                    'category'      => $category->load('subcategories')->loadCount('talks'),
+                'htmlMobile' => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
+                    'category' => $category->load('subcategories')->loadCount('talks'),
                     'subcategories' => $subcategories,
-                    'talks'         => $talks['data'],
-                    'filters'       => $activeFilters['data'],
-                    'page_name'     => $this->pages['talks'],
+                    'talks' => $talks['data'],
+                    'filters' => $activeFilters['data'],
+                    'page_name' => $this->pages['talks'],
                 ])->render(),
                 'talks_count' => $talks['talks_count'],
-                'message'     => 'Message',
-                'success'     => true,
+                'message' => 'Message',
+                'success' => true,
             ];
         }
+
         return view('frontend.pages.talks-category', [
-            'category'      => $category->load('subcategories', 'subcategories.category', 'subcategories.talks')->loadCount('talks'),
+            'category' => $category->load('subcategories', 'subcategories.category', 'subcategories.talks')->loadCount('talks'),
             'subcategories' => $subcategories,
-            'talks'         => $talks['data'],
-            'filters'       => $activeFilters['data'],
-            'page_name'     => $this->pages['talks'],
-            'talks_count'   => $talks['talks_count'],
+            'talks' => $talks['data'],
+            'filters' => $activeFilters['data'],
+            'page_name' => $this->pages['talks'],
+            'talks_count' => $talks['talks_count'],
         ]);
     }
 
@@ -176,7 +177,6 @@ class TalksController extends Controller
 
         $user_language = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', $request->user() ? $request->user()->last_language : 'en')];
 
-
         // Talks for a given Category.
         // $talks = $subcategory->getTalks('*', $request->offset, $request->limit);
         $talks = $this->talks_api->getTalkSearch($request, $category[$user_language], $subcategory[$user_language])->getData(true);
@@ -192,37 +192,37 @@ class TalksController extends Controller
             $talks = $this->talks_api->getTalkSearch($request, $category[$user_language], $subcategory[$user_language])->getData(true);
 
             return [
-                'html'        => view('frontend.partials.pages.courses._paginate_new_talks', [
-                    'subcategory'   => $subcategory->load('category')->loadCount('talks'),
+                'html' => view('frontend.partials.pages.courses._paginate_new_talks', [
+                    'subcategory' => $subcategory->load('category')->loadCount('talks'),
                     'subcategories' => $subcategories,
-                    'talks'         => $talks['data'],
-                    'filters'       => $activeFilters['data'],
-                    'page_name'     => $this->pages['talks'],
+                    'talks' => $talks['data'],
+                    'filters' => $activeFilters['data'],
+                    'page_name' => $this->pages['talks'],
                 ])->render(),
-                'htmlMobile'  => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
-                    'subcategory'   => $subcategory->load('category')->loadCount('talks'),
+                'htmlMobile' => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
+                    'subcategory' => $subcategory->load('category')->loadCount('talks'),
                     'subcategories' => $subcategories,
-                    'talks'         => $talks['data'],
-                    'filters'       => $activeFilters['data'],
-                    'page_name'     => $this->pages['talks'],
+                    'talks' => $talks['data'],
+                    'filters' => $activeFilters['data'],
+                    'page_name' => $this->pages['talks'],
                 ])->render(),
                 'talks_count' => $talks['talks_count'],
-                'message'     => 'Message',
-                'success'     => true,
+                'message' => 'Message',
+                'success' => true,
             ];
         }
 
         return view('frontend.pages.talks-subcategory', [
-            'subcategory'   => $subcategory->load('category', 'category.subcategories', 'category.subcategories.category', 'talks')->loadCount([
+            'subcategory' => $subcategory->load('category', 'category.subcategories', 'category.subcategories.category', 'talks')->loadCount([
                 'talks as talks_count' => function ($query) {
                     $query->where('teacher_user_id', '!=', auth()->id());
                 },
             ]),
             'subcategories' => $subcategories,
-            'talks'         => $talks['data'],
-            'filters'       => $activeFilters['data'],
-            'page_name'     => $this->pages['talks'],
-            'talks_count'   => $talks['talks_count'],
+            'talks' => $talks['data'],
+            'filters' => $activeFilters['data'],
+            'page_name' => $this->pages['talks'],
+            'talks_count' => $talks['talks_count'],
         ]);
     }
 }

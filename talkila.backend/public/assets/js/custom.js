@@ -2,8 +2,8 @@
     "use strict";
     jQuery(document).on('ready', function() {
 		// Navbar active
-        var url = window.location;
-        var menuItem = $('.sidemenu .navbar-nav a, .top-menu .navbar-nav a').filter(function() {
+        const url = window.location;
+        const menuItem = $('.sidemenu .navbar-nav a, .top-menu .navbar-nav a').filter(function() {
             return this.href == url;
         })
         menuItem.addClass('active');

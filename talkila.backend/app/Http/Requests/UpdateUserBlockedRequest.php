@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserBlocked;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserBlockedRequest
- * @package App\Http\Requests
  */
 class UpdateUserBlockedRequest extends FormRequest
 {
@@ -24,12 +22,12 @@ class UpdateUserBlockedRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'         => [
+            'user_id' => [
                 'required',
                 'integer',
             ],
@@ -37,7 +35,7 @@ class UpdateUserBlockedRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'state'           => [
+            'state' => [
                 'integer',
                 'max:9',
             ],

@@ -14,7 +14,7 @@ class UserAdditionalInfoAPIController
 {
     public function index(Request $request)
     {
-        Log::notice("\n\n" . '::UserAdditionalInfoAPIController::index::$request');
+        Log::notice("\n\n".'::UserAdditionalInfoAPIController::index::$request');
         Log::notice(json_encode($request->all()));
 
         try {
@@ -29,13 +29,13 @@ class UserAdditionalInfoAPIController
             } else {
                 $response = response()->success([
                     'message' => 'User Additional Info retrieved successfully!',
-                    'data'    => [
+                    'data' => [
                         'user_additional_info' => $additionalInfo,
                     ],
                 ]);
             }
 
-            Log::notice("\n\n" . '::UserAdditionalInfoAPIController::index::$response');
+            Log::notice("\n\n".'::UserAdditionalInfoAPIController::index::$response');
             Log::notice($response);
 
             return $response;
@@ -43,17 +43,17 @@ class UserAdditionalInfoAPIController
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice("\n\n" . '::UserAdditionalInfoAPIController::index::$exception');
+            Log::notice("\n\n".'::UserAdditionalInfoAPIController::index::$exception');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_11000, self::class, __FUNCTION__);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_11000, Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_11000, Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
     public function store(StoreUserAdditionalInfoRequest $request)
     {
-        Log::notice("\n\n" . '::UserAdditionalInfoAPIController::store::$request');
+        Log::notice("\n\n".'::UserAdditionalInfoAPIController::store::$request');
         Log::notice(json_encode($request->all()));
 
         try {
@@ -67,7 +67,7 @@ class UserAdditionalInfoAPIController
 
             $response = response()->success('User Additional Info stored successfully!');
 
-            Log::notice("\n\n" . '::UserAdditionalInfoAPIController::index::$response');
+            Log::notice("\n\n".'::UserAdditionalInfoAPIController::index::$response');
             Log::notice($response);
 
             return $response;
@@ -75,11 +75,11 @@ class UserAdditionalInfoAPIController
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice("\n\n" . '::UserAdditionalInfoAPIController::store::$exception');
+            Log::notice("\n\n".'::UserAdditionalInfoAPIController::store::$exception');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_11001, self::class, __FUNCTION__);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_11001, Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_11001, Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 }

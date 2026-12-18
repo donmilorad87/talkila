@@ -9,13 +9,13 @@ function initFullNameValidation() {
 
     if (document.getElementById("edit-full-name-form")) {
 
-        let nameInput = document.getElementById('editFullName').getElementsByClassName("name-input")[0]
+        const nameInput = document.getElementById('editFullName').getElementsByClassName("name-input")[0]
 
 
 
-        let nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
+        const nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
 
-        let nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
+        const nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
 
 
 
@@ -29,7 +29,7 @@ function initFullNameValidation() {
         function nameHandler() {
             nameValue = document.getElementById('editFullName').getElementsByClassName("name-input")[0].value
 
-            let check = nameCheck(nameValue)
+            const check = nameCheck(nameValue)
                 nameStatus = check
 
             if (check.isOk) {
@@ -73,15 +73,15 @@ function initFullNameValidation() {
             e.preventDefault()
             nameHandler()
 
-            let postData = {
+            const postData = {
                 name: nameValue
             }
 
-            let postStatus = {
+            const postStatus = {
                 name: nameStatus
             }
 
-            var token  = '';
+            const token  = '';
 
             if (nameStatus.isOk) {
                 //this is where ajax call should be made
@@ -100,7 +100,7 @@ function initFullNameValidation() {
 
          function submitValidationForm(formData)
         {
-            let token = document.getElementById('edit-full-name-form').elements['_token'].value
+            const token = document.getElementById('edit-full-name-form').elements['_token'].value
 
             ajax({
                 type:'POST',

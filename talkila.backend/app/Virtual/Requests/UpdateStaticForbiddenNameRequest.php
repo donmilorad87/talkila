@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateStaticForbiddenNameRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateStaticForbiddenNameRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateStaticForbiddenNameRequest
      *
      * @var string
      */
-
     public $name;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateStaticForbiddenNameRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateStaticForbiddenNameRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,8 +77,5 @@ class UpdateStaticForbiddenNameRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

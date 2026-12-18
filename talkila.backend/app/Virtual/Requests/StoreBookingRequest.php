@@ -12,9 +12,7 @@ namespace App\Virtual\Requests;
  */
 class StoreBookingRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -25,11 +23,9 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -40,11 +36,9 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $extension;
-
 
     /**
      * @OA\Property(
@@ -55,11 +49,9 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym;
-
 
     /**
      * @OA\Property(
@@ -72,9 +64,7 @@ class StoreBookingRequest
      *
      * @var \DateTime
      */
-
     public $start_call;
-
 
     /**
      * @OA\Property(
@@ -87,9 +77,7 @@ class StoreBookingRequest
      *
      * @var \DateTime
      */
-
     public $end_call;
-
 
     /**
      * @OA\Property(
@@ -100,9 +88,8 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
 
     /**
@@ -116,9 +103,7 @@ class StoreBookingRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -131,9 +116,7 @@ class StoreBookingRequest
      *
      * @var string
      */
-
     public $message;
-
 
     /**
      * @OA\Property(
@@ -146,9 +129,7 @@ class StoreBookingRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -161,9 +142,7 @@ class StoreBookingRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -176,9 +155,7 @@ class StoreBookingRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -189,11 +166,9 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $participant_user_id;
-
 
     /**
      * @OA\Property(
@@ -204,11 +179,9 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -219,12 +192,7 @@ class StoreBookingRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $cancellation_reason_id;
-
-
-
-
 }

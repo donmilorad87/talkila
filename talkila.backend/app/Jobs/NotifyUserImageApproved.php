@@ -17,9 +17,7 @@ class NotifyUserImageApproved implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(protected int $userId)
-    {
-    }
+    public function __construct(protected int $userId) {}
 
     public function handle(): void
     {
@@ -34,12 +32,12 @@ class NotifyUserImageApproved implements ShouldQueue
         app()->setLocale($user->last_language);
 
         HelperModel::sendPushNotification([
-            'user_id'            => $this->userId,
+            'user_id' => $this->userId,
             'notification_value' => $this->userId,
-            'action'             => Notifications::VALUE['image_verified'],
-            'type'               => __('NOTIFICATION_USER_IMAGE_APPROVED'),
+            'action' => Notifications::VALUE['image_verified'],
+            'type' => __('NOTIFICATION_USER_IMAGE_APPROVED'),
             'notification_title' => __('NOTIFICATION_USER_IMAGE_APPROVED_TITLE'),
-            'notification_body'  => __('NOTIFICATION_USER_IMAGE_APPROVED_BODY'),
+            'notification_body' => __('NOTIFICATION_USER_IMAGE_APPROVED_BODY'),
         ]);
     }
 }

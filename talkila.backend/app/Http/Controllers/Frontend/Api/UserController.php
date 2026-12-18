@@ -14,11 +14,11 @@ class UserController extends Controller
     public function talks(StoreAvailabilityRequest $request)
     {
 
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $joinTheClubAvailabilityObject = new JoinTheClubApiController();
+        $joinTheClubAvailabilityObject = new JoinTheClubApiController;
         $joinTheClubAvailability = $joinTheClubAvailabilityObject->joinTheClubAvailability($request)->getData(true);
 
         return $joinTheClubAvailability;
@@ -27,7 +27,7 @@ class UserController extends Controller
     public function userValidateUsername(Request $request)
     {
 
-        $checkUsernameUniqueObject = new UserApiController();
+        $checkUsernameUniqueObject = new UserApiController;
         $checkUsernameUnique = $checkUsernameUniqueObject->checkUsernameUnique($request)->getData(true);
 
         return $checkUsernameUnique;
@@ -35,11 +35,11 @@ class UserController extends Controller
 
     public function editProfileNameAndUsername(Request $request)
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileNameAndUsernameObject = new UserApiController();
+        $editProfileNameAndUsernameObject = new UserApiController;
         $editProfileNameAndUsername = $editProfileNameAndUsernameObject->editProfileNameAndUsername($request)->getData(true);
 
         return $editProfileNameAndUsername;
@@ -47,11 +47,11 @@ class UserController extends Controller
 
     public function removeUserImage(Request $request)
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $removeUserImageObject = new UserApiController();
+        $removeUserImageObject = new UserApiController;
         $removeUserImage = $removeUserImageObject->removeUserProfilePicture($request)->getData(true);
 
         return $removeUserImage;
@@ -59,34 +59,33 @@ class UserController extends Controller
 
     public function joinTheClubAvailability(StoreAvailabilityRequest $request)
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $joinTheClubAvailabilityObject = new JoinTheClubApiController();
+        $joinTheClubAvailabilityObject = new JoinTheClubApiController;
         $joinTheClubAvailability = $joinTheClubAvailabilityObject->joinTheClubAvailability($request)->getData(true);
 
-
-        if(isset( $joinTheClubAvailability['data'])){
+        if (isset($joinTheClubAvailability['data'])) {
             $html = view('frontend.partials.components.availabilities', ['userAvailability' => $joinTheClubAvailability['data']['availabilities']])->render();
 
         }
 
-        return  [
-            'data'          => ['html' => $html ?? []],
-            'success'       => true,
-            'message'       => $joinTheClubAvailability['message'] ?? '',
+        return [
+            'data' => ['html' => $html ?? []],
+            'success' => true,
+            'message' => $joinTheClubAvailability['message'] ?? '',
         ];
 
     }
 
     public function deleteAvailability(Request $request, $id)
     {
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $deleteAvailabilityObject = new JoinTheClubApiController();
+        $deleteAvailabilityObject = new JoinTheClubApiController;
         $deleteAvailability = $deleteAvailabilityObject->joinTheClubDeleteAvailability($id)->getData(true);
 
         return $deleteAvailability;
@@ -95,11 +94,11 @@ class UserController extends Controller
     public function removeFollow(Request $request, $id)
     {
 
-        if (!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $removeFollowObject = new UserFollowedApiController();
+        $removeFollowObject = new UserFollowedApiController;
         $removeFollow = $removeFollowObject->removeFollow($request, $id)->getData(true);
 
         return $removeFollow;

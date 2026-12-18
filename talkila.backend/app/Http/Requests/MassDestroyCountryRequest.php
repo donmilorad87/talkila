@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Country;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyCountryRequest
- * @package App\Http\Requests
  */
 class MassDestroyCountryRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyCountryRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:countries,id',
         ];
     }

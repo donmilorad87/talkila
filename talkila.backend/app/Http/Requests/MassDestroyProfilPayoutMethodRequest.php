@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ProfilPayoutMethod;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyProfilPayoutMethodRequest
- * @package App\Http\Requests
  */
 class MassDestroyProfilPayoutMethodRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyProfilPayoutMethodRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:payouts_methods,id',
         ];
     }

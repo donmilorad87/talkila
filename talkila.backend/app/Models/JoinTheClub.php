@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|JoinTheClub newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|JoinTheClub newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|JoinTheClub query()
+ *
  * @mixin \Eloquent
  */
 class JoinTheClub extends Model
@@ -39,22 +40,20 @@ class JoinTheClub extends Model
 
     protected $casts = [
         'jtc_started' => 'boolean',
-        'step_1'      => 'boolean',
-        'step_2'      => 'boolean',
-        'step_3'      => 'boolean',
-        'step_4'      => 'boolean',
+        'step_1' => 'boolean',
+        'step_2' => 'boolean',
+        'step_3' => 'boolean',
+        'step_4' => 'boolean',
     ];
 
     const STATE = [
-        'not_finished'      => '0',
+        'not_finished' => '0',
         'sent_notification' => '1',
-        'verified'          => '2',
+        'verified' => '2',
     ];
 
     /**
      * Determine if the JTC process has been completed.
-     *
-     * @return bool
      */
     public function getAvailableAttribute(): bool
     {
@@ -63,8 +62,6 @@ class JoinTheClub extends Model
 
     /**
      * Return JTC Availability progress.
-     *
-     * @return int
      */
     public function getAvailabilityAttribute(): int
     {
@@ -73,8 +70,6 @@ class JoinTheClub extends Model
 
     /**
      * Return JTC last completed step.
-     *
-     * @return int
      */
     public function getCompletedStepAttribute(): int
     {

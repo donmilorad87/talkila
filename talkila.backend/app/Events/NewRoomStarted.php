@@ -13,14 +13,23 @@ class NewRoomStarted implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     private $user_id;
+
     public $socket_room_id;
+
     public $access_token;
+
     public $user_type;
+
     public $start_time;
+
     public $end_time;
+
     public $total_time;
+
     public $room_type;
+
     public $call_type;
+
     /**
      * Create a new event instance.
      *
@@ -42,7 +51,7 @@ class NewRoomStarted implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {

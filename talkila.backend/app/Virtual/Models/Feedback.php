@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Feedback",
  *     description="Feedback - model",
+ *
  *     @OA\Xml(
  *         name="Feedback"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Feedback
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,11 +40,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $stars_content;
-
 
     /**
      * @OA\Property(
@@ -56,11 +53,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $stars_voice_quality;
-
 
     /**
      * @OA\Property(
@@ -72,9 +67,7 @@ class Feedback
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -85,11 +78,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -100,11 +91,9 @@ class Feedback
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -115,11 +104,9 @@ class Feedback
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -130,11 +117,9 @@ class Feedback
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -145,11 +130,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -160,11 +143,9 @@ class Feedback
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $booking_id;
-
 
     /**
      * @OA\Property(
@@ -175,8 +156,5 @@ class Feedback
      *
      * @var User
      */
-
     public $participiant;
-
-
 }

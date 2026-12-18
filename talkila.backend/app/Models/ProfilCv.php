@@ -4,9 +4,9 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use Carbon\Carbon;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
 
 /**
  * App\Models\ProfilCv
@@ -16,7 +16,7 @@ use \DateTimeInterface;
  * @property \Illuminate\Support\Carbon|null $start_date
  * @property \Illuminate\Support\Carbon|null $end_date
  * @property string|null $company_name
- * @property \App\Models\StaticProfession|null $profession
+ * @property StaticProfession|null $profession
  * @property string|null $location
  * @property int $work_here
  * @property \Illuminate\Support\Carbon|null $created_at
@@ -24,7 +24,8 @@ use \DateTimeInterface;
  * @property \Illuminate\Support\Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $profession_id
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv newQuery()
  * @method static \Illuminate\Database\Query\Builder|ProfilCv onlyTrashed()
@@ -44,11 +45,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilCv whereWorkHere($value)
  * @method static \Illuminate\Database\Query\Builder|ProfilCv withTrashed()
  * @method static \Illuminate\Database\Query\Builder|ProfilCv withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class ProfilCv extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'profil_cvs';
 
@@ -75,8 +77,8 @@ class ProfilCv extends Model
     ];
 
     const TYPE = [
-        'job'       => '1',
-        'education' => '2'
+        'job' => '1',
+        'education' => '2',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

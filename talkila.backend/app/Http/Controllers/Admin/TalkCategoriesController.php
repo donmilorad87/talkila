@@ -23,15 +23,15 @@ class TalkCategoriesController extends Controller
 
         if ($request->ajax()) {
             $query = TalkCategories::query()->with('talks')->select(sprintf('%s.*', (new TalkCategories)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'talk_categories_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'talk_categories_delete';
                 $crudRoutePart = 'talk-categories';
 
                 return view('partials.datatablesActions', compact(
@@ -44,25 +44,26 @@ class TalkCategoriesController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->editColumn('talks', function ($row) {
                 if ($row->talks->count()) {
                     return $row->talks->count();
                 }
-                return "";
+
+                return '';
             });
             $table->editColumn('croatian', function ($row) {
-                return $row->croatian ?: "";
+                return $row->croatian ?: '';
             });
             $table->editColumn('german', function ($row) {
-                return $row->german ?: "";
+                return $row->german ?: '';
             });
             $table->editColumn('english', function ($row) {
-                return $row->english ?: "";
+                return $row->english ?: '';
             });
             $table->editColumn('polish', function ($row) {
-                return $row->polish ?: "";
+                return $row->polish ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -90,7 +91,7 @@ class TalkCategoriesController extends Controller
     public function edit(TalkCategories $talkCategories, $id)
     {
         abort_if(Gate::denies('talk_categories_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
-        $talksCategories  = TalkCategories::query()->find($id);
+        $talksCategories = TalkCategories::query()->find($id);
 
         return view('admin.talksCategories.edit', compact('talksCategories'));
     }
@@ -106,6 +107,7 @@ class TalkCategoriesController extends Controller
     {
         abort_if(Gate::denies('talk_categories_show'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         $talkCategories = TalkCategories::query()->find($id);
+
         return view('admin.talksCategories.show', compact('talkCategories'));
     }
 

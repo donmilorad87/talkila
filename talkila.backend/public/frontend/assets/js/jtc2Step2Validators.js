@@ -1,10 +1,10 @@
-let formData = {}
-let formStatus = {}
+const formData = {}
+const formStatus = {}
 
 function pasteCode(pastedData) {
 
 
-        let pastedString = pastedData
+        const pastedString = pastedData
 
 
         if (pastedString[0]) {
@@ -43,20 +43,20 @@ function pasteCode(pastedData) {
 function initJtc2Step2Validators() {
     if (document.getElementById("jtc2Step2Form")) {
 
-        let first = document.getElementById('first')
-        let seccond = document.getElementById('seccond')
-        let third = document.getElementById('third')
-        let fourth = document.getElementById('fourth')
-        let fifth = document.getElementById('fifth')
-        let sixth = document.getElementById('sixth')
-        let submitButton = document.getElementById('submitVerifyEmail')
+        const first = document.getElementById('first')
+        const seccond = document.getElementById('seccond')
+        const third = document.getElementById('third')
+        const fourth = document.getElementById('fourth')
+        const fifth = document.getElementById('fifth')
+        const sixth = document.getElementById('sixth')
+        const submitButton = document.getElementById('submitVerifyEmail')
 
         first.focus()
 
 
 
         function handlePaste(e) {
-            var clipboardData, pastedData;
+            let clipboardData, pastedData;
 
             // Stop data actually being pasted into div
 
@@ -336,7 +336,7 @@ function initJtc2Step2Validators() {
 
             e.preventDefault()
 
-            let verifyInputsContainer = document.getElementById('verifyInputsContainer').getElementsByTagName('input')
+            const verifyInputsContainer = document.getElementById('verifyInputsContainer').getElementsByTagName('input')
             let counter = 0
             for (let i = 0; i < verifyInputsContainer.length; i++) {
                 if (verifyInputsContainer[i].value === '' || verifyInputsContainer[i].value.length > 1) {

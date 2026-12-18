@@ -13,19 +13,19 @@ function checkRooms() {
 
     if (!document.getElementById('rejectRejonVideoTalk')) {
 
-        let popupBase = document.createElement('div')
+        const popupBase = document.createElement('div')
         popupBase.id = "rejectRejonVideoTalk"
         popupBase.dataset.open = '0'
         popupBase.className = 'popupBase zi9999'
-        let popup = '<div class="popuper ppB" data-height=""> <div class="grid-x"> <div class="popupText"> <h5 class="mb16">' + getPoTranslate('HANGUP_CALL_HEADLINE') + '</h5><p class="mb16">' + getPoTranslate('HANGUP_CALL_DESCRIPTION') + '</p><div id="hangupReasonsContainer"></div><div class="df aic jcc"><button id="finalDecline" class="btn mr16">' + getPoTranslate('HANGUP_CALL') + '</button> <span class="btn" id="rejecttalk">' + getPoTranslate('CANCEL') + '</span> </div></div></div></div>'
+        const popup = '<div class="popuper ppB" data-height=""> <div class="grid-x"> <div class="popupText"> <h5 class="mb16">' + getPoTranslate('HANGUP_CALL_HEADLINE') + '</h5><p class="mb16">' + getPoTranslate('HANGUP_CALL_DESCRIPTION') + '</p><div id="hangupReasonsContainer"></div><div class="df aic jcc"><button id="finalDecline" class="btn mr16">' + getPoTranslate('HANGUP_CALL') + '</button> <span class="btn" id="rejecttalk">' + getPoTranslate('CANCEL') + '</span> </div></div></div></div>'
         popupBase.innerHTML = popup
         document.body.prepend(popupBase)
     }
 
 
-    let xhr = new XMLHttpRequest()
+    const xhr = new XMLHttpRequest()
 
-    let params = {
+    const params = {
         _token: token
     }
 
@@ -106,7 +106,7 @@ function checkRooms() {
                     }
 
 
-                    let profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
+                    const profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
 
                     if (call.call_type === consts.ONE_TO_ONE) {
                         if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
@@ -126,7 +126,7 @@ function checkRooms() {
                         window.rejoinNotificationIsOnTheTop = 1
 
 
-                        let htmlForNotification = getHTMLforNotification(false, 0)
+                        const htmlForNotification = getHTMLforNotification(false, 0)
 
                         Toastify({
 
@@ -218,14 +218,14 @@ function checkRooms() {
 
                         const others = response.data.other_people
 
-                        let roomNames = document.getElementsByClassName('room-name')
-                        let providerNames = document.getElementsByClassName('provider-name')
-                        let roomDatetimes = document.getElementsByClassName('room-datetime')
-                        let roomTypes = document.getElementsByClassName('room-type')
-                        let talkTypes = document.getElementsByClassName('talk-type')
+                        const roomNames = document.getElementsByClassName('room-name')
+                        const providerNames = document.getElementsByClassName('provider-name')
+                        const roomDatetimes = document.getElementsByClassName('room-datetime')
+                        const roomTypes = document.getElementsByClassName('room-type')
+                        const talkTypes = document.getElementsByClassName('talk-type')
                         /* let roomCounts = document.getElementsByClassName('room-count') */
 
-                        let profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
+                        const profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
 
                         if (call.call_type === consts.ONE_TO_ONE) {
                             if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
@@ -253,15 +253,15 @@ function checkRooms() {
 
 
 
-                        let callStartTime = isSafari ? call.start_time.replaceAll('-', '/') : call.start_time
+                        const callStartTime = isSafari ? call.start_time.replaceAll('-', '/') : call.start_time
 
-                        var startTime = new Date(callStartTime);
+                        let startTime = new Date(callStartTime);
 
                         startTime = new Date(startTime); // Date object
 
-                        let callEndTime = isSafari ? call.end_time.replaceAll('-', '/') : call.end_time
+                        const callEndTime = isSafari ? call.end_time.replaceAll('-', '/') : call.end_time
 
-                        var endTime = new Date(callEndTime);
+                        let endTime = new Date(callEndTime);
 
                         endTime = new Date(endTime);
 
@@ -491,7 +491,7 @@ function getHTMLforNotification(isSupplier, pointer) {
 
 function declineCall() {
     if (!document.getElementsByClassName('ttToast2')[0]) {
-        let call = JSON.parse(window.localStorage.getItem('call'))
+        const call = JSON.parse(window.localStorage.getItem('call'))
 
         closePopup('call-popup')
 
@@ -512,9 +512,9 @@ function declineCall() {
         }
 
 
-        let isSupplier = call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content") ? true : false
+        const isSupplier = call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content") ? true : false
 
-        let htmlForNotification = getHTMLforNotification(isSupplier, 9)
+        const htmlForNotification = getHTMLforNotification(isSupplier, 9)
 
         Toastify({
 
@@ -611,22 +611,22 @@ function getCancelationReasons() {
 
             if (response.success) {
 
-                let cancelationReasons = document.getElementById('hangupReasonsContainer')
-                let items = response.data
+                const cancelationReasons = document.getElementById('hangupReasonsContainer')
+                const items = response.data
 
                 for (let i = 0; i < items.length; i++) {
 
-                    let mainDivCancel = document.createElement('div')
+                    const mainDivCancel = document.createElement('div')
                     mainDivCancel.className = 'radio-option-inner'
 
-                    let mainInputCancel = document.createElement('input')
+                    const mainInputCancel = document.createElement('input')
                     mainInputCancel.type = "radio"
                     mainInputCancel.className = "reason"
                     mainInputCancel.name = "pockets"
                     mainInputCancel.value = items[i].id
                     mainInputCancel.id = "pocketsRed-" + items[i].id
 
-                    let mainLabelCancel = document.createElement('label')
+                    const mainLabelCancel = document.createElement('label')
                     mainLabelCancel.htmlFor = "pocketsRed-" + items[i].id
                     mainLabelCancel.textContent = items[i].value
 

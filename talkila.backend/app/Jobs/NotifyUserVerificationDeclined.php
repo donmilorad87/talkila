@@ -19,7 +19,6 @@ class NotifyUserVerificationDeclined implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param $userId
      * @return void
      */
     public function __construct($userId)
@@ -43,11 +42,11 @@ class NotifyUserVerificationDeclined implements ShouldQueue
         }
 
         $data = [
-            'user_id'               => $this->userId ,
-            'notification_value'    => $this->userId,
-            'type'                  => __('NOTIFICATION_USER_VERIFICATION_DECLINED'),
-            'notification_title'    => __('NOTIFICATION_USER_VERIFICATION_DECLINED_TITLE'),
-            'notification_body'     => __('NOTIFICATION_USER_VERIFICATION_DECLINED_BODY'),
+            'user_id' => $this->userId,
+            'notification_value' => $this->userId,
+            'type' => __('NOTIFICATION_USER_VERIFICATION_DECLINED'),
+            'notification_title' => __('NOTIFICATION_USER_VERIFICATION_DECLINED_TITLE'),
+            'notification_body' => __('NOTIFICATION_USER_VERIFICATION_DECLINED_BODY'),
         ];
 
         HelperModel::sendPushNotification($data);

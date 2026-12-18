@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateFinanceCurrencyRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateFinanceCurrencyRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $iso_code;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $short_code;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $name;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $value;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $symbol;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -145,8 +129,5 @@ class UpdateFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

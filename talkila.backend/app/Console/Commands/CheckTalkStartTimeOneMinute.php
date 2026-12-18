@@ -46,7 +46,7 @@ class CheckTalkStartTimeOneMinute extends Command
     {
         try {
             $currentTimePlusMinute = date('Y-m-d H:i:00', strtotime('+1 minutes', strtotime(date('Y-m-d H:i:s'))));
-            $socketRooms           = SocketRoom::query()
+            $socketRooms = SocketRoom::query()
                 ->where('talk_start_time', $currentTimePlusMinute)
                 ->where('state', RoomStates::ROOM_PENDING)
                 ->get();
@@ -71,12 +71,12 @@ class CheckTalkStartTimeOneMinute extends Command
                 }
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2803, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2803,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2803,
                 'success' => false,
             ], 500);
         }

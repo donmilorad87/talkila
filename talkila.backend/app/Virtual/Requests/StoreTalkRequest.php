@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreTalkRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym_call;
-
 
     /**
      * @OA\Property(
@@ -43,11 +38,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $call_type;
-
 
     /**
      * @OA\Property(
@@ -58,11 +51,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_type;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreTalkRequest
      *
      * @var string
      */
-
     public $headline;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreTalkRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -103,11 +90,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreTalkRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -133,11 +116,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $max_participiants;
-
 
     /**
      * @OA\Property(
@@ -150,9 +131,7 @@ class StoreTalkRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -165,9 +144,7 @@ class StoreTalkRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -180,9 +157,7 @@ class StoreTalkRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -193,11 +168,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $teacher_user_id;
-
 
     /**
      * @OA\Property(
@@ -208,11 +181,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $languages_id;
-
 
     /**
      * @OA\Property(
@@ -223,11 +194,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -238,11 +207,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $billing_address_id;
-
 
     /**
      * @OA\Property(
@@ -253,11 +220,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_categories_id;
-
 
     /**
      * @OA\Property(
@@ -268,11 +233,9 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_subcategories_id;
-
 
     /**
      * @OA\Property(
@@ -283,10 +246,7 @@ class StoreTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
-
 }

@@ -1,5 +1,5 @@
 if (document.getElementsByClassName('share_screen')[0]) {
-    let shareScreen = document.getElementsByClassName('share_screen')
+    const shareScreen = document.getElementsByClassName('share_screen')
     let screenTrack
 
     for (let i = 0; i < shareScreen.length; i++) {
@@ -35,7 +35,7 @@ if (document.getElementsByClassName('share_screen')[0]) {
 
                         if (call.user_type == UserTypes.PROVIDER) {
 
-                            let participantVideoFrame = document.getElementsByClassName('videoBoxTeacher')[0]
+                            const participantVideoFrame = document.getElementsByClassName('videoBoxTeacher')[0]
 
 
                             trackSubscribed2(
@@ -48,7 +48,7 @@ if (document.getElementsByClassName('share_screen')[0]) {
                         } else if (call.user_type == UserTypes.CLIENT) {
                             if (publication.track.kind == "video") {
 
-                                let participantVideoFrame = getParticipantVideoFrame(userObj1.id)
+                                const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
                                 trackSubscribed2(
                                     participantVideoFrame,
@@ -143,7 +143,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 
             } else {
 
-                let idOfScreenSharedUser = ' ' + data.user_id + ','
+                const idOfScreenSharedUser = ' ' + data.user_id + ','
                 localStorage.setItem('arrayForScreenShare', idOfScreenSharedUser)
 
             }
@@ -162,13 +162,13 @@ function ScreenShareOff_Socket_Listen_Function(call, userObj) {
 
             if (localStorage.getItem('arrayForScreenShare') !== null) {
 
-                let screenShareArray = localStorage.getItem('arrayForScreenShare')
+                const screenShareArray = localStorage.getItem('arrayForScreenShare')
 
 
 
                 if (screenShareArray.includes(" " + data.user_id + ',')) {
 
-                    let splitedString = screenShareArray.replace(" " + data.user_id + ",", "");
+                    const splitedString = screenShareArray.replace(" " + data.user_id + ",", "");
 
 
                     localStorage.setItem('arrayForScreenShare', splitedString)
@@ -182,7 +182,7 @@ function ScreenShareOff_Socket_Listen_Function(call, userObj) {
 
 
 function removeItemOnce(arr, value) {
-    var index = arr.indexOf(value);
+    const index = arr.indexOf(value);
     if (index > -1) {
         arr.splice(index, 1);
     }

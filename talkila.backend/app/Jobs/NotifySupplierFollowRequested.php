@@ -26,13 +26,10 @@ class NotifySupplierFollowRequested implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $supplierId
-     * @param $clientUsername
      */
     public function __construct($supplierId, $clientUsername)
     {
-        $this->supplierId     = $supplierId;
+        $this->supplierId = $supplierId;
         $this->clientUsername = $clientUsername;
     }
 
@@ -52,13 +49,13 @@ class NotifySupplierFollowRequested implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->supplierId,
+            'user_id' => $this->supplierId,
             'notification_value' => $this->supplierId,
-            'type'               => 'NOTIFICATION_SUPPLIER_FOLLOW_REQUESTED_TYPE',
+            'type' => 'NOTIFICATION_SUPPLIER_FOLLOW_REQUESTED_TYPE',
             'notification_title' => __('NOTIFICATION_SUPPLIER_FOLLOW_REQUESTED_TITLE', [
                 'username' => $this->clientUsername,
             ]),
-            'notification_body'  => __('NOTIFICATION_SUPPLIER_FOLLOW_REQUESTED_BODY'),
+            'notification_body' => __('NOTIFICATION_SUPPLIER_FOLLOW_REQUESTED_BODY'),
         ];
 
         HelperModel::sendPushNotification($data);

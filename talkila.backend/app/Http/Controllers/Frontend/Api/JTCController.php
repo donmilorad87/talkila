@@ -15,11 +15,11 @@ class JTCController extends Controller
     public function setProfilPayoutMethods(Request $request)
     {
 
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $setProfilPayoutMethodsObject = new PayoutsMethodsApiController();
+        $setProfilPayoutMethodsObject = new PayoutsMethodsApiController;
         $setProfilPayoutMethods = $setProfilPayoutMethodsObject->setPayoutMethodToUser($request)->getData(true);
 
         // Get the user from Request object.
@@ -31,8 +31,8 @@ class JTCController extends Controller
         // In case no Billing info exists, create it.
         if ($billing_address->isEmpty()) {
             $request->user()->billingAddress()->create([
-                'countries_id'        => Country::GERMANY,
-                'email'               => $user->email,
+                'countries_id' => Country::GERMANY,
+                'email' => $user->email,
                 'iban_recipient_name' => $user->name,
             ]);
         }
@@ -42,12 +42,11 @@ class JTCController extends Controller
 
     public function joinTheClubAccount(StoreBillingAddressRequest $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-
-        $joinTheClubAccountingObject = new JoinTheClubApiController();
+        $joinTheClubAccountingObject = new JoinTheClubApiController;
         $joinTheClubAccounting = $joinTheClubAccountingObject->joinTheClubAccounting($request)->getData(true);
 
         return $joinTheClubAccounting;

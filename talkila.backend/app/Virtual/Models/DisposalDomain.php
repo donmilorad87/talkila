@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="DisposalDomain",
  *     description="DisposalDomain - model",
+ *
  *     @OA\Xml(
  *         name="DisposalDomain"
  *     )
  * )
  */
-
 class DisposalDomain
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class DisposalDomain
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="domain",
      *      description="domain - string",
@@ -40,11 +39,9 @@ class DisposalDomain
      *
      * @var string
      */
-
     public $domain;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -55,11 +52,9 @@ class DisposalDomain
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -70,11 +65,9 @@ class DisposalDomain
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -85,8 +78,5 @@ class DisposalDomain
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

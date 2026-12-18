@@ -8,14 +8,11 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 
 /**
  * Class StoreAvailabilityRequest
- * @package App\Http\Requests
  */
 class StoreProfileVerificationRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -24,8 +21,6 @@ class StoreProfileVerificationRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -34,7 +29,7 @@ class StoreProfileVerificationRequest extends FormRequest
                 'required',
                 'string',
                 'min:2',
-                'max:100'
+                'max:100',
             ],
             'file' => [
                 'required',
@@ -51,7 +46,7 @@ class StoreProfileVerificationRequest extends FormRequest
         throw new HttpResponseException(
             response()->error([
                 'message' => __('REQUIRED_FIELDS'),
-                'data'    => [
+                'data' => [
                     'errors' => $validator->errors(),
                 ],
             ], 422)

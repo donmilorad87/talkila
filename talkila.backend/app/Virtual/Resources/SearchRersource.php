@@ -9,6 +9,7 @@ use App\Virtual\Models\Search;
  *     type="object",
  *     title="SearchResource",
  *     description="Search resource",
+ *
  *     @OA\Xml(
  *         name="SearchResource"
  *     )

@@ -11,21 +11,23 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Class BookingCancellationClient
- * @package App\Mail
  */
 class RefundedCoins extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * @var
-     */
     public $email_mentor;
+
     public $coins_new_balance;
+
     public $coins_old_balance;
+
     public $date;
+
     public $method;
+
     public $new_amount;
+
     public $payment_method;
 
     /**
@@ -35,13 +37,13 @@ class RefundedCoins extends Mailable
      */
     public function __construct($email_mentor, $coins_new_balance, $coins_old_balance, $date, $method, $new_amount, $payment_method)
     {
-        $this->email_mentor      = $email_mentor;
+        $this->email_mentor = $email_mentor;
         $this->coins_new_balance = $coins_new_balance;
         $this->coins_old_balance = $coins_old_balance;
-        $this->date              = $date;
-        $this->method            = $method;
-        $this->new_amount        = $new_amount;
-        $this->payment_method    = $payment_method;
+        $this->date = $date;
+        $this->method = $method;
+        $this->new_amount = $new_amount;
+        $this->payment_method = $payment_method;
     }
 
     /**
@@ -56,7 +58,7 @@ class RefundedCoins extends Mailable
 
         $name = 'Talkila';
 
-        $walletUrl = config('app.frontend_url') . '/settings/wallets';
+        $walletUrl = config('app.frontend_url').'/settings/wallets';
 
         $message = $this->getMessage($walletUrl);
 
@@ -66,27 +68,27 @@ class RefundedCoins extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'walletUrl'         => $walletUrl,
+                'walletUrl' => $walletUrl,
                 'coins_new_balance' => $this->coins_new_balance,
                 'coins_old_balance' => $this->coins_old_balance,
-                'date'              => $this->date,
-                'method'            => $this->method,
-                'new_amount'        => $this->new_amount,
-                'payment_method'    => $this->payment_method
+                'date' => $this->date,
+                'method' => $this->method,
+                'new_amount' => $this->new_amount,
+                'payment_method' => $this->payment_method,
             ]);
     }
 
     public function getMessage($walletUrl = null)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.refunded_coins', [
-            'walletUrl'         => $walletUrl,
+        $html = $markdown->render('emails.refunded_coins', [
+            'walletUrl' => $walletUrl,
             'coins_new_balance' => $this->coins_new_balance,
             'coins_old_balance' => $this->coins_old_balance,
-            'date'              => $this->date,
-            'method'            => $this->method,
-            'new_amount'        => $this->new_amount,
-            'payment_method'    => $this->payment_method
+            'date' => $this->date,
+            'method' => $this->method,
+            'new_amount' => $this->new_amount,
+            'payment_method' => $this->payment_method,
         ]);
 
         return $html;

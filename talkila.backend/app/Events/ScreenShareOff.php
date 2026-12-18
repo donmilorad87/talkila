@@ -16,6 +16,7 @@ class ScreenShareOff implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $user_id;
+
     public $room_id;
 
     /**
@@ -32,10 +33,10 @@ class ScreenShareOff implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("room.".$this->room_id);
+        return new Channel('room.'.$this->room_id);
     }
 }

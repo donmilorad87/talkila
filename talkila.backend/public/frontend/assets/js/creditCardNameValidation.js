@@ -9,11 +9,11 @@ function creditCardFullName() {
 
     if (document.getElementById("submitAddCreditCard")) {
 
-        let nameInput = document.getElementById('card_holder_name')
+        const nameInput = document.getElementById('card_holder_name')
 
-        let nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
+        const nameWarn = nameInput.parentElement.getElementsByClassName("name-warn")[0]
 
-        let nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
+        const nameSvg = nameInput.parentElement.getElementsByClassName("verified-name-svg")[0]
 
         nameInput.addEventListener("input", nameHandler)
 
@@ -22,7 +22,7 @@ function creditCardFullName() {
         function nameHandler() {
             nameValue = nameInput.value
 
-            let check = nameCheck(nameValue)
+            const check = nameCheck(nameValue)
                 nameStatus = check
 
             if (check.isOk) {
@@ -64,11 +64,11 @@ function creditCardFullName() {
             e.preventDefault()
             nameHandler()
 
-            let postData = {
+            const postData = {
                 name: nameValue
             }
 
-            let postStatus = {
+            const postStatus = {
                 name: nameStatus
             }
 

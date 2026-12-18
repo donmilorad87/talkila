@@ -3,19 +3,19 @@ let emailStatus = {}
 function initForgotValidation() {
     if (document.getElementById("forgot-form")) {
 
-        let emailInput = document.getElementsByClassName("email-input")[0]
-        let token = document.getElementById('forgot-form').elements['_token']
-        let submitButton = document.getElementById("submit-button")
+        const emailInput = document.getElementsByClassName("email-input")[0]
+        const token = document.getElementById('forgot-form').elements['_token']
+        const submitButton = document.getElementById("submit-button")
 
-        let emailWarn = document.getElementsByClassName("email-warn")[0]
+        const emailWarn = document.getElementsByClassName("email-warn")[0]
 
-        let emailSvg = document.getElementsByClassName("verified-email-svg")[0]
+        const emailSvg = document.getElementsByClassName("verified-email-svg")[0]
 
         emailInput.addEventListener("keyup", emailHandler)
         submitButton.addEventListener("click", handleSubmit)
 
         function emailHandler(strict) {
-            let check = emailCheck(emailInput.value)
+            const check = emailCheck(emailInput.value)
             emailStatus = check
             if (check.isOk) {
                 emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
@@ -40,7 +40,7 @@ function initForgotValidation() {
             e.preventDefault()
             emailHandler(true)
 
-            let postData = {
+            const postData = {
                 email: emailInput.value,
                 token: token.value
             }

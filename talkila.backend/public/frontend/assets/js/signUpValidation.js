@@ -5,21 +5,21 @@ let passwordStatus = {}
 function initSignUpValidation() {
 
     if (document.getElementById("signup-form")) {
-        let nameInput = document.getElementsByClassName("name-input")[0]
-        let emailInput = document.getElementsByClassName("email-input")[0]
-        let passwordInput = document.getElementsByClassName("password-input")[0]
-        let submitButton = document.getElementById("submit-button")
-        let token = document.getElementById('signup-form').elements['_token']
+        const nameInput = document.getElementsByClassName("name-input")[0]
+        const emailInput = document.getElementsByClassName("email-input")[0]
+        const passwordInput = document.getElementsByClassName("password-input")[0]
+        const submitButton = document.getElementById("submit-button")
+        const token = document.getElementById('signup-form').elements['_token']
 
-        let nameWarn = document.getElementsByClassName("name-warn")[0]
-        let emailWarn = document.getElementsByClassName("email-warn")[0]
-        let passwordWarn = document.getElementsByClassName("password-warn")[0]
+        const nameWarn = document.getElementsByClassName("name-warn")[0]
+        const emailWarn = document.getElementsByClassName("email-warn")[0]
+        const passwordWarn = document.getElementsByClassName("password-warn")[0]
 
-        let nameSvg = document.getElementsByClassName("verified-name-svg")[0]
-        let emailSvg = document.getElementsByClassName("verified-email-svg")[0]
-        let passwordSvg = document.getElementsByClassName("verified-password-svg")[0]
+        const nameSvg = document.getElementsByClassName("verified-name-svg")[0]
+        const emailSvg = document.getElementsByClassName("verified-email-svg")[0]
+        const passwordSvg = document.getElementsByClassName("verified-password-svg")[0]
 
-        let passwordValidationFields = document.getElementsByClassName('validationFields')[0]
+        const passwordValidationFields = document.getElementsByClassName('validationFields')[0]
 
         nameInput.addEventListener("input", nameHandler)
         emailInput.addEventListener("input", emailHandler)
@@ -32,7 +32,7 @@ function initSignUpValidation() {
 
 
         function nameHandler() {
-            let check = nameCheck(nameInput.value)
+            const check = nameCheck(nameInput.value)
             countLabelDriver({ el: nameInput, min: 4, max: 50 })
             nameStatus = check
             if (check.isOk) {
@@ -63,7 +63,7 @@ function initSignUpValidation() {
         }
 
         function emailHandler() {
-            let check = emailCheck(emailInput.value)
+            const check = emailCheck(emailInput.value)
             emailStatus = check
             if (check.isOk) {
                 emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
@@ -84,7 +84,7 @@ function initSignUpValidation() {
         }
 
         function passwordHandler() {
-            let check = passwordCheck(passwordInput.value)
+            const check = passwordCheck(passwordInput.value)
             countLabelDriver({ el: passwordInput, min: 8, max: 50 })
             passwordStatus = check
             if (check.isOk) {
@@ -148,7 +148,7 @@ function initSignUpValidation() {
             emailHandler()
             passwordHandler()
 
-            let postData = {
+            const postData = {
                 name: nameInput.value,
                 email: emailInput.value,
                 password: passwordInput.value,

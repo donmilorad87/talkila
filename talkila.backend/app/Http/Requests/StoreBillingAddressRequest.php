@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\BillingAddress;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreBillingAddressRequest
- * @package App\Http\Requests
  */
 class StoreBillingAddressRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreBillingAddressRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

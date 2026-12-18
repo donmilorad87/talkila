@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateBillingAddressRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $street;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $zipcode;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $city;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $company_name;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $tax_number;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $email;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateBillingAddressRequest
      *
      * @var string
      */
-
     public $tel_number;
-
 
     /**
      * @OA\Property(
@@ -143,11 +127,9 @@ class UpdateBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $vat;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdateBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -175,9 +155,7 @@ class UpdateBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -190,9 +168,7 @@ class UpdateBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -203,11 +179,9 @@ class UpdateBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -218,10 +192,7 @@ class UpdateBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $countries_id;
-
-
 }

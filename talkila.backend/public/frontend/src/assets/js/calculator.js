@@ -1,7 +1,7 @@
-let elem = [document.getElementById('priceHours'), document.getElementById('hoursQuantity'), document.getElementById('calcPeopleNumber')]
+const elem = [document.getElementById('priceHours'), document.getElementById('hoursQuantity'), document.getElementById('calcPeopleNumber')]
 export function calculator() {
   setCalc()
-  let x = document.getElementsByClassName('panell')
+  const x = document.getElementsByClassName('panell')
   for (let i = 0; i < x.length; i++) {
     x[i].addEventListener('click', setCalc, {
       passive: true
@@ -15,7 +15,7 @@ export function calculator() {
   function singleCallHelperCalc(x, y, z = false) {
     document.getElementById('result').textContent = writeFinalValue(x, y, (z ? z : false))
     document.getElementById('resultMobile').textContent = writeFinalValue(x, y, (z ? z : false))
-    let newPrices = document.getElementsByClassName('newPrice')
+    const newPrices = document.getElementsByClassName('newPrice')
     for (let i = 0; i < newPrices.length; i++) {
       newPrices[i].textContent = writeFinalValue(x, y, (z ? z : false), 0.8)
     }
@@ -36,7 +36,7 @@ export function calculator() {
       }
     }
   }
-  let buttons = document.getElementsByClassName('panell')
+  const buttons = document.getElementsByClassName('panell')
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].addEventListener('click', function () {
       if (this.className.indexOf('is-active') === -1) {

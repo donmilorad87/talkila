@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Language;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreLanguageRequest
- * @package App\Http\Requests
  */
 class StoreLanguageRequest extends FormRequest
 {
@@ -24,12 +22,12 @@ class StoreLanguageRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'code'     => [
+            'code' => [
                 'required',
                 'max:3',
             ],
@@ -41,11 +39,11 @@ class StoreLanguageRequest extends FormRequest
                 'required',
                 'max:15',
             ],
-            'english'  => [
+            'english' => [
                 'required',
                 'max:15',
             ],
-            'german'   => [
+            'german' => [
                 'required',
                 'max:15',
             ],

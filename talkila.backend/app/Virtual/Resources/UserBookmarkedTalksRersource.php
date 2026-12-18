@@ -9,6 +9,7 @@ use App\Virtual\Models\UserBookmarkedTalks;
  *     type="object",
  *     title="UserBookmarkedTalksResource",
  *     description="UserBookmarkedTalks resource",
+ *
  *     @OA\Xml(
  *         name="UserBookmarkedTalksResource"
  *     )

@@ -9,6 +9,7 @@ use App\Virtual\Models\Payout;
  *     type="object",
  *     title="PayoutResource",
  *     description="Payout resource",
+ *
  *     @OA\Xml(
  *         name="PayoutResource"
  *     )

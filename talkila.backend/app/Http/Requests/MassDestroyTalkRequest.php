@@ -8,7 +8,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyTalkRequest
- * @package App\Http\Requests
  */
 class MassDestroyTalkRequest extends FormRequest
 {
@@ -28,7 +27,7 @@ class MassDestroyTalkRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:talks,id',
         ];
     }

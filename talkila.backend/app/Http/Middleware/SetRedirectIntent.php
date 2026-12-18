@@ -10,14 +10,12 @@ class SetRedirectIntent
     /**
      * Handle an incoming request.
      *
-     * @param  Request  $request
-     * @param  Closure  $next
      *
      * @return mixed
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!auth()->check() && !in_array($request->url(), $this->excludedRoutes())) {
+        if (! auth()->check() && ! in_array($request->url(), $this->excludedRoutes())) {
             redirect()->setIntendedUrl($request->url());
         }
 
@@ -26,8 +24,6 @@ class SetRedirectIntent
 
     /**
      * List of routes that cannot be set as intended redirect routes.
-     *
-     * @return array
      */
     protected function excludedRoutes(): array
     {

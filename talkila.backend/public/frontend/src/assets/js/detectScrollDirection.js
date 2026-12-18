@@ -1,5 +1,5 @@
 import { Carousel } from './lib/Carousel.js'
-let sliders = [document.getElementById('sliderDesktop-One'), document.getElementById('sliderDesktop-Two')/* , document.getElementById('sliderDesktop-Three') */]
+const sliders = [document.getElementById('sliderDesktop-One'), document.getElementById('sliderDesktop-Two')/* , document.getElementById('sliderDesktop-Three') */]
 
 window.scrollPos = 0;
 window.scrolPositionHelperDirection = '';

@@ -28,15 +28,13 @@ class NotifyUserProfileConfirmedAsTeacher implements ShouldQueue
     /**
      * Create a new job instance.
      *
-     * @param $supplierId
-     * @param $username
      *
      * @return void
      */
     public function __construct($supplierId, $username)
     {
         $this->supplierId = $supplierId;
-        $this->username   = $username;
+        $this->username = $username;
     }
 
     /**
@@ -55,12 +53,12 @@ class NotifyUserProfileConfirmedAsTeacher implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->supplierId,
+            'user_id' => $this->supplierId,
             'notification_value' => $this->supplierId,
-            'action'             => Notifications::VALUE['account_verified'],
-            'type'               => __('NOTIFICATION_PROFILE_CONFIRMED_AS_SUPPLIER'),
+            'action' => Notifications::VALUE['account_verified'],
+            'type' => __('NOTIFICATION_PROFILE_CONFIRMED_AS_SUPPLIER'),
             'notification_title' => __('NOTIFICATION_PROFILE_CONFIRMED_AS_SUPPLIER_TITLE'),
-            'notification_body'  => __('NOTIFICATION_PROFILE_CONFIRMED_AS_SUPPLIER_BODY', [
+            'notification_body' => __('NOTIFICATION_PROFILE_CONFIRMED_AS_SUPPLIER_BODY', [
                 'username' => $this->username,
             ]),
         ];

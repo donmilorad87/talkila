@@ -9,6 +9,7 @@ use App\Virtual\Models\FinanceCurrency;
  *     type="object",
  *     title="FinanceCurrencyResource",
  *     description="FinanceCurrency resource",
+ *
  *     @OA\Xml(
  *         name="FinanceCurrencyResource"
  *     )

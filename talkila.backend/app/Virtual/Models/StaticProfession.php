@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="StaticProfession",
  *     description="StaticProfession - model",
+ *
  *     @OA\Xml(
  *         name="StaticProfession"
  *     )
  * )
  */
-
 class StaticProfession
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class StaticProfession
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="croatian",
      *      description="croatian - string",
@@ -40,11 +39,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $croatian;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="german",
      *      description="german - string",
@@ -54,11 +51,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $german;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="english",
      *      description="english - string",
@@ -68,11 +63,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $english;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="spanish",
      *      description="spanish - string",
@@ -82,11 +75,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $spanish;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="french",
      *      description="french - string",
@@ -96,11 +87,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $french;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="italien",
      *      description="italien - string",
@@ -110,11 +99,9 @@ class StaticProfession
      *
      * @var string
      */
-
     public $italien;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -125,11 +112,9 @@ class StaticProfession
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -140,11 +125,9 @@ class StaticProfession
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -155,11 +138,9 @@ class StaticProfession
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="professionProfilCvs",
      *      description="professionProfilCvs - ProfilCv",
@@ -168,10 +149,7 @@ class StaticProfession
      *      type="ProfilCv"
      * )
      *
-     * @var \App\Virtual\Models\ProfilCv
+     * @var ProfilCv
      */
-
     public $professionProfilCvs;
-
-
 }

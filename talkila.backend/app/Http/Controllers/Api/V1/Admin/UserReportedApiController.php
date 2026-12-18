@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\User;
 use App\ModelsApi\UserReported;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -18,7 +19,6 @@ use Illuminate\Support\Facades\Log;
  * )
  */
 
-
 /**
  * @OA\Get(
  *      path="/v1/blocked-users",
@@ -26,11 +26,14 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Reported users"},
  *      summary="Get list of UserReported",
  *      description="Returns list of UserReported",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowedResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -40,7 +43,6 @@ use Illuminate\Support\Facades\Log;
  * Returns list of UserReported
  */
 
-
 /**
  * @OA\Post(
  *      path="/v1/user-report",
@@ -48,41 +50,41 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Reported users"},
  *      summary="Add user to report list",
  *      description="Add user to report list",
+ *
  *      @OA\RequestBody(
  *          required=true,
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowed")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
  * Class UserReportedApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserReportedApiController extends Controller
 {
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function usersReported(Request $request)
     {
         try {
             Log::notice("\n\n".'::UserReportedApiController::usersReported::$request');
             Log::notice($request->all());
-            $loggedUser    = $request->user();
+            $loggedUser = $request->user();
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 20);
+            $displayLimit = $request->input('limit', 20);
 
             $usersReported = UserReported::query()->where('state', UserReported::STATE['valid'])
                 ->pluck('reporter_user_id')
@@ -112,8 +114,8 @@ class UserReportedApiController extends Controller
 
             $response = response()->success([
                 'message' => __('LIST_REPORTED_USERS'),
-                'data'    => [
-                    'user'       => $user,
+                'data' => [
+                    'user' => $user,
                     'user_count' => $countUser->get()->count(),
                 ],
             ]);
@@ -138,9 +140,8 @@ class UserReportedApiController extends Controller
     }
 
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function reportUser(Request $request)
@@ -150,8 +151,8 @@ class UserReportedApiController extends Controller
             Log::notice($request->all());
 
             $reporter_user_id = $request->input('teacher_id');
-            $reason_id        = $request->input('reason_id');
-            $reason_text      = $request->input('reason_text');
+            $reason_id = $request->input('reason_id');
+            $reason_text = $request->input('reason_text');
 
             $timeErrors = [];
 
@@ -163,7 +164,7 @@ class UserReportedApiController extends Controller
                 $timeErrors['reason'] = 'Reason id or reason text is required';
             }
 
-            if (!empty($timeErrors)) {
+            if (! empty($timeErrors)) {
                 // $response = response()->json([
                 //     'errors'  => $timeErrors,
                 //     'message' => 'Not sent all required data for the finish of the report.',
@@ -172,7 +173,7 @@ class UserReportedApiController extends Controller
 
                 $response = response()->error([
                     'message' => 'Not sent all required data for the finish of the report.',
-                    'data'    => [
+                    'data' => [
                         'errors' => $timeErrors,
                     ],
                 ]);
@@ -206,20 +207,19 @@ class UserReportedApiController extends Controller
             } else {
                 DB::beginTransaction();
 
-                $state   = UserReported::STATE['valid'];
+                $state = UserReported::STATE['valid'];
                 $message = __('SUCCESSFULLY_REPORTED_USER');
 
                 // Increment report in static metrics
                 StaticMetric::query()->where('user_id', $reporter_user_id)->increment('received_reports');
                 StaticMetric::query()->where('user_id', $request->user()->id)->increment('my_reports');
 
-
-                $followUser                   = new UserReported;
-                $followUser->state            = $state;
+                $followUser = new UserReported;
+                $followUser->state = $state;
                 $followUser->reporter_user_id = $reporter_user_id;
-                $followUser->reason_id        = $reason_id;
-                $followUser->description      = $reason_text;
-                $followUser->created_at       = date('Y-m-d H:i:s');
+                $followUser->reason_id = $reason_id;
+                $followUser->description = $reason_text;
+                $followUser->created_at = date('Y-m-d H:i:s');
                 $followUser->save();
 
                 DB::commit();

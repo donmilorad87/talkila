@@ -9,6 +9,7 @@ use App\Virtual\Models\SuggestionsHomeScreen;
  *     type="object",
  *     title="SuggestionsHomeScreenResource",
  *     description="SuggestionsHomeScreen resource",
+ *
  *     @OA\Xml(
  *         name="SuggestionsHomeScreenResource"
  *     )

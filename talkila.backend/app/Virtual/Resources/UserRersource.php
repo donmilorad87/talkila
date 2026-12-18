@@ -9,6 +9,7 @@ use App\Virtual\Models\User;
  *     type="object",
  *     title="UserResource",
  *     description="User resource",
+ *
  *     @OA\Xml(
  *         name="UserResource"
  *     )

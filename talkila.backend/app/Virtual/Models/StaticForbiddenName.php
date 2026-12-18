@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="StaticForbiddenName",
  *     description="StaticForbiddenName - model",
+ *
  *     @OA\Xml(
  *         name="StaticForbiddenName"
  *     )
  * )
  */
-
 class StaticForbiddenName
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class StaticForbiddenName
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="name",
      *      description="name - string",
@@ -40,11 +39,9 @@ class StaticForbiddenName
      *
      * @var string
      */
-
     public $name;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -55,11 +52,9 @@ class StaticForbiddenName
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -70,11 +65,9 @@ class StaticForbiddenName
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -85,8 +78,5 @@ class StaticForbiddenName
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

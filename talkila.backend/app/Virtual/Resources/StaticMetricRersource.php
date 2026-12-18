@@ -9,6 +9,7 @@ use App\Virtual\Models\StaticMetric;
  *     type="object",
  *     title="StaticMetricResource",
  *     description="StaticMetric resource",
+ *
  *     @OA\Xml(
  *         name="StaticMetricResource"
  *     )

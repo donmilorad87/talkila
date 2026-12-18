@@ -28,11 +28,11 @@ class StoreVATRequest extends FormRequest
     public function rules()
     {
         return [
-            'english'      => ['required', 'string', 'max:60'],
-            'german'       => ['required', 'string', 'max:60'],
-            'croatian'     => ['required', 'string', 'max:60'],
+            'english' => ['required', 'string', 'max:60'],
+            'german' => ['required', 'string', 'max:60'],
+            'croatian' => ['required', 'string', 'max:60'],
             'country_code' => ['required', 'string', 'max:3', 'unique:static_vat'],
-            'value'        => ['required', 'numeric'],
+            'value' => ['required', 'numeric'],
         ];
     }
 }

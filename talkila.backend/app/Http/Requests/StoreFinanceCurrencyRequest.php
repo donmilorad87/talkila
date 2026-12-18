@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\FinanceCurrency;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreFinanceCurrencyRequest
- * @package App\Http\Requests
  */
 class StoreFinanceCurrencyRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreFinanceCurrencyRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

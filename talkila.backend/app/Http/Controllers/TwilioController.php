@@ -12,6 +12,7 @@ use App\Entity\Twilio;
 use App\Entity\UserTypes;
 use App\Events\CallActionRequest;
 use App\Events\ClientCallActions;
+use App\Events\ClientRaiseHand;
 use App\Events\EndCall;
 use App\Events\ExtensionAccepted;
 use App\Events\ExtensionCancelled;
@@ -23,15 +24,14 @@ use App\Events\ScreenShareOff;
 use App\Events\ScreenShareOn;
 use App\Events\SingleUserEndCall;
 use App\Events\SingleUserExtension;
-use App\Events\ClientRaiseHand;
 use App\Events\SupplierAcceptRaisedHand;
 use App\Events\SupplierRejectRaisedHand;
 use App\Exceptions\Handler;
+use App\Models\Booking;
 use App\Models\HelperModel;
 use App\Models\Notifications;
 use App\Models\SocketCallsProtocol;
 use App\Models\SocketParticipant;
-use App\Models\Booking;
 use App\Models\SocketRoom;
 use App\Models\Talk;
 use Carbon\Carbon;
@@ -39,6 +39,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Twilio\Security\RequestValidator;
 
 /*
 * Handles all the functionality for room creation and handling events from the app side
@@ -49,52 +50,52 @@ class TwilioController extends Controller
 {
     public function prepareCall(Request $request)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($request);
 
         DB::beginTransaction();
         try {
-            $duration         = $request->duration * 60;
-            $duration         = ($duration == 0) ? 900 : $duration;
+            $duration = $request->duration * 60;
+            $duration = ($duration == 0) ? 900 : $duration;
             $duration_to_mins = $request->duration;
-            $start_time       = Carbon::now();
-            $end_time         = Carbon::now()->addMinutes((int) $duration_to_mins);
-            $attendees_data   = [];
+            $start_time = Carbon::now();
+            $end_time = Carbon::now()->addMinutes((int) $duration_to_mins);
+            $attendees_data = [];
 
             foreach ($request->attendees as $attendee) {
-                $attendees_data[$attendee['user_id']]["user_id"]        = $attendee['user_id'];
-                $attendees_data[$attendee['user_id']]["firebase_token"] = $attendee['token'];
-                $attendees_data[$attendee['user_id']]["mobile_number"]  = $attendee['mobile_number'];
+                $attendees_data[$attendee['user_id']]['user_id'] = $attendee['user_id'];
+                $attendees_data[$attendee['user_id']]['firebase_token'] = $attendee['token'];
+                $attendees_data[$attendee['user_id']]['mobile_number'] = $attendee['mobile_number'];
             }
-            $room                  = new SocketRoom();
-            $room->talk_id         = 2;
-            $room->room_name       = $request->room_name;
-            $room->duration        = $duration_to_mins;
-            $room->talk_type       = $request->talk_type;
-            $room->call_type       = $request->call_type;
-            $room->teacher_joined  = StateTypes::NO;
-            $room->student_joined  = StateTypes::NO;
+            $room = new SocketRoom;
+            $room->talk_id = 2;
+            $room->room_name = $request->room_name;
+            $room->duration = $duration_to_mins;
+            $room->talk_type = $request->talk_type;
+            $room->call_type = $request->call_type;
+            $room->teacher_joined = StateTypes::NO;
+            $room->student_joined = StateTypes::NO;
             $room->talk_start_time = $start_time;
-            $room->talk_end_time   = $end_time;
-            $room->call_extended   = StateTypes::NO;
-            $room->state           = RoomStates::ROOM_PENDING;
+            $room->talk_end_time = $end_time;
+            $room->call_extended = StateTypes::NO;
+            $room->state = RoomStates::ROOM_PENDING;
             $room->save();
 
-            $host_socket_participant                 = new SocketParticipant();
+            $host_socket_participant = new SocketParticipant;
             $host_socket_participant->socket_room_id = $room->id;
-            $host_socket_participant->booking_id     = 1;
+            $host_socket_participant->booking_id = 1;
             if ($request->pointer == 35) {
                 $host_socket_participant->user_id = 16;
             } else {
                 $host_socket_participant->user_id = 3;
             }
             $host_socket_participant->name_of_user = $request->host['user_id'];
-            $host_socket_participant->firebase_id  = $request->host["token"];
-            $host_socket_participant->user_image   = "https://api.talkila.com/assets/images/user/3/3.jpg?t=1612619859.5541";
-            $host_socket_participant->is_active    = StateTypes::NO;
-            $host_socket_participant->is_anonym    = StateTypes::NO;
-            $host_socket_participant->user_type    = UserTypes::PROVIDER;
-            $host_socket_participant->room_end     = $end_time;
+            $host_socket_participant->firebase_id = $request->host['token'];
+            $host_socket_participant->user_image = 'https://api.talkila.com/assets/images/user/3/3.jpg?t=1612619859.5541';
+            $host_socket_participant->is_active = StateTypes::NO;
+            $host_socket_participant->is_anonym = StateTypes::NO;
+            $host_socket_participant->user_type = UserTypes::PROVIDER;
+            $host_socket_participant->room_end = $end_time;
             $host_socket_participant->save();
 
             if ($request->pointer == 35) {
@@ -105,33 +106,33 @@ class TwilioController extends Controller
 
             $index = 0;
             foreach ($request->attendees as $attendee) {
-                $client_socket_participant                 = new SocketParticipant();
+                $client_socket_participant = new SocketParticipant;
                 $client_socket_participant->socket_room_id = $room->id;
-                $client_socket_participant->booking_id     = 1;
-                $client_socket_participant->user_id        = $client_ids[$index];
-                $client_socket_participant->name_of_user   = $attendee['user_id'];
-                $client_socket_participant->firebase_id    = $attendee['token'];
-                $client_socket_participant->user_image     = "https://api.talkila.com/assets/images/user/" . $client_ids[$index] . "/" . $client_ids[$index] . ".jpg?t=1612619859.5541";
-                $client_socket_participant->is_active      = StateTypes::NO;
-                $client_socket_participant->is_anonym      = StateTypes::NO;
-                $client_socket_participant->user_type      = UserTypes::CLIENT;
-                $client_socket_participant->room_end       = $end_time;
+                $client_socket_participant->booking_id = 1;
+                $client_socket_participant->user_id = $client_ids[$index];
+                $client_socket_participant->name_of_user = $attendee['user_id'];
+                $client_socket_participant->firebase_id = $attendee['token'];
+                $client_socket_participant->user_image = 'https://api.talkila.com/assets/images/user/'.$client_ids[$index].'/'.$client_ids[$index].'.jpg?t=1612619859.5541';
+                $client_socket_participant->is_active = StateTypes::NO;
+                $client_socket_participant->is_anonym = StateTypes::NO;
+                $client_socket_participant->user_type = UserTypes::CLIENT;
+                $client_socket_participant->room_end = $end_time;
                 $client_socket_participant->save();
                 $index = $index + 1;
             }
 
-            $rooms = new StartNewRooms();
+            $rooms = new StartNewRooms;
             $rooms->startRooms();
             DB::commit();
 
-            Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$response');
-            Log::notice("Room Created.");
+            Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$response');
+            Log::notice('Room Created.');
 
-            return "Room Created.";
+            return 'Room Created.';
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report(
                 $exception,
                 Handler::PRIORITY['URGENT'],
@@ -144,27 +145,27 @@ class TwilioController extends Controller
 
     public function handleEvents(Request $request)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($request);
 
         $payload = $request;
-        $event   = $payload->event;
+        $event = $payload->event;
 
         DB::beginTransaction();
 
         try {
-            $response     = response()->error('Something went wrong.');
+            $response = response()->error('Something went wrong.');
             $current_user = $payload->user();
-            $booking      = $current_user->activeBooking();
+            $booking = $current_user->activeBooking();
 
-            if (!$booking) {
+            if (! $booking) {
                 return response()->error('Could not find any active bookings.');
             }
 
-            $socket_room  = $booking->activeSocketRoom();
+            $socket_room = $booking->activeSocketRoom();
             $participants = $socket_room->participants;
 
-            if (!in_array($socket_room->state, [RoomStates::ROOM_PENDING, RoomStates::ROOM_IN_PROGRESS])) {
+            if (! in_array($socket_room->state, [RoomStates::ROOM_PENDING, RoomStates::ROOM_IN_PROGRESS])) {
                 return response()->error('Room is not available.');
             }
 
@@ -186,22 +187,22 @@ class TwilioController extends Controller
                 $client_profile_picture = $client->user_image ?? config('app.user_default_image');
             }
 
-            $supplier                 = $participants->where('user_type', UserTypes::PROVIDER)->first();
+            $supplier = $participants->where('user_type', UserTypes::PROVIDER)->first();
             $supplier_profile_picture = $supplier->user_image ?? config('app.user_default_image');
-            $extension_minutes        = intval($payload->minutes_increased);
+            $extension_minutes = intval($payload->minutes_increased);
 
             $user_type = isset($client) && $current_user->id === $client->user_id
                 ? UserTypes::CLIENT
                 : UserTypes::PROVIDER;
 
             $payload->merge([
-                'socket_room_id'        => $socket_room->id,
+                'socket_room_id' => $socket_room->id,
                 'socket_participant_id' => isset($client) && $user_type === UserTypes::CLIENT
                     ? $client->id
                     : $supplier->id,
-                'user_type'             => $user_type,
-                'supplier_name'         => $supplier->name_of_user,
-                'support_data'          => "",  // TODO: Construct Support data message depending on the event triggered.
+                'user_type' => $user_type,
+                'supplier_name' => $supplier->name_of_user,
+                'support_data' => '',  // TODO: Construct Support data message depending on the event triggered.
             ]);
 
             if (in_array($event, [Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_SUCCESSFUL])) {
@@ -210,16 +211,16 @@ class TwilioController extends Controller
 
             if ($event === Events::EXTEND_CALL_SUCCESSFUL) {
                 $payload->merge([
-                    'supplier_id'            => $supplier->user_id,
-                    'client_name'            => $client->name_of_user,
+                    'supplier_id' => $supplier->user_id,
+                    'client_name' => $client->name_of_user,
                     'client_profile_picture' => $client_profile_picture,
-                    'extension_minutes'      => $extension_minutes,
-                    'extension_price'        => $extension_price,
+                    'extension_minutes' => $extension_minutes,
+                    'extension_price' => $extension_price,
                 ]);
             }
 
             $action = $this->getEventAction($event);
-            $state  = $this->getEventState($event);
+            $state = $this->getEventState($event);
 
             switch ($event) {
                 case Events::KICK_PARTICIPANT:
@@ -242,7 +243,7 @@ class TwilioController extends Controller
                 case Events::EXTEND_CALL_REJECT:
                     event(
                         new ExtensionRejected(
-                            "Call extension request rejected",
+                            'Call extension request rejected',
                             $client->user_id,
                             $supplier->name,
                             $supplier_profile_picture
@@ -489,7 +490,7 @@ class TwilioController extends Controller
                         )
                     );
 
-                    $response = response()->success('CLIENT_RAISED_HAND' . ' | $payload->user()->id: ' . $payload->user()->id . ' socket_room->id: ' . $socket_room->id);
+                    $response = response()->success('CLIENT_RAISED_HAND'.' | $payload->user()->id: '.$payload->user()->id.' socket_room->id: '.$socket_room->id);
                     break;
 
                 case Events::SUPPLIER_ACCEPT_RAISED_HAND:
@@ -524,7 +525,7 @@ class TwilioController extends Controller
         } catch (\Throwable $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8001, self::class, __FUNCTION__);
 
             return response()->error($exception->getMessage());
@@ -533,20 +534,20 @@ class TwilioController extends Controller
 
     private function kickUser($payload)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($payload);
         DB::beginTransaction();
 
         try {
-            $user_type      = $payload->user_type;
+            $user_type = $payload->user_type;
             $socket_room_id = $payload->socket_room_id;
-            $current_user   = $payload->user();
+            $current_user = $payload->user();
 
             if ($user_type == UserTypes::CLIENT) {
                 return response()->success(__('ONLY_SUPPLIER_CAN_KICK'));
             } else {
                 if ($user_type == UserTypes::PROVIDER) {
-                    $twilio = new Twilio();
+                    $twilio = new Twilio;
                     $twilio->kickParticipant($payload->socket_room_id, $payload->user_id);
 
                     SocketParticipant::query()
@@ -556,7 +557,7 @@ class TwilioController extends Controller
                             'is_active' => ParticipantStates::KICKED,
                         ]);
 
-                    event(new SingleUserEndCall("End Call", $payload->user_id, true, $payload->reason));
+                    event(new SingleUserEndCall('End Call', $payload->user_id, true, $payload->reason));
 
                     $socket_room = SocketRoom::query()
                         ->where('id', $socket_room_id)
@@ -567,7 +568,7 @@ class TwilioController extends Controller
                         ->whereIn('is_active', [ParticipantStates::INACTIVE, ParticipantStates::JOINED, ParticipantStates::REJOINED, ParticipantStates::DECLINED])
                         ->count();
 
-                    $response =  response()->success(__('USER_SUCCESSFULY_KICKED'));
+                    $response = response()->success(__('USER_SUCCESSFULY_KICKED'));
 
                     if ($room_participants === 1) {
                         $twilio->closeRoom($socket_room_id);
@@ -603,12 +604,12 @@ class TwilioController extends Controller
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8006, self::class, __FUNCTION__);
 
             return response()->error([
                 'message' => 'User could not be kicked.',
-                'data'    => [
+                'data' => [
                     'error' => $exception->getMessage(),
                 ],
             ]);
@@ -617,7 +618,7 @@ class TwilioController extends Controller
 
     private function pickUpCall($payload, $participantState)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice('payload: ');
         Log::notice($payload);
         Log::notice('participantState: ');
@@ -625,16 +626,16 @@ class TwilioController extends Controller
         DB::beginTransaction();
 
         try {
-            $current_user   = $payload->user();
-            $user_type      = $payload->user_type;
+            $current_user = $payload->user();
+            $user_type = $payload->user_type;
             $socket_room_id = $payload->socket_room_id;
-            $room_info      = SocketRoom::query()
+            $room_info = SocketRoom::query()
                 ->where('id', $socket_room_id)
                 ->first();
 
             if ($room_info) {
                 if ($participantState == ParticipantStates::REJOINED) {
-                    $room_participant            = SocketParticipant::query()
+                    $room_participant = SocketParticipant::query()
                         ->where('socket_room_id', '=', $socket_room_id)
                         ->where('user_id', '=', $current_user->id)
                         ->first();
@@ -643,15 +644,15 @@ class TwilioController extends Controller
                 } else {
                     // TODO: Pay attention to start time increase in case Supplier did not pick up until the very last moment. Supplier could end up with no time between calls.
                     $start_time = Carbon::now();
-                    $end_time   = Carbon::now()->addminutes(intval($room_info->duration));
+                    $end_time = Carbon::now()->addminutes(intval($room_info->duration));
                     if ($user_type == UserTypes::PROVIDER) {
                         if ($room_info->teacher_joined == StateTypes::NO) {
                             SocketRoom::query()
                                 ->where('id', '=', $socket_room_id)
                                 ->update([
                                     'talk_start_time' => $start_time,
-                                    'teacher_joined'  => StateTypes::YES,
-                                    'talk_end_time'   => $end_time,
+                                    'teacher_joined' => StateTypes::YES,
+                                    'talk_end_time' => $end_time,
                                 ]);
 
                             SocketParticipant::query()
@@ -659,7 +660,7 @@ class TwilioController extends Controller
                                 ->where('user_id', '=', $current_user->id)
                                 ->update([
                                     'room_joined' => $start_time,
-                                    'is_active'   => $participantState,
+                                    'is_active' => $participantState,
                                 ]);
                             SocketParticipant::query()
                                 ->where('socket_room_id', '=', $room_info->id)
@@ -679,7 +680,7 @@ class TwilioController extends Controller
                                 ->where('socket_room_id', '=', $room_info->id)
                                 ->where('user_id', '=', $current_user->id)
                                 ->update([
-                                    'is_active'   => $participantState,
+                                    'is_active' => $participantState,
                                     'room_joined' => $start_time,
                                 ]);
                         }
@@ -691,13 +692,13 @@ class TwilioController extends Controller
             return response()->success('Call successfully picked up.');
         } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8003, self::class, __FUNCTION__);
 
             return response()->error([
                 'message' => 'Call could not be picked up.',
-                'data'    => [
+                'data' => [
                     'error' => $exception->getMessage(),
                 ],
             ]);
@@ -706,22 +707,22 @@ class TwilioController extends Controller
 
     private function declineTheCall(Request $payload)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$payload');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$payload');
         Log::notice(json_encode($payload->all()));
 
         DB::beginTransaction();
 
         try {
-            $room        = SocketRoom::query()->find($payload->get('socket_room_id'));
+            $room = SocketRoom::query()->find($payload->get('socket_room_id'));
             $participant = SocketParticipant::query()->find($payload->get('socket_participant_id'));
 
             $data = [
-                'user_id'            => $participant->user_id,
+                'user_id' => $participant->user_id,
                 'notification_value' => $room->booking_id,
-                'action'             => Notifications::VALUE['call_declined'],
-                'type'               => __('NOTIFICATION_CALL_DECLINED'),
+                'action' => Notifications::VALUE['call_declined'],
+                'type' => __('NOTIFICATION_CALL_DECLINED'),
                 'notification_title' => __('NOTIFICATION_CALL_DECLINED_TITLE'),
-                'notification_body'  => __('NOTIFICATION_CALL_DECLINED_BODY'),
+                'notification_body' => __('NOTIFICATION_CALL_DECLINED_BODY'),
             ];
 
             HelperModel::sendPushNotification($data);
@@ -734,18 +735,18 @@ class TwilioController extends Controller
 
             return response()->success([
                 'message' => 'Call successfully declined.',
-                'data'    => [
+                'data' => [
                     'notification' => [
-                        'type'  => __('NOTIFICATION_CALL_DECLINED'),
+                        'type' => __('NOTIFICATION_CALL_DECLINED'),
                         'title' => __('NOTIFICATION_CALL_DECLINED_TITLE'),
-                        'body'  => __('NOTIFICATION_CALL_DECLINED_BODY'),
+                        'body' => __('NOTIFICATION_CALL_DECLINED_BODY'),
                     ],
                 ],
             ]);
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8003, self::class, __FUNCTION__);
         }
@@ -753,16 +754,16 @@ class TwilioController extends Controller
 
     private function hangUpCall($payload)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($payload);
         DB::beginTransaction();
 
         try {
-            $twilio         = new Twilio();
-            $current_user   = $payload->user();
-            $user_type      = $payload->user_type;
+            $twilio = new Twilio;
+            $current_user = $payload->user();
+            $user_type = $payload->user_type;
             $socket_room_id = $payload->socket_room_id;
-            $room_info      = SocketRoom::query()
+            $room_info = SocketRoom::query()
                 ->where('id', $socket_room_id)
                 ->first();
 
@@ -802,27 +803,27 @@ class TwilioController extends Controller
             return response()->success('Call successfully hanged.');
         } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8004, self::class, __FUNCTION__);
         }
     }
 
     public function extendCallSuccess($payload)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($payload);
         DB::beginTransaction();
 
         try {
-            $user                   = $payload->user();
-            $socket_room_id         = $payload->socket_room_id;
-            $extension_minutes      = $payload->extension_minutes;
-            $extension_price        = $payload->extension_price;
-            $client_name            = $payload->client_name;
+            $user = $payload->user();
+            $socket_room_id = $payload->socket_room_id;
+            $extension_minutes = $payload->extension_minutes;
+            $extension_price = $payload->extension_price;
+            $client_name = $payload->client_name;
             $client_profile_picture = $payload->client_profile_picture;
-            $room_info              = SocketRoom::where('id', '=', $socket_room_id)
+            $room_info = SocketRoom::where('id', '=', $socket_room_id)
                 ->first();
-            $participant            = SocketParticipant::where('socket_room_id', '=', $socket_room_id)
+            $participant = SocketParticipant::where('socket_room_id', '=', $socket_room_id)
                 ->where('user_id', '=', $user->id)
                 ->first();
 
@@ -870,13 +871,13 @@ class TwilioController extends Controller
             return response()->success('Call successfully extended.');
         } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8005, self::class, __FUNCTION__);
 
             return response()->error([
                 'message' => 'Call could extend the call.',
-                'data'    => [
+                'data' => [
                     'error' => $exception->getMessage(),
                 ],
             ]);
@@ -890,8 +891,8 @@ class TwilioController extends Controller
     public function roomEvent(Request $request)
     {
         // Public URL: only accept requests signed with our Twilio auth token. Twilio signs the URL it was given.
-        $signed = (new \Twilio\Security\RequestValidator((string) config('services.twilio.auth_token')))
-            ->validate((string) $request->header('X-Twilio-Signature'), config('app.url') . '/api/twilio-room-event', $request->post());
+        $signed = (new RequestValidator((string) config('services.twilio.auth_token')))
+            ->validate((string) $request->header('X-Twilio-Signature'), config('app.url').'/api/twilio-room-event', $request->post());
         if (! $signed) {
             return response('Invalid Twilio signature', 403);
         }
@@ -915,7 +916,7 @@ class TwilioController extends Controller
         return response()->json([
             'success' => true,
             'message' => __('NO_TALK_NOW'),
-            'next'    => Booking::nextTalkMessage($user),
+            'next' => Booking::nextTalkMessage($user),
         ]);
     }
 
@@ -929,41 +930,41 @@ class TwilioController extends Controller
 
     public function roomStatus(Request $request)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($request);
 
         try {
-            //TODO This need to be changed to get room based on user token as on user-rooms
+            // TODO This need to be changed to get room based on user token as on user-rooms
             $socket_room_id = $request->socket_room_id;
-            $user_id        = $request->user()->id;
+            $user_id = $request->user()->id;
 
-            $room_info   = SocketRoom::where('id', '=', $socket_room_id)->first();
+            $room_info = SocketRoom::where('id', '=', $socket_room_id)->first();
             $currentTime = date('Y-m-d H:i:s');
-            $response    = [];
+            $response = [];
 
             // Only participants of this room may trigger the Twilio check or get its explanation, in their own language.
             $isParticipant = $room_info && SocketParticipant::query()->where('socket_room_id', $room_info->id)->where('user_id', $user_id)->exists();
             app()->setLocale($request->user()->last_language ?: app()->getLocale());
 
             // The call page sends twilio_room_missing when Twilio says "room not found"; confirm with Twilio before acting.
-            if ($isParticipant && $request->boolean('twilio_room_missing') && ! (new Twilio())->roomIsActive($room_info->id)) {
+            if ($isParticipant && $request->boolean('twilio_room_missing') && ! (new Twilio)->roomIsActive($room_info->id)) {
                 $this->markNoneShowed($room_info);
             }
 
             if ($isParticipant && (int) $room_info->state === RoomStates::NONE_SHOWED) {
                 return response()->error([
                     'message' => __('ROOM_CLOSED_NOBODY_JOINED'),
-                    'data'    => ['state' => RoomStates::NONE_SHOWED],
+                    'data' => ['state' => RoomStates::NONE_SHOWED],
                 ]);
             }
 
             if ($room_info) {
-                $response["state"]         = $room_info->state;
-                $response["redirect_url "] = $room_info->call_type === CallTypes::GROUP ? config('app.frontend_url') : null;
+                $response['state'] = $room_info->state;
+                $response['redirect_url '] = $room_info->call_type === CallTypes::GROUP ? config('app.frontend_url') : null;
                 if ($room_info->state == RoomStates::ROOM_DONE) {
                     return response()->error([
                         'message' => 'Room is done',
-                        'data'    => [
+                        'data' => [
                             'state' => $room_info->state,
                         ],
                     ]);
@@ -974,28 +975,28 @@ class TwilioController extends Controller
                     ->whereIn('is_active', [ParticipantStates::INACTIVE, ParticipantStates::JOINED, ParticipantStates::REJOINED, ParticipantStates::DECLINED])
                     ->first();
 
-                if (!isset($participant->room_end) || $participant->room_end <= $currentTime) {
-                    $response["state"] = RoomStates::ROOM_DONE;
+                if (! isset($participant->room_end) || $participant->room_end <= $currentTime) {
+                    $response['state'] = RoomStates::ROOM_DONE;
 
                     return response()->error([
                         'message' => 'Room is done',
-                        'data'    => $response,
+                        'data' => $response,
                     ]);
                 }
 
-                $response["duration"]        = (int) Carbon::now()->diffInMinutes(Carbon::parse($participant->room_end), false);
-                $reqUserTimezone              = (int) $request->user()->timezone;
-                $response["talk_start_time"] = Carbon::parse($room_info->talk_start_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
-                $response["talk_end_time"]   = Carbon::parse($room_info->talk_end_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
+                $response['duration'] = (int) Carbon::now()->diffInMinutes(Carbon::parse($participant->room_end), false);
+                $reqUserTimezone = (int) $request->user()->timezone;
+                $response['talk_start_time'] = Carbon::parse($room_info->talk_start_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
+                $response['talk_end_time'] = Carbon::parse($room_info->talk_end_time)->addMinutes($reqUserTimezone)->format('Y-m-d H:i:s');
 
                 if ($room_info->teacher_joined == StateTypes::NO) {
-                    $current_time                = Carbon::now()->addMinutes($reqUserTimezone)->toDateTimeString();
-                    $end_time                    = Carbon::parse($current_time)->addMinutes((int) $room_info->duration)->toDateTimeString();
-                    $response["talk_start_time"] = Carbon::now()->addMinutes($reqUserTimezone)->toDateTimeString();
-                    $response["talk_end_time"]   = Carbon::parse($response["talk_start_time"])->addMinutes((int) $room_info->duration)->toDateTimeString();
+                    $current_time = Carbon::now()->addMinutes($reqUserTimezone)->toDateTimeString();
+                    $end_time = Carbon::parse($current_time)->addMinutes((int) $room_info->duration)->toDateTimeString();
+                    $response['talk_start_time'] = Carbon::now()->addMinutes($reqUserTimezone)->toDateTimeString();
+                    $response['talk_end_time'] = Carbon::parse($response['talk_start_time'])->addMinutes((int) $room_info->duration)->toDateTimeString();
                 }
 
-                $response["total_duration"] = (int) Carbon::parse($room_info->talk_start_time)->diffInMinutes(Carbon::parse($participant->room_end), false);
+                $response['total_duration'] = (int) Carbon::parse($room_info->talk_start_time)->diffInMinutes(Carbon::parse($participant->room_end), false);
 
                 $voice_status_query_sub_query = SocketCallsProtocol::query()
                     ->selectRaw('socket_participant_id, max(created_at) as max_date')
@@ -1044,33 +1045,33 @@ class TwilioController extends Controller
                     $participant->user_image = $participant->user_image ?: '/assets/images/avatar.png';
                 }
 
-                $response["active_users"] = $room_participants;
-                $status                   = true;
+                $response['active_users'] = $room_participants;
+                $status = true;
             } else {
-                $status            = false;
-                $response["error"] = "Room not found.";
+                $status = false;
+                $response['error'] = 'Room not found.';
             }
 
             return response()->json([
                 'success' => $status,
                 'message' => 'Room Status.',
-                'data'    => $response,
+                'data' => $response,
             ]);
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8002, self::class, __FUNCTION__);
         }
     }
 
     public function userRooms(Request $payload)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
         Log::notice($payload);
 
         try {
             $user_id = $payload->user()->id ?? 0;
 
-            if (!$user_id) {
+            if (! $user_id) {
                 $data = [
                     'success' => false,
                     'message' => 'User is not logged',
@@ -1102,22 +1103,21 @@ class TwilioController extends Controller
                 ->whereIn('is_active', [ParticipantStates::INACTIVE, ParticipantStates::JOINED, ParticipantStates::REJOINED, ParticipantStates::DECLINED])
                 ->first();
 
-
             $response = [];
 
             if ($socketParticipant) {
-                $userTimezone                                   = (int) $payload->user()->timezone;
-                $socketParticipant->room_end                    = Carbon::parse($socketParticipant->room_end)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
-                $socketParticipant->talk_end_time               = Carbon::parse($socketParticipant->talk_end_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
-                $socketParticipant->talk_start_time             = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
-                $socketParticipant->user_image                  = $socketParticipant->user_image ?: '/assets/images/avatar.svg';
-                $response['room']                               = $socketParticipant;
-                $redirectUrl                                    = config('app.frontend_url') . "/talk/join?token={$socketParticipant->user->talk_token}";
-                $response['room']['redirect_url']               = SocketRoom::find($response['room']['room_id'])->call_type === CallTypes::GROUP ? $redirectUrl : null;
-                $waitingForSupplier                             = (int) (SocketRoom::find($response['room']['room_id'])->duration <= 15 ? config('duration.room.short') : config('duration.room.long'));
+                $userTimezone = (int) $payload->user()->timezone;
+                $socketParticipant->room_end = Carbon::parse($socketParticipant->room_end)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
+                $socketParticipant->talk_end_time = Carbon::parse($socketParticipant->talk_end_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
+                $socketParticipant->talk_start_time = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($userTimezone)->format('Y-m-d H:i:s');
+                $socketParticipant->user_image = $socketParticipant->user_image ?: '/assets/images/avatar.svg';
+                $response['room'] = $socketParticipant;
+                $redirectUrl = config('app.frontend_url')."/talk/join?token={$socketParticipant->user->talk_token}";
+                $response['room']['redirect_url'] = SocketRoom::find($response['room']['room_id'])->call_type === CallTypes::GROUP ? $redirectUrl : null;
+                $waitingForSupplier = (int) (SocketRoom::find($response['room']['room_id'])->duration <= 15 ? config('duration.room.short') : config('duration.room.long'));
                 $response['room']['waiting_for_supplier_until'] = Carbon::parse($socketParticipant->talk_start_time)->addMinutes($waitingForSupplier)->toDateTimeString();
-                $response['room']['interactive_mode']           = Talk::find($response['room']['talk_id'])->interactive_mode ?? null;
-                $response['room']['room_state']                 = $socketParticipant->state;
+                $response['room']['interactive_mode'] = Talk::find($response['room']['talk_id'])->interactive_mode ?? null;
+                $response['room']['room_state'] = $socketParticipant->state;
 
                 if ($socketParticipant->user_type == UserTypes::CLIENT) {
                     $provider = SocketParticipant::where('socket_room_id', '=', $socketParticipant->socket_room_id)
@@ -1126,18 +1126,18 @@ class TwilioController extends Controller
 
                     $socketParticipant->user_image = $provider->user_image ?: '/assets/images/avatar.png';
 
-                    $response['room']['provider_id']   = $provider->user_id;
+                    $response['room']['provider_id'] = $provider->user_id;
                     $response['room']['provider_name'] = $provider->name_of_user;
                 } else {
                     $response['room']['provider_name'] = 'Talkila';
-                    $response['room']['provider_id']   = $socketParticipant->user_id;
+                    $response['room']['provider_id'] = $socketParticipant->user_id;
                 }
 
                 $response['other_people'] = SocketParticipant::where('socket_room_id', '=', $socketParticipant->socket_room_id)
                     ->where('user_id', '!=', $socketParticipant->user_id)
                     ->get();
 
-                $talk                          = Talk::query()->select('headline')->find($socketParticipant->talk_id);
+                $talk = Talk::query()->select('headline')->find($socketParticipant->talk_id);
                 $response['room']['room_name'] = $talk->headline;
             } else {
                 return response()->error('No room', 200);
@@ -1145,20 +1145,16 @@ class TwilioController extends Controller
 
             return response()->success([
                 'message' => 'Socket Rooms.',
-                'data'    => $response,
+                'data' => $response,
             ]);
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_8007, self::class, __FUNCTION__);
         }
     }
 
     /**
      * Return the Voice/Video action, depending on the Event.
-     *
-     * @param $event
-     *
-     * @return string|null
      */
     protected function getEventAction($event): ?string
     {
@@ -1189,10 +1185,6 @@ class TwilioController extends Controller
 
     /**
      * Return the Voice/Video state, depending on the Event.
-     *
-     * @param $event
-     *
-     * @return string|null
      */
     protected function getEventState($event): ?string
     {

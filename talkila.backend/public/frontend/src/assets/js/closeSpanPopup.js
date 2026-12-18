@@ -2,13 +2,13 @@ window.maxPopup = 0
 
 export function showPopup() {
     let mainPopup
-    let popupTrigers = document.getElementsByClassName('cp')
+    const popupTrigers = document.getElementsByClassName('cp')
 
     let helperClose
 
     for (let i = 0; i < popupTrigers.length; i++) {
         popupTrigers[i].addEventListener('click', function (e) {
-            let popupBases = document.getElementsByClassName('popupBase')
+            const popupBases = document.getElementsByClassName('popupBase')
 
             if (this.dataset.popup === 'addCardPopUp') {
 
@@ -65,12 +65,12 @@ export function showPopup() {
             for (let i = 0; i < popupBases.length; i++) {
 
                 if (document.getElementById(this.dataset.popup)) {
-                    let that = this.dataset.popup
+                    const that = this.dataset.popup
                     if (helperClose === 1) {
 
                         setTimeout(function () {
                             if (that === 'extendCall') {
-                                let extCal = document.getElementById('extendCall').getElementsByClassName('extCal')
+                                const extCal = document.getElementById('extendCall').getElementsByClassName('extCal')
                                 for (let i = 0; i < extCal.length; i++) {
                                     if (extCal[i].classList.contains('hollow')) {
                                         extCal[i].classList.toggle('hollow')
@@ -82,7 +82,7 @@ export function showPopup() {
                         }, 410)
                     } else {
                         if (that === 'extendCall') {
-                            let extCal = document.getElementById('extendCall').getElementsByClassName('extCal')
+                            const extCal = document.getElementById('extendCall').getElementsByClassName('extCal')
                             for (let i = 0; i < extCal.length; i++) {
                                 if (extCal[i].classList.contains('hollow')) {
                                     extCal[i].classList.toggle('hollow')
@@ -100,15 +100,15 @@ export function showPopup() {
         })
     }
 
-    let notificationBeforeMeeting = document.getElementsByClassName('notificationBeforeMeeting')
+    const notificationBeforeMeeting = document.getElementsByClassName('notificationBeforeMeeting')
 
     for (let i = 0; i < notificationBeforeMeeting.length; i++) {
         notificationBeforeMeeting[i].addEventListener('click', function (e) {
 
-            let bookingId = this.getAttribute('data-booking-id');
-            let notification_state = this.checked ? 1 : 0;
-            let xhttp = new XMLHttpRequest();
-            let url = '/set-booking/notification/?booking_id=' + bookingId + '&notification_state=' + notification_state;
+            const bookingId = this.getAttribute('data-booking-id');
+            const notification_state = this.checked ? 1 : 0;
+            const xhttp = new XMLHttpRequest();
+            const url = '/set-booking/notification/?booking_id=' + bookingId + '&notification_state=' + notification_state;
 
             xhttp.onreadystatechange = function () {
                 if (this.readyState == 1) {
@@ -117,7 +117,7 @@ export function showPopup() {
                 if (this.readyState == 4 && this.status == 200) {
                     document.getElementsByTagName('html')[0].style.cursor = 'default'
 
-                    let response = JSON.parse(xhttp.responseText)
+                    const response = JSON.parse(xhttp.responseText)
                     Toastify({
                         text: response.message,
                         className: "notification",
@@ -143,11 +143,11 @@ export function showPopup() {
         })
     }
 
-    let cancelBooking = document.getElementsByClassName('cancelBooking')
+    const cancelBooking = document.getElementsByClassName('cancelBooking')
     for (let i = 0; i < cancelBooking.length; i++) {
         cancelBooking[i].addEventListener('click', function (e) {
 
-            let reasons = document.getElementsByClassName('reason')
+            const reasons = document.getElementsByClassName('reason')
             let checkedReason = 0
             Array.prototype.forEach.call(reasons, function (element) {
                 if (element.checked) {
@@ -155,9 +155,9 @@ export function showPopup() {
                 }
             });
 
-            let bookingId = this.getAttribute('data-booking-id');
-            let xhttp = new XMLHttpRequest();
-            let url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason
+            const bookingId = this.getAttribute('data-booking-id');
+            const xhttp = new XMLHttpRequest();
+            const url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason
 
 
             xhttp.onreadystatechange = function () {
@@ -167,7 +167,7 @@ export function showPopup() {
                 if (this.readyState == 4 && this.status == 200) {
                     document.getElementsByTagName('html')[0].style.cursor = 'default'
 
-                    let response = JSON.parse(xhttp.responseText)
+                    const response = JSON.parse(xhttp.responseText)
                     Toastify({
                         text: response.message,
                         className: "notification",
@@ -181,7 +181,7 @@ export function showPopup() {
                     }).showToast();
 
                     if (response.success) {
-                        let closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
+                        const closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
                         for (let i = 0; i < closeSpanPopus.length; i++) {
                             closePopup(closeSpanPopus[i].parentNode.parentNode.id)
 
@@ -205,7 +205,7 @@ export function showPopup() {
 
     // left: 37, up: 38, right: 39, down: 40,
     // spacebar: 32, pageup: 33, pagedown: 34, end: 35, home: 36
-    var keys = { 37: 1, 38: 1, 39: 1, 40: 1 };
+    const keys = { 37: 1, 38: 1, 39: 1, 40: 1 };
 
     function preventDefault(e) {
         e.preventDefault();
@@ -219,15 +219,15 @@ export function showPopup() {
     }
 
     // modern Chrome requires { passive: false } when adding event
-    var supportsPassive = false;
+    let supportsPassive = false;
     try {
         window.addEventListener("test", null, Object.defineProperty({}, 'passive', {
             get: function () { supportsPassive = true; }
         }));
     } catch (e) { }
 
-    var wheelOpt = supportsPassive ? { passive: false } : false;
-    var wheelEvent = 'onwheel' in document.createElement('div') ? 'wheel' : 'mousewheel';
+    const wheelOpt = supportsPassive ? { passive: false } : false;
+    const wheelEvent = 'onwheel' in document.createElement('div') ? 'wheel' : 'mousewheel';
 
     // call this to Disable
     function disableScroll() {
@@ -251,7 +251,7 @@ export function showPopup() {
 
             document.documentElement.style.overflow = 'hidden'
 
-            let mainPopup = document.getElementById(x)
+            const mainPopup = document.getElementById(x)
             mainPopup.style.display = 'flex'
 
             if (mainPopup.id === 'extendCall') {
@@ -438,16 +438,16 @@ export function showPopup() {
 
                     window.sharePopupTakl = 1
 
-                    let k1ffs = document.getElementsByClassName('k1ff')
+                    const k1ffs = document.getElementsByClassName('k1ff')
                     for (let i = 0; i < k1ffs.length; i++) {
                         k1ffs[i].classList.remove('dn')
                     }
 
-                    let qrCodes = document.getElementsByClassName('qrcode')
+                    const qrCodes = document.getElementsByClassName('qrcode')
                     for (let i = 0; i < qrCodes.length; i++) {
                         qrCodes[i].classList.add('dn')
                     }
-                    let closeQR = document.getElementsByClassName('closeQR')
+                    const closeQR = document.getElementsByClassName('closeQR')
                     for (let i = 0; i < closeQR.length; i++) {
                         closeQR[i].classList.add('dn')
                     }
@@ -456,16 +456,16 @@ export function showPopup() {
 
                     window.sharePopupTakl = 0
 
-                    let k1ffs = document.getElementsByClassName('k1ff')
+                    const k1ffs = document.getElementsByClassName('k1ff')
                     for (let i = 0; i < k1ffs.length; i++) {
                         k1ffs[i].classList.remove('dn')
                     }
 
-                    let qrCodes = document.getElementsByClassName('qrcode')
+                    const qrCodes = document.getElementsByClassName('qrcode')
                     for (let i = 0; i < qrCodes.length; i++) {
                         qrCodes[i].classList.add('dn')
                     }
-                    let closeQR = document.getElementsByClassName('closeQR')
+                    const closeQR = document.getElementsByClassName('closeQR')
                     for (let i = 0; i < closeQR.length; i++) {
                         closeQR[i].classList.add('dn')
                     }
@@ -474,16 +474,16 @@ export function showPopup() {
 
                     window.sharePopupTakl = 2
 
-                    let k1ffs = document.getElementsByClassName('k1ff')
+                    const k1ffs = document.getElementsByClassName('k1ff')
                     for (let i = 0; i < k1ffs.length; i++) {
                         k1ffs[i].classList.remove('dn')
                     }
 
-                    let qrCodes = document.getElementsByClassName('qrcode')
+                    const qrCodes = document.getElementsByClassName('qrcode')
                     for (let i = 0; i < qrCodes.length; i++) {
                         qrCodes[i].classList.add('dn')
                     }
-                    let closeQR = document.getElementsByClassName('closeQR')
+                    const closeQR = document.getElementsByClassName('closeQR')
                     for (let i = 0; i < closeQR.length; i++) {
                         closeQR[i].classList.add('dn')
                     }
@@ -494,7 +494,7 @@ export function showPopup() {
                     window.experienceHelperCV = 1
                     window.professionHelper = 1
 
-                    let inputs = document.getElementById('work-expirence-cv-form').elements
+                    const inputs = document.getElementById('work-expirence-cv-form').elements
                     for (let i = 0; i < inputs.length; i++) {
                         if (inputs[i].type === 'checkbox') {
                             inputs[i].checked = false
@@ -510,7 +510,7 @@ export function showPopup() {
                     calculatePopUpHeight(mainPopup, 52)
 
                     if (window.experienceHelperCV === 1) {
-                        let proff = document.getElementById('edit_profession_form').elements['profession']
+                        const proff = document.getElementById('edit_profession_form').elements['profession']
                         proff.value = ''
                         proff.classList.remove('ok')
                     }
@@ -652,7 +652,7 @@ export function showPopup() {
     function closePopupBeforeOpenOtherOne() {
 
 
-        let popupBases = document.getElementsByClassName('popupBase')
+        const popupBases = document.getElementsByClassName('popupBase')
         for (let i = 0; i < popupBases.length; i++) {
 
             if (popupBases[i].dataset.opened === "1") {
@@ -671,7 +671,7 @@ export function showPopup() {
 
 
             document.documentElement.style.overflow = 'auto'
-            let x = document.getElementById(closePopupIdString)
+            const x = document.getElementById(closePopupIdString)
 
             //only for share popups, hide qr code before close popup
             if(x.getElementsByClassName('closeQR')[0]){
@@ -790,7 +790,7 @@ export function showPopup() {
 
     }
 
-    let closer = document.getElementsByClassName('closer')
+    const closer = document.getElementsByClassName('closer')
     for (let i = 0; i < closer.length; i++) {
         closer[i].addEventListener('click', function () {
             if (this.dataset.close) {
@@ -799,7 +799,7 @@ export function showPopup() {
         })
     }
 
-    let closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
+    const closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
     for (let i = 0; i < closeSpanPopus.length; i++) {
         closeSpanPopus[i].addEventListener('click', function (e) {
             closePopup(e.target.parentNode.parentNode.id)
@@ -822,14 +822,14 @@ export function showPopup() {
 
 
 
-    let popupers = document.getElementsByClassName('popuper')
+    const popupers = document.getElementsByClassName('popuper')
     for (let i = 0; i < popupers.length; i++) {
         popupers[i].addEventListener('click', function (e) {
             e.stopPropagation()
         })
     }
 
-    let popupBases = document.getElementsByClassName('popupBase')
+    const popupBases = document.getElementsByClassName('popupBase')
 
     for (let i = 0; i < popupBases.length; i++) {
         popupBases[i].addEventListener('click', function () {
@@ -908,7 +908,7 @@ window.calculatePopUpHeight = function (mainPopup, offset, minHeight) {
 
             if (minHeight) {
 
-                let elHight = minHeight + 5
+                const elHight = minHeight + 5
                 if (mainPopup.id === "calendar_popup" && window.innerWidth < 640) {
                     return
                 } else {
@@ -920,7 +920,7 @@ window.calculatePopUpHeight = function (mainPopup, offset, minHeight) {
 
                 if (mainPopup.getElementsByClassName('popuper')[0]) {
 
-                    let elHight = mainPopup.getElementsByClassName('popuper')[0].getElementsByTagName('div')[0].offsetHeight + 5 + offset
+                    const elHight = mainPopup.getElementsByClassName('popuper')[0].getElementsByTagName('div')[0].offsetHeight + 5 + offset
 
 
                     if (offset) {
@@ -939,7 +939,7 @@ window.calculatePopUpHeight = function (mainPopup, offset, minHeight) {
 
                     }
                 } else {
-                    let elHight = mainPopup.getElementsByClassName('popuper2')[0].getElementsByTagName('div')[0].offsetHeight + 5 + offset
+                    const elHight = mainPopup.getElementsByClassName('popuper2')[0].getElementsByTagName('div')[0].offsetHeight + 5 + offset
 
                     if (offset) {
                         mainPopup.getElementsByClassName('popuper2')[0].dataset.offset = offset

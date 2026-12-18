@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="UserFollowed",
  *     description="UserFollowed - model",
+ *
  *     @OA\Xml(
  *         name="UserFollowed"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class UserFollowed
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class UserFollowed
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,11 +40,9 @@ class UserFollowed
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -56,11 +53,9 @@ class UserFollowed
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -71,11 +66,9 @@ class UserFollowed
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -86,11 +79,9 @@ class UserFollowed
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -101,11 +92,9 @@ class UserFollowed
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -116,11 +105,9 @@ class UserFollowed
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $follower_user_id;
-
 
     /**
      * @OA\Property(
@@ -133,8 +120,5 @@ class UserFollowed
      *
      * @var User
      */
-
     public $user;
-
-
 }

@@ -16,7 +16,9 @@ class NotifyProvider implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $clients;
+
     public $roomId;
+
     /**
      * Create a new event instance.
      *
@@ -31,10 +33,10 @@ class NotifyProvider implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("room.".$this->roomId);
+        return new Channel('room.'.$this->roomId);
     }
 }

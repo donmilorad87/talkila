@@ -21,7 +21,7 @@ class NotificationSettingsController extends Controller
      */
     public function __construct()
     {
-        $this->notification_settings = new NotificationSettings();
+        $this->notification_settings = new NotificationSettings;
     }
 
     /**
@@ -42,12 +42,12 @@ class NotificationSettingsController extends Controller
 
         return response()->success([
             'message' => 'Notifications Settings.',
-            'data'    => [
-                'bookings'   => $notifications->bookings,
-                'payments'   => $notifications->payments,
+            'data' => [
+                'bookings' => $notifications->bookings,
+                'payments' => $notifications->payments,
                 'followings' => $notifications->followings,
-                'reviews'    => $notifications->reviews,
-                'payouts'    => $notifications->payouts,
+                'reviews' => $notifications->reviews,
+                'payouts' => $notifications->payouts,
             ],
         ]);
     }
@@ -55,7 +55,6 @@ class NotificationSettingsController extends Controller
     /**
      * Store users' Notification settings.
      *
-     * @param  StoreNotificationSettingsRequest  $request
      *
      * @return mixed
      */

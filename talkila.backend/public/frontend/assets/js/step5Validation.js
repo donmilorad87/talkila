@@ -2,12 +2,12 @@
 
 function initStep5Validation() {
 
-    let formStatus = {};
-    let postData = {};
+    const formStatus = {};
+    const postData = {};
 
     if (document.getElementById('billing-information-form')) {
 
-        let form = document.getElementById('billing-information-form').elements;
+        const form = document.getElementById('billing-information-form').elements;
 
         if (form['accountingId']) {
             postData['accountingId'] = form['accountingId'].value;
@@ -56,7 +56,7 @@ function initStep5Validation() {
 
 
 
-        let submitBtn = document.getElementsByClassName('submit-button')
+        const submitBtn = document.getElementsByClassName('submit-button')
 
         for (let i = 0; i < submitBtn.length; i++) {
             submitBtn[i].addEventListener('click', handleSubmit)
@@ -64,7 +64,7 @@ function initStep5Validation() {
         }
 
         function nameHandler2() {
-            let params = {
+            const params = {
                 el: name,
                 type: 'input',
                 min: 0,
@@ -85,7 +85,7 @@ function initStep5Validation() {
         }
 
         function addressHandler2() {
-            let params = {
+            const params = {
                 el: address,
                 type: 'input',
                 min: 0,
@@ -106,7 +106,7 @@ function initStep5Validation() {
 
         function cityHandler2() {
 
-            let params = {
+            const params = {
                 el: city,
                 type: 'input',
                 min: 0,
@@ -126,7 +126,7 @@ function initStep5Validation() {
         }
 
         function zipCodeHandler2() {
-            let params = {
+            const params = {
                 el: zipCode,
                 type: 'datalist',
                 min: 0,
@@ -146,7 +146,7 @@ function initStep5Validation() {
         }
 
         function vatIdHandler2() {
-             let params = { el: vatId, type: "input", min: 0, max: 20, svg: true, warn: false, msg: false }
+             const params = { el: vatId, type: "input", min: 0, max: 20, svg: true, warn: false, msg: false }
              formStatus["vatIdStatus"] = inputDriver(params)
              postData["vatId"] = vatId.value
              countLabelDriver({ el: vatId, min: params.min, max: params.max })
@@ -157,7 +157,7 @@ function initStep5Validation() {
         }
 
         function nameHandler() {
-            let params = {
+            const params = {
                 el: name,
                 type: 'input',
                 min: 4,
@@ -176,7 +176,7 @@ function initStep5Validation() {
         }
 
         function addressHandler() {
-            let params = {
+            const params = {
                 el: address,
                 type: 'input',
                 min: 4,
@@ -196,7 +196,7 @@ function initStep5Validation() {
 
         function cityHandler() {
 
-            let params = {
+            const params = {
                 el: city,
                 type: 'input',
                 min: 1,
@@ -215,7 +215,7 @@ function initStep5Validation() {
         }
 
         function zipCodeHandler() {
-            let params = {
+            const params = {
                 el: zipCode,
                 type: 'datalist',
                 min: 1,
@@ -234,7 +234,7 @@ function initStep5Validation() {
         }
 
         function vatIdHandler() {
-             let params = { el: vatId, type: "input", min: 0, max: 20, svg: true, warn: false, msg: false }
+             const params = { el: vatId, type: "input", min: 0, max: 20, svg: true, warn: false, msg: false }
              formStatus["vatIdStatus"] = inputDriver(params)
              postData["vatId"] = vatId.value
              countLabelDriver({ el: vatId, min: params.min, max: params.max })
@@ -246,7 +246,7 @@ function initStep5Validation() {
         }
 
         function countryHandler() {
-            let params = {
+            const params = {
                 el: country,
                 type: 'select',
                 min: 1,
@@ -279,7 +279,7 @@ function initStep5Validation() {
 
 
 
-            let isDataOk = Object.keys(formStatus).filter(function (el) {
+            const isDataOk = Object.keys(formStatus).filter(function (el) {
                 return !formStatus[el].isOk;
             }).length > 0 ? false : true;
 
@@ -296,12 +296,12 @@ function initStep5Validation() {
 
 
             function submitValidationForm(formData) {
-                let token = document.getElementById('billing-information-form').elements['_token'].value
+                const token = document.getElementById('billing-information-form').elements['_token'].value
 
 
                 showLoading()
 
-                let xhr = new XMLHttpRequest();
+                const xhr = new XMLHttpRequest();
                 let params
                 if(document.getElementById('clientForma').value === 'kormorana'){
 
@@ -359,7 +359,7 @@ function initStep5Validation() {
 
                     if (this.readyState == 4 && this.status == 200) {
 
-                        let response = JSON.parse(this.response);
+                        const response = JSON.parse(this.response);
 
                         if (response.success === true) {
                             if (document.body.className === 'billing_ingormations') {
@@ -367,17 +367,17 @@ function initStep5Validation() {
                             } else if (document.body.className === 'book_slot_payment' || document.body.className === 'video_conference') {
                                 toastify(response.message)
 
-                                let country = document.getElementById('country')
+                                const country = document.getElementById('country')
                                 document.getElementById('countryNameBilling').textContent = country.options[country.selectedIndex].text
-                                let pencilOpener = document.getElementsByClassName('pencilOpener')[0]
+                                const pencilOpener = document.getElementsByClassName('pencilOpener')[0]
                                 document.getElementsByClassName('hiddenForm')[0].style.maxHeight = '0px'
                                 pencilOpener.dataset.opened = '0'
 
                                 if(document.body.className === 'video_conference'){
                                     calculatePopUpHeight(document.getElementById('paymentWalletPopUp'),6)
                                 }else if(document.body.className === 'book_slot_payment'){
-                                    let taxValue = parseFloat(document.getElementById('bookingStringPrace').dataset.price) * (parseFloat(country.options[country.selectedIndex].dataset.value) / 100)
-                                    let fullValueMinusTaxValue = parseFloat(document.getElementById('bookingStringPrace').dataset.price) - taxValue
+                                    const taxValue = parseFloat(document.getElementById('bookingStringPrace').dataset.price) * (parseFloat(country.options[country.selectedIndex].dataset.value) / 100)
+                                    const fullValueMinusTaxValue = parseFloat(document.getElementById('bookingStringPrace').dataset.price) - taxValue
 
                                     document.getElementById('bookingBase').textContent                  = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(fullValueMinusTaxValue).replace(/[^0-9.,]/g, '') + ' €'
                                     document.getElementById('bookingVAT').textContent                  = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(taxValue).replace(/[^0-9.,]/g, '') + ' €'

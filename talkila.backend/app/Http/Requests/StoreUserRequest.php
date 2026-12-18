@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\User;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreUserRequest
- * @package App\Http\Requests
  */
 class StoreUserRequest extends FormRequest
 {
@@ -20,24 +18,25 @@ class StoreUserRequest extends FormRequest
     {
 
         abort_if(Gate::denies('user_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+
         return true;
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'name'     => [
+            'name' => [
                 'nullable',
             ],
-            'username'    => [
+            'username' => [
                 'nullable',
                 'max:100',
                 'unique:users',
             ],
-            'email'    => [
+            'email' => [
                 'nullable',
                 'max:50',
                 'unique:users',
@@ -48,10 +47,10 @@ class StoreUserRequest extends FormRequest
             'password_tmp' => [
                 'nullable',
             ],
-            'roles.*'  => [
+            'roles.*' => [
                 'integer',
             ],
-            'roles'    => [
+            'roles' => [
                 'nullable',
                 'array',
             ],

@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreSearchRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreSearchRequest
      *
      * @var string
      */
-
     public $term;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreSearchRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreSearchRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreSearchRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -88,12 +77,7 @@ class StoreSearchRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
-
 }

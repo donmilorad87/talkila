@@ -12,9 +12,7 @@ namespace App\Virtual\Requests;
  */
 class StoreBookingsPayoutRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -27,9 +25,7 @@ class StoreBookingsPayoutRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -42,9 +38,7 @@ class StoreBookingsPayoutRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -57,9 +51,7 @@ class StoreBookingsPayoutRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -70,11 +62,9 @@ class StoreBookingsPayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $payouts_id;
-
 
     /**
      * @OA\Property(
@@ -85,12 +75,7 @@ class StoreBookingsPayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talks_id;
-
-
-
-
 }

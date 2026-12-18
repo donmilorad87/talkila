@@ -1,4 +1,4 @@
-let translate = {
+const translate = {
     minimum: getPoTranslate('MINIMUM'),
     maximum: deCapitalizeFirstLetter(getPoTranslate('MAXIMUM')),
     characters: deCapitalizeFirstLetter(getPoTranslate('CHARACTERS')),
@@ -37,7 +37,7 @@ function removeCommaFromValidationWarning(validationWarningText) {
 }
 
 function checkLength(value, min, max) {
-    let filter = {
+    const filter = {
         lengthLimit: value.length >= min && value.length <= max,
         minimumOK: value.length >= min,
         maximumOK: value.length <= max
@@ -52,7 +52,7 @@ function checkLength(value, min, max) {
 }
 
 function checkLength2(value, min, max) {
-    let filter = {
+    const filter = {
         lengthLimit: value >= min && value <= max,
         minimumOK: value >= min,
         maximumOK: value <= max
@@ -68,9 +68,9 @@ function checkLength2(value, min, max) {
 
 function usernameCheck2(value) {
 
-    let nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
-    let symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
-    let numberFormat = /^(?=.*[0-9]).*$/
+    const nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
+    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
+    const numberFormat = /^(?=.*[0-9]).*$/
 
     return {
 
@@ -87,19 +87,19 @@ function usernameCheck2(value) {
 
 function usernameCheck(value, target) {
 
-    let usernameInput = document.getElementsByClassName("username-input")
+    const usernameInput = document.getElementsByClassName("username-input")
 
-    let usernameWarn = document.getElementsByClassName("username-warn")
+    const usernameWarn = document.getElementsByClassName("username-warn")
 
-    let usernameSvg = document.getElementsByClassName("verified-username-svg")
+    const usernameSvg = document.getElementsByClassName("verified-username-svg")
 
-    let usernamePreview = document.getElementsByClassName("username-preview")
+    const usernamePreview = document.getElementsByClassName("username-preview")
 
-    let step1username = document.getElementsByClassName("step1username")
+    const step1username = document.getElementsByClassName("step1username")
 
-    let nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
-    let symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
-    let numberFormat = /^(?=.*[0-9]).*$/
+    const nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
+    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
+    const numberFormat = /^(?=.*[0-9]).*$/
 
     if (value.match(nameFormat)) {
 
@@ -111,25 +111,25 @@ function usernameCheck(value, target) {
         step1username[0].innerHTML = value
         step1username[0].style.color = '#a6acb7'
 
-        let postData = {
+        const postData = {
             username: value
         }
 
         showLoading()
 
-        let token = document.querySelector('meta[name="csrf-token"]').content
+        const token = document.querySelector('meta[name="csrf-token"]').content
 
-        let xhr = new XMLHttpRequest()
-        let url = envAppBackendUrl + '/user-validate-username'
+        const xhr = new XMLHttpRequest()
+        const url = envAppBackendUrl + '/user-validate-username'
 
-        let params = {
+        const params = {
             'username': value
         }
 
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
                 if (response.success === true) {
                     window.usernameStatus = {
                         isOk: true,
@@ -173,7 +173,7 @@ function usernameCheck(value, target) {
 
 
                             checkUsernameHelper(window.usernameStatus, usernameInput, usernamePreview, step1username, usernameSvg, usernameWarn)
-                            let usernameInputs = document.getElementsByClassName('username-input')
+                            const usernameInputs = document.getElementsByClassName('username-input')
                             for (let i = 0; i < usernameInputs.length; i++) {
 
                                 usernameInputs[i].parentElement.getElementsByClassName('username-warn')[0].textContent = response.data.errors.username[0]
@@ -205,7 +205,7 @@ function usernameCheck(value, target) {
                 }
             } else if (this.readyState == 4 && this.status == 400) {
 
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (document.getElementById('suggestedUsernamesMesage')?.parentElement) {
                     document.getElementById('suggestedUsernamesMesage').parentElement.classList.remove('dn')
@@ -239,7 +239,7 @@ function usernameCheck(value, target) {
 
 
                                 checkUsernameHelper(window.usernameStatus, usernameInput, usernamePreview, step1username, usernameSvg, usernameWarn)
-                                let usernameInputs = document.getElementsByClassName('username-input')
+                                const usernameInputs = document.getElementsByClassName('username-input')
                                 for (let i = 0; i < usernameInputs.length; i++) {
 
                                     usernameInputs[i].parentElement.getElementsByClassName('username-warn')[0].textContent = response.data.errors.username[0]
@@ -282,7 +282,7 @@ function usernameCheck(value, target) {
 
 
                                 checkUsernameHelper(window.usernameStatus, usernameInput, usernamePreview, step1username, usernameSvg, usernameWarn)
-                                let usernameInputs = document.getElementsByClassName('username-input')
+                                const usernameInputs = document.getElementsByClassName('username-input')
                                 for (let i = 0; i < usernameInputs.length; i++) {
 
                                     usernameInputs[i].parentElement.getElementsByClassName('username-warn')[0].textContent = response.data.errors.username[0]
@@ -412,7 +412,7 @@ function checkUsernameHelper(check, usernameInput, usernamePreview, step1usernam
         if (document.getElementsByClassName('username-warn')[0]) {
             document.getElementsByClassName('username-warn')[0].classList.remove("active")
         }
-        let subBut = document.getElementsByClassName('submit-button')
+        const subBut = document.getElementsByClassName('submit-button')
         for (let i = 0; i < subBut.length; i++) {
             subBut[i].disabled = false
 
@@ -478,9 +478,9 @@ function checkUsernameHelper(check, usernameInput, usernamePreview, step1usernam
 
 function nameCheck(value) {
 
-    let canSplit = value.indexOf(" ") >= 0
+    const canSplit = value.indexOf(" ") >= 0
 
-    let filter = {
+    const filter = {
         /* hasName: value.length > 1 ? true : false,
         hasSurname: canSplit && value.split(" ")[1].length > 0 ? true : false,
         hasSymbol: value.match(/(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/) ? true : false,
@@ -550,13 +550,13 @@ function emailCheck(value) {
 }
 
 function passwordCheck(value) {
-    let passwordFormat = /^(?=.{8,})(?=.*[a-z])(?=.*[0-9])(?=.*[A-Z])(?=.*[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/;
+    const passwordFormat = /^(?=.{8,})(?=.*[a-z])(?=.*[0-9])(?=.*[A-Z])(?=.*[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/;
     if (value.match(passwordFormat) && value.length < 50) {
         return {
             isOk: true
         }
     } else {
-        let filter = {
+        const filter = {
             isOk: false,
             length: {
                 isOk: value.length > 8,
@@ -593,11 +593,11 @@ function passwordCheck(value) {
 
 function createValidationElements(passwordValidationFieldsContainer, type, object, index) {
 
-    let validationItemDisplay = document.createElement('div')
+    const validationItemDisplay = document.createElement('div')
     validationItemDisplay.className = type === 'red' ? 'df aic validationItem redValidationItem' : 'df aic validationItem greenValidationItem'
     validationItemDisplay.innerHTML = document.getElementById(type === 'red' ? 'redXIcon' : 'greenCheckmarkIcon').innerHTML
 
-    let validationText = document.createElement('span')
+    const validationText = document.createElement('span')
     validationText.textContent = Object.values(object)[index].translate
 
     validationItemDisplay.append(validationText)
@@ -611,7 +611,7 @@ function createValidationElements(passwordValidationFieldsContainer, type, objec
 
 function countLabelDriver(params) {
     params.el.value = params.el.value.trim() === '' ? params.el.value = '' : params.el.value = params.el.value
-    let counter = params.el.parentElement.getElementsByClassName("count-label")[0]
+    const counter = params.el.parentElement.getElementsByClassName("count-label")[0]
     counter.classList.remove('dn')
     counter.innerText = "(" + params.el.value.length + "/" + params.max + ")"
     counter.style.color = params.el.value.length >= params.min && params.el.value.length <= params.max ? "#313131" : "red"
@@ -621,7 +621,7 @@ function countLabelDriver(params) {
 resetInputDriver()
 
 function resetInputDriver() {
-    let clearButtons = document.getElementsByClassName("clear-button")
+    const clearButtons = document.getElementsByClassName("clear-button")
     if (clearButtons) {
         for (let i = 0; i < clearButtons.length; i++) {
             clearButtons[i].addEventListener("click", clearField)
@@ -629,7 +629,7 @@ function resetInputDriver() {
     }
 
     function clearField(e) {
-        let parent = e.target.parentElement
+        const parent = e.target.parentElement
         let input
 
 
@@ -665,7 +665,7 @@ function resetInputDriver() {
             parent.getElementsByClassName('verified-svg')[0].style.right = '-55px'
             if(parent.getElementsByTagName('select')[0].id === 'categoryG'){
                 document.getElementById('group-talk-form').getElementsByClassName('subcat')[0].classList.add('dn')
-                let ele = document.getElementById('group-talk-form').elements
+                const ele = document.getElementById('group-talk-form').elements
 
                 ele['subCategoryG'].selectedIndex = -1
                 ele['subCategoryG'].classList.remove('ok')
@@ -707,12 +707,12 @@ function resetInputDriver() {
         }
         input.focus()
 
-        let counter = parent.getElementsByClassName("count-label")
+        const counter = parent.getElementsByClassName("count-label")
         if (counter.length > 0) {
-            let split = counter[0].innerText.split("/")[1]
+            const split = counter[0].innerText.split("/")[1]
             parent.getElementsByClassName("count-label")[0].innerText = "(0/" + split
         }
-        let children = parent.children
+        const children = parent.children
         for (let i = 0; i < children.length; i++) {
             children[i].classList.remove("active")
         }
@@ -731,9 +731,9 @@ function inputDriver(params, tr) {
     if (params.type === "datalist") value = params.el.value
     if (params.type === "number") value = params.el.value
 
-    let inputLabel = params.el.parentElement.getElementsByClassName("input-label")[0]
-    let verifiedSvg = params.el.parentElement.getElementsByClassName("verified-svg")[0]
-    let defaultWarn = params.el.parentElement.getElementsByClassName("default-warn")[0]
+    const inputLabel = params.el.parentElement.getElementsByClassName("input-label")[0]
+    const verifiedSvg = params.el.parentElement.getElementsByClassName("verified-svg")[0]
+    const defaultWarn = params.el.parentElement.getElementsByClassName("default-warn")[0]
 
     let check
 

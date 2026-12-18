@@ -1,18 +1,19 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="GenericSuccess",
  *     description="GenericSuccess - model",
+ *
  *     @OA\Xml(
  *         name="GenericSuccess "
  *     )
  * )
  */
-
-class GenericSuccess {
-
+class GenericSuccess
+{
     /**
      * @OA\Property(
      *      title="message",
@@ -23,7 +24,6 @@ class GenericSuccess {
      *
      * @var string
      */
-
     public $message;
 
     /**
@@ -36,6 +36,5 @@ class GenericSuccess {
      *
      * @var string
      */
-
     public $success;
 }

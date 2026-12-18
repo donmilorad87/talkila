@@ -1,6 +1,6 @@
 let nameStatus = {}
 // emailStatus = {}
-let ibanStatus = {}
+const ibanStatus = {}
 
 function addEvnets(x,y){
     for(let i = 0; i < x.length; i++){
@@ -11,9 +11,9 @@ function addEvnets(x,y){
 function initStep4Validation() {
 
     if (document.getElementsByClassName("step4Form")[0]) {
-        let nameInput = document.getElementsByClassName("name-input")
+        const nameInput = document.getElementsByClassName("name-input")
         //let emailInput = document.getElementsByClassName("email-input")
-        let ibanInput = document.getElementsByClassName("password-input")
+        const ibanInput = document.getElementsByClassName("password-input")
 
 
         addEvnets(nameInput, nameHandler)
@@ -22,8 +22,8 @@ function initStep4Validation() {
 
 
 
-        let submitButton = document.getElementsByClassName("submit-button")
-        let submitButtonPayment = document.getElementsByClassName("payoutMethodsubmitButton")
+        const submitButton = document.getElementsByClassName("submit-button")
+        const submitButtonPayment = document.getElementsByClassName("payoutMethodsubmitButton")
 
         for(let i = 0; i < submitButton.length; i++){
             submitButton[i].addEventListener("click", handleSubmit)
@@ -50,10 +50,10 @@ function initStep4Validation() {
 
         function nameHandler() {
 
-            let helper = handlerHelper("name-input", "verified-name-svg", "name-warn")
-            let nameInput = helper[0], nameSvg = helper[1], nameWarn = helper[2]
+            const helper = handlerHelper("name-input", "verified-name-svg", "name-warn")
+            const nameInput = helper[0], nameSvg = helper[1], nameWarn = helper[2]
 
-            let check = nameCheck(nameInput.value)
+            const check = nameCheck(nameInput.value)
             //countLabelDriver({ el: nameInput, min: 4, max: 50 })
             nameStatus = check
 
@@ -83,8 +83,8 @@ function initStep4Validation() {
 
         function ibanHandler() {
 
-            let helper = handlerHelper("password-input", "verified-password-svg", "password-warn")
-            let passwordInput = helper[0], passwordSvg = helper[1], passwordWarn = helper[2]
+            const helper = handlerHelper("password-input", "verified-password-svg", "password-warn")
+            const passwordInput = helper[0], passwordSvg = helper[1], passwordWarn = helper[2]
 
 
 
@@ -106,8 +106,8 @@ function initStep4Validation() {
             }
         }
         function calculateHeight(){
-            let firstHeighter = document.getElementsByClassName('mobileStep4Form')[0].getElementsByClassName('grid-x')[0].offsetHeight
-            let secondHeighter = document.getElementsByClassName('bankTansferStuff')[0].getElementsByClassName('bankTansferStuffInner')[0].offsetHeight
+            const firstHeighter = document.getElementsByClassName('mobileStep4Form')[0].getElementsByClassName('grid-x')[0].offsetHeight
+            const secondHeighter = document.getElementsByClassName('bankTansferStuff')[0].getElementsByClassName('bankTansferStuffInner')[0].offsetHeight
             document.getElementsByClassName('mobileStep4Form')[0].style.height = firstHeighter + 'px'
             document.getElementsByClassName('bankTansferStuff')[0].style.height =  '253px'
             document.getElementsByClassName('bankTansferStuff')[0].style.maxHeight = '253px'
@@ -150,7 +150,7 @@ function initStep4Validation() {
 
             function submitValidationForm(formData)
             {
-                let token = document.querySelector('meta[name="csrf-token"]').content
+                const token = document.querySelector('meta[name="csrf-token"]').content
                 ajax({
                     type:'POST',
                     url:'/frontend/api/set-profile-payout-methods',

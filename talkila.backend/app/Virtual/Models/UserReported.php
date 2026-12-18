@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="UserReported",
  *     description="UserReported - model",
+ *
  *     @OA\Xml(
  *         name="UserReported"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class UserReported
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class UserReported
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class UserReported
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -55,11 +52,9 @@ class UserReported
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type_id;
-
 
     /**
      * @OA\Property(
@@ -70,11 +65,9 @@ class UserReported
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -85,11 +78,9 @@ class UserReported
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -100,11 +91,9 @@ class UserReported
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -115,11 +104,9 @@ class UserReported
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -130,11 +117,9 @@ class UserReported
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -145,11 +130,9 @@ class UserReported
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $reporter_user_id;
-
 
     /**
      * @OA\Property(
@@ -162,8 +145,5 @@ class UserReported
      *
      * @var User
      */
-
     public $user;
-
-
 }

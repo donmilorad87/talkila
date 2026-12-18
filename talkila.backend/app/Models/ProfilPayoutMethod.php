@@ -3,25 +3,27 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
 
 /**
  * App\Models\ProfilPayoutMethod
  *
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod newQuery()
  * @method static \Illuminate\Database\Query\Builder|ProfilPayoutMethod onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod query()
  * @method static \Illuminate\Database\Query\Builder|ProfilPayoutMethod withTrashed()
  * @method static \Illuminate\Database\Query\Builder|ProfilPayoutMethod withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class ProfilPayoutMethod extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'payouts_methods';
 
@@ -42,13 +44,13 @@ class ProfilPayoutMethod extends Model
     ];
 
     const METHOD = [
-        'iban'      => '1',
-        'paypal'    => '2',
+        'iban' => '1',
+        'paypal' => '2',
     ];
 
     const STATE = [
         'not_valid' => '0',
-        'valid'     => '1',
+        'valid' => '1',
     ];
 
     protected function serializeDate(DateTimeInterface $date)
@@ -60,5 +62,4 @@ class ProfilPayoutMethod extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
 }

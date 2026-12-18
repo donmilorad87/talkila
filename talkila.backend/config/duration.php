@@ -17,6 +17,6 @@ return [
     // Value in minutes that determine for how long the room will remain active until supplier joins.
     'room' => [
         'short' => env('PICKUP_TIME_FOR_CALL_UNDER_15', 5),
-        'long'  => env('PICKUP_TIME_FOR_CALL_OVER_15', 10),
+        'long' => env('PICKUP_TIME_FOR_CALL_OVER_15', 10),
     ],
 ];

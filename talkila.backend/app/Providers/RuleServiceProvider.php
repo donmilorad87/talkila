@@ -28,28 +28,28 @@ class RuleServiceProvider extends ServiceProvider
          * Attribute must contain at least one lower case character.
          */
         Validator::extend('lowercase', function ($attribute, $value, $parameters, $validator) {
-            return ((bool) preg_match('/[a-z]/', $value));
+            return (bool) preg_match('/[a-z]/', $value);
         });
 
         /**
          * Attribute must contain at least one upper case character.
          */
         Validator::extend('lowercase', function ($attribute, $value, $parameters, $validator) {
-            return ((bool) preg_match('/[A-Z]/', $value));
+            return (bool) preg_match('/[A-Z]/', $value);
         });
 
         /**
          * Attribute must contain at least one digit.
          */
         Validator::extend('lowercase', function ($attribute, $value, $parameters, $validator) {
-            return ((bool) preg_match('/[0-9]/', $value));
+            return (bool) preg_match('/[0-9]/', $value);
         });
 
         /**
          * Attribute must contain at least one digit.
          */
         Validator::extend('symbol', function ($attribute, $value, $parameters, $validator) {
-            return ((bool) preg_match('/[^A-Za-z0-9]/', $value));
+            return (bool) preg_match('/[^A-Za-z0-9]/', $value);
         });
     }
 }

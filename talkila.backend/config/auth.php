@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Partner;
+use App\Models\User;
+
 return [
 
     /*
@@ -14,7 +17,7 @@ return [
     */
 
     'defaults' => [
-        'guard'     => 'web',
+        'guard' => 'web',
         'passwords' => 'users',
     ],
 
@@ -37,18 +40,18 @@ return [
 
     'guards' => [
         'web' => [
-            'driver'   => 'session',
+            'driver' => 'session',
             'provider' => 'users',
         ],
 
         'api' => [
-            'driver'   => 'passport',
+            'driver' => 'passport',
             'provider' => 'users',
-            'hash'     => false,
+            'hash' => false,
         ],
 
         'partner' => [
-            'driver'   => 'session',
+            'driver' => 'session',
             'provider' => 'partners',
         ],
     ],
@@ -73,11 +76,11 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model'  => App\Models\User::class,
+            'model' => User::class,
         ],
         'partners' => [
             'driver' => 'eloquent',
-            'model'  => App\Models\Partner::class,
+            'model' => Partner::class,
         ],
 
         // 'users' => [
@@ -104,8 +107,8 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table'    => 'password_resets',
-            'expire'   => 60,
+            'table' => 'password_resets',
+            'expire' => 60,
         ],
     ],
 

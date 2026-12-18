@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\LanguagesProfil;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateLanguagesProfilRequest
- * @package App\Http\Requests
  */
 class UpdateLanguagesProfilRequest extends FormRequest
 {
@@ -24,12 +22,12 @@ class UpdateLanguagesProfilRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'     => [
+            'user_id' => [
                 'required',
                 'integer',
             ],
@@ -38,7 +36,7 @@ class UpdateLanguagesProfilRequest extends FormRequest
                 'integer',
                 'max:999',
             ],
-            'level'       => [
+            'level' => [
                 'nullable',
                 'integer',
                 'max:9',

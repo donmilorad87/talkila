@@ -1,8 +1,6 @@
 <?php
 
-
 namespace App\Models;
-
 
 use App\Mail\BoughtNewCoins;
 use App\Mail\RefundedCoins;
@@ -28,11 +26,11 @@ class WalletHistory extends Model
     ];
 
     protected $rule = [
-        'user_id'          => 'required',
-        'wallet_id'        => 'required',
+        'user_id' => 'required',
+        'wallet_id' => 'required',
         'transaction_type' => 'required',
-        'amount'           => 'required',
-        'status'           => 'required',
+        'amount' => 'required',
+        'status' => 'required',
     ];
 
     protected $fillable = [
@@ -57,35 +55,35 @@ class WalletHistory extends Model
     ];
 
     const SOURCE = [
-        'BOOKING'   => 0,
-        'REFUND'    => 1,
-        'POSTPONE'  => 2,
-        'WALLET'    => 3,
-        'PAYOUT'    => 4,
+        'BOOKING' => 0,
+        'REFUND' => 1,
+        'POSTPONE' => 2,
+        'WALLET' => 3,
+        'PAYOUT' => 4,
         'EXTENSION' => 5,
     ];
 
     const STATUS = [
         'CANCELLED' => '0',
         'COMPLETED' => '1',
-        'PENDING'   => '2',
+        'PENDING' => '2',
     ];
 
     const TYPE = [
         'CREDIT' => 'credit',
-        'DEBIT'  => 'debit',
+        'DEBIT' => 'debit',
     ];
 
     const TRANSACTION = [
-        'CARD'   => 'Credit Card',
+        'CARD' => 'Credit Card',
         'PAYPAL' => 'PayPal',
         'PAYOUT' => 'Payout',
     ];
 
     const ISDELETE = [
-        'CHARGEABLE'     => '0',
+        'CHARGEABLE' => '0',
         'NON_CHARGEABLE' => '1',
-        'REFUNDABLE'     => '2',
+        'REFUNDABLE' => '2',
     ];
 
     const TIME = [
@@ -93,15 +91,15 @@ class WalletHistory extends Model
     ];
 
     const PAYMENT = [
-        'coins_bought_credit_card'         => 0,
-        'coins_bought_paypal'              => 1,
-        'paid_with_wallet'                 => 2,
-        'paid_with_credit_card'            => 3,
-        'paid_with_paypal'                 => 4,
+        'coins_bought_credit_card' => 0,
+        'coins_bought_paypal' => 1,
+        'paid_with_wallet' => 2,
+        'paid_with_credit_card' => 3,
+        'paid_with_paypal' => 4,
         'paid_with_credit_card_and_wallet' => 5,
-        'paid_with_paypal_and_wallet'      => 6,
-        'refund_coins'                     => 7,
-        'refund_money'                     => 8,
+        'paid_with_paypal_and_wallet' => 6,
+        'refund_coins' => 7,
+        'refund_money' => 8,
     ];
 
     /* Relationship declarations
@@ -109,8 +107,6 @@ class WalletHistory extends Model
 
     /**
      * Booking that owns the Transaction.
-     *
-     * @return BelongsTo
      */
     public function booking(): BelongsTo
     {
@@ -119,8 +115,6 @@ class WalletHistory extends Model
 
     /**
      * Get the PayPal Transaction associated with the transaction details.
-     *
-     * @return HasOne
      */
     public function paypalTransaction(): HasOne
     {
@@ -132,7 +126,7 @@ class WalletHistory extends Model
 
     public function addTransactionDetails($request)
     {
-        $walletTransaction = new WalletHistory();
+        $walletTransaction = new WalletHistory;
 
         $walletTransaction->updateOrCreate($request);
 
@@ -141,20 +135,22 @@ class WalletHistory extends Model
 
     public function updateTransactionDetals($request)
     {
-        $data         = WalletHistory::find($request['id']);
+        $data = WalletHistory::find($request['id']);
         $data->amount = $request['amount'];
         $data->status = 1;
         $data->save();
+
         return $data->id;
     }
 
     public function getTansactionByBookinId($userId, $bookingID)
     {
-        //$data = DB::select('select * from wallet_ledgers where user_id = ? AND booking_id = ? AND status = ?', array($userId, $bookingID, 2));
+        // $data = DB::select('select * from wallet_ledgers where user_id = ? AND booking_id = ? AND status = ?', array($userId, $bookingID, 2));
         $data = WalletHistory::where('user_id', $userId)
             ->where('booking_id', $bookingID)
             ->where('status', 2)
             ->get();
+
         return $data;
     }
 
@@ -163,20 +159,21 @@ class WalletHistory extends Model
         return DB::table('users')
             ->select('*')
             ->join('wallets', 'wallets.user_id', '=', 'users.id')
-            ->where(['user_id' => $userId,])
+            ->where(['user_id' => $userId])
             ->get();
     }
 
     public function addBookTransactionDetails($request)
     {
-        $walletTransaction                   = new WalletHistory();
-        $walletTransaction->user_id          = $request['user_id'];
-        $walletTransaction->wallet_id        = $request['wallet_id'];
-        $walletTransaction->booking_id       = $request['booking_id'];
+        $walletTransaction = new WalletHistory;
+        $walletTransaction->user_id = $request['user_id'];
+        $walletTransaction->wallet_id = $request['wallet_id'];
+        $walletTransaction->booking_id = $request['booking_id'];
         $walletTransaction->transaction_type = $request['transaction_type'];
-        $walletTransaction->amount           = $request['amount'];
-        $walletTransaction->status           = $request['status'];
+        $walletTransaction->amount = $request['amount'];
+        $walletTransaction->status = $request['status'];
         $walletTransaction->save();
+
         return $walletTransaction->id;
     }
 
@@ -194,7 +191,7 @@ class WalletHistory extends Model
 
     public function getCancelTransactionByBookingId($bookingId)
     {
-        //return DB::select('select * from wallet_ledgers where booking_id = ? AND status = ?', array($bookingId, 2));
+        // return DB::select('select * from wallet_ledgers where booking_id = ? AND status = ?', array($bookingId, 2));
         return WalletHistory::where('booking_id', $bookingId)
             ->where('status', 2)
             ->get();
@@ -208,7 +205,7 @@ class WalletHistory extends Model
     public function getPricePerminute($amount, $totalTime, $actualTime)
     {
         $amountPerMinitue = $amount / $totalTime;
-        $actualAmount     = ($amountPerMinitue * $actualTime);
+        $actualAmount = ($amountPerMinitue * $actualTime);
 
         return $actualAmount;
     }
@@ -222,7 +219,7 @@ class WalletHistory extends Model
 
     public function addFundsInWallet($user, $amount, $transactionType = WalletHistory::TYPE['CREDIT'], $bookingId = null, $transactionId = null, $chargeData = null, $status = WalletHistory::STATUS['COMPLETED'], $source = self::SOURCE['WALLET'])
     {
-        Log::notice(self::class . '::' . __FUNCTION__ . ' ($chargeData)::');
+        Log::notice(self::class.'::'.__FUNCTION__.' ($chargeData)::');
         Log::notice($chargeData);
 
         $balance = $user->wallet_balance;
@@ -250,21 +247,20 @@ class WalletHistory extends Model
             }
         }
 
-
         if ($status == WalletHistory::STATUS['COMPLETED']) {
             $user->wallet_balance += $amount;
             $user->save();
         }
 
         $transactionArr = [
-            'user_id'          => $user->id,
+            'user_id' => $user->id,
             'transaction_type' => $transactionType,
-            'transaction_id'   => $transactionId,
-            'booking_id'       => $bookingId,
-            'source'           => $source,
-            'amount'           => +$amount,
-            'status'           => $status,
-            'card_details'     => ($chargeData == null) ? null : json_encode($chargeData),
+            'transaction_id' => $transactionId,
+            'booking_id' => $bookingId,
+            'source' => $source,
+            'amount' => +$amount,
+            'status' => $status,
+            'card_details' => ($chargeData == null) ? null : json_encode($chargeData),
         ];
 
         $rs = $this->addTransactionDetails($transactionArr);
@@ -302,7 +298,7 @@ class WalletHistory extends Model
                         $userNewState->wallet_balance,
                         $balance,
                         // Carbon::parse(date('d.m.Y H:i'))->subMinutes(session()->get('timezone_offset'))->toTimeString(),
-                        convertToUserTimezone(now(),'H:i:s'),
+                        convertToUserTimezone(now(), 'H:i:s'),
                         $source,
                         $amount,
                         $payment_method
@@ -339,24 +335,24 @@ class WalletHistory extends Model
 
     public function removeFundsFromWallet($user, $bookingId, $price, $source = self::SOURCE['BOOKING'])
     {
-        Log::notice(self::class . '::' . __FUNCTION__ . ' ($bookingId)::');
+        Log::notice(self::class.'::'.__FUNCTION__.' ($bookingId)::');
         Log::notice($bookingId);
 
-        Log::notice(self::class . '::' . __FUNCTION__ . ' ($price)::');
+        Log::notice(self::class.'::'.__FUNCTION__.' ($price)::');
         Log::notice($price);
 
         $user->wallet_balance -= $price;
         $user->save();
 
         $transactionArr = [
-            'user_id'          => $user->id,
+            'user_id' => $user->id,
             'transaction_type' => WalletHistory::TYPE['DEBIT'],
-            'transaction_id'   => '',
-            'booking_id'       => $bookingId,
-            'source'           => $source,
-            'amount'           => +($price),
-            'status'           => WalletHistory::STATUS['COMPLETED'],
-            'card_details'     => '',
+            'transaction_id' => '',
+            'booking_id' => $bookingId,
+            'source' => $source,
+            'amount' => +($price),
+            'status' => WalletHistory::STATUS['COMPLETED'],
+            'card_details' => '',
         ];
 
         $rs = $this->addTransactionDetails($transactionArr);
@@ -379,18 +375,15 @@ class WalletHistory extends Model
 
     /**
      * Returns Transaction PayPal account.
-     *
-     * @return string|null
      */
     public function getPaypalAccountAttribute(): ?string
     {
         $transaction = json_decode($this->paypalTransaction->response, true);
 
-        if (!$transaction) {
+        if (! $transaction) {
             return null;
         }
 
         return $transaction['data']['payment_source']['paypal']['email_address'];
     }
 }
-

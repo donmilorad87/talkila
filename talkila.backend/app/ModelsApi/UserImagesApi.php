@@ -3,6 +3,8 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\UserImagesApi
@@ -12,9 +14,10 @@ use App\Models;
  * @property string|null $image
  * @property int|null $state
  * @property int|null $size
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \App\Models\User|null $user
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi query()
@@ -25,6 +28,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserImagesApi whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class UserImagesApi extends Models\UserImages

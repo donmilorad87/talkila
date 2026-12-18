@@ -1,10 +1,10 @@
-let assetsImageUrl = window.location.protocol + '//' + window.location.hostname + '/frontend/assets/img'
+const assetsImageUrl = window.location.protocol + '//' + window.location.hostname + '/frontend/assets/img'
 
 
-let pp2 = 0
+const pp2 = 0
 const callType = document.getElementById('callType').textContent.trim()
 
-let userObj2 = JSON.parse(document.getElementById('userObject').textContent.trim())
+const userObj2 = JSON.parse(document.getElementById('userObject').textContent.trim())
 
 
 
@@ -15,7 +15,7 @@ let userObj2 = JSON.parse(document.getElementById('userObject').textContent.trim
 function cancelQuitVideoCall() {
     if( document.getElementById('cancelQuit')){
         document.getElementById('cancelQuit').addEventListener('click', function () {
-            let mainPopup = document.getElementById('closingVideoQuestion')
+            const mainPopup = document.getElementById('closingVideoQuestion')
             mainPopup.style.opacity = '0'
             mainPopup.getElementsByClassName('popuper')[0].style.transform = 'scale(0)'
             setTimeout(function () {
@@ -30,7 +30,7 @@ function cancelQuitVideoCall() {
 
 function pinStudent() {
     //class="pinStudent" data-pinned="0"
-    let pinStudent = document.getElementsByClassName('pinStudent')
+    const pinStudent = document.getElementsByClassName('pinStudent')
 
     for (let i = 0; i < pinStudent.length; i++) {
         pinStudent[i].addEventListener('click', pinStudentEvent2)
@@ -59,7 +59,7 @@ function pinStudentEvent2(e) {
 
     }
 
-    let optionButtons = document.getElementsByClassName('optionButton')
+    const optionButtons = document.getElementsByClassName('optionButton')
 
     for (let i = 0; i < optionButtons.length; i++) {
         if (optionButtons[i].dataset.id === e.target.dataset.id) {
@@ -70,16 +70,16 @@ function pinStudentEvent2(e) {
     }
 
 
-    let pinnedStudentsFrame = document.getElementsByClassName('pinnedStudentsFrame')[0]
-    let noPinnedStudentsFrame = document.getElementsByClassName('noPinnedStudentsFrame')[0]
-    let videoBoxProfesor = document.getElementsByClassName('videoBoxProfesor')[0]
+    const pinnedStudentsFrame = document.getElementsByClassName('pinnedStudentsFrame')[0]
+    const noPinnedStudentsFrame = document.getElementsByClassName('noPinnedStudentsFrame')[0]
+    const videoBoxProfesor = document.getElementsByClassName('videoBoxProfesor')[0]
 
 
     if (e.target.dataset.pinned === "0") {
 
         if (pinnedStudentsFrame.getElementsByClassName('videoBox').length < 5) {
 
-            let videoBoxes = document.getElementsByClassName('videoBox')
+            const videoBoxes = document.getElementsByClassName('videoBox')
 
             for (let i = 0; i < videoBoxes.length; i++) {
                 if (videoBoxes[i].dataset.id === e.target.dataset.id) {
@@ -105,7 +105,7 @@ function pinStudentEvent2(e) {
                 that = window.eTar
             }
 
-            let that2 = e.target
+            const that2 = e.target
 
             setTimeout(function () {
 
@@ -115,7 +115,7 @@ function pinStudentEvent2(e) {
 
                 pinnedStudentsFrame.insertBefore(that.parentNode.parentNode, pinnedStudentsFrame.lastChild)
 
-                let noPinnedStudentsFrame2 = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
+                const noPinnedStudentsFrame2 = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
                 calculateHeightOfVideoBoxes2(noPinnedStudentsFrame2, noPinnedStudentsFrame2.length)
 
                 if (noPinnedStudentsFrame.getElementsByClassName('videoBox').length === 0) {
@@ -150,7 +150,7 @@ function pinStudentEvent2(e) {
 
         //vracanje na desnu stranu
 
-        let videoBoxes = document.getElementsByClassName('videoBox')
+        const videoBoxes = document.getElementsByClassName('videoBox')
 
         for (let i = 0; i < videoBoxes.length; i++) {
             if (videoBoxes[i].dataset.id === e.target.dataset.id) {
@@ -179,7 +179,7 @@ function pinStudentEvent2(e) {
         if(window.eTar){
             that = window.eTar
         }
-        let that2 = e.target
+        const that2 = e.target
 
         setTimeout(function () {
 
@@ -197,7 +197,7 @@ function pinStudentEvent2(e) {
                     document.getElementById('rowOne').lastChild)
 
 
-                let noPinnedStudentsFrame2 = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
+                const noPinnedStudentsFrame2 = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
                 calculateHeightOfVideoBoxes2(noPinnedStudentsFrame2, noPinnedStudentsFrame2.length)
 
                 if (pinnedStudentsFrame.getElementsByClassName('videoBox').length === 0) {
@@ -247,7 +247,7 @@ function pinStudentEvent2(e) {
 function gruopCallClick() {
     if (document.getElementById('gropupCall')) {
         document.getElementById('gropupCall').addEventListener('click', function () {
-            let chatWrap = document.getElementsByClassName('chating-wrap-right')[0]
+            const chatWrap = document.getElementsByClassName('chating-wrap-right')[0]
 
             chatWrap.style.opacity = '1'
             chatWrap.style.bottom = '-77px'
@@ -260,7 +260,7 @@ function gruopCallClick() {
 function oneToOneCall() {
     if (document.getElementById('oneToOneCall')) {
         document.getElementById('oneToOneCall').addEventListener('click', function () {
-            let chatWrap = document.getElementsByClassName('chating-wrap-right')[0]
+            const chatWrap = document.getElementsByClassName('chating-wrap-right')[0]
 
             chatWrap.style.opacity = '0'
             chatWrap.style.bottom = '-200px'
@@ -298,8 +298,8 @@ function changeOrderOfCams() {
 }
 
 function talkTopEvent() {
-    let studentMainHelder = document.getElementsByClassName('talk-top')[0]
-    let profesorMainCont = document.getElementsByClassName('videoBoxProfesorCont')[0]
+    const studentMainHelder = document.getElementsByClassName('talk-top')[0]
+    const profesorMainCont = document.getElementsByClassName('videoBoxProfesorCont')[0]
 
     if (studentMainHelder.dataset.swiped === "0") {
 
@@ -324,8 +324,8 @@ function talkTopEvent() {
 
 function videoBoxProfesorContEvent() {
 
-    let studentMainHelder = document.getElementsByClassName('talk-top')[0]
-    let profesorMainCont = document.getElementsByClassName('videoBoxProfesorCont')[0]
+    const studentMainHelder = document.getElementsByClassName('talk-top')[0]
+    const profesorMainCont = document.getElementsByClassName('videoBoxProfesorCont')[0]
 
     if (profesorMainCont.dataset.swiped === "0") {
 
@@ -350,7 +350,7 @@ function videoBoxProfesorContEvent() {
 window.extendCallButtonEvent = function () {
 
     if (document.getElementsByClassName('extCal')[0]) {
-        let extCal = document.getElementsByClassName('extCal')
+        const extCal = document.getElementsByClassName('extCal')
         for (let i = 0; i < extCal.length; i++) {
             extCal[i].addEventListener('click', function () {
                 for (let i = 0; i < extCal.length; i++) {
@@ -379,14 +379,14 @@ window.extendCallButtonEvent = function () {
                 setTimeout(function () {
                     closePopup('extendCall')
                     //document.getElementById('extendCall').style.display = 'none'
-                    let extend_price = parseFloat(document.getElementById('priceHours').value.replace(',', '.'))
-                    let extend_call_time = parseFloat(document.getElementById('extendLessonTime').value)
-                    let extend_call_price = document.getElementsByClassName('extend_call_price')
+                    const extend_price = parseFloat(document.getElementById('priceHours').value.replace(',', '.'))
+                    const extend_call_time = parseFloat(document.getElementById('extendLessonTime').value)
+                    const extend_call_price = document.getElementsByClassName('extend_call_price')
 
                     for (let i = 0; i < extend_call_price.length; i++) {
                         extend_call_price[i].textContent = extend_price
                     }
-                    let extend_call_array = document.getElementsByClassName('extend_call_time')
+                    const extend_call_array = document.getElementsByClassName('extend_call_time')
                     for (let i = 0; i < extend_call_array.length; i++) {
                         extend_call_array[i].textContent = extend_call_time
                     }
@@ -433,7 +433,7 @@ function showAnswerPopup(approveText, approveButonsContId) {
         document.getElementById('extendAnswer').dataset.opened = "1"
         document.getElementById('approvedStatus').textContent = approveText
 
-        let answerButtonConts = document.getElementById('answerButtonCont').getElementsByTagName('div')
+        const answerButtonConts = document.getElementById('answerButtonCont').getElementsByTagName('div')
         for (let i = 0; i < answerButtonConts.length; i++) {
             answerButtonConts[i].classList.remove('dn')
         }
@@ -448,7 +448,7 @@ function showAnswerPopup(approveText, approveButonsContId) {
 
         setTimeout(function () {
 
-            let elHight = document.getElementById('extendAnswer').getElementsByClassName('popuper')[0].getElementsByTagName('div')[0].offsetHeight + 5
+            const elHight = document.getElementById('extendAnswer').getElementsByClassName('popuper')[0].getElementsByTagName('div')[0].offsetHeight + 5
 
             document.getElementById('extendAnswer').getElementsByClassName('popuper')[0].style.height = elHight + 'px'
 
@@ -577,8 +577,8 @@ function rejectTalkExtensionTeacher() {
 function showNoAccessLabel(anonTalkPointer = false, call = false) {
 
     call === false ? JSON.parse(window.localStorage.getItem('call')) : call
-    let webCamAllowed = document.getElementById('webCamAllowed').textContent
-    let microphoneAllowed = document.getElementById('microphoneAllowed').textContent
+    const webCamAllowed = document.getElementById('webCamAllowed').textContent
+    const microphoneAllowed = document.getElementById('microphoneAllowed').textContent
 
     if(call.talk_type === 1 || call.talk_type === 2 && anonTalkPointer === true){
         if (microphoneAllowed !== '1') {
@@ -621,8 +621,8 @@ function showNoAccessLabel(anonTalkPointer = false, call = false) {
 
 
 function setAccesCameraMic(audioPointer) {
-    let webCamAllowed = document.getElementById('webCamAllowed').textContent
-    let microphoneAllowed = document.getElementById('microphoneAllowed').textContent
+    const webCamAllowed = document.getElementById('webCamAllowed').textContent
+    const microphoneAllowed = document.getElementById('microphoneAllowed').textContent
     if (webCamAllowed === "1") {
         document.getElementById('allowCamMainCont').getElementsByClassName('csic')[0].classList.add('dn')
         document.getElementById('allowCamMainCont').getElementsByClassName('csic')[1].classList.remove('dn')
@@ -653,7 +653,7 @@ function findParticipantToMute(x, y, z) {
         participants = document.getElementsByClassName('noPinnedStudentsFrame')[0].getElementsByClassName('videoBox')
     for (let i = 0; i < participants.length; i++) {
         if (participants[i].dataset.id === x) {
-            let participantsLi = participants[i].getElementsByTagName('li')
+            const participantsLi = participants[i].getElementsByTagName('li')
             for (let i = 0; i < participantsLi.length; i++) {
                 if (z === 1) {
                     if (participantsLi[i].dataset.muted) {
@@ -723,22 +723,22 @@ function getCancelationReasonsFunction(booking_id) {
 
                             if (response.success) {
 
-                                let cancelationReasons = document.getElementsByClassName('cancelationReasonsVideoTalk')[0]
-                                let items = response.data
+                                const cancelationReasons = document.getElementsByClassName('cancelationReasonsVideoTalk')[0]
+                                const items = response.data
 
                                 for (let i = 0; i < items.length; i++) {
 
-                                    let mainDivCancel = document.createElement('div')
+                                    const mainDivCancel = document.createElement('div')
                                     mainDivCancel.className = 'radio-option-inner'
 
-                                    let mainInputCancel = document.createElement('input')
+                                    const mainInputCancel = document.createElement('input')
                                     mainInputCancel.type = "radio"
                                     mainInputCancel.className = "reason"
                                     mainInputCancel.name = "pockets"
                                     mainInputCancel.value = items[i].id
                                     mainInputCancel.id = "pocketsRed-" + items[i].id
 
-                                    let mainLabelCancel = document.createElement('label')
+                                    const mainLabelCancel = document.createElement('label')
                                     mainLabelCancel.htmlFor = "pocketsRed-" + items[i].id
                                     mainLabelCancel.textContent = items[i].value
 
@@ -778,10 +778,10 @@ function getCancelationReasonsFunction(booking_id) {
 
 function drawProgress(timeGone, totalLesonTime) {
 
-    let step = (2 * timeGone) / totalLesonTime
+    const step = (2 * timeGone) / totalLesonTime
 
-    let c = document.getElementById("progresTalkChanvas")
-    let ctx = c.getContext("2d")
+    const c = document.getElementById("progresTalkChanvas")
+    const ctx = c.getContext("2d")
 
     ctx.clearRect(0, 0, c.width, c.height)
 
@@ -812,7 +812,7 @@ function hideStuffOnEndCall() {
 }
 
 function getParticipantVideoFrame(id) {
-    let videoBox = document.getElementsByClassName('videoBox')
+    const videoBox = document.getElementsByClassName('videoBox')
 
     for (let i = 0; i < videoBox.length; i++) {
 
@@ -833,8 +833,8 @@ function showHideParticipants() {
 
                 if (call.user_type != UserTypes.PROVIDER) {
 
-                    let videoBox = document.getElementById('rowOne').getElementsByClassName('videoBox')[0]
-                    let talkTop = document.getElementById('privateTalkStudentHelder')
+                    const videoBox = document.getElementById('rowOne').getElementsByClassName('videoBox')[0]
+                    const talkTop = document.getElementById('privateTalkStudentHelder')
 
                     document.getElementsByClassName('talk-top')[0].style.display = 'block'
                     talkTop.insertBefore(videoBox, talkTop.firstChild)
@@ -884,8 +884,8 @@ function showHideParticipants() {
 
                         document.getElementsByClassName('viewProfesor')[0]?.classList.remove('is-active')
                         document.getElementsByClassName('viewStudents')[0]?.classList.add('is-active')
-                        let videoBox = document.getElementById('rowOne')
-                        let talkTop = document.getElementsByClassName('talk-top')[0].getElementsByClassName('videoBox')[0]
+                        const videoBox = document.getElementById('rowOne')
+                        const talkTop = document.getElementsByClassName('talk-top')[0].getElementsByClassName('videoBox')[0]
                         document.getElementsByClassName('talk-top')[0].style.display = 'none'
 
                         //rearange function
@@ -927,8 +927,8 @@ function showHideParticipants() {
 
                     if (call.user_type == UserTypes.CLIENT) {
                         if (document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox')[0]) {
-                            let videoBox = document.getElementById('rowOne')
-                            let talkTop = document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox')[0]
+                            const videoBox = document.getElementById('rowOne')
+                            const talkTop = document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox')[0]
                             document.getElementsByClassName('talk-top')[0].style.display = 'none'
 
                             //rearange function
@@ -1042,8 +1042,8 @@ function showHideParticipants() {
     showHideParticipants()
 
     if(document.getElementById('showParticipantsOptions')){
-        let showParticipantsOptions = document.getElementById('showParticipantsOptions')
-        let hideParticipants = document.getElementsByClassName('hideParticipants')[0]
+        const showParticipantsOptions = document.getElementById('showParticipantsOptions')
+        const hideParticipants = document.getElementsByClassName('hideParticipants')[0]
 
         hideParticipants.addEventListener('click',function(){
             showHideHelper()

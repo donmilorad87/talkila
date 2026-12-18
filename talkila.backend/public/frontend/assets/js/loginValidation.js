@@ -4,26 +4,26 @@ let passwordStatus = {}
 function initLoginValidation() {
     if (document.getElementById("login-form")) {
 
-        let emailInput = document.getElementsByClassName("email-input")[0]
-        let passwordInput = document.getElementsByClassName("password-input")[0]
-        let submitButton = document.getElementById("loginSubmit")
-        let token = document.getElementById('login-form').elements['_token']
+        const emailInput = document.getElementsByClassName("email-input")[0]
+        const passwordInput = document.getElementsByClassName("password-input")[0]
+        const submitButton = document.getElementById("loginSubmit")
+        const token = document.getElementById('login-form').elements['_token']
 
-        let emailWarn = document.getElementsByClassName("email-warn")[0]
-        let passwordWarn = document.getElementsByClassName("password-warn")[0]
+        const emailWarn = document.getElementsByClassName("email-warn")[0]
+        const passwordWarn = document.getElementsByClassName("password-warn")[0]
 
 
-        let emailSvg = document.getElementsByClassName("verified-email-svg")[0]
-        let passwordSvg = document.getElementsByClassName("verified-password-svg")[0]
+        const emailSvg = document.getElementsByClassName("verified-email-svg")[0]
+        const passwordSvg = document.getElementsByClassName("verified-password-svg")[0]
 
-        let passwordValidationFields = document.getElementsByClassName('validationFields')[0]
+        const passwordValidationFields = document.getElementsByClassName('validationFields')[0]
 
         emailInput.addEventListener("input", emailHandler)
         passwordInput.addEventListener("input", passwordHandler)
         submitButton.addEventListener("click", handleSubmit)
 
         function emailHandler() {
-            let check = emailCheck(emailInput.value)
+            const check = emailCheck(emailInput.value)
             emailStatus = check
             if (check.isOk) {
                 emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
@@ -50,7 +50,7 @@ function initLoginValidation() {
         function passwordHandler() {
 
             countLabelDriver({ el: passwordInput, min: 8, max: 50 })
-            let check = passwordCheck(passwordInput.value)
+            const check = passwordCheck(passwordInput.value)
 
 
             passwordStatus = check
@@ -106,14 +106,14 @@ function initLoginValidation() {
             emailHandler(true)
             passwordHandler(true)
 
-            let postData = {
+            const postData = {
                 email: emailInput.value,
                 password: passwordInput.value,
                 token: token.value,
                 timezone_offset: document.querySelector('#timezoneOffset')?.value
             }
 
-            let postStatus = {
+            const postStatus = {
                 email: emailStatus,
                 password: passwordStatus
             }

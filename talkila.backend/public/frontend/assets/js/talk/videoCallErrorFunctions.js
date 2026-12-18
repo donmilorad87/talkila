@@ -37,7 +37,7 @@ function connectToSocketCatchError(error) {
 
                             response.data.start_call
 
-                            let callStartTime = isSafari ? response.data.start_call.replaceAll('-', '/') : response.data.start_call
+                            const callStartTime = isSafari ? response.data.start_call.replaceAll('-', '/') : response.data.start_call
 
                             let startTime = new Date(callStartTime)
 

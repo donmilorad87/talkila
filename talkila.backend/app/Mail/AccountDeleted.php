@@ -11,16 +11,11 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Class AccountBlocked
- * @package App\Mail
  */
 class AccountDeleted extends Mailable
 {
     use Queueable, SerializesModels;
 
-
-    /**
-     * @var
-     */
     public $recipient;
 
     /**
@@ -30,7 +25,7 @@ class AccountDeleted extends Mailable
      */
     public function __construct($recipient)
     {
-        $this->recipient    = $recipient;
+        $this->recipient = $recipient;
     }
 
     /**
@@ -40,10 +35,10 @@ class AccountDeleted extends Mailable
      */
     public function build()
     {
-        $address    = 'mail@talkila.com';
-        $subject    = __('ACCOUNT_DELETED_SUBJECT');
-        $name       = 'Talkila';
-        $message    = $this->getMessage();
+        $address = 'mail@talkila.com';
+        $subject = __('ACCOUNT_DELETED_SUBJECT');
+        $name = 'Talkila';
+        $message = $this->getMessage();
 
         EmailHistoriesLogController::createHistoryEmailLog($this->recipient->email, $subject, $message);
 

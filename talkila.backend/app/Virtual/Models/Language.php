@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Language",
  *     description="Language - model",
+ *
  *     @OA\Xml(
  *         name="Language"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Language
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Language
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class Language
      *
      * @var string
      */
-
     public $code;
-
 
     /**
      * @OA\Property(
@@ -56,9 +53,7 @@ class Language
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -70,9 +65,7 @@ class Language
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -84,9 +77,7 @@ class Language
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -97,11 +88,9 @@ class Language
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -112,11 +101,9 @@ class Language
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -127,11 +114,9 @@ class Language
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -142,8 +127,5 @@ class Language
      *
      * @var LanguagesProfil
      */
-
     public $languageLanguagesProfils;
-
-
 }

@@ -2,7 +2,7 @@
     "use strict";
     jQuery(document).on('ready', function() {
 
-        var options = {
+        const options = {
             chart: {
                 height: 350,
                 type: 'area',
@@ -80,7 +80,7 @@
 
         }
         
-        var chart = new ApexCharts(
+        const chart = new ApexCharts(
             document.querySelector("#order-summary"),
             options
         );

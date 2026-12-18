@@ -19,10 +19,10 @@ class EmailHistoriesLogController extends Controller
         abort_if(Gate::denies('email_history_show'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
-            $user  = User::query()->find($id);
+            $user = User::query()->find($id);
             $query = EmailHistoriesLog::with('receiver')->where('to_user', $user->email)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
@@ -32,12 +32,12 @@ class EmailHistoriesLogController extends Controller
 
     public static function createHistoryEmailLog($receiverEmail, $subject, $message)
     {
-        $emailHistoriesLog              = new EmailHistoriesLog();
-        $emailHistoriesLog->from_user   = "mail@talkila.com";
-        $emailHistoriesLog->to_user     = $receiverEmail;
-        $emailHistoriesLog->subject     = $subject;
-        $emailHistoriesLog->message     = $message;
-        $emailHistoriesLog->template_id = "";
+        $emailHistoriesLog = new EmailHistoriesLog;
+        $emailHistoriesLog->from_user = 'mail@talkila.com';
+        $emailHistoriesLog->to_user = $receiverEmail;
+        $emailHistoriesLog->subject = $subject;
+        $emailHistoriesLog->message = $message;
+        $emailHistoriesLog->template_id = '';
         $emailHistoriesLog->save();
         $user = User::query()
             ->where('email', $receiverEmail)
@@ -52,18 +52,17 @@ class EmailHistoriesLogController extends Controller
     /**
      * Create an HTML file from email message.
      *
-     * @param  User               $user   User that the email was sent to.
+     * @param  User  $user  User that the email was sent to.
      * @param  EmailHistoriesLog  $email  Email History Model.
-     *
      * @return array{path:string, directory:string, name:string}
      */
     public static function createHTMLFile(User $user, EmailHistoriesLog $email): array
     {
         $directory = storage_path("mails/$user->id");
-        $name      = Str::slug("$email->id $email->subject");
-        $path      = "$directory/$name.html";
+        $name = Str::slug("$email->id $email->subject");
+        $path = "$directory/$name.html";
 
-        if (!File::isDirectory($path)) {
+        if (! File::isDirectory($path)) {
             File::makeDirectory($directory, 0777, true, true);
         }
 
@@ -71,8 +70,8 @@ class EmailHistoriesLogController extends Controller
 
         return [
             'directory' => $directory,
-            'name'      => basename($path),
-            'path'      => $path,
+            'name' => basename($path),
+            'path' => $path,
         ];
     }
 }

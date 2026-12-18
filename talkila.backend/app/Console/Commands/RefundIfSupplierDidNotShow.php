@@ -43,7 +43,7 @@ class RefundIfSupplierDidNotShow extends Command
     public function __construct()
     {
         parent::__construct();
-        $this->socket_rooms = new SocketRoom();
+        $this->socket_rooms = new SocketRoom;
     }
 
     /**
@@ -55,24 +55,24 @@ class RefundIfSupplierDidNotShow extends Command
      */
     public function handle()
     {
-        $wallet_history = new WalletHistory();
+        $wallet_history = new WalletHistory;
 
         foreach ($this->socket_rooms->all() as $socket_room) {
             DB::beginTransaction();
 
             if ($socket_room->teacher_joined == StateTypes::NO && $socket_room->state != RoomStates::REFUNDED) {
-                $booking   = $socket_room->booking;
-                $talk      = $booking->talk;
+                $booking = $socket_room->booking;
+                $talk = $booking->talk;
                 $talk_type = $talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
-                $client    = $socket_room->booking->participant_user;
-                $supplier  = $socket_room->booking->teacher_user;
+                $client = $socket_room->booking->participant_user;
+                $supplier = $socket_room->booking->teacher_user;
 
                 BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['canceled']);
 
                 $socket_room->booking()->update([
                     'cancellation_reason_id' => 21,
-                    'cancel_type'            => Booking::CANCEL_TYPE['client'],
-                    'state'                  => Booking::STATE['canceled'],
+                    'cancel_type' => Booking::CANCEL_TYPE['client'],
+                    'state' => Booking::STATE['canceled'],
                 ]);
 
                 $wallet_history->addFundsInWallet($client, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);

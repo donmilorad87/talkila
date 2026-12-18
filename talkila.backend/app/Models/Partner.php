@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Traits\Serializable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -14,9 +13,11 @@ class Partner extends Authenticatable
 {
     use HasFactory, Serializable;
 
-    const NEW_ACCOUNT              = 0;
+    const NEW_ACCOUNT = 0;
+
     const HAS_ACCOUNT_NOT_VERIFIED = 1;
-    const HAS_ACCOUNT_VERIFIED     = 2;
+
+    const HAS_ACCOUNT_VERIFIED = 2;
 
     /**
      * The attributes that are mass assignable.
@@ -41,8 +42,6 @@ class Partner extends Authenticatable
 
     /**
      * Get the Users for the Partner.
-     *
-     * @return HasMany
      */
     public function users(): HasMany
     {
@@ -51,8 +50,6 @@ class Partner extends Authenticatable
 
     /**
      * Get the Partner Users for the Partner.
-     *
-     * @return HasMany
      */
     public function accounts(): HasMany
     {
@@ -61,10 +58,8 @@ class Partner extends Authenticatable
 
     /**
      * Get the Dashboard that the Partner owns.
-     *
-     * @return hasOne
      */
-    public function dashboard(): hasOne
+    public function dashboard(): HasOne
     {
         return $this->hasOne(PartnerDashboard::class);
     }
@@ -72,10 +67,8 @@ class Partner extends Authenticatable
     /**
      * Create a new Partner account.
      *
-     * @param  array  $data    Account data.
-     * @param  bool   $unique  Indicates if the account is unique.
-     *
-     * @return void
+     * @param  array  $data  Account data.
+     * @param  bool  $unique  Indicates if the account is unique.
      */
     public function createAccount(array $data, bool $unique): void
     {
@@ -89,7 +82,6 @@ class Partner extends Authenticatable
     /**
      * Hash Partner's password prior to saving it.
      *
-     * @param $value
      *
      * @return void
      */

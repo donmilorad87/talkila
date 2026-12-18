@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateUserReportedRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateUserReportedRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type_id;
-
 
     /**
      * @OA\Property(
@@ -68,11 +62,9 @@ class UpdateUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -128,11 +114,9 @@ class UpdateUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -143,11 +127,7 @@ class UpdateUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $reporter_user_id;
-
-
-
 }

@@ -24,15 +24,15 @@ class StaticMetricsController extends Controller
 
         if ($request->ajax()) {
             $query = StaticMetric::with(['user'])->select(sprintf('%s.*', (new StaticMetric)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'static_metric_show';
-                $editGate      = 'static_metric_edit';
-                $deleteGate    = 'static_metric_delete';
+                $viewGate = 'static_metric_show';
+                $editGate = 'static_metric_edit';
+                $deleteGate = 'static_metric_delete';
                 $crudRoutePart = 'static-metrics';
 
                 return view(
@@ -48,41 +48,41 @@ class StaticMetricsController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
             });
 
             $table->editColumn('follower', function ($row) {
-                return $row->follower ? $row->follower : "";
+                return $row->follower ? $row->follower : '';
             });
             $table->editColumn('reviews', function ($row) {
-                return $row->reviews ? $row->reviews : "";
+                return $row->reviews ? $row->reviews : '';
             });
             $table->editColumn('talks', function ($row) {
-                return $row->talks ? $row->talks : "";
+                return $row->talks ? $row->talks : '';
             });
             $table->editColumn('revenue', function ($row) {
-                return $row->revenue ? $row->revenue : "";
+                return $row->revenue ? $row->revenue : '';
             });
             $table->editColumn('bad_reports', function ($row) {
-                return $row->bad_reports ? $row->bad_reports : "";
+                return $row->bad_reports ? $row->bad_reports : '';
             });
             $table->editColumn('send_emails', function ($row) {
-                return $row->send_emails ? $row->send_emails : "";
+                return $row->send_emails ? $row->send_emails : '';
             });
             $table->editColumn('searches_per_day', function ($row) {
-                return $row->searches_per_day ? $row->searches_per_day : "";
+                return $row->searches_per_day ? $row->searches_per_day : '';
             });
             $table->editColumn('visited_user_profils_per_day', function ($row) {
-                return $row->visited_user_profils_per_day ? $row->visited_user_profils_per_day : "";
+                return $row->visited_user_profils_per_day ? $row->visited_user_profils_per_day : '';
             });
             $table->editColumn('dont_show_again', function ($row) {
-                return $row->dont_show_again ? $row->dont_show_again : "";
+                return $row->dont_show_again ? $row->dont_show_again : '';
             });
             $table->editColumn('visited', function ($row) {
-                return $row->visited ? $row->visited : "";
+                return $row->visited ? $row->visited : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user']);
@@ -164,35 +164,35 @@ class StaticMetricsController extends Controller
             if (in_array($q->id, $users)) {
                 StaticMetric::where('user_id', $q->id)->update([
                     // 'follower' => $q->user_user_followeds_count,
-                    'my_follows'                    => $q->user_user_followeds_count,
+                    'my_follows' => $q->user_user_followeds_count,
                     // 'reviews' => 0,
-                    'talks'                         => 0,
-                    'revenue'                       => 0,
+                    'talks' => 0,
+                    'revenue' => 0,
                     // 'bad_reports' => $q->user_user_reporteds_count,
-                    'my_reports'                    => $q->user_user_reporteds_count,
-                    'send_emails'                   => $q->user_email_histories_count,
-                    'searches_per_day'              => 0,
+                    'my_reports' => $q->user_user_reporteds_count,
+                    'send_emails' => $q->user_email_histories_count,
+                    'searches_per_day' => 0,
                     'visited_user_profiles_per_day' => 0,
                     // 'dont_show_again' => $q->user_user_dont_show_agains_count,
-                    'my_dont_show_again'            => $q->user_user_dont_show_agains_count,
-                    'visited'                       => $q->user_user_visiteds_count,
+                    'my_dont_show_again' => $q->user_user_dont_show_agains_count,
+                    'visited' => $q->user_user_visiteds_count,
                 ]);
             } else {
                 StaticMetric::create([
                     // 'follower' => $q->user_user_followeds_count,
-                    'my_follows'                    => $q->user_user_followeds_count,
+                    'my_follows' => $q->user_user_followeds_count,
                     // 'reviews' => 0,
-                    'talks'                         => 0,
-                    'revenue'                       => 0,
+                    'talks' => 0,
+                    'revenue' => 0,
                     // 'bad_reports' => $q->user_user_reporteds_count,
-                    'my_reports'                    => $q->user_user_reporteds_count,
-                    'send_emails'                   => $q->user_email_histories_count,
-                    'searches_per_day'              => 0,
+                    'my_reports' => $q->user_user_reporteds_count,
+                    'send_emails' => $q->user_email_histories_count,
+                    'searches_per_day' => 0,
                     'visited_user_profiles_per_day' => 0,
                     // 'dont_show_again' => $q->user_user_dont_show_agains_count,
-                    'my_dont_show_again'            => $q->user_user_dont_show_agains_count,
-                    'visited'                       => $q->user_user_visiteds_count,
-                    'user_id'                       => $q->id,
+                    'my_dont_show_again' => $q->user_user_dont_show_agains_count,
+                    'visited' => $q->user_user_visiteds_count,
+                    'user_id' => $q->id,
                 ]);
             }
         }

@@ -9,6 +9,7 @@ use App\Virtual\Models\Language;
  *     type="object",
  *     title="LanguageResource",
  *     description="Language resource",
+ *
  *     @OA\Xml(
  *         name="LanguageResource"
  *     )

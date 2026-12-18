@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateUserDontShowAgainRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateUserDontShowAgainRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateUserDontShowAgainRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateUserDontShowAgainRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateUserDontShowAgainRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -83,11 +75,9 @@ class UpdateUserDontShowAgainRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -98,13 +88,7 @@ class UpdateUserDontShowAgainRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $dont_show_again_user_id;
-
-
-
-
-
 }

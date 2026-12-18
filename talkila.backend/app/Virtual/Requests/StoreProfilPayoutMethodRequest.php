@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreProfilPayoutMethodRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $method;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreProfilPayoutMethodRequest
      *
      * @var string
      */
-
     public $value;
-
 
     /**
      * @OA\Property(
@@ -58,11 +51,9 @@ class StoreProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreProfilPayoutMethodRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -118,12 +103,7 @@ class StoreProfilPayoutMethodRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
-
 }

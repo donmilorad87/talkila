@@ -15,6 +15,7 @@ class NotifyTeacherMissedCall implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected $bookingId;
+
     /**
      * Create a new job instance.
      *
@@ -45,8 +46,8 @@ class NotifyTeacherMissedCall implements ShouldQueue
 
         $data = [
             'bookingId' => $this->bookingId,
-            'type'      => __('NOTIFICATION_SUPPLIER_MISSED_TALK'),
-            'value'     => $this->bookingId,
+            'type' => __('NOTIFICATION_SUPPLIER_MISSED_TALK'),
+            'value' => $this->bookingId,
         ];
 
         HelperModel::sendPushNotification($data);

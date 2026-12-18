@@ -9,6 +9,7 @@ use App\Virtual\Models\BillingAddress;
  *     type="object",
  *     title="BillingAddressResource",
  *     description="BillingAddress resource",
+ *
  *     @OA\Xml(
  *         name="BillingAddressResource"
  *     )

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\TalkCategories;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreTalkCategoriesRequest
- * @package App\Http\Requests
  */
 class StoreTalkCategoriesRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreTalkCategoriesRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

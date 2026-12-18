@@ -6,7 +6,6 @@ use App\Http\Controllers\Affiliate\RegisterController;
 use App\Http\Controllers\Affiliate\ReportsController;
 use App\Http\Controllers\Affiliate\SubaffiliateController;
 
-
 /**
  * Affiliates Routes.
  */
@@ -26,5 +25,3 @@ Route::group(['prefix' => 'affiliate', 'as' => 'affiliate.'], function () {
 Route::get('affiliate/login', [LoginController::class, 'login'])->name('affiliate.login')->withoutMiddleware(['auth', 'role:Affiliate']);
 Route::post('affiliate/login', [LoginController::class, 'store'])->withoutMiddleware(['auth', 'role:Affiliate']);
 Route::post('affiliate/register', [RegisterController::class, 'store'])->name('affiliate.register');
-
-

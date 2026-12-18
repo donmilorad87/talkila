@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\CallsCancellationReason;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreCallsCancellationReasonRequest
- * @package App\Http\Requests
  */
 class StoreCallsCancellationReasonRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreCallsCancellationReasonRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -33,21 +31,21 @@ class StoreCallsCancellationReasonRequest extends FormRequest
                 'required',
                 'max:255',
             ],
-            'german'   => [
+            'german' => [
                 'required',
                 'max:255',
             ],
-            'english'  => [
+            'english' => [
                 'required',
                 'max:255',
             ],
-            'state'    => [
+            'state' => [
                 'required',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'type'    => [
+            'type' => [
                 'required',
                 'integer',
                 'min:1',

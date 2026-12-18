@@ -15,31 +15,34 @@ use Illuminate\Support\Facades\Log;
  */
 class YahooCalendar
 {
-    private const BASE_URL   = 'https://caldav.calendar.yahoo.com';
-    private const MAX_LINES  = 200000;
+    private const BASE_URL = 'https://caldav.calendar.yahoo.com';
+
+    private const MAX_LINES = 200000;
+
     private const UTC_FORMAT = 'Y-m-d\TH:i:s\Z';
 
-    private ?string $email    = null;
+    private ?string $email = null;
+
     private ?string $password = null;
 
     /** $credentials: ['email' => ..., 'password' => ...]. Nothing is checked here; calendarList() is the real test. */
     public function connect($credentials): CalendarResult
     {
         return new CalendarResult(true, [
-            'access_token'  => Crypt::encryptString(json_encode(['email' => $credentials['email'], 'password' => $credentials['password']])),
+            'access_token' => Crypt::encryptString(json_encode(['email' => $credentials['email'], 'password' => $credentials['password']])),
             'refresh_token' => null,
-            'expires_in'    => null,
+            'expires_in' => null,
         ]);
     }
 
     public function token($token)
     {
         try {
-            $credentials    = json_decode(Crypt::decryptString((string) $token), true);
-            $this->email    = $credentials['email'] ?? null;
+            $credentials = json_decode(Crypt::decryptString((string) $token), true);
+            $this->email = $credentials['email'] ?? null;
             $this->password = $credentials['password'] ?? null;
         } catch (DecryptException $e) {
-            Log::error('Yahoo calendar credentials could not be decrypted: ' . $e->getMessage());
+            Log::error('Yahoo calendar credentials could not be decrypted: '.$e->getMessage());
             $this->email = $this->password = null;
         }
 
@@ -60,11 +63,11 @@ class YahooCalendar
     public function calendarList(): CalendarResult
     {
         $body = '<?xml version="1.0" encoding="utf-8"?><D:propfind xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav" xmlns:A="http://apple.com/ns/ical/">'
-            . '<D:prop><D:displayname/><D:resourcetype/><A:calendar-color/><C:supported-calendar-component-set/></D:prop></D:propfind>';
+            .'<D:prop><D:displayname/><D:resourcetype/><A:calendar-color/><C:supported-calendar-component-set/></D:prop></D:propfind>';
         $response = $this->dav('PROPFIND', $this->calendarHome(), $body);
 
         if ($response === null || $response->failed()) {
-            return new CalendarResult(false, ['error' => 'HTTP ' . ($response?->status() ?? 'none')]);
+            return new CalendarResult(false, ['error' => 'HTTP '.($response?->status() ?? 'none')]);
         }
 
         $items = [];
@@ -72,15 +75,15 @@ class YahooCalendar
         foreach ($this->responses($response->body()) as [$xpath, $node]) {
             $components = $xpath->query('.//*[local-name()="comp"]', $node);
             $isCalendar = $xpath->query('.//*[local-name()="resourcetype"]/*[local-name()="calendar"]', $node)->length > 0;
-            $hasEvents  = $components->length === 0 || $xpath->query('.//*[local-name()="comp"][@name="VEVENT"]', $node)->length > 0;
+            $hasEvents = $components->length === 0 || $xpath->query('.//*[local-name()="comp"][@name="VEVENT"]', $node)->length > 0;
 
             if ($isCalendar && $hasEvents) {
                 $items[] = [
-                    'id'              => $this->text($xpath, $node, 'href'),
-                    'summary'         => $this->text($xpath, $node, 'displayname') ?: 'Yahoo',
-                    'timeZone'        => null,
+                    'id' => $this->text($xpath, $node, 'href'),
+                    'summary' => $this->text($xpath, $node, 'displayname') ?: 'Yahoo',
+                    'timeZone' => null,
                     'backgroundColor' => substr((string) $this->text($xpath, $node, 'calendar-color'), 0, 7) ?: null, // #RRGGBBAA => #RRGGBB
-                    'primary'         => true, // every Yahoo calendar holds real appointments, so all of them count as busy time
+                    'primary' => true, // every Yahoo calendar holds real appointments, so all of them count as busy time
                 ];
             }
         }
@@ -99,17 +102,17 @@ class YahooCalendar
 
         foreach (['current-user-principal', 'calendar-home-set'] as $property) {
             $body = '<?xml version="1.0" encoding="utf-8"?><D:propfind xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><D:prop>'
-                . ($property === 'calendar-home-set' ? '<C:calendar-home-set/>' : '<D:current-user-principal/>') . '</D:prop></D:propfind>';
+                .($property === 'calendar-home-set' ? '<C:calendar-home-set/>' : '<D:current-user-principal/>').'</D:prop></D:propfind>';
             $response = $this->dav('PROPFIND', $path, $body, '0');
-            $path     = null;
+            $path = null;
 
             foreach ($response !== null && $response->successful() ? $this->responses($response->body()) : [] as [$xpath, $node]) {
-                $href = $xpath->query('.//*[local-name()="' . $property . '"]/*[local-name()="href"]', $node)->item(0);
+                $href = $xpath->query('.//*[local-name()="'.$property.'"]/*[local-name()="href"]', $node)->item(0);
                 $path = $href ? (string) parse_url(trim($href->textContent), PHP_URL_PATH) : $path;
             }
 
             if (! $path) {
-                return '/dav/' . rawurlencode((string) $this->email) . '/Calendar/';
+                return '/dav/'.rawurlencode((string) $this->email).'/Calendar/';
             }
         }
 
@@ -127,9 +130,9 @@ class YahooCalendar
         // <C:expand> asks the server to turn recurring events into single occurrences in UTC.
         // shortcut: a server that ignores it returns only the first occurrence of a series; expand RRULEs here if that shows up.
         $body = '<?xml version="1.0" encoding="utf-8"?><C:calendar-query xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav">'
-            . "<D:prop><C:calendar-data><C:expand {$range}/></C:calendar-data></D:prop>"
-            . "<C:filter><C:comp-filter name=\"VCALENDAR\"><C:comp-filter name=\"VEVENT\"><C:time-range {$range}/></C:comp-filter></C:comp-filter></C:filter>"
-            . '</C:calendar-query>';
+            ."<D:prop><C:calendar-data><C:expand {$range}/></C:calendar-data></D:prop>"
+            ."<C:filter><C:comp-filter name=\"VCALENDAR\"><C:comp-filter name=\"VEVENT\"><C:time-range {$range}/></C:comp-filter></C:comp-filter></C:filter>"
+            .'</C:calendar-query>';
         $response = $this->dav('REPORT', $calendar_id, $body);
 
         if ($response === null || $response->failed()) {
@@ -148,9 +151,9 @@ class YahooCalendar
     /** iCalendar text => events in Google's shape, times in UTC. Reads only what availability needs. */
     public static function parseEvents(string $ics): array
     {
-        $lines  = preg_split('/\r\n|\n|\r/', (string) preg_replace('/\r?\n[ \t]/', '', $ics));
+        $lines = preg_split('/\r\n|\n|\r/', (string) preg_replace('/\r?\n[ \t]/', '', $ics));
         $events = [];
-        $event  = null;
+        $event = null;
         $nested = 0; // inside VALARM etc., whose properties must not overwrite the event's
 
         foreach (array_slice($lines, 0, self::MAX_LINES) as $line) {
@@ -178,18 +181,18 @@ class YahooCalendar
     private static function toGoogleEvent(array $event): array
     {
         $start = self::toUtc($event['DTSTART']);
-        $end   = isset($event['DTEND']) ? self::toUtc($event['DTEND']) : null;
+        $end = isset($event['DTEND']) ? self::toUtc($event['DTEND']) : null;
 
         if ($end === null) {
             $end = isset($start['date']) ? ['date' => Carbon::parse($start['date'])->addDay()->format('Y-m-d'), 'timeZone' => 'UTC'] : $start;
         }
 
         return [
-            'id'      => $event['UID']['value'] . (isset($event['RECURRENCE-ID']) ? '_' . $event['RECURRENCE-ID']['value'] : ''),
-            'status'  => strtoupper($event['STATUS']['value'] ?? '') === 'CANCELLED' ? 'cancelled' : 'confirmed',
+            'id' => $event['UID']['value'].(isset($event['RECURRENCE-ID']) ? '_'.$event['RECURRENCE-ID']['value'] : ''),
+            'status' => strtoupper($event['STATUS']['value'] ?? '') === 'CANCELLED' ? 'cancelled' : 'confirmed',
             'summary' => isset($event['SUMMARY']) ? str_replace(['\\n', '\\N', '\\,', '\;', '\\\\'], [' ', ' ', ',', ';', '\\'], $event['SUMMARY']['value']) : null,
-            'start'   => $start,
-            'end'     => $end,
+            'start' => $start,
+            'end' => $end,
         ];
     }
 
@@ -204,7 +207,7 @@ class YahooCalendar
 
         $timezone = 'UTC'; // also used for "floating" times that name no zone
 
-        if (!str_ends_with($value, 'Z') && preg_match('/TZID="?([^";:]+)"?/', $property['params'], $match) && in_array($match[1], timezone_identifiers_list(), true)) {
+        if (! str_ends_with($value, 'Z') && preg_match('/TZID="?([^";:]+)"?/', $property['params'], $match) && in_array($match[1], timezone_identifiers_list(), true)) {
             $timezone = $match[1];
         }
 
@@ -214,7 +217,7 @@ class YahooCalendar
     /** $path comes from the server or from the calendar list we stored; refuse anything that is not a plain path on Yahoo's host. */
     private function dav(string $method, string $path, string $body, string $depth = '1')
     {
-        if ($this->email === null || !str_starts_with($path, '/') || str_contains($path, '..') || str_contains($path, '//')) {
+        if ($this->email === null || ! str_starts_with($path, '/') || str_contains($path, '..') || str_contains($path, '//')) {
             Log::warning('Yahoo calendar request refused', ['method' => $method, 'has_credentials' => $this->email !== null]);
 
             return null;
@@ -223,15 +226,15 @@ class YahooCalendar
         return Http::withBasicAuth($this->email, (string) $this->password)
             ->withHeaders(['Depth' => $depth])
             ->withBody($body, 'application/xml; charset=utf-8')
-            ->send($method, self::BASE_URL . $path);
+            ->send($method, self::BASE_URL.$path);
     }
 
     /** The <response> elements of a WebDAV multistatus document, each with the XPath object to query it. */
     private function responses(string $xml): array
     {
-        $document = new \DOMDocument();
+        $document = new \DOMDocument;
 
-        if ($xml === '' || !@$document->loadXML($xml, LIBXML_NONET)) {
+        if ($xml === '' || ! @$document->loadXML($xml, LIBXML_NONET)) {
             Log::warning('Yahoo calendar sent a reply that is not XML');
 
             return [];
@@ -244,7 +247,7 @@ class YahooCalendar
 
     private function text(\DOMXPath $xpath, \DOMNode $node, string $name): ?string
     {
-        $found = $xpath->query('.//*[local-name()="' . $name . '"]', $node)->item(0);
+        $found = $xpath->query('.//*[local-name()="'.$name.'"]', $node)->item(0);
 
         return $found ? trim($found->textContent) : null;
     }

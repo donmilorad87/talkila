@@ -2,14 +2,14 @@
 
 namespace App\Http\Requests\ApiRequests;
 
-use App\Models\Availability;
 use Gate;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreAvailabilityRequest
- * @package App\Http\Requests\ApiRequests
  */
 class StoreAvailabilityRequest extends FormRequest
 {
@@ -25,39 +25,38 @@ class StoreAvailabilityRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'weekday'  => [
+            'weekday' => [
                 'required',
                 'integer',
                 'max:9',
             ],
             'start_time' => [
-                'date_format:' . config('panel.time_format'),
+                'date_format:'.config('panel.time_format'),
                 'nullable',
             ],
-            'end_time'   => [
-                'date_format:' . config('panel.time_format'),
+            'end_time' => [
+                'date_format:'.config('panel.time_format'),
                 'nullable',
             ],
         ];
     }
 
     /**
-     * @param \Illuminate\Contracts\Validation\Validator $validator
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         $response = response()->json([
-            'errors'    => $validator->errors(),
-            'message'   => 'Fields validation failed.',
-            'success'   => false
+            'errors' => $validator->errors(),
+            'message' => 'Fields validation failed.',
+            'success' => false,
         ], 200);
 
-        throw new \Illuminate\Validation\ValidationException($validator, $response);
+        throw new ValidationException($validator, $response);
     }
 }

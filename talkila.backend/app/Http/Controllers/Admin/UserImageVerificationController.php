@@ -2,18 +2,15 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Http\Controllers\Api\V1\Admin\NotificationsApiController;
+use App\Http\Controllers\Controller;
 use App\Jobs\NotifyUserImageApproved;
 use App\Jobs\NotifyUserImageDeclined;
 use App\Models\Notifications;
 use App\Models\User;
 use App\Models\UserImages;
-use Gate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Session;
-use Intervention\Image\Laravel\Facades\Image;
 
 class UserImageVerificationController extends Controller
 {
@@ -21,24 +18,22 @@ class UserImageVerificationController extends Controller
     {
 
         $verifications = UserImages::with('user')
-        ->where('state', 0)
-        ->orderBy('updated_at')
-        ->get();
-
-
+            ->where('state', 0)
+            ->orderBy('updated_at')
+            ->get();
 
         $user = $verifications->first();
 
         $total = $verifications->count('id');
 
-        return view('admin.userImagesVerification.index',compact('user', 'total'));
+        return view('admin.userImagesVerification.index', compact('user', 'total'));
     }
 
     public function approve(Request $request)
     {
         try {
             $verification = UserImages::query()->find($request->input('id'));
-            $user         = $verification ? User::query()->find($verification->user_id) : null;
+            $user = $verification ? User::query()->find($verification->user_id) : null;
 
             if (! $verification || ! $user) {
                 Log::warning('Image approval: image or its user not found', ['id' => $request->input('id')]);
@@ -52,14 +47,14 @@ class UserImageVerificationController extends Controller
             // Same two notifications as an approved account verification: the in-app one and the push.
             NotificationsApiController::sendNotification($request, [
                 'user_id' => $user->id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['image_verified'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['image_verified'],
             ]);
             NotifyUserImageApproved::dispatch($user->id);
 
             return redirect()->route('admin.user-image-verification.index')->with('message', __('Image successfully approved.'));
         } catch (\Exception $exception) {
-            Log::error('Image approval failed: ' . $exception->getMessage(), ['exception' => $exception]);
+            Log::error('Image approval failed: '.$exception->getMessage(), ['exception' => $exception]);
 
             return redirect()->route('admin.user-image-verification.index')->with('error', 'Something went wrong, please try again.');
         }

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class SocketNetworkQualityRequest
- * @package App\Http\Requests
  */
 class SocketNetworkQualityRequest extends FormRequest
 {

@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreUserReportedRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreUserReportedRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -43,11 +38,9 @@ class StoreUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type_id;
-
 
     /**
      * @OA\Property(
@@ -58,11 +51,9 @@ class StoreUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreUserReportedRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -118,11 +103,9 @@ class StoreUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -133,12 +116,7 @@ class StoreUserReportedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $reporter_user_id;
-
-
-
-
 }

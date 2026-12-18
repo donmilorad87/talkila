@@ -9,14 +9,10 @@ use Str;
 
 /**
  * Class SetLocale
- * @package App\Http\Middleware
  */
 class SetLocale
 {
     /**
-     * @param           $request
-     * @param  Closure  $next
-     *
      * @return mixed
      */
     public function handle($request, Closure $next)
@@ -31,10 +27,10 @@ class SetLocale
         if ($hasErrors) {
             Log::notice('::Middleware::SetLocale::$parameters', [
                 'Application-Language' => $request->header('Application-Language'),
-                'Is-Mobile-App'        => $request->header('Is-Mobile-App'),
-                'hl'                   => $request->input('hl'),
-                'session'              => session('language'),
-                'cookie'               => $_COOKIE['activeLang'] ?? null,
+                'Is-Mobile-App' => $request->header('Is-Mobile-App'),
+                'hl' => $request->input('hl'),
+                'session' => session('language'),
+                'cookie' => $_COOKIE['activeLang'] ?? null,
             ]);
 
             $language = 'de';
@@ -69,7 +65,7 @@ class SetLocale
 
         // Page scripts read it (necessary); kept 30 days only with consent to "Remember my language" (config/gdpr.php).
         $expires = Gdpr::consent()->has('language') ? time() + (24 * 3600 * 30) : 0;
-        setcookie("activeLang", $language, $expires, "/");
+        setcookie('activeLang', $language, $expires, '/');
 
         return $next($request);
     }

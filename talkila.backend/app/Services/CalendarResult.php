@@ -8,13 +8,11 @@ namespace App\Services;
  */
 class CalendarResult
 {
-    public function __construct(private bool $ok, private array $data = [])
-    {
-    }
+    public function __construct(private bool $ok, private array $data = []) {}
 
     public function failed(): bool
     {
-        return !$this->ok;
+        return ! $this->ok;
     }
 
     public function json($key = null, $default = null)

@@ -26,19 +26,16 @@ class Uppercase implements Rule
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
      */
     public function passes($attribute, $value): bool
     {
         $this->attribute = $attribute;
 
-        return ((bool) preg_match('/[A-Z]+/', $value));
+        return (bool) preg_match('/[A-Z]+/', $value);
     }
 
     /**
      * Get the validation error message.
-     *
-     * @return string
      */
     public function message(): string
     {

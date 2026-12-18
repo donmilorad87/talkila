@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\ProfilCv;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyProfilCvRequest
- * @package App\Http\Requests
  */
 class MassDestroyProfilCvRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyProfilCvRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:profil_cvs,id',
         ];
     }

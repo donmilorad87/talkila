@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\DisposalEmail;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyDisposalEmailRequest
- * @package App\Http\Requests
  */
 class MassDestroyDisposalEmailRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyDisposalEmailRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:disposal_emails,id',
         ];
     }

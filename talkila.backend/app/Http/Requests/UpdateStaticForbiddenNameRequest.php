@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticForbiddenName;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateStaticForbiddenNameRequest
- * @package App\Http\Requests
  */
 class UpdateStaticForbiddenNameRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateStaticForbiddenNameRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

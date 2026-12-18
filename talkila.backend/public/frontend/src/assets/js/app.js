@@ -56,14 +56,14 @@ class CheckCache {
 
     get_data_from_json_file(url, localStorageName, version, lang) {
 
-        var xhttp = new XMLHttpRequest()
+        const xhttp = new XMLHttpRequest()
 
         xhttp.onreadystatechange = function () {
 
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 localStorage.setItem(`app_${localStorageName}${lang ? '_' + lang : ''}`, JSON.stringify(response))
                 localStorage.setItem(`app_${localStorageName}${lang ? '_' + lang : ''}_version`, version)
@@ -159,7 +159,7 @@ window.addEventListener("resize", mobileMenu.menuResponsiveCheck);
 
 window.sendEvents = function (event, options = {}, call) {
 
-    let data = options
+    const data = options
 
     if (!data['user_id']) {
         data['user_id'] = call.user_id
@@ -210,8 +210,8 @@ window.getCategoriesCeheckboxes = function (pointer) {
 
 
     } else {
-        let checkedCategoryArray = []
-        let categories = document.getElementById('categoriesHolder').getElementsByClassName('filter_category')
+        const checkedCategoryArray = []
+        const categories = document.getElementById('categoriesHolder').getElementsByClassName('filter_category')
 
         for (let i = 0; i < categories.length; i++) {
             if (categories[i].checked) {
@@ -225,7 +225,7 @@ window.getCategoriesCeheckboxes = function (pointer) {
 
 function getCategoryId(categoryString) {
 
-    let obj = JSON.parse(document.getElementById('talkCategoriesObj').textContent)
+    const obj = JSON.parse(document.getElementById('talkCategoriesObj').textContent)
     for (let i = 0; i < obj.data.length; i++) {
 
         if (obj.data[i].value.trim() === categoryString.trim()) {
@@ -249,8 +249,8 @@ window.getSubCategoriesCheckboxes = function (pointer) {
 
 
     } else {
-        let checkedSubCategoryArray = []
-        let subCategories = document.getElementById('categoriesHolder').getElementsByClassName('filter_subcategory')
+        const checkedSubCategoryArray = []
+        const subCategories = document.getElementById('categoriesHolder').getElementsByClassName('filter_subcategory')
 
         for (let i = 0; i < subCategories.length; i++) {
 
@@ -264,7 +264,7 @@ window.getSubCategoriesCheckboxes = function (pointer) {
 }
 
 function getSubCategoryId(categoryString, subCategoryString) {
-    let obj = JSON.parse(document.getElementById('talkCategoriesObj').textContent)
+    const obj = JSON.parse(document.getElementById('talkCategoriesObj').textContent)
     for (let i = 0; i < obj.data.length; i++) {
         if (obj.data[i].value.trim() === categoryString.trim()) {
             for (let j = 0; j < obj.data[i].subcategories.length; j++) {
@@ -282,11 +282,11 @@ function getSubCategoryId(categoryString, subCategoryString) {
 
 //both
 window.getDateWithMonthName = function (dateString) {
-    let monthNames = ["January", "February", "March", "April", "May", "June",
+    const monthNames = ["January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
     ]
-    let realDateString = isSafari ? dateString.replaceAll('-', '/') : dateString
-    let d = new Date(realDateString)
+    const realDateString = isSafari ? dateString.replaceAll('-', '/') : dateString
+    const d = new Date(realDateString)
 
     return addZero(d.getDate()) + '. ' + monthNames[d.getMonth()] + ' ' + d.getFullYear()
 }
@@ -296,7 +296,7 @@ window.setDrums = TimeSelect.set
 //unutrasnja
 window.setAndClearDay = function (parentElementOfSevenDays, x) {
     parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].classList.remove('active')
-    let days = parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
+    const days = parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
     for (let j = 0; j < days.length; j++) {
         if (days[j].dataset.index == x) {
             days[j].classList.add('active')
@@ -345,7 +345,7 @@ window.getBookingTalkAvailability = function (date) {
 
     if (document.body.className === 'book_slot') {
 
-        let teacherAvailabilityDatesTime = JSON.parse(document.getElementById('teacherAvailabilityDatesTime').value)
+        const teacherAvailabilityDatesTime = JSON.parse(document.getElementById('teacherAvailabilityDatesTime').value)
 
         document.getElementsByClassName('weekly-time')[0].innerHTML = ''
 
@@ -354,13 +354,13 @@ window.getBookingTalkAvailability = function (date) {
             if (date === Object.keys(teacherAvailabilityDatesTime)[i]) {
                 for (let i = 0; i < teacherAvailabilityDatesTime[date].length; i++) {
 
-                    let time = teacherAvailabilityDatesTime[date][i].split(' ')
+                    const time = teacherAvailabilityDatesTime[date][i].split(' ')
 
-                    let button = document.createElement("button")
+                    const button = document.createElement("button")
 
                     button.className = 'hollow btn'
                     button.textContent = time[1].slice(0, -3)
-                    let bookingPaymentButton = document.getElementById('booking-payment')
+                    const bookingPaymentButton = document.getElementById('booking-payment')
 
                     button.addEventListener('click', function (e) {
                         e.stopPropagation()
@@ -376,21 +376,21 @@ window.getBookingTalkAvailability = function (date) {
 
                         this.dataset.time = this.textContent
 
-                        let isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
+                        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
 
                         let dateHelper
 
                         isSafari ? dateHelper = new Date('2021/04/01 ' + this.textContent + ':00') : dateHelper = new Date('2021-04-01 ' + this.textContent + ':00')
 
 
-                        let dateHelperToTime = addMinutes(dateHelper, document.getElementById('talkMinutes').textContent.match(/\d+/g).join(''))
+                        const dateHelperToTime = addMinutes(dateHelper, document.getElementById('talkMinutes').textContent.match(/\d+/g).join(''))
 
 
 
                         this.textContent += ' - ' + addZero(dateHelperToTime.getHours()) + ':' + addZero(dateHelperToTime.getMinutes())
                         this.dataset.endTime = addZero(dateHelperToTime.getHours()) + ':' + addZero(dateHelperToTime.getMinutes())
                         this.innerHTML = '<span class="bookingCalendarFunnelButton mr8">' + document.getElementById('talkMinutes').textContent + ' | </span>' + this.textContent
-                        let timeSlots = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
+                        const timeSlots = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
 
                         for (let i = 0; i < timeSlots.length; i++) {
                             timeSlots[i].style.width = "100%"
@@ -411,7 +411,7 @@ window.getBookingTalkAvailability = function (date) {
                             this.parentElement.style.height = 'auto'
                         }
 
-                        let that = this
+                        const that = this
 
                         setTimeout(function () {
 
@@ -429,7 +429,7 @@ window.getBookingTalkAvailability = function (date) {
                         setBookingTimeToLocalStoradge(this.dataset.time, addZero(dateHelperToTime.getHours()) + ':' + addZero(dateHelperToTime.getMinutes()))
                     })
 
-                    let diver = document.createElement('div')
+                    const diver = document.createElement('div')
                     diver.className = "divItemTransition"
                     diver.append(button)
 
@@ -497,11 +497,11 @@ window.removeProfilePhoto = function () {
                         document.getElementById('removePhoto').remove()
 
                         if (document.getElementsByClassName('profPict')[0]) {
-                            let profPict = document.getElementsByClassName('profPict')
+                            const profPict = document.getElementsByClassName('profPict')
                             for (let i = 0; i < profPict.length; i++) {
                                 profPict[i].getElementsByTagName('img')[0].remove()
 
-                                let noProfPict = document.createElement('div')
+                                const noProfPict = document.createElement('div')
                                 noProfPict.innerHTML = '<svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72"> <rect width="72" height="72" rx="36" fill="white"></rect> </mask> <g mask="url(#mask0)"> <rect width="72" height="72" rx="36" fill="white"></rect> <path opacity="0.15" fill-rule="evenodd" clip-rule="evenodd" d="M48 36C48 29.3726 42.6274 24 36 24C29.3726 24 24 29.3726 24 36C24 42.6274 29.3726 48 36 48C42.6274 48 48 42.6274 48 36ZM60 63C60 54.99 44.01 51 36 51C27.99 51 12 54.99 12 63V72H60V63Z" fill="#172B4D"></path> </g></svg>'
 
                                 profPict[i].appendChild(noProfPict.getElementsByTagName('svg')[0])
@@ -530,7 +530,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
         if (document.getElementsByClassName('favoriteHeart')[0].getElementsByTagName('svg')[0]) {
 
-            let favoriteTalkButtons = document.getElementsByClassName('favoriteHeart')
+            const favoriteTalkButtons = document.getElementsByClassName('favoriteHeart')
 
             for (let i = 0; i < favoriteTalkButtons.length; i++) {
 
@@ -541,8 +541,8 @@ window.favoriteAndUnFavoriteTalk = function () {
                     favoriteTalkButtons[i].getElementsByTagName('svg')[0].addEventListener('click', function (e) {
                         e.preventDefault()
 
-                        let that = this
-                        let index = i
+                        const that = this
+                        const index = i
 
 
                         if (that.parentElement.dataset.fallowing === '0') {
@@ -550,7 +550,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                             that.parentElement.dataset.fallowing = '1'
                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
 
-                                let thxer = document.body.className === 'talkCategorySubcategory' ?
+                                const thxer = document.body.className === 'talkCategorySubcategory' ?
                                     document.getElementsByClassName('innerResultsSearch')[0].getElementsByClassName('pBottomItemsSearch') :
                                     document.getElementsByClassName('thxer')[0].getElementsByClassName('pBottomItemsSearch')
                                 for (let i = 0; i < thxer.length; i++) {
@@ -572,7 +572,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
 
 
-                                let thxer = document.body.className === 'talkCategorySubcategory' ?
+                                const thxer = document.body.className === 'talkCategorySubcategory' ?
                                     document.getElementsByClassName('innerResultsSearch')[0].getElementsByClassName('pBottomItemsSearch') :
                                     document.getElementsByClassName('thxer')[0].getElementsByClassName('pBottomItemsSearch')
 
@@ -619,7 +619,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                         if (response.success) {
 
-                            let svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
+                            const svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
 
                             svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -634,7 +634,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                             }, 310)
 
                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
-                                let svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
+                                const svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
 
                                 svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -660,7 +660,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
             function unfallowTalk(id, index) {
 
-                let token = document.querySelector('meta[name="csrf-token"]').content
+                const token = document.querySelector('meta[name="csrf-token"]').content
                 ajax({
                     type: 'POST',
                     headers: {
@@ -683,7 +683,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                         if (response.success) {
 
-                            let svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
+                            const svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
 
                             svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -698,7 +698,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                             }, 310)
 
                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
-                                let svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
+                                const svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
 
                                 svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -728,7 +728,7 @@ window.favoriteAndUnFavoriteTalk = function () {
         if (document.getElementsByClassName('favoriteHeart2')[0]) {
             if (document.getElementsByClassName('favoriteHeart2')[0].getElementsByTagName('svg')[0]) {
 
-                let favoriteTalkButtons2 = document.getElementsByClassName('favoriteHeart2')
+                const favoriteTalkButtons2 = document.getElementsByClassName('favoriteHeart2')
 
                 for (let i = 0; i < favoriteTalkButtons2.length; i++) {
 
@@ -739,8 +739,8 @@ window.favoriteAndUnFavoriteTalk = function () {
                         favoriteTalkButtons2[i].getElementsByTagName('svg')[0].addEventListener('click', function (e) {
                             e.preventDefault()
 
-                            let that = this
-                            let index = i
+                            const that = this
+                            const index = i
                             ajax({
                                 type: 'GET',
                                 url: '/my-tokens',
@@ -754,7 +754,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
 
-                                                let thxer = document.body.className === 'talkCategorySubcategory' ?
+                                                const thxer = document.body.className === 'talkCategorySubcategory' ?
                                                     document.getElementsByClassName('searcTalksContainer')[0].getElementsByClassName('course-item') :
                                                     document.getElementsByClassName('favorites_holder')[0].getElementsByClassName('course-item')
 
@@ -780,7 +780,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                                             if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
 
-                                                let thxer = document.body.className === 'talkCategorySubcategory' ?
+                                                const thxer = document.body.className === 'talkCategorySubcategory' ?
                                                     document.getElementsByClassName('searcTalksContainer')[0].getElementsByClassName('course-item') :
                                                     document.getElementsByClassName('favorites_holder')[0].getElementsByClassName('course-item')
                                                 for (let i = 0; i < thxer.length; i++) {
@@ -833,7 +833,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                             if (response.success) {
 
-                                let svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
+                                const svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
 
                                 /*       let svgHeart =  document.body.className === 'talkCategorySubcategory' ?
                                       document.getElementsByClassName('searcTalksContainer')[0].getElementsByClassName('course-item')
@@ -852,7 +852,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
 
                                 if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
-                                    let svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
+                                    const svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
 
                                     svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -900,7 +900,7 @@ window.favoriteAndUnFavoriteTalk = function () {
 
                             if (response.success) {
 
-                                let svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
+                                const svgHeart = document.getElementsByClassName('favoriteHeart2')[index].getElementsByTagName('svg')[0]
 
                                 svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -915,7 +915,7 @@ window.favoriteAndUnFavoriteTalk = function () {
                                 }, 310)
 
                                 if (document.body.className === 'favorites_talks' || document.body.className === 'talkCategorySubcategory') {
-                                    let svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
+                                    const svgHeart = document.getElementsByClassName('favoriteHeart')[index].getElementsByTagName('svg')[0]
 
                                     svgHeart.parentElement.style.transform = 'scale(0)'
 
@@ -985,10 +985,10 @@ window.getCategoryLanguageId = function () {
 }
 
 window.clearGroupForm = function (form) {
-    let ele = form.elements
+    const ele = form.elements
 
     //clear category
-    let optionsParticipantsG = ele['participantsG'].options
+    const optionsParticipantsG = ele['participantsG'].options
 
     for (let i = 0; i < optionsParticipantsG.length; i++) {
         if(optionsParticipantsG[i].value === '5'){
@@ -1076,7 +1076,7 @@ window.clearGroupForm = function (form) {
 
 
 window.clearForm = function (form) {
-    let ele = form.elements
+    const ele = form.elements
     if (form.getElementsByClassName('deleteTalkButtoner')[0]) {
         form.getElementsByClassName('deleteTalkButtoner')[0].classList.add('dn')
     }
@@ -1099,12 +1099,12 @@ window.clearForm = function (form) {
 
     }
 
-    let defaultWarn = form.getElementsByClassName('default-warn')
+    const defaultWarn = form.getElementsByClassName('default-warn')
     for (let i = 0; i < defaultWarn.length; i++) {
         defaultWarn[i].classList.remove('active')
     }
 
-    let inputLabel = form.getElementsByClassName('input-label')
+    const inputLabel = form.getElementsByClassName('input-label')
     for (let i = 0; i < inputLabel.length; i++) {
         inputLabel[i].style.color = ''
     }
@@ -1157,7 +1157,7 @@ window.clearForm = function (form) {
 
 window.selectOptionByValue = function (selectOptionElement, valueForSelect) {
     if (document.body.className !== "profile" && document.body.className !== "settings_reviews") {
-        for (var i = 0; i < selectOptionElement.options.length; i++) {
+        for (let i = 0; i < selectOptionElement.options.length; i++) {
             if (selectOptionElement.options[i].value == valueForSelect) {
                 selectOptionElement.selectedIndex = i;
                 selectOptionElement.classList.add('ok')

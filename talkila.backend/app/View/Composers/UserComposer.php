@@ -14,8 +14,6 @@ class UserComposer
 
     /**
      * Create a new User composer.
-     *
-     * @param User $user
      */
     public function __construct(User $user)
     {
@@ -24,8 +22,6 @@ class UserComposer
 
     /**
      * Bind data to the view.
-     *
-     * @param View $view
      */
     public function compose(View $view)
     {

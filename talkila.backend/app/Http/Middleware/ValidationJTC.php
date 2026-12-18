@@ -12,32 +12,32 @@ class ValidationJTC
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
      * @return mixed
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!isset(Auth()->user()->id)) {
+        if (! isset(Auth()->user()->id)) {
             return redirect()->route('login');
         }
 
-        $responseLoggedInUserObject = new AuthController();
+        $responseLoggedInUserObject = new AuthController;
         $responseLoggedInUser = $responseLoggedInUserObject->user($request)->getData(true);
 
-        if (!isset(Auth()->user()->id)) {
+        if (! isset(Auth()->user()->id)) {
             Session::flash('alert-danger', 'Something went wrong!');
+
             return redirect()->route('login');
         }
 
-        if (!$responseLoggedInUser['success']) {
+        if (! $responseLoggedInUser['success']) {
             Session::flash('alert-danger', $responseLoggedInUser['message'] ?? 'Something went wrong!');
+
             return redirect()->route('login');
         }
 
         $loggedUser = $responseLoggedInUser['data'];
 
-        if(
+        if (
             $loggedUser['availability_step_basic_info'] === true &&
             $loggedUser['availability_step_talks'] === true &&
             $loggedUser['availability_step_availabilities'] === true &&
@@ -45,6 +45,7 @@ class ValidationJTC
         ) {
             return redirect()->route('courses');
         }
+
         return $next($request);
     }
 }

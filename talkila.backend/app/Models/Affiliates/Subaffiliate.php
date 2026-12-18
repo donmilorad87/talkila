@@ -15,7 +15,7 @@ class Subaffiliate extends Model
 
     const STATE = [
         'active' => '1',
-        'disabled' => '0'
+        'disabled' => '0',
     ];
 
     protected $fillable = [

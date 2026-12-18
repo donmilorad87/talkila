@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserFollowed;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserFollowedRequest
- * @package App\Http\Requests
  */
 class UpdateUserFollowedRequest extends FormRequest
 {
@@ -24,12 +22,12 @@ class UpdateUserFollowedRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'          => [
+            'user_id' => [
                 'required',
                 'integer',
             ],
@@ -37,7 +35,7 @@ class UpdateUserFollowedRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'state'            => [
+            'state' => [
                 'required',
                 'integer',
                 'max:9',

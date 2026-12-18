@@ -3,7 +3,9 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\UserVerificationRequests
@@ -15,10 +17,11 @@ use App\Scopes\UserApiScope;
  * @property string|null $request_date
  * @property string|null $approve_date
  * @property int|null $status
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \App\Models\User $user
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests query()
@@ -32,6 +35,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class UserVerificationRequests extends Models\UserVerificationRequests
@@ -41,7 +45,7 @@ class UserVerificationRequests extends Models\UserVerificationRequests
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

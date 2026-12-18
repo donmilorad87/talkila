@@ -9,6 +9,7 @@ use App\Virtual\Models\StaticProfession;
  *     type="object",
  *     title="StaticProfessionResource",
  *     description="StaticProfession resource",
+ *
  *     @OA\Xml(
  *         name="StaticProfessionResource"
  *     )

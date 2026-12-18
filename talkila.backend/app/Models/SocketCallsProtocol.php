@@ -8,8 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class SocketCallsProtocol extends Model
 {
     use HasFactory;
+
     public $timestamps = false;
+
     public $table = 'socket_calls_protocol';
+
     protected $fillable = ['socket_room_id', 'socket_participant_id', 'event', 'support_data', 'created_at'];
 
     public function room()

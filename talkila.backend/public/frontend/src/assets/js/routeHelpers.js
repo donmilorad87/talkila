@@ -6,16 +6,16 @@ export function calendarLogics() {
     //select default calendar
     if (document.getElementsByClassName('defaultCalendarSelection')[0]) {
 
-        let defaultCalendarSelection = document.getElementsByClassName('defaultCalendarSelection')
+        const defaultCalendarSelection = document.getElementsByClassName('defaultCalendarSelection')
         for (let i = 0; i < defaultCalendarSelection.length; i++) {
             defaultCalendarSelection[i].addEventListener('click', function (e) {
                 if (document.body.className !== 'book_slot') {
-                    let that = e.currentTarget
+                    const that = e.currentTarget
 
                     showLoading()
-                    let calendar_id = that.dataset.calendarId
+                    const calendar_id = that.dataset.calendarId
 
-                    let xhr = new XMLHttpRequest()
+                    const xhr = new XMLHttpRequest()
 
                     xhr.onloadstart = function () {
                         showLoading()
@@ -24,7 +24,7 @@ export function calendarLogics() {
                     xhr.onreadystatechange = function () {
 
                         if (this.readyState == 4 && this.status == 200) {
-                            let response = JSON.parse(this.response);
+                            const response = JSON.parse(this.response);
 
                             if (response.success === true) {
 
@@ -88,7 +88,7 @@ export function calendarLogics() {
 
     if (document.getElementsByClassName('gear')) {
 
-        let gears = document.getElementsByClassName('gear')
+        const gears = document.getElementsByClassName('gear')
         for (let i = 0; i < gears.length; i++) {
             gears[i].addEventListener('click', function () {
 
@@ -120,7 +120,7 @@ export function calendarLogics() {
     if (document.getElementById('connected_calendars')) {
         document.getElementById('connected_calendars').addEventListener('click', function () {
             if (document.getElementsByClassName('buttoneroKale')[0]) {
-                let buttoneroKale = document.getElementsByClassName('buttoneroKale')
+                const buttoneroKale = document.getElementsByClassName('buttoneroKale')
                 for (let i = 0; i < buttoneroKale.length; i++) {
                     if (buttoneroKale[i].dataset.opened === '1') {
                         buttoneroKale[i].click()
@@ -137,7 +137,7 @@ export function calendarLogics() {
         for (let i = 0; i < calendarStatesSwitch.length; i++) {
             calendarStatesSwitch[i].addEventListener('click', function () {
                 if (this.dataset.clicked === '0' || this.dataset.clicked === ' 0 ') {
-                    let that = this
+                    const that = this
 
 
 
@@ -174,7 +174,7 @@ export function calendarLogics() {
                     })
 
                 } else if (this.dataset.clicked === '1' || this.dataset.clicked === ' 1 ') {
-                    let that = this
+                    const that = this
 
                     if (this.dataset.pointer === 'cli') {
 
@@ -215,11 +215,11 @@ export function calendarLogics() {
 
         showLoading()
 
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
-        let url = envAppBackendUrl + '/calendar-account-state'
+        const url = envAppBackendUrl + '/calendar-account-state'
 
-        let params = {
+        const params = {
             state,
             calendar_id,
             _token: token
@@ -229,7 +229,7 @@ export function calendarLogics() {
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
                     toastify(response.message)
@@ -300,7 +300,7 @@ export function calendarLogics() {
         document.body.className === 'book_slot'
     ) {
         if (document.getElementsByClassName('clientCalendarSwitch')[0]) {
-            let clientCalendarSwitch = document.getElementsByClassName('clientCalendarSwitch')
+            const clientCalendarSwitch = document.getElementsByClassName('clientCalendarSwitch')
 
             for (let i = 0; i < clientCalendarSwitch.length; i++) {
                 clientCalendarSwitch[i].addEventListener('click', function () {
@@ -316,7 +316,7 @@ export function calendarLogics() {
     //logics for turn off and turn on particular cale
 
     if (document.getElementsByClassName('caleSwitchesCheckers')[0]) {
-        let caleSwitchesCheckers = document.getElementsByClassName('caleSwitchesCheckers')
+        const caleSwitchesCheckers = document.getElementsByClassName('caleSwitchesCheckers')
         for (let i = 0; i < caleSwitchesCheckers.length; i++) {
             caleSwitchesCheckers[i].addEventListener('click', function () {
                 if (this.dataset.clicked === '0' || this.dataset.clicked === ' 0 ') {
@@ -337,11 +337,11 @@ export function calendarLogics() {
 
         showLoading()
 
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
-        let url = envAppBackendUrl + '/calendar-state'
+        const url = envAppBackendUrl + '/calendar-state'
 
-        let params = {
+        const params = {
             state,
             calendar_id,
             _token: token
@@ -351,14 +351,14 @@ export function calendarLogics() {
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
 
                     if (document.body.className === 'book_slot') {
 
                         if (document.getElementsByClassName('calendarFunnelHighlightingState')[0]) {
-                            let calendarFunnelHighlightingState = document.getElementsByClassName('calendarFunnelHighlightingState')[0]
+                            const calendarFunnelHighlightingState = document.getElementsByClassName('calendarFunnelHighlightingState')[0]
 
                             calendarFunnelHighlightingState.addEventListener('click', function () {
                                 if (calendarFunnelHighlightingState.dataset.clicked === '1') {
@@ -422,15 +422,15 @@ export function calendarLogics() {
 
         showLoading()
 
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
-        let url = envAppBackendUrl + '/supplier-availabilities/' + document.getElementsByClassName('dataTalkId')[0]?.dataset.talkId ?? 0
+        const url = envAppBackendUrl + '/supplier-availabilities/' + document.getElementsByClassName('dataTalkId')[0]?.dataset.talkId ?? 0
 
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
 
@@ -487,23 +487,23 @@ export function acceptFollowRequest(e) {
 
     e.preventDefault()
     showLoading()
-    let target = e.currentTarget
-    let xhr = new XMLHttpRequest()
-    let url = envAppBackendUrl + '/accept-follow-request/' + target.dataset.userId
+    const target = e.currentTarget
+    const xhr = new XMLHttpRequest()
+    const url = envAppBackendUrl + '/accept-follow-request/' + target.dataset.userId
 
-    let params = {
+    const params = {
         '_token': token
     }
 
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
                 toastify(response.message)
 
-                let parent = target.parentElement.parentElement.parentElement
+                const parent = target.parentElement.parentElement.parentElement
                 parent.style.scale = '0'
                 parent.style.opacity = '0'
 
@@ -511,30 +511,30 @@ export function acceptFollowRequest(e) {
                 setTimeout(function () {
 
                     if (!document.getElementById('privateFollowersContainer')) {
-                        let privateFollowersContainer = document.createElement('div')
+                        const privateFollowersContainer = document.createElement('div')
                         privateFollowersContainer.id = 'privateFollowersContainer'
 
-                        let privateFollowersContainerHeadline = document.createElement('h5')
+                        const privateFollowersContainerHeadline = document.createElement('h5')
                         privateFollowersContainerHeadline.textContent = getPoTranslate('PRIVATE_FOLLOWERS')
 
                         privateFollowersContainer.append(privateFollowersContainerHeadline)
 
-                        let privateFollowersContainerItems = document.createElement('div')
+                        const privateFollowersContainerItems = document.createElement('div')
                         privateFollowersContainerItems.id = 'privateFollowersContainerItems'
 
-                        let privateFollowersContainerDivContainer = createPrivateFollowerContainer(target, parent)
+                        const privateFollowersContainerDivContainer = createPrivateFollowerContainer(target, parent)
 
                         privateFollowersContainerItems.append(privateFollowersContainerDivContainer)
 
                         privateFollowersContainer.append(privateFollowersContainerItems)
 
-                        let privateFollowersHr = document.createElement('hr')
+                        const privateFollowersHr = document.createElement('hr')
                         privateFollowersHr.className = 'pr24'
 
                         document.getElementById('fallowingPageMainCont').append(privateFollowersContainer)
                     } else {
 
-                        let privateFollowersContainerDivContainer = createPrivateFollowerContainer(target, parent)
+                        const privateFollowersContainerDivContainer = createPrivateFollowerContainer(target, parent)
 
                         document.getElementById('privateFollowersContainerItems').append(privateFollowersContainerDivContainer)
 
@@ -586,33 +586,33 @@ class SubmitAcceptPrivateFallowing extends Error {
 
 function createPrivateFollowerContainer(clickedElement, parent) {
 
-    let privateFollowersContainerDivContainer = document.createElement('div')
+    const privateFollowersContainerDivContainer = document.createElement('div')
     privateFollowersContainerDivContainer.className = 'df aic w-100 followRequestContainer g1rem mb16'
 
-    let privateFollowersContainerDivContainerFirstDiv = document.createElement('div')
+    const privateFollowersContainerDivContainerFirstDiv = document.createElement('div')
     privateFollowersContainerDivContainerFirstDiv.className = 'df aic jcc br12 oh mh82'
     privateFollowersContainerDivContainerFirstDiv.innerHTML = parent.getElementsByClassName('mh82')[0].innerHTML
 
     privateFollowersContainerDivContainer.append(privateFollowersContainerDivContainerFirstDiv)
 
 
-    let privateFollowersContainerDivContainerSeccondDiv = document.createElement('div')
+    const privateFollowersContainerDivContainerSeccondDiv = document.createElement('div')
     privateFollowersContainerDivContainerSeccondDiv.className = 'df fdc aic jcsa w-100'
 
     privateFollowersContainerDivContainer.append(privateFollowersContainerDivContainerSeccondDiv)
 
-    let privateFollowersContainerDivContainerSeccondDivP = document.createElement('p')
+    const privateFollowersContainerDivContainerSeccondDivP = document.createElement('p')
     privateFollowersContainerDivContainerSeccondDivP.className = 'df jcfs w-100 mb0 pendingFallowersName'
     privateFollowersContainerDivContainerSeccondDivP.innerHTML = parent.getElementsByClassName('pendingFallowersName')[0].innerHTML
 
     privateFollowersContainerDivContainerSeccondDiv.append(privateFollowersContainerDivContainerSeccondDivP)
 
-    let privateFollowersContainerDivContainerSeccondDivDiv = document.createElement('p')
+    const privateFollowersContainerDivContainerSeccondDivDiv = document.createElement('p')
     privateFollowersContainerDivContainerSeccondDivDiv.className = 'df aic jcfs w-100'
 
     privateFollowersContainerDivContainerSeccondDiv.append(privateFollowersContainerDivContainerSeccondDivDiv)
 
-    let privateFollowersContainerDivContainerSeccondDivDivButton = document.createElement('button')
+    const privateFollowersContainerDivContainerSeccondDivDivButton = document.createElement('button')
     privateFollowersContainerDivContainerSeccondDivDivButton.className = 'btn hollow mr8 lh24 h40 removeUserFromFollowingList'
     privateFollowersContainerDivContainerSeccondDivDivButton.dataset.userId = clickedElement.dataset.userId
     privateFollowersContainerDivContainerSeccondDivDivButton.textContent = getPoTranslate('REMOVE')
@@ -627,7 +627,7 @@ function createPrivateFollowerContainer(clickedElement, parent) {
         if (document.getElementById('privatePendingContainer').getElementsByClassName('followRequestContainer').length === 0) {
             document.getElementById('privatePendingContainer').innerHTML = ''
         } else {
-            let numberOfFollowers = document.getElementsByClassName('numberOfFollowers')
+            const numberOfFollowers = document.getElementsByClassName('numberOfFollowers')
             for (let i = 0; i < numberOfFollowers.length; i++) {
                 numberOfFollowers[i].textContent = parseInt(numberOfFollowers[i].textContent) - 1
 
@@ -642,11 +642,11 @@ export function removePrivateFollower(e) {
 
     e.preventDefault()
     showLoading()
-    let target = e.currentTarget
-    let xhr = new XMLHttpRequest()
-    let url = envAppBackendUrl + '/remove-follow-requests/' + target.dataset.userId
+    const target = e.currentTarget
+    const xhr = new XMLHttpRequest()
+    const url = envAppBackendUrl + '/remove-follow-requests/' + target.dataset.userId
 
-    let params = {
+    const params = {
         '_token': token,
         'teacher_cancel': true
     }
@@ -654,12 +654,12 @@ export function removePrivateFollower(e) {
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
                 toastify(response.message)
 
-                let parent = target.parentElement.parentElement.parentElement
+                const parent = target.parentElement.parentElement.parentElement
                 parent.style.scale = '0'
                 parent.style.opacity = '0'
                 setTimeout(function () {
@@ -712,7 +712,7 @@ export function followUnfollowUserOptions() {
 
     //put follow events on profile page
 
-    let follow_user = document.getElementsByClassName('profile-follow__follow')
+    const follow_user = document.getElementsByClassName('profile-follow__follow')
 
     for (let i = 0; i < follow_user.length; i++) {
         if (typeof follow_user[i].dataset.eventAdded === 'undefined') {
@@ -738,16 +738,16 @@ export function followUnfollowUserOptions() {
 
 export function unfallowFunction(e, t) {
 
-    let target = t ? e : e.currentTarget
+    const target = t ? e : e.currentTarget
 
-    let userId = t ? target.dataset.user : target.dataset.user
+    const userId = t ? target.dataset.user : target.dataset.user
 
 
     //Route::post('/remove-follow-requests/{id}', [UserFollowedApiController::class, 'removeFollow']);
-    let url = envAppBackendUrl + '/unfollow-user-request/' + userId
-    let xhr = new XMLHttpRequest();
+    const url = envAppBackendUrl + '/unfollow-user-request/' + userId
+    const xhr = new XMLHttpRequest();
 
-    let data = {
+    const data = {
         '_token': document.querySelector('meta[name="csrf-token"]').content
     };
 
@@ -758,7 +758,7 @@ export function unfallowFunction(e, t) {
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
                 if (document.body.className === "favorites_users") {
@@ -767,7 +767,7 @@ export function unfallowFunction(e, t) {
 
                     if (target.dataset.device === "desktop") {
                         target.closest('.favorites_holder').remove()
-                        let heartSvgs = document.getElementsByClassName('heartSvg')
+                        const heartSvgs = document.getElementsByClassName('heartSvg')
                         for (let i = 0; i < heartSvgs.length; i++) {
                             if (heartSvgs[i].dataset.user === target.dataset.user) {
                                 heartSvgs[i].closest('.pBottomItemsSearch').remove()
@@ -775,12 +775,12 @@ export function unfallowFunction(e, t) {
                         }
 
                         if (document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('favorites_holder').length === 0) {
-                            let isShowMoreOnThePage = document.getElementsByClassName('favoritesShowMore')
+                            const isShowMoreOnThePage = document.getElementsByClassName('favoritesShowMore')
 
                             for (let i = 0; i < isShowMoreOnThePage.length; i++) {
                                 if (isShowMoreOnThePage[i].classList.contains('dn')) {
 
-                                    let showNoFavorites = document.getElementsByClassName('no-found-heading')
+                                    const showNoFavorites = document.getElementsByClassName('no-found-heading')
                                     for (let i = 0; i < showNoFavorites.length; i++) {
                                         showNoFavorites[i].classList.remove('dn')
                                     }
@@ -803,7 +803,7 @@ export function unfallowFunction(e, t) {
                         }
                     } else if (target.dataset.device === "mobile") {
                         target.closest('.pBottomItemsSearch').remove()
-                        let unfollow_user = document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('profile-follow__unfollow')
+                        const unfollow_user = document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('profile-follow__unfollow')
                         for (let i = 0; i < unfollow_user.length; i++) {
                             if (unfollow_user[i].dataset.user === target.dataset.user) {
                                 unfollow_user[i].closest('.favorites_holder').remove()
@@ -812,12 +812,12 @@ export function unfallowFunction(e, t) {
 
 
                         if (document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('favorites_holder').length === 0) {
-                            let isShowMoreOnThePage = document.getElementsByClassName('favoritesShowMore')
+                            const isShowMoreOnThePage = document.getElementsByClassName('favoritesShowMore')
 
                             for (let i = 0; i < isShowMoreOnThePage.length; i++) {
                                 if (isShowMoreOnThePage[i].classList.contains('dn')) {
 
-                                    let showNoFavorites = document.getElementsByClassName('no-found-heading')
+                                    const showNoFavorites = document.getElementsByClassName('no-found-heading')
                                     for (let i = 0; i < showNoFavorites.length; i++) {
                                         showNoFavorites[i].classList.remove('dn')
                                     }
@@ -888,14 +888,14 @@ export function unfallowFunction(e, t) {
 
                 } else if (document.body.className === "profile") {
 
-                    let faworiteButtonsConts = document.getElementsByClassName('fallowFavCont')
+                    const faworiteButtonsConts = document.getElementsByClassName('fallowFavCont')
                     for (let i = 0; i < faworiteButtonsConts.length; i++) {
                         if (faworiteButtonsConts[i].getElementsByTagName('button')[0]) {
-                            let targetButton = faworiteButtonsConts[i].getElementsByTagName('button')[0]
+                            const targetButton = faworiteButtonsConts[i].getElementsByTagName('button')[0]
 
                             if (targetButton.parentElement) {
-                                let parent = targetButton.parentElement
-                                let target = targetButton
+                                const parent = targetButton.parentElement
+                                const target = targetButton
                                 target.removeEventListener('click', unfallowFunction)
                                 targetButton.remove()
 
@@ -919,7 +919,7 @@ export function unfallowFunction(e, t) {
                     }
 
 
-                    let folowerS = document.getElementsByClassName('profile-follow__count')
+                    const folowerS = document.getElementsByClassName('profile-follow__count')
                     for (let i = 0; i < folowerS.length; i++) {
                         folowerS[i].textContent = parseInt(folowerS[i].textContent) - 1
 
@@ -929,10 +929,10 @@ export function unfallowFunction(e, t) {
                     hideLoading()
                 } else {
 
-                    let parent = e.target.parentElement
-                    let userId = e.target.dataset.user
+                    const parent = e.target.parentElement
+                    const userId = e.target.dataset.user
                     e.target.remove()
-                    let fallowingButton = document.createElement('button')
+                    const fallowingButton = document.createElement('button')
                     fallowingButton.className = "button extended expanded secondary profile-follow__follow w-100"
                     fallowingButton.dataset.user = userId
 
@@ -974,7 +974,7 @@ export function unfallowFunction(e, t) {
 
 export function followFunction(e, t) {
 
-    let target = t ? e : e.currentTarget
+    const target = t ? e : e.currentTarget
 
     let userId
     if (document.body.className !== 'talk_details') {
@@ -985,10 +985,10 @@ export function followFunction(e, t) {
 
 
     //Route::post('/remove-follow-requests/{id}', [UserFollowedApiController::class, 'removeFollow']);
-    let url = envAppBackendUrl + '/follow-user-request/' + userId
-    let xhr = new XMLHttpRequest();
+    const url = envAppBackendUrl + '/follow-user-request/' + userId
+    const xhr = new XMLHttpRequest();
 
-    let data = {
+    const data = {
         '_token': token
     };
 
@@ -999,19 +999,19 @@ export function followFunction(e, t) {
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
             if (document.body.className === "profile") {
 
-                let faworiteButtonsConts = document.getElementsByClassName('fallowFavCont')
+                const faworiteButtonsConts = document.getElementsByClassName('fallowFavCont')
                 for (let i = 0; i < faworiteButtonsConts.length; i++) {
 
 
                     if (faworiteButtonsConts[i].getElementsByTagName('button')[0]) {
-                        let targetButton = faworiteButtonsConts[i].getElementsByTagName('button')[0]
+                        const targetButton = faworiteButtonsConts[i].getElementsByTagName('button')[0]
 
 
-                        let parent = targetButton.parentElement
-                        let target = targetButton
+                        const parent = targetButton.parentElement
+                        const target = targetButton
 
                         targetButton.remove()
                         target.removeEventListener('click', followFunction)
@@ -1044,7 +1044,7 @@ export function followFunction(e, t) {
                 }
                 if (!target.dataset.private) {
 
-                    let folowerS = document.getElementsByClassName('profile-follow__count')[0]
+                    const folowerS = document.getElementsByClassName('profile-follow__count')[0]
 
                     folowerS.textContent = parseInt(folowerS.textContent) + 1
                 }
@@ -1054,10 +1054,10 @@ export function followFunction(e, t) {
                 hideLoading()
 
             } else {
-                let parent = e.target.parentElement
-                let userId = e.target.dataset.user
+                const parent = e.target.parentElement
+                const userId = e.target.dataset.user
                 e.target.remove()
-                let fallowingButton = document.createElement('button')
+                const fallowingButton = document.createElement('button')
                 fallowingButton.className = "button extended expanded profile-follow__unfollow w-100"
                 fallowingButton.dataset.user = userId
 
@@ -1095,9 +1095,9 @@ export function followFunction(e, t) {
 
 
 export function showMoreFavoriteUsers() {
-    let offsetAdd = parseInt(document.getElementById('default_favorites_show_more_users').value)
-    var offset = 0
-    let favoritesShowMores = document.getElementsByClassName('favoritesShowMore')
+    const offsetAdd = parseInt(document.getElementById('default_favorites_show_more_users').value)
+    let offset = 0
+    const favoritesShowMores = document.getElementsByClassName('favoritesShowMore')
     for (let i = 0; i < favoritesShowMores.length; i++) {
         favoritesShowMores[i].addEventListener('click', function () {
             showLoading()
@@ -1149,7 +1149,7 @@ export function showMoreFavoriteUsers() {
 
                 if ((offset + offsetAdd) >= response.total_users) {
                     if (document.getElementsByClassName('favoritesShowMore')[0]) {
-                        let favoritesShowMore = document.getElementsByClassName('favoritesShowMore')
+                        const favoritesShowMore = document.getElementsByClassName('favoritesShowMore')
                         for (let i = 0; i < favoritesShowMore.length; i++) {
                             favoritesShowMore[i].classList.add('dn')
 
@@ -1175,7 +1175,7 @@ export function showMoreFavoriteUsers() {
                     } else {
 
                         if (document.getElementsByClassName('favoritesShowMore')[0]) {
-                            let favoritesShowMore = document.getElementsByClassName('favoritesShowMore')
+                            const favoritesShowMore = document.getElementsByClassName('favoritesShowMore')
                             for (let i = 0; i < favoritesShowMore.length; i++) {
                                 favoritesShowMore[i].classList.add('dn')
 
@@ -1206,9 +1206,9 @@ export function showMoreFavoriteUsers() {
 
 function addUserItemsToList2(responseHtml) {
 
-    let addUser = document.createElement('div')
+    const addUser = document.createElement('div')
     addUser.innerHTML = responseHtml
-    let htmlLayout = addUser.getElementsByClassName('pBottomItemsSearch')[0]
+    const htmlLayout = addUser.getElementsByClassName('pBottomItemsSearch')[0]
 
     document.getElementsByClassName('thxer')[0].append(htmlLayout)
     /*  document.getElementsByClassName('thxer')[0].innerHTML += responseHtml */
@@ -1242,19 +1242,19 @@ export function showHideCalendarBigSmall() {
 }
 function addUserItemsToList(responseHtml) {
 
-    let html = document.createElement('div')
+    const html = document.createElement('div')
 
     html.innerHTML = responseHtml
-    let htmlGrid = html.getElementsByClassName('grid-x')
+    const htmlGrid = html.getElementsByClassName('grid-x')
 
-    let helper = htmlGrid
+    const helper = htmlGrid
 
     for (let i = 0; i < helper.length; i++) {
 
-        let favItem = document.createElement('div')
+        const favItem = document.createElement('div')
         favItem.className = 'fav-item favorites_holder'
 
-        let cln = htmlGrid[i].cloneNode(true);
+        const cln = htmlGrid[i].cloneNode(true);
 
         favItem.insertBefore(cln, favItem.firstChild)
         document.getElementsByClassName('tabDeskFavUsers')[0].insertBefore(favItem, document.getElementsByClassName('tabDeskFavUsers')[0].getElementsByClassName('no-found-heading')[0])
@@ -1301,9 +1301,9 @@ function getFilterObj(filter, pointer, secPointer) {
     }
 
 
-    let durationFilters = document.getElementById('durationFilters').getElementsByTagName('input')
+    const durationFilters = document.getElementById('durationFilters').getElementsByTagName('input')
 
-    let arrayFiltersHelper = []
+    const arrayFiltersHelper = []
 
     for (let i = 0; i < durationFilters.length; i++) {
         if (durationFilters[i].checked) {
@@ -1311,23 +1311,23 @@ function getFilterObj(filter, pointer, secPointer) {
         }
     }
 
-    let availabilityFilters = document.getElementById('availabilityFilters').getElementsByTagName('input')
+    const availabilityFilters = document.getElementById('availabilityFilters').getElementsByTagName('input')
 
-    let availabilityFiltersObject = {}
+    const availabilityFiltersObject = {}
     for (let i = 0; i < availabilityFilters.length; i++) {
 
         availabilityFiltersObject[availabilityFilters[i].dataset.day] = availabilityFilters[i].checked
     }
 
-    let priceFilters = document.getElementById('priceFilters').getElementsByTagName('input')
-    let priceFiltersPriceFiltersObject = {}
+    const priceFilters = document.getElementById('priceFilters').getElementsByTagName('input')
+    const priceFiltersPriceFiltersObject = {}
     for (let i = 0; i < priceFilters.length; i++) {
         priceFiltersPriceFiltersObject[priceFilters[i].dataset.pricerange] = priceFilters[i].checked
     }
 
-    let talkTypeFilters = document.getElementById('typeFilters').getElementsByTagName('input')
+    const talkTypeFilters = document.getElementById('typeFilters').getElementsByTagName('input')
 
-    let talkTypeFiltersObject = {}
+    const talkTypeFiltersObject = {}
     for (let i = 0; i < talkTypeFilters.length; i++) {
         talkTypeFiltersObject[talkTypeFilters[i].dataset.type] = talkTypeFilters[i].checked
     }
@@ -1373,9 +1373,9 @@ function showMoreTeacherTalksOne(element) {
     element.addEventListener('click', function () {
 
 
-        let teacher = this.dataset.teacher
+        const teacher = this.dataset.teacher
         if (this.getElementsByTagName('span')[0].classList.contains('showLess')) {
-            let courseItems = this.parentElement.getElementsByClassName('course-item')
+            const courseItems = this.parentElement.getElementsByClassName('course-item')
 
             for (let i = courseItems.length - 1; i >= 0; i--) {
                 if (i > 1) {
@@ -1398,7 +1398,7 @@ function showMoreTeacherTalksOne(element) {
 
     function displayTalks(clickedElement, teacher, filter, limit, helper) {
 
-        let f = getFilterObj(filter)
+        const f = getFilterObj(filter)
 
         ajax({
             type: 'GET',
@@ -1418,7 +1418,7 @@ function showMoreTeacherTalksOne(element) {
             },
             success: function (response) {
 
-                let html2 = stringToHTML(response.html, clickedElement.dataset.teacher)
+                const html2 = stringToHTML(response.html, clickedElement.dataset.teacher)
 
                 showMoreTalksSearch(clickedElement, html2, helper)
 
@@ -1445,7 +1445,7 @@ function showMoreTalksSearch(clickedElement, html, helper) {
 
         if (!helper) {
 
-            let showLess = html.getElementsByClassName('show-more-teacher-talks')[0].getElementsByTagName('span')[0]
+            const showLess = html.getElementsByClassName('show-more-teacher-talks')[0].getElementsByTagName('span')[0]
 
             showLess.classList.add('showLess')
             showLess.dataset.teacher = clickedElement.dataset.teacher
@@ -1470,7 +1470,7 @@ Element.prototype.scrollIntoViewPromise = function (options) {
     this.scrollIntoView(options);
 
     // I create a variable that can be read inside the returned object ({ then: f() }) to expose the current element
-    let parent = this;
+    const parent = this;
 
     // I return an object with just a property inside called then
     // then contains a function which accept a function as parameter that will be execute when the scroll ends
@@ -1478,7 +1478,7 @@ Element.prototype.scrollIntoViewPromise = function (options) {
         then: function (x) {
             // Check out https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API for more informations
             const intersectionObserver = new IntersectionObserver((entries) => {
-                let [entry] = entries;
+                const [entry] = entries;
 
                 // When the scroll ends (when our element is inside the screen)
                 if (entry.isIntersecting) {
@@ -1499,17 +1499,17 @@ Element.prototype.scrollIntoViewPromise = function (options) {
 
 
 
-let stringToHTML = function (str) {
-    let parser = new DOMParser()
-    let doc = parser.parseFromString(str, 'text/html')
+const stringToHTML = function (str) {
+    const parser = new DOMParser()
+    const doc = parser.parseFromString(str, 'text/html')
 
     return doc.body.getElementsByClassName('favorites_holder')[0]
 }
 
 
 export function showMoreNotifications() {
-    let total = document.getElementById("total_notifications_count").value
-    let limiter = parseInt(document.getElementById('default_notifications_count_show_more').value)
+    const total = document.getElementById("total_notifications_count").value
+    const limiter = parseInt(document.getElementById('default_notifications_count_show_more').value)
     let limit = limiter
 
     for (const button of document.getElementsByClassName('showMoreNotification')) {

@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreSuggestionsHomeScreenRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreSuggestionsHomeScreenRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreSuggestionsHomeScreenRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreSuggestionsHomeScreenRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreSuggestionsHomeScreenRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -88,10 +77,7 @@ class StoreSuggestionsHomeScreenRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
 }

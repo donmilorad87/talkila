@@ -1,12 +1,13 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
 use App\Models\StaticMetric;
 use App\Models\User;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 
-$factory->define(StaticMetric::class, function (Faker $faker) use($factory) {
+$factory->define(StaticMetric::class, function (Faker $faker) use ($factory) {
     return [
         'follower' => $faker->numberBetween($min = 1, $max = 500),
         'reviews' => $faker->numberBetween($min = 1, $max = 500),

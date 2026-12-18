@@ -1,14 +1,14 @@
 function optionButton() {
-    let optionButtons = document.getElementsByClassName('optionButton')
+    const optionButtons = document.getElementsByClassName('optionButton')
     for (let i = 0; i < optionButtons.length; i++) {
         optionButtons[i].addEventListener('click', window.clickOnOptionButton)
         if (optionButtons[i].getElementsByClassName('showCancelAppointment')[0]) {
             optionButtons[i].getElementsByClassName('showCancelAppointment')[0].addEventListener('click', function (e) {
                 e.preventDefault()
 
-                let clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
+                const clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
 
-                let popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
+                const popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
 
 
             })
@@ -18,16 +18,16 @@ function optionButton() {
 }
 
 function optionButton2() {
-    let optionButtons = document.getElementsByClassName('optionButton')
+    const optionButtons = document.getElementsByClassName('optionButton')
     for (let i = 0; i < optionButtons.length; i++) {
         optionButtons[i].addEventListener('click', window.clickOnOptionButton)
         if (optionButtons[i].getElementsByClassName('showCancelAppointment')[0]) {
             optionButtons[i].getElementsByClassName('showCancelAppointment')[0].addEventListener('click', function (e) {
                 e.preventDefault()
 
-                let clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
+                const clasNameDetails = this.parentElement.parentElement.parentElement.parentElement.parentElement.dataset.popup.replace(/\D/g, '');
 
-                let popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
+                const popup = this.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.parentElement.getElementsByClassName('cancelAppointment-' + clasNameDetails)[0]
 
 
             })
@@ -71,7 +71,7 @@ window.clickOnOptionButton = function (e) {
                 e.currentTarget.getElementsByTagName('ul')[0].style.display = 'block'
                 e.currentTarget.dataset.opened = 1
 
-                let that = e.currentTarget
+                const that = e.currentTarget
                 setTimeout(function () {
 
                     that.getElementsByTagName('ul')[0].style.top = '40px'
@@ -109,7 +109,7 @@ function escapeQuit(e) {
 
 function checkIfIsInOptionButton2(event) {
     try {
-        let isClickInside = window.optionClicked.contains(event.currentTarget)
+        const isClickInside = window.optionClicked.contains(event.currentTarget)
         if (!isClickInside && window.optionClicked.parentNode !== event.currentTarget) {
             window.closeOptionButtons(window.optionClicked)
         }
@@ -122,7 +122,7 @@ function checkIfIsInOptionButton2(event) {
 
 function checkIfIsInOptionButton(event) {
     try {
-        let isClickInside = window.optionClicked.contains(event.currentTarget)
+        const isClickInside = window.optionClicked.contains(event.currentTarget)
         if (!isClickInside && window.optionClicked.parentNode !== event.currentTarget) {
             window.closeOptionButtons(window.optionClicked)
         }
@@ -135,7 +135,7 @@ function checkIfIsInOptionButton(event) {
 
 function checkIfIsInOptionButton2(e){
 
-    let that = document.getElementsByClassName('optionButton')[0]
+    const that = document.getElementsByClassName('optionButton')[0]
     if(
         e.currentTarget !== that &&
         e.currentTarget !== that.getElementsByTagName('ul')[0] &&
@@ -174,7 +174,7 @@ window.closeOptionButtons = function (x = document.getElementsByClassName('optio
 }
 
 function closeAllOptions() {
-    let optionButtons = document.getElementsByClassName('optionButton')
+    const optionButtons = document.getElementsByClassName('optionButton')
     for (let i = 0; i < optionButtons.length; i++) {
         if (optionButtons[i].dataset.opened === "1") {
             closeOptionButtons(optionButtons[i].getElementsByTagName('ul')[0])
@@ -183,7 +183,7 @@ function closeAllOptions() {
 }
 
 function removeEventsFromOptionButtons() {
-    let optionButtons = document.getElementsByClassName('optionButton')
+    const optionButtons = document.getElementsByClassName('optionButton')
 
     for (let i = 0; i < optionButtons; i++) {
         optionButtons[i].removeEventListener('click', window.clickOnOptionButton)

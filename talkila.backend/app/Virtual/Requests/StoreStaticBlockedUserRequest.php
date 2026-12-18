@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreStaticBlockedUserRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreStaticBlockedUserRequest
      *
      * @var string
      */
-
     public $email;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreStaticBlockedUserRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreStaticBlockedUserRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -75,8 +66,5 @@ class StoreStaticBlockedUserRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

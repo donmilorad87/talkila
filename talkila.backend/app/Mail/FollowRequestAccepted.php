@@ -11,7 +11,6 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Class WelcomeEmail
- * @package App\Mail
  */
 class FollowRequestAccepted extends Mailable
 {
@@ -28,7 +27,7 @@ class FollowRequestAccepted extends Mailable
      */
     public function __construct($email, $username)
     {
-        $this->email    = $email;
+        $this->email = $email;
         $this->username = $username;
     }
 
@@ -41,8 +40,8 @@ class FollowRequestAccepted extends Mailable
     {
         $address = 'mail@talkila.com';
         $subject = __('FOLLOW_REQUEST_ACCEPTED_SUBJECT', ['username' => $this->username]);
-        $name    = 'Talkila';
-        $url     = config('app.frontend_url') . '/' . $this->username;
+        $name = 'Talkila';
+        $url = config('app.frontend_url').'/'.$this->username;
         $message = $this->getMessage($url);
 
         EmailHistoriesLogController::createHistoryEmailLog($this->email, $subject, $message);
@@ -52,16 +51,16 @@ class FollowRequestAccepted extends Mailable
             ->subject($subject)
             ->with([
                 'username' => $this->username,
-                'url'      => $url,
+                'url' => $url,
             ]);
     }
 
     public function getMessage($url)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.follow_request_accepted', [
+        $html = $markdown->render('emails.follow_request_accepted', [
             'username' => $this->username,
-            'url'      => $url,
+            'url' => $url,
         ]);
 
         return $html;

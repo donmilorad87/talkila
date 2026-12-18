@@ -9,6 +9,7 @@ use App\Virtual\Models\CallsCancellationReason;
  *     type="object",
  *     title="CallsCancellationReasonResource",
  *     description="CallsCancellationReason resource",
+ *
  *     @OA\Xml(
  *         name="CallsCancellationReasonResource"
  *     )

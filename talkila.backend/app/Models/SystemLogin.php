@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\SystemLogin
@@ -13,11 +14,12 @@ use \DateTimeInterface;
  * @property int $id
  * @property int|null $login_type
  * @property int|null $type
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin newQuery()
  * @method static \Illuminate\Database\Query\Builder|SystemLogin onlyTrashed()
@@ -31,11 +33,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|SystemLogin whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|SystemLogin withTrashed()
  * @method static \Illuminate\Database\Query\Builder|SystemLogin withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class SystemLogin extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'system_logins';
 

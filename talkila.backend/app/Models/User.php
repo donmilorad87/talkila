@@ -42,7 +42,7 @@ use Log;
 
 class User extends Authenticatable
 {
-    use SoftDeletes, Notifiable, HasApiTokens, Billable, Serializable;
+    use Billable, HasApiTokens, Notifiable, Serializable, SoftDeletes;
 
     public $table = 'users';
 
@@ -141,19 +141,19 @@ class User extends Authenticatable
     ];
 
     const TYPE = [
-        'client'   => '1',
+        'client' => '1',
         'supplier' => '2',
     ];
 
     const STATE = [
         'not_activated' => '0',
-        'approved'      => '1',
-        'spam'          => '2',
-        'deactivated'   => '3',
+        'approved' => '1',
+        'spam' => '2',
+        'deactivated' => '3',
     ];
 
     const VISIBILITY = [
-        'open'    => '1',
+        'open' => '1',
         'private' => '2',
     ];
 
@@ -175,14 +175,14 @@ class User extends Authenticatable
 
     const LOGIN_TYPE = [
         'standard' => '1',
-        'gmail'    => '2',
+        'gmail' => '2',
         'facebook' => '3',
-        'apple'    => '4',
-        'github'   => '5',
+        'apple' => '4',
+        'github' => '5',
         'linkedin' => '6',
         'microsoft' => '7',
-        'x'         => '8',
-        'yahoo'     => '9',
+        'x' => '8',
+        'yahoo' => '9',
         'instagram' => '10',
     ];
 
@@ -216,15 +216,15 @@ class User extends Authenticatable
 
         self::created(function (User $user) {
             if (auth()->check()) {
-                $user->verified    = 1;
-                $user->verified_at = Carbon::now()->format(config('panel.date_format') . ' ' . config('panel.time_format'));
+                $user->verified = 1;
+                $user->verified_at = Carbon::now()->format(config('panel.date_format').' '.config('panel.time_format'));
                 $user->save();
-            } elseif (!$user->verification_token) {
-                $token     = Str::random(64);
+            } elseif (! $user->verification_token) {
+                $token = Str::random(64);
                 $usedToken = User::where('verification_token', $token)->first();
 
                 while ($usedToken) {
-                    $token     = Str::random(64);
+                    $token = Str::random(64);
                     $usedToken = User::where('verification_token', $token)->first();
                 }
 
@@ -233,7 +233,7 @@ class User extends Authenticatable
 
                 $registrationRole = config('panel.registration_default_role');
 
-                if (!$user->roles()->get()->contains($registrationRole)) {
+                if (! $user->roles()->get()->contains($registrationRole)) {
                     $user->roles()->attach($registrationRole);
                 }
             }
@@ -244,9 +244,9 @@ class User extends Authenticatable
                 ],
                 [
                     'countries_id' => Country::GERMANY,
-                    'email'        => $user->email,
+                    'email' => $user->email,
                     'company_name' => $user->name,
-                    'user_id'      => $user->id,
+                    'user_id' => $user->id,
                 ]
             );
 
@@ -517,8 +517,6 @@ class User extends Authenticatable
 
     /**
      * PayPal accounts that belong to the user.
-     *
-     * @return HasMany
      */
     public function paypalAccounts(): HasMany
     {
@@ -527,8 +525,6 @@ class User extends Authenticatable
 
     /**
      * Calendar Tokens that belong to the user.
-     *
-     * @return HasMany
      */
     public function calendarAccounts(): HasMany
     {
@@ -537,8 +533,6 @@ class User extends Authenticatable
 
     /**
      * Calendars that belong to the user.
-     *
-     * @return HasMany
      */
     public function calendars(): HasMany
     {
@@ -547,8 +541,6 @@ class User extends Authenticatable
 
     /**
      * Events that the user owns.
-     *
-     * @return BelongsToMany
      */
     public function events(): BelongsToMany
     {
@@ -646,8 +638,6 @@ class User extends Authenticatable
 
     /**
      * Email Change requests that belong to the user.
-     *
-     * @return HasMany
      */
     public function emailChanges(): HasMany
     {
@@ -656,8 +646,6 @@ class User extends Authenticatable
 
     /**
      * Emails that the user has received.
-     *
-     * @return HasMany
      */
     public function receivedEmailHistory(): HasMany
     {
@@ -666,8 +654,6 @@ class User extends Authenticatable
 
     /**
      * Emails that the user has sent.
-     *
-     * @return HasMany
      */
     public function sentEmailHistory(): HasMany
     {
@@ -676,8 +662,6 @@ class User extends Authenticatable
 
     /**
      * Socket participation's that the user was a part of.
-     *
-     * @return HasMany
      */
     public function socketParticipants(): HasMany
     {
@@ -696,8 +680,6 @@ class User extends Authenticatable
 
     /**
      * Profile Verifications that the user has requested.
-     *
-     * @return HasMany
      */
     public function profileVerificationRequests(): HasMany
     {
@@ -714,8 +696,6 @@ class User extends Authenticatable
 
     /**
      * Image Verifications that the user has requested.
-     *
-     * @return HasMany
      */
     public function imageVerificationRequests(): HasMany
     {
@@ -724,8 +704,6 @@ class User extends Authenticatable
 
     /**
      * Slots that the user has booked.
-     *
-     * @return HasMany
      */
     public function bookedSlots(): HasMany
     {
@@ -734,8 +712,6 @@ class User extends Authenticatable
 
     /**
      * User App permissions of the User.
-     *
-     * @return HasMany
      */
     public function additionalInfo(): HasMany
     {
@@ -744,8 +720,6 @@ class User extends Authenticatable
 
     /**
      * Partner that owns the User.
-     *
-     * @return BelongsTo
      */
     public function partner(): BelongsTo
     {
@@ -754,8 +728,6 @@ class User extends Authenticatable
 
     /**
      * Partner User that owns User.
-     *
-     * @return BelongsTo
      */
     public function partnerUser(): BelongsTo
     {
@@ -791,8 +763,6 @@ class User extends Authenticatable
 
     /**
      * Returns all Suppliers.
-     *
-     * @return Collection
      */
     public function getSuppliers(): Collection
     {
@@ -817,8 +787,6 @@ class User extends Authenticatable
 
     /**
      * Return all User Bookings.
-     *
-     * @return Collection
      */
     public function getBookings(): Collection
     {
@@ -842,8 +810,6 @@ class User extends Authenticatable
 
     /**
      * Return all User Bookings for Payout.
-     *
-     * @return Collection
      */
     public function getBookingsForPayout(): Collection
     {
@@ -869,8 +835,6 @@ class User extends Authenticatable
 
     /**
      * Return all User Bookings for Payout by each Month.
-     *
-     * @return Collection
      */
     public function getBookingsForPayoutByMonth(): Collection
     {
@@ -897,10 +861,6 @@ class User extends Authenticatable
 
     /**
      * Return User Bookings for Payout by Month.
-     *
-     * @param  string  $payout
-     *
-     * @return Collection
      */
     public function getBookingsByPayout(string $payout): Collection
     {
@@ -909,8 +869,6 @@ class User extends Authenticatable
 
     /**
      * Returns Revenue of all User Bookings.
-     *
-     * @return float
      */
     public function getBookingsRevenue(): float
     {
@@ -919,8 +877,6 @@ class User extends Authenticatable
 
     /**
      * Returns Commission of all User Bookings.
-     *
-     * @return float
      */
     public function getBookingsCommission(): float
     {
@@ -929,8 +885,6 @@ class User extends Authenticatable
 
     /**
      * Returns Commission of all User Bookings.
-     *
-     * @return float
      */
     public function getBookingsPayout(): float
     {
@@ -939,8 +893,6 @@ class User extends Authenticatable
 
     /**
      * Returns count of all Bookings.
-     *
-     * @return int
      */
     public function getBookingsCount(): int
     {
@@ -949,11 +901,6 @@ class User extends Authenticatable
 
     /**
      * Returns Users' current earnings.
-     *
-     * @param  int|null  $limit
-     * @param  int|null  $offset
-     *
-     * @return \Illuminate\Support\Collection
      */
     public function getCurrentEarnings(?int $limit = null, ?int $offset = null): \Illuminate\Support\Collection
     {
@@ -980,14 +927,14 @@ class User extends Authenticatable
             ]);
 
         return collect([
-            'total'       => $bookings->sum('bookings.price') * 0.8,
+            'total' => $bookings->sum('bookings.price') * 0.8,
             'talks_count' => $bookings->count(),
-            'duration'    => $bookings->sum('bookings.duration'),
-            'bookings'    => $bookings
+            'duration' => $bookings->sum('bookings.duration'),
+            'bookings' => $bookings
                 ->when($limit, function ($query) use ($limit) {
                     $query->limit($limit);
                 })
-                ->when(is_null($limit), function ($query) use ($limit) {
+                ->when(is_null($limit), function ($query) {
                     $query->limit(3);
                 })
                 ->when($offset && $limit != 0, function ($query) use ($offset) {
@@ -1000,7 +947,6 @@ class User extends Authenticatable
      * Store Users' Notification Settings.
      *
      * @param  array  $settings  Notification settings.
-     *
      * @return Model
      */
     public function storeNotificationSettings($settings)
@@ -1034,7 +980,7 @@ class User extends Authenticatable
 
     public function addStripeCustomer($userId, $stripeId)
     {
-        $data                 = User::find($userId);
+        $data = User::find($userId);
         $data->user_stripe_id = $stripeId;
         $data->save();
 
@@ -1057,7 +1003,7 @@ class User extends Authenticatable
                 $query->where('cancel_type', Booking::CANCEL_TYPE['client']);
                 $query->orWhere('cancel_type', Booking::CANCEL_TYPE['active_talk_client']);
             })->count();
-        $percentage    = ($bookingsCount / 100) * $bookings;
+        $percentage = ($bookingsCount / 100) * $bookings;
 
         if ($param == 'percentage') {
             return $percentage;
@@ -1077,7 +1023,6 @@ class User extends Authenticatable
     /**
      * Determine whether the user has bookmarked the talk.
      *
-     * @param $talk
      *
      * @return bool
      */
@@ -1110,8 +1055,8 @@ class User extends Authenticatable
 
         return [
             'talks_count' => $talks->count(),
-            'filters'     => $this->filters->active($talks->get()),
-            'data'        => $talks->offset($offset)->limit($limit)->distinct()->get(),
+            'filters' => $this->filters->active($talks->get()),
+            'data' => $talks->offset($offset)->limit($limit)->distinct()->get(),
         ];
     }
 
@@ -1136,7 +1081,7 @@ class User extends Authenticatable
 
         return [
             'talks_count' => $talks->count(),
-            'data'        => $talks->offset($offset)->limit($limit)->get(),
+            'data' => $talks->offset($offset)->limit($limit)->get(),
         ];
     }
 
@@ -1155,12 +1100,12 @@ class User extends Authenticatable
             foreach ($calendar_account->calendars as $calendar) {
                 $calendar->delete();
 
-                Log::notice('Removed calendar ' . $calendar_account->calendar_id);
+                Log::notice('Removed calendar '.$calendar_account->calendar_id);
             }
 
             $this->eraseCalendarAccount($calendar_account);
 
-            Log::notice('Revoke Google Calendar token for calendar ID ' . $calendar_account->id);
+            Log::notice('Revoke Google Calendar token for calendar ID '.$calendar_account->id);
         }
 
         foreach (CalendarAccount::where('email', $email)->get() as $calendar_account) {
@@ -1168,14 +1113,14 @@ class User extends Authenticatable
         }
 
         $billings = $this->billings()->update([
-            'email'               => $this->setGDPRColumn(),
-            'company_name'        => $this->setGDPRColumn(),
-            'street'              => $this->setGDPRColumn(),
-            'zipcode'             => $this->setGDPRColumn(),
-            'city'                => $this->setGDPRColumn(),
+            'email' => $this->setGDPRColumn(),
+            'company_name' => $this->setGDPRColumn(),
+            'street' => $this->setGDPRColumn(),
+            'zipcode' => $this->setGDPRColumn(),
+            'city' => $this->setGDPRColumn(),
             'iban_recipient_name' => $this->setGDPRColumn(),
-            'tel_number'          => null,
-            'tax_number'          => null,
+            'tel_number' => null,
+            'tax_number' => null,
         ]);
         Log::notice("GDPR-ed {$billings} number of entries from Billings table for user {$email}.");
 
@@ -1200,11 +1145,11 @@ class User extends Authenticatable
         Log::notice("GDPR-ed {$password_resets} number of entries from Password Resets table for user {$email}.");
 
         $socket_participants = $this->socketParticipants()->update([
-            'name_of_user'        => $this->setGDPRColumn(),
-            'user_image'          => null,
+            'name_of_user' => $this->setGDPRColumn(),
+            'user_image' => null,
             'twilio_access_token' => $this->setGDPRColumn(),
-            'firebase_id'         => $this->setGDPRColumn(),
-            'is_active'           => ParticipantStates::DIDNT_SHOW,
+            'firebase_id' => $this->setGDPRColumn(),
+            'is_active' => ParticipantStates::DIDNT_SHOW,
         ]);
 
         Log::notice("GDPR-ed {$socket_participants} number of entries from Socket Participants table for user {$email}.");
@@ -1220,7 +1165,7 @@ class User extends Authenticatable
         $profile_verifications = $this->profileVerificationRequests()
             ->where('status', '!=', UserVerificationRequests::STATE['approved'])
             ->update([
-                'status'     => UserVerificationRequests::STATE['declined'],
+                'status' => UserVerificationRequests::STATE['declined'],
                 'deleted_at' => now(),
             ]);
 
@@ -1267,10 +1212,10 @@ class User extends Authenticatable
 
         if ($partner_user) {
             $partner_user->update([
-                'name'        => $this->setGDPRColumn(),
-                'username'    => $this->setGDPRColumn(),
-                'email'       => $this->setGDPRColumn(),
-                'image'       => $this->setGDPRColumn(),
+                'name' => $this->setGDPRColumn(),
+                'username' => $this->setGDPRColumn(),
+                'email' => $this->setGDPRColumn(),
+                'image' => $this->setGDPRColumn(),
                 'description' => $this->setGDPRColumn(),
             ]);
 
@@ -1278,7 +1223,6 @@ class User extends Authenticatable
         }
 
         Log::notice("GDPR-ed {$partner_user} number of booked entries from Partner Users table for user {$email}.");
-
 
         // $protocols_supplier = $this->bookingsProtocolsSupplier()
         //     ->whereDate('start_date', '>=', date('Y-m-d'))
@@ -1297,37 +1241,37 @@ class User extends Authenticatable
         // Log::notice("GDPR-ed {$protocols_client} number of Supplier entries from Booking Protocols table for user {$email}.");
 
         // Files only once the erase transaction commits: a rollback must not leave rows without their images.
-        $images = public_path('assets/images/user/' . $this->id);
+        $images = public_path('assets/images/user/'.$this->id);
         DB::afterCommit(fn () => File::deleteDirectory($images));
 
         Mail::to($this->email)->queue(new AccountDeleted($this));
 
         $user = $this->update([
-            'email'               => $this->setGDPRColumn(),
-            'name'                => $this->setGDPRColumn(),
-            'username'            => $this->setGDPRColumn(),
-            'profile_picture'     => config('app.default_image'),
+            'email' => $this->setGDPRColumn(),
+            'name' => $this->setGDPRColumn(),
+            'username' => $this->setGDPRColumn(),
+            'profile_picture' => config('app.default_image'),
             'profile_picture_tmp' => config('app.default_image'),
-            'google_token'        => $this->setGDPRColumn(),
-            'google_details'      => null,
-            'facebook_token'      => null,
-            'facebook_details'    => null,
-            'apple_token'         => null,
-            'apple_details'       => null,
-            'github_token'        => null,
-            'github_details'      => null,
-            'linkedin_token'      => null,
-            'linkedin_details'    => null,
-            'microsoft_token'     => null,
-            'microsoft_details'   => null,
-            'x_token'     => null,
-            'x_details'   => null,
-            'instagram_token'   => null,
+            'google_token' => $this->setGDPRColumn(),
+            'google_details' => null,
+            'facebook_token' => null,
+            'facebook_details' => null,
+            'apple_token' => null,
+            'apple_details' => null,
+            'github_token' => null,
+            'github_details' => null,
+            'linkedin_token' => null,
+            'linkedin_details' => null,
+            'microsoft_token' => null,
+            'microsoft_details' => null,
+            'x_token' => null,
+            'x_details' => null,
+            'instagram_token' => null,
             'instagram_details' => null,
-            'yahoo_token'     => null,
-            'yahoo_details'   => null,
-            'firebase_id'         => null,
-            'voip_token'          => null,
+            'yahoo_token' => null,
+            'yahoo_details' => null,
+            'firebase_id' => null,
+            'voip_token' => null,
         ]);
 
         Log::notice("GDPR-ed {$user} number of entries from Users table for user {$email}.");
@@ -1342,13 +1286,13 @@ class User extends Authenticatable
     private function revokeSocialLoginsAfterCommit(): void
     {
         $facebook = $this->facebook_details ? $this->facebook_token : null;
-        $google   = $this->google_details ? (json_decode($this->google_details)->token ?? null) : null;
-        $apple    = $this->apple_details ? json_decode($this->apple_details) : null;
+        $google = $this->google_details ? (json_decode($this->google_details)->token ?? null) : null;
+        $apple = $this->apple_details ? json_decode($this->apple_details) : null;
 
         DB::afterCommit(function () use ($facebook, $google, $apple) {
             if ($facebook) {
                 $this->revokeToken('Facebook', fn () => Http::delete("https://graph.facebook.com/{$facebook}/permissions", [
-                    'access_token' => config('socials.facebook.client_id') . '|' . config('socials.facebook.client_secret'),
+                    'access_token' => config('socials.facebook.client_id').'|'.config('socials.facebook.client_secret'),
                 ]));
             }
             if ($google) {
@@ -1356,9 +1300,9 @@ class User extends Authenticatable
             }
             foreach ($apple ? ['refresh_token', 'access_token'] : [] as $type) {
                 $this->revokeToken("Apple {$type}", fn () => Http::asForm()->post('https://appleid.apple.com/auth/revoke', [
-                    'client_id'       => config('socials.apple.client_id'),
-                    'client_secret'   => config('socials.apple.client_secret'),
-                    'token'           => $apple->{$type} ?? '',
+                    'client_id' => config('socials.apple.client_id'),
+                    'client_secret' => config('socials.apple.client_secret'),
+                    'token' => $apple->{$type} ?? '',
                     'token_type_hint' => $type,
                 ]));
             }
@@ -1381,20 +1325,18 @@ class User extends Authenticatable
     private function revokeToken(string $provider, callable $request): void
     {
         try {
-            Log::notice("Revoke {$provider} token: " . $request()->status());
+            Log::notice("Revoke {$provider} token: ".$request()->status());
         } catch (\Throwable $exception) {
-            Log::error("Revoking the {$provider} token of deleted user {$this->id} failed: " . $exception->getMessage());
+            Log::error("Revoking the {$provider} token of deleted user {$this->id} failed: ".$exception->getMessage());
         }
     }
 
     /**
      * Set GDPR prefix to the column.
-     *
-     * @return string
      */
     protected function setGDPRColumn(): string
     {
-        return 'gdpr_' . $this->id;
+        return 'gdpr_'.$this->id;
     }
 
     public function getCalendarAccessToken($calendar)
@@ -1451,16 +1393,16 @@ class User extends Authenticatable
 
     public function refundBookings($bookings)
     {
-        $wallet_history = new WalletHistory();
+        $wallet_history = new WalletHistory;
 
         foreach ($bookings->get() as $booking) {
             if ($booking->state == $booking::STATE['cancelled_due_supplier']) {
-                $talk      = $booking->talk;
+                $talk = $booking->talk;
                 $talk_type = $talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
-                $client    = $booking->participant_user;
-                $supplier  = $booking->teacher_user()->withTrashed()->first();
+                $client = $booking->participant_user;
+                $supplier = $booking->teacher_user()->withTrashed()->first();
 
-                BookingsController::createBookingProtocolEvent($booking->id, \App\Models\Booking::STATE['cancelled_due_supplier']);
+                BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['cancelled_due_supplier']);
 
                 if ($client) {
                     $wallet_history->addFundsInWallet($client, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
@@ -1474,15 +1416,15 @@ class User extends Authenticatable
                     );
 
                     $notificationData = [
-                        'user_id'      => $supplier->id,
-                        'type'         => $talk->headline,
-                        'param_type'   => 'name_of_talk',
-                        'param_id'     => $booking->id,
-                        'talkName'     => $talk->headline,
-                        'talkDate'     => Carbon::parse($booking->start_date)->format('d.m.Y'),
-                        'talkTime'     => convertToUserTimezone($booking->start_time, 'H:i'),
+                        'user_id' => $supplier->id,
+                        'type' => $talk->headline,
+                        'param_type' => 'name_of_talk',
+                        'param_id' => $booking->id,
+                        'talkName' => $talk->headline,
+                        'talkDate' => Carbon::parse($booking->start_date)->format('d.m.Y'),
+                        'talkTime' => convertToUserTimezone($booking->start_time, 'H:i'),
                         'talkSupplier' => $supplier->username,
-                        'value'        => Notifications::VALUE['canceled_by_supplier'],
+                        'value' => Notifications::VALUE['canceled_by_supplier'],
                     ];
 
                     $notification = NotificationsApiController::sendNotification(request(), $notificationData);
@@ -1506,18 +1448,18 @@ class User extends Authenticatable
                 }
 
                 $booking->update([
-                    'state'                  => $booking::STATE['cancelled_due_supplier'],
+                    'state' => $booking::STATE['cancelled_due_supplier'],
                     'cancellation_reason_id' => 6,
-                    'cancel_type'            => Booking::CANCEL_TYPE['supplier'],
+                    'cancel_type' => Booking::CANCEL_TYPE['supplier'],
                 ]);
             }
 
             if ($booking->state == $booking::STATE['cancelled_due_client']) {
                 $time_difference = (int) \Illuminate\Support\Carbon::parse($booking->updated_at)->diffInHours(now()->addHours(48), true);
-                $talk            = $booking->talk;
-                $talk_type       = $talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
-                $client          = $booking->participant_user()->withTrashed()->first();
-                $supplier        = $booking->teacher_user;
+                $talk = $booking->talk;
+                $talk_type = $talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk';
+                $client = $booking->participant_user()->withTrashed()->first();
+                $supplier = $booking->teacher_user;
 
                 BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['cancelled_due_client']);
 
@@ -1534,23 +1476,22 @@ class User extends Authenticatable
                 );
 
                 $notificationData = [
-                    'user_id'      => $supplier->id,
-                    'type'         => $talk->headline,
-                    'param_type'   => 'name_of_talk',
-                    'param_id'     => $booking->id,
-                    'talkName'     => $talk->headline,
-                    'talkDate'     => Carbon::parse($booking->start_date)->format('d.m.Y'),
-                    'talkTime'     => convertToUserTimezone($booking->start_time, 'H:i'),
+                    'user_id' => $supplier->id,
+                    'type' => $talk->headline,
+                    'param_type' => 'name_of_talk',
+                    'param_id' => $booking->id,
+                    'talkName' => $talk->headline,
+                    'talkDate' => Carbon::parse($booking->start_date)->format('d.m.Y'),
+                    'talkTime' => convertToUserTimezone($booking->start_time, 'H:i'),
                     'talkSupplier' => $booking->supplier->username,
-                    'value'        => Notifications::VALUE['canceled_by_supplier'],
+                    'value' => Notifications::VALUE['canceled_by_supplier'],
                 ];
 
                 NotificationsApiController::sendNotification(request(), $notificationData);
 
                 $notification = NotificationsApiController::sendNotification(request(), $notificationData);
 
-
-                Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$notification');
+                Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$notification');
                 Log::notice($notification);
 
                 Mail::to($supplier->email)->queue(
@@ -1571,9 +1512,9 @@ class User extends Authenticatable
                 );
 
                 $booking->update([
-                    'state'                  => $booking::STATE['cancelled_due_client'],
+                    'state' => $booking::STATE['cancelled_due_client'],
                     'cancellation_reason_id' => 6,
-                    'cancel_type'            => Booking::CANCEL_TYPE['client'],
+                    'cancel_type' => Booking::CANCEL_TYPE['client'],
                 ]);
             }
         }
@@ -1581,8 +1522,6 @@ class User extends Authenticatable
 
     /**
      * Determines whether the current user has any active bookings in the future.
-     *
-     * @return bool
      */
     public function hasActiveBookings(): bool
     {
@@ -1618,7 +1557,7 @@ class User extends Authenticatable
             ->orderBy('id', 'DESC')
             ->first();
 
-        if (!$booking) {
+        if (! $booking) {
             return false;
         }
 
@@ -1637,8 +1576,6 @@ class User extends Authenticatable
      * Determine whether the email has been verified.
      *
      * @param  string  $email  User email.
-     *
-     * @return bool
      */
     public function isVerified(string $email): bool
     {
@@ -1652,8 +1589,6 @@ class User extends Authenticatable
      * Determine whether the email is unique.
      *
      * @param  string  $email  User email.
-     *
-     * @return bool
      */
     public function hasUniqueEmail(string $email): bool
     {
@@ -1666,8 +1601,6 @@ class User extends Authenticatable
      * Determine whether the username is unique.
      *
      * @param  null|string  $username  User username.
-     *
-     * @return bool
      */
     public function hasUniqueUsername(?string $username): bool
     {
@@ -1683,17 +1616,15 @@ class User extends Authenticatable
     /**
      * Generate a username from a string.
      *
-     * @param  string  $base   Base of the username.
-     * @param  int     $count  Number of suggestions,
-     *
-     * @return array
+     * @param  string  $base  Base of the username.
+     * @param  int  $count  Number of suggestions,
      */
     public function generateUsername(string $base, int $count = 1): array
     {
         $usernames = [];
 
         for ($i = 0; $i < $count; $i++) {
-            $usernames[] = $base . '_' . rand(100, 999);
+            $usernames[] = $base.'_'.rand(100, 999);
         }
 
         $existingUsernames = User::query()
@@ -1706,17 +1637,13 @@ class User extends Authenticatable
 
     /**
      * Create a JTC account with the 'username' step completed.
-     *
-     * @param  bool  $withStepOne
-     *
-     * @return void
      */
     public function createJTC(bool $withStepOne = true): void
     {
         $this->jtc()
             ->create([
                 'jtc_started' => true,
-                'step_1'      => $withStepOne,
+                'step_1' => $withStepOne,
             ]);
     }
 
@@ -1736,7 +1663,7 @@ class User extends Authenticatable
 
         // Atomic claim, so two simultaneous first visits cannot both seed.
         $claimed = \DB::table('users')->where('id', $this->id)->whereNull('faqs_seeded_at')->update(['faqs_seeded_at' => now()]);
-        if (!$claimed) {
+        if (! $claimed) {
             return;
         }
 
@@ -1744,45 +1671,41 @@ class User extends Authenticatable
         for ($i = 1; $i <= UserFaq::DEFAULT_COUNT; $i++) {
             $this->faqs()->create([
                 'question' => __("FAQ_QUESTION_HEADLINE_$i", [], $locale),
-                'answer'   => __("FAQ_ITEM_TEXT_$i", [], $locale),
+                'answer' => __("FAQ_ITEM_TEXT_$i", [], $locale),
             ]);
         }
     }
 
     /**
      * Create placeholder Talks.
-     *
-     * @return void
      */
     public function createTalks(): void
     {
         $appLanguage = request()->user()
             ? request()->user()->last_language
             : request()->header('Application-Language', 'de');
-        $language    = StaticProfession::DATABASE_LANGUAGE[$appLanguage];
+        $language = StaticProfession::DATABASE_LANGUAGE[$appLanguage];
         app()->setLocale($appLanguage);
         $durations = [15, 30, 45, 60];
 
         foreach ($durations as $duration) {
             $this->talks()
                 ->create([
-                    'talk_categories_id'    => TalkCategory::FUN,
+                    'talk_categories_id' => TalkCategory::FUN,
                     'talk_subcategories_id' => TalkSubcategory::FUN['OTHER'],
                     'finance_currencies_id' => FinanceCurrency::where('iso_code', '=', 'EUR')->first()->id,
-                    'languages_id'          => Language::where('english', 'LIKE', "%$language%")->first()->id,
-                    'headline'              => __("EXAMPLE_TALK_{$duration}_TITLE", ['username' => session()->get('username') ?? $this->username]),
-                    'description'           => __('EXAMPLE_TALK_DESCRIPTION', ['duration' => $duration]),
-                    'price'                 => $duration,
-                    'duration'              => $duration,
-                    'talk_type'             => TalkTypes::VIDEO_CALL,
+                    'languages_id' => Language::where('english', 'LIKE', "%$language%")->first()->id,
+                    'headline' => __("EXAMPLE_TALK_{$duration}_TITLE", ['username' => session()->get('username') ?? $this->username]),
+                    'description' => __('EXAMPLE_TALK_DESCRIPTION', ['duration' => $duration]),
+                    'price' => $duration,
+                    'duration' => $duration,
+                    'talk_type' => TalkTypes::VIDEO_CALL,
                 ]);
         }
     }
 
     /**
      * Create Availability slots.
-     *
-     * @return void
      */
     public function createAvailabilities(): void
     {
@@ -1793,17 +1716,17 @@ class User extends Authenticatable
 
             $this->availabilities()
                 ->create([
-                    'weekday'    => $weekday,
+                    'weekday' => $weekday,
                     'start_time' => Carbon::parse('10:00:00')->subMinutes($appTimezone),
-                    'end_time'   => Carbon::parse($isWeekend ? '18:00:00' : '16:00:00')->subMinutes($appTimezone),
-                    'state'      => !$isWeekend,
+                    'end_time' => Carbon::parse($isWeekend ? '18:00:00' : '16:00:00')->subMinutes($appTimezone),
+                    'state' => ! $isWeekend,
                 ]);
         }
     }
 
     public function createImageVerification(?string $image): void
     {
-        if (!$image) {
+        if (! $image) {
             return;
         }
 
@@ -1815,24 +1738,20 @@ class User extends Authenticatable
 
     /**
      * Determine whether the user is a Partner.
-     *
-     * @return bool
      */
     public function isPartner(): bool
     {
-        return !is_null($this->partner_id);
+        return ! is_null($this->partner_id);
     }
 
     /**
      * Determine whether the user has completed JTC Step.
      *
      * @param  int  $step  JTC Step.
-     *
-     * @return bool
      */
     public function hasCompletedJTCStep(int $step): bool
     {
-        if (!$this->jtc) {
+        if (! $this->jtc) {
             return false;
         }
 
@@ -1843,8 +1762,6 @@ class User extends Authenticatable
      * Complete JT Step in case it was not yet completed.
      *
      * @param  int  $step  JTC Step.
-     *
-     * @return void
      */
     public function completeJTCStep(int $step): void
     {
@@ -1852,12 +1769,13 @@ class User extends Authenticatable
             return;
         }
 
-        if (!$this->jtc) {
+        if (! $this->jtc) {
             $this->jtc()->create([
-                'users_id'    => $this->id,
+                'users_id' => $this->id,
                 'jtc_started' => true,
                 "step_{$step}" => true,
             ]);
+
             return;
         }
 
@@ -1868,8 +1786,6 @@ class User extends Authenticatable
 
     /**
      * Determine whether the user has created any Talks.
-     *
-     * @return bool
      */
     public function hasTalks(): bool
     {
@@ -1878,8 +1794,6 @@ class User extends Authenticatable
 
     /**
      * Determine whether the user has created any Availabilities.
-     *
-     * @return bool
      */
     public function hasAvailabilities(): bool
     {
@@ -1889,9 +1803,7 @@ class User extends Authenticatable
     /**
      * Find the User via 'talk_token'.
      *
-     * @param  string  $token Join Talk token.
-     *
-     * @return User|null
+     * @param  string  $token  Join Talk token.
      */
     public function findViaToken(string $token): ?User
     {
@@ -1929,12 +1841,12 @@ class User extends Authenticatable
 
     public function getEmailVerifiedAtAttribute($value)
     {
-        return $value ? Carbon::createFromFormat('Y - m - d H:i:s', $value)->format(config('panel . date_format') . ' ' . config('panel . time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y - m - d H:i:s', $value)->format(config('panel . date_format').' '.config('panel . time_format')) : null;
     }
 
     public function setEmailVerifiedAtAttribute($value)
     {
-        $this->attributes['email_verified_at'] = $value ? Carbon::createFromFormat(config('panel . date_format') . ' ' . config('panel . time_format'), $value)->format('Y - m - d H:i:s') : null;
+        $this->attributes['email_verified_at'] = $value ? Carbon::createFromFormat(config('panel . date_format').' '.config('panel . time_format'), $value)->format('Y - m - d H:i:s') : null;
     }
 
     public function setPasswordAttribute($input)
@@ -1946,7 +1858,7 @@ class User extends Authenticatable
 
     public function getVerifiedAtAttribute($value)
     {
-        return $value ? Carbon::createFromFormat('Y - m - d H:i:s', $value)->format(config('panel . date_format') . ' ' . config('panel . time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y - m - d H:i:s', $value)->format(config('panel . date_format').' '.config('panel . time_format')) : null;
     }
 
     // TODO: This is mutator is currently causing an issue with verification.
@@ -1975,5 +1887,4 @@ class User extends Authenticatable
     {
         return null;
     }
-
 }

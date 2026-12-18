@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="StaticBlockedUser",
  *     description="StaticBlockedUser - model",
+ *
  *     @OA\Xml(
  *         name="StaticBlockedUser"
  *     )
  * )
  */
-
 class StaticBlockedUser
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class StaticBlockedUser
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="email",
      *      description="email - string",
@@ -40,11 +39,9 @@ class StaticBlockedUser
      *
      * @var string
      */
-
     public $email;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -55,11 +52,9 @@ class StaticBlockedUser
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -70,11 +65,9 @@ class StaticBlockedUser
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -85,8 +78,5 @@ class StaticBlockedUser
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

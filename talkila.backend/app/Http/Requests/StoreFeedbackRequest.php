@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Feedback;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreFeedbackRequest
- * @package App\Http\Requests
  */
 class StoreFeedbackRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreFeedbackRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

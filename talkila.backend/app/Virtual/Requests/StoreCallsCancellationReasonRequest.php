@@ -12,9 +12,7 @@ namespace App\Virtual\Requests;
  */
 class StoreCallsCancellationReasonRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -27,9 +25,7 @@ class StoreCallsCancellationReasonRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -42,9 +38,7 @@ class StoreCallsCancellationReasonRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -57,9 +51,7 @@ class StoreCallsCancellationReasonRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -70,11 +62,9 @@ class StoreCallsCancellationReasonRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -87,9 +77,7 @@ class StoreCallsCancellationReasonRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -102,9 +90,7 @@ class StoreCallsCancellationReasonRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -117,11 +103,5 @@ class StoreCallsCancellationReasonRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
-
 }

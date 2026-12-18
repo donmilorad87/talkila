@@ -3,6 +3,9 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\ProfilCv;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\StaticProfession
@@ -14,11 +17,12 @@ use App\Models;
  * @property string|null $spanish
  * @property string|null $french
  * @property string|null $italien
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\ProfilCv[] $professionProfilCvs
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|ProfilCv[] $professionProfilCvs
  * @property-read int|null $profession_profil_cvs_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession query()
@@ -32,6 +36,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession whereItalien($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession whereSpanish($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class StaticProfession extends Models\StaticProfession

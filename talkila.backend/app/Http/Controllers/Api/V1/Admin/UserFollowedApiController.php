@@ -16,6 +16,7 @@ use App\ModelsApi\Talk;
 use App\ModelsApi\User;
 use App\ModelsApi\UserBookmarkedTalks;
 use App\ModelsApi\UserFollowed;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -23,21 +24,18 @@ use Mail;
 
 /**
  * Class UserFollowedApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserFollowedApiController extends Controller
 {
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function followingUser(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::followingUser::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::followingUser::$request');
             Log::notice($request->all());
-            $loggedUser    = $request->user();
+            $loggedUser = $request->user();
             $userFollowers = \App\Models\UserFollowed::query()->where('state', UserFollowed::STATE['valid'])
                 ->where('follower_user_id', $request->user()->id)
                 ->pluck('user_id')
@@ -55,24 +53,24 @@ class UserFollowedApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserFollowedApiController::followingUser::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::followingUser::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => $user,
+                'data' => $user,
                 'message' => 'List of users that follow logged in user.',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::followingUser::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::followingUser::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -83,22 +81,20 @@ class UserFollowedApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4202,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4202,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function userFollowRequests(Request $request)
     {
 
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowRequests::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowRequests::$request');
             Log::notice($request->all());
             $loggedUser = $request->user();
 
@@ -116,7 +112,7 @@ class UserFollowedApiController extends Controller
             if (empty($user)) {
                 $response = response()->success(__('NO_FOLLOW_REQUEST'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::userFollowRequests::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::userFollowRequests::$response');
                 Log::notice($response);
 
                 return $response;
@@ -137,16 +133,16 @@ class UserFollowedApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of users that request to follow.',
-                'data'    => $user,
+                'data' => $user,
             ]);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowRequests::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowRequests::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -161,19 +157,17 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4203, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4203, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function numberOfFollowers(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::numberOfFollowers::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::numberOfFollowers::$request');
             Log::notice($request->all());
 
             $user = User::query()->where('id', $request->user()->id)->withCount('followerUserUserFolloweds')->first();
@@ -186,17 +180,17 @@ class UserFollowedApiController extends Controller
 
             $response = response()->success([
                 'message' => 'Successfully get count of followers',
-                'data'    => [
+                'data' => [
                     'follower_count' => $user->follower_user_user_followeds_count,
                 ],
             ]);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::numberOfFollowers::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::numberOfFollowers::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -211,27 +205,25 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4204, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4204, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function followRequest(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::followRequest::$request');
             Log::notice($request->all());
 
             if (auth()->user()->id == $id) {
                 $response = response()->error(__('REQUEST_FAILED'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::followRequest::$response');
                 Log::notice($response);
 
                 return $response;
@@ -252,14 +244,14 @@ class UserFollowedApiController extends Controller
             if ($alreadyFollowing) {
                 $response = response()->success(__('ALREADY_FOLLOWING'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::followRequest::$response');
                 Log::notice($response);
 
                 return $response;
-            } else if ($pendingFollowing) {
+            } elseif ($pendingFollowing) {
                 $response = response()->success(__('ALREADY_SENT_FOLLOW'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::followRequest::$response');
                 Log::notice($response);
 
                 return $response;
@@ -267,7 +259,7 @@ class UserFollowedApiController extends Controller
                 if ($pendingFollowing) {
                     $response = response()->success(__('ALREADY_SENT_FOLLOW'));
 
-                    Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$response');
+                    Log::notice("\n\n".'::UserFollowedApiController::followRequest::$response');
                     Log::notice($response);
 
                     NotifySupplierFollowRequested::dispatch($requestedUser->id, $requestedUser->username);
@@ -278,9 +270,7 @@ class UserFollowedApiController extends Controller
 
                     if ($requestedUser->visibility == User::VISIBILITY['private']) {
 
-
-
-                        $state   = 2;
+                        $state = 2;
                         $message = __('SUCCESSFULLY_SENT_FOLLOW_REQUEST');
 
                         NotifySupplierFollowRequested::dispatch(
@@ -288,21 +278,21 @@ class UserFollowedApiController extends Controller
                             $requestedUser->username
                         );
                     } else {
-                        $state   = 1;
+                        $state = 1;
                         $message = __('SUCCESSFULLY_FOLLOWED_USER');
 
                         $notificationData = [
-                            'user_id'    => $request->user()->id,
-                            'type'       => $requestedUser->name,
+                            'user_id' => $request->user()->id,
+                            'type' => $requestedUser->name,
                             'param_type' => 'username_of_teacher',
-                            'param_id'   => $requestedUser->id,
-                            'username'   => $requestedUser->username,
-                            'value'      => Notifications::VALUE['following_user'],
+                            'param_id' => $requestedUser->id,
+                            'username' => $requestedUser->username,
+                            'value' => Notifications::VALUE['following_user'],
                         ];
 
                         $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-                        Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$notification');
+                        Log::notice("\n\n".'::UserFollowedApiController::followRequest::$notification');
                         Log::notice($notification);
 
                         // Increment follow in static metrics
@@ -310,17 +300,17 @@ class UserFollowedApiController extends Controller
                         StaticMetric::query()->where('user_id', $request->user()->id)->increment('my_follows');
                     }
 
-                    $followUser                   = new UserFollowed;
-                    $followUser->state            = $state;
+                    $followUser = new UserFollowed;
+                    $followUser->state = $state;
                     $followUser->follower_user_id = $id;
-                    $followUser->created_at       = date('Y-m-d H:i:s');
+                    $followUser->created_at = date('Y-m-d H:i:s');
                     $followUser->save();
 
                     DB::commit();
 
                     $response = response()->success($message);
 
-                    Log::notice("\n\n" . '::UserFollowedApiController::followRequest::$response');
+                    Log::notice("\n\n".'::UserFollowedApiController::followRequest::$response');
                     Log::notice($response);
 
                     return $response;
@@ -328,7 +318,7 @@ class UserFollowedApiController extends Controller
             }
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -343,21 +333,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4205);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4205);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function acceptFollowRequest(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::acceptFollowRequest::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -369,7 +357,7 @@ class UserFollowedApiController extends Controller
             if (empty($alreadyFollowing)) {
                 $response = response()->success(__('NO_FOLLOW_REQUESTS'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::acceptFollowRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$response');
                 Log::notice($response);
 
                 return $response;
@@ -388,14 +376,14 @@ class UserFollowedApiController extends Controller
 
                 $response = response()->success(__('SUCCESSFULLY_ACCEPTED_FOLLOW_REQUEST'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::acceptFollowRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -410,21 +398,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4206, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4206, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function rejectFollowRequest(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::acceptFollowRequest::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::acceptFollowRequest::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -442,7 +428,7 @@ class UserFollowedApiController extends Controller
             if (empty($alreadyFollowing)) {
                 $response = response()->success(__('NO_FOLLOW_REQUESTS'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::rejectFollowRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::rejectFollowRequest::$response');
                 Log::notice($response);
 
                 return $response;
@@ -453,14 +439,14 @@ class UserFollowedApiController extends Controller
 
                 $response = response()->success(__('SUCCESSFULLY_REJECTED_FOLLOW_REQUEST'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::rejectFollowRequest::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::rejectFollowRequest::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -475,25 +461,23 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4206, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4206, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function removeFollow(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::removeFollow::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::removeFollow::$request');
             Log::notice($request->all());
             DB::beginTransaction();
-            if($request->has('teacher_cancel')){
-                if($request->input('teacher_cancel')){
+            if ($request->has('teacher_cancel')) {
+                if ($request->input('teacher_cancel')) {
                     $user = $request->user()
                         ->followers()
                         ->where('follower_user_id', auth()->user()->id)
@@ -502,7 +486,7 @@ class UserFollowedApiController extends Controller
                         ->first();
 
                 }
-            }else{
+            } else {
                 $user = $request->user()
                     ->followings()
                     ->where('follower_user_id', $id)
@@ -510,11 +494,10 @@ class UserFollowedApiController extends Controller
                     ->first();
             }
 
-
             if (empty($user)) {
                 $response = response()->success(__('NOT_IN_FOLLOW_LIST'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::removeFollow::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::removeFollow::$response');
                 Log::notice($response);
 
                 return $response;
@@ -523,7 +506,7 @@ class UserFollowedApiController extends Controller
             $user->update(['state' => 0]);
             $user->delete();
 
-            $my_metrics       = StaticMetric::query()->where('user_id', $id)->first();
+            $my_metrics = StaticMetric::query()->where('user_id', $id)->first();
             $received_metrics = StaticMetric::query()->where('user_id', $request->user()->id)->first();
 
             if ($my_metrics->my_follows > 0) {
@@ -539,23 +522,21 @@ class UserFollowedApiController extends Controller
             }
 
             DB::commit();
-            if($request->has('teacher_cancel')){
-                if($request->input('teacher_cancel')){
+            if ($request->has('teacher_cancel')) {
+                if ($request->input('teacher_cancel')) {
                     $response = response()->success(__('USER_HAS_SUCCESSFULLY_REMOVED_FROM_PRIVATE_LIST'));
                 }
-            }else{
+            } else {
                 $response = response()->success(__('SUCCESSFULLY_UNFOLLOWED_USER'));
             }
 
-
-
-            Log::notice("\n\n" . '::UserFollowedApiController::removeFollow::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::removeFollow::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -570,21 +551,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4207, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4207, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function cancelFollow(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::cancelFollow::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::cancelFollow::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -601,7 +580,7 @@ class UserFollowedApiController extends Controller
             if (empty($user)) {
                 $response = response()->success(__('NOT_IN_FOLLOW_LIST'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::cancelFollow::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::cancelFollow::$response');
                 Log::notice($response);
 
                 return $response;
@@ -611,7 +590,7 @@ class UserFollowedApiController extends Controller
 
             // Decrement follow in static metrics
 
-            $my_metrics       = StaticMetric::query()->where('user_id', $id)->first();
+            $my_metrics = StaticMetric::query()->where('user_id', $id)->first();
             $received_metrics = StaticMetric::query()->where('user_id', $request->user()->id)->first();
 
             if ($my_metrics->my_follows > 0) {
@@ -630,13 +609,13 @@ class UserFollowedApiController extends Controller
 
             $response = response()->success(__('SUCCESSFULLY_UNFOLLOWED_USER'));
 
-            Log::notice("\n\n" . '::UserFollowedApiController::removeFollow::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::removeFollow::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -651,20 +630,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4207, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4207, 500);
         }
     }
 
     /**
-     * @param  Request  $request
+     * @return JsonResponse|mixed
      *
-     * @return \Illuminate\Http\JsonResponse|mixed
      * @throws \Throwable
      */
     public function unfollowFavorites(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::unfollowFavorites::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::unfollowFavorites::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -695,12 +673,12 @@ class UserFollowedApiController extends Controller
 
             DB::commit();
 
-            Log::notice("\n\n" . '::UserFollowedApiController::unfollowFavorites::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::unfollowFavorites::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -715,21 +693,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4208, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4208, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function userTalkFollowers(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$request');
             Log::notice($request->all());
-            $requestType        = $request->input('favorite_type');
+            $requestType = $request->input('favorite_type');
             $includedGroupTalks = $request->input('group_talks_included', 1);
 
             $followersData = [];
@@ -739,7 +715,7 @@ class UserFollowedApiController extends Controller
                 if (empty($userFollowersData['data'])) {
                     $response = response()->success(__('NO_FOLLOWING_USERS'));
 
-                    Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$response');
+                    Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$response');
                     Log::notice($response);
 
                     return $response;
@@ -757,16 +733,16 @@ class UserFollowedApiController extends Controller
                 if (empty($userBookmarkedTalks['data'])) {
                     $response = response()->success(__('NO_FOLLOWING_TALKS'));
 
-                    Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$response');
+                    Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$response');
                     Log::notice($response);
 
                     return $response;
                 }
 
                 $followersData['talks_total'] = $userBookmarkedTalks['talk_count'];
-                $followersData['talks']       = $userBookmarkedTalks['data'];
+                $followersData['talks'] = $userBookmarkedTalks['data'];
             } else {
-                $userFollowersData   = $this->userFollowers($request)->getData(true);
+                $userFollowersData = $this->userFollowers($request)->getData(true);
                 $userBookmarkedTalks = UserBookmarkedTalksApiController::userFavoriteTalks(
                     $request,
                     $includedGroupTalks
@@ -775,27 +751,26 @@ class UserFollowedApiController extends Controller
                 if (empty($userFollowersData['data']) && empty($userBookmarkedTalks['data'])) {
                     $response = response()->success(__('NO_FOLLOWING_USERS_AND_TALKS'));
 
-                    Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$response');
+                    Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$response');
                     Log::notice($response);
 
                     return $response;
                 }
 
-            if (!empty($userFollowersData['data'])) {
-                $followersData['users_total'] = $userFollowersData['data']['user_count'];
-                $followersData                = array_merge($followersData, $userFollowersData['data']);
-            }
-            if (!empty($userBookmarkedTalks['data'])) {
-                $followersData['talks_total'] = $userBookmarkedTalks['talk_count'];
-                $followersData['talks']       = $userBookmarkedTalks['data'];
+                if (! empty($userFollowersData['data'])) {
+                    $followersData['users_total'] = $userFollowersData['data']['user_count'];
+                    $followersData = array_merge($followersData, $userFollowersData['data']);
+                }
+                if (! empty($userBookmarkedTalks['data'])) {
+                    $followersData['talks_total'] = $userBookmarkedTalks['talk_count'];
+                    $followersData['talks'] = $userBookmarkedTalks['data'];
                 }
             }
-
 
             if (empty($followersData)) {
                 $response = response()->success(__('NO_FOLLOWINGS'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$response');
                 Log::notice($response);
 
                 return $response;
@@ -804,15 +779,15 @@ class UserFollowedApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of users or talks that logged in user is following.',
-                'data'    => $followersData,
+                'data' => $followersData,
             ], 200);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::userTalkFollowers::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::userTalkFollowers::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -827,24 +802,21 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4200, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4200, 500);
         }
     }
 
-
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function userFollowers(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$request');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$request');
             Log::notice($request->all());
-            $loggedUser     = $request->user();
-            $displayOffset  = $request->input('offset', 0);
-            $displayLimit   = $request->input('limit', 20);
+            $loggedUser = $request->user();
+            $displayOffset = $request->input('offset', 0);
+            $displayLimit = $request->input('limit', 20);
             $clonedTalksIDs = [];
 
             $userFollowers = UserFollowed::query()
@@ -865,20 +837,20 @@ class UserFollowedApiController extends Controller
                     $join->on('talks.teacher_user_id', '=', 'users.id');
                 });
 
-            if ($request->has('filter') && !empty($request->input('filter'))) {
-                $filterTalks      = Talk::query()->whereIn('teacher_user_id', $userFollowers);
+            if ($request->has('filter') && ! empty($request->input('filter'))) {
+                $filterTalks = Talk::query()->whereIn('teacher_user_id', $userFollowers);
                 $userAvailability = \App\Models\Availability::query()->where('state', Availability::STATE['valid']);
-                $filter           = json_decode($request->input('filter'), true);
+                $filter = json_decode($request->input('filter'), true);
 
                 HelperModel::filterResults($filter, $filterTalks, $loggedUser);
 
                 $clonedTeacherTalks = clone $filterTalks;
 
-                $filterTeacherTalks     = $clonedTeacherTalks->groupBy('teacher_user_id')->get()->pluck(
+                $filterTeacherTalks = $clonedTeacherTalks->groupBy('teacher_user_id')->get()->pluck(
                     'teacher_user_id'
                 )->toArray();
                 $filterUserAvailability = $userAvailability->get()->pluck('user_id')->toArray();
-                $clonedTalksIDs         = $filterTalks->get()->pluck('id')->toArray();
+                $clonedTalksIDs = $filterTalks->get()->pluck('id')->toArray();
 
                 $talks->whereIn('id', $clonedTalksIDs);
                 $user->whereIn('id', $filterTeacherTalks);
@@ -893,7 +865,7 @@ class UserFollowedApiController extends Controller
                 ->pluck('blocked_user_id')
                 ->toArray();
 
-            if (!empty($blockedByUser)) {
+            if (! empty($blockedByUser)) {
                 $user->whereNotIn('id', $blockedByUser);
             }
 
@@ -901,7 +873,7 @@ class UserFollowedApiController extends Controller
 
             $user = $user->with([
                 'talks' => function ($query) use ($clonedTalksIDs) {
-                    if (!empty($clonedTalksIDs)) {
+                    if (! empty($clonedTalksIDs)) {
                         $query->whereIn('id', $clonedTalksIDs);
                     }
                 },
@@ -911,6 +883,7 @@ class UserFollowedApiController extends Controller
                 ->get()
                 ->map(function ($talks) {
                     $talks->setRelation('talks', $talks->talks->take(2));
+
                     return $talks;
                 })
                 ->toArray();
@@ -918,7 +891,7 @@ class UserFollowedApiController extends Controller
             if (empty($user)) {
                 $response = response()->success(__('NO_FOLLOWINGS'));
 
-                Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$response');
+                Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$response');
                 Log::notice($response);
 
                 return $response;
@@ -926,8 +899,8 @@ class UserFollowedApiController extends Controller
 
             $response = response()->success([
                 'message' => __('LIST_FOLLOWING'),
-                'data'    => [
-                    'users'      => $user,
+                'data' => [
+                    'users' => $user,
                     'user_count' => $countUser->get()->count(),
                 ],
             ]);
@@ -938,12 +911,12 @@ class UserFollowedApiController extends Controller
             //     'user_count' => $countUser->get()->count(),
             // ]);
 
-            Log::notice("\n\n" . '::UserFollowedApiController::userFollowers::$response');
+            Log::notice("\n\n".'::UserFollowedApiController::userFollowers::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -958,19 +931,19 @@ class UserFollowedApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4201, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4201, 500);
         }
     }
 
     public function followRequests(Request $request)
     {
-        Log::notice("\n\n" . '::UserFollowedApiController::followRequests::$request');
+        Log::notice("\n\n".'::UserFollowedApiController::followRequests::$request');
         Log::notice($request->all());
 
         try {
             $offset = $request->input('offset');
-            $limit  = $request->input('limit') ?: 5;
-            $query  = $request->user()
+            $limit = $request->input('limit') ?: 5;
+            $query = $request->user()
                 ->followers()
                 ->join('users', function ($join) {
                     $join->on('user_followeds.user_id', '=', 'users.id')
@@ -997,13 +970,13 @@ class UserFollowedApiController extends Controller
 
             return response()->success([
                 'message' => 'List of follow requests.',
-                'data'    => [
+                'data' => [
                     'follow_requests_count' => $followers_count,
-                    'follow_requests'       => $followers,
+                    'follow_requests' => $followers,
                 ],
             ]);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1019,7 +992,7 @@ class UserFollowedApiController extends Controller
 
     public function followingRequests(Request $request)
     {
-        Log::notice("\n\n" . '::UserFollowedApiController::followingRequests::$request');
+        Log::notice("\n\n".'::UserFollowedApiController::followingRequests::$request');
         Log::notice($request->all());
 
         try {
@@ -1042,7 +1015,7 @@ class UserFollowedApiController extends Controller
             //     ->get();
 
             $offset = $request->input('offset');
-            $limit  = $request->input('limit') ?: 5;
+            $limit = $request->input('limit') ?: 5;
 
             $query = $request->user()
                 ->followings()
@@ -1071,13 +1044,13 @@ class UserFollowedApiController extends Controller
 
             return response()->success([
                 'message' => __('LIST_FOLLOWING_REQUESTS'),
-                'data'    => [
+                'data' => [
                     'follow_requests_count' => $followings_count,
-                    'follow_requests'       => $followings,
+                    'follow_requests' => $followings,
                 ],
             ]);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,

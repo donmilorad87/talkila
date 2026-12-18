@@ -47,43 +47,43 @@ class BookingsController extends Controller
                 ->distinct()
                 ->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'booking_show';
-                $editGate      = 'booking_edit';
-                $deleteGate    = 'booking_delete';
-                $hardDelete    = false;
+                $viewGate = 'booking_show';
+                $editGate = 'booking_edit';
+                $deleteGate = 'booking_delete';
+                $hardDelete = false;
                 $crudRoutePart = 'bookings';
 
                 return view('partials.datatablesActions', compact('viewGate', 'editGate', 'hardDelete', 'deleteGate', 'crudRoutePart', 'row'));
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
 
             $table->editColumn('supplier', function ($row) {
-                return $row->supplier ?: "";
+                return $row->supplier ?: '';
             });
 
             $table->editColumn('client', function ($row) {
-                return $row->client ?: "";
+                return $row->client ?: '';
             });
 
             $table->editColumn('date', function ($row) {
-                return $row->date ?: "";
+                return $row->date ?: '';
             });
 
             $table->editColumn('duration', function ($row) {
-                return $row->duration ?: "";
+                return $row->duration ?: '';
             });
 
             $table->editColumn('price', function ($row) {
-                return $row->price ?: "";
+                return $row->price ?: '';
             });
 
             $table->editColumn('payment', function ($row) {
@@ -91,7 +91,7 @@ class BookingsController extends Controller
             });
 
             $table->editColumn('state', function ($row) {
-                return $row->state ?: "";
+                return $row->state ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -107,7 +107,7 @@ class BookingsController extends Controller
         abort_if(Gate::denies('booking_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         $participant_users = User::all()->pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '');
-        $talks             = Talk::all()->pluck('headline', 'id')->prepend(trans('global.pleaseSelect'), '');
+        $talks = Talk::all()->pluck('headline', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         $finance_currencies = FinanceCurrency::all()->pluck('symbol', 'id')->prepend(trans('global.pleaseSelect'), '');
 
@@ -118,12 +118,12 @@ class BookingsController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        $bookingData                       = $request->all();
+        $bookingData = $request->all();
         $bookingData['billing_address_id'] = $request->user()->billing_user_id;
 
         $teacher = User::find($request->input('teacher_user_id'));
         $bookingData['supplier_billing_address_id'] = $teacher->billing_address_id ?? 0;
-        $bookingData['client_billing_address_id']   = $request->user()->billing_address_id ?? 0;
+        $bookingData['client_billing_address_id'] = $request->user()->billing_address_id ?? 0;
 
         $booking = Booking::create($bookingData);
 
@@ -136,7 +136,7 @@ class BookingsController extends Controller
     {
         try {
             DB::beginTransaction();
-            $bookingApiController     = new BookingsApiController();
+            $bookingApiController = new BookingsApiController;
             $callBookingApiController = $bookingApiController->store($request, true)->getData(true);
             DB::commit();
             if ($callBookingApiController['success']) {
@@ -161,7 +161,7 @@ class BookingsController extends Controller
         abort_if(Gate::denies('booking_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         $participant_users = User::all()->pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '');
-        $talks             = Talk::all()->pluck('headline', 'id')->prepend(trans('global.pleaseSelect'), '');
+        $talks = Talk::all()->pluck('headline', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         $finance_currencies = FinanceCurrency::all()->pluck('symbol', 'id')->prepend(trans('global.pleaseSelect'), '');
 
@@ -183,7 +183,6 @@ class BookingsController extends Controller
     {
         abort_if(Gate::denies('booking_show'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-
         $booking->load('participant_user', 'teacher_user_with_trashed', 'finance_currencies', 'cancellation_reason', 'talksBookingsPayouts', 'talk', 'talksFeedback');
 
         $extensions = $booking->where('booking_type', 1)->count();
@@ -196,7 +195,7 @@ class BookingsController extends Controller
         if ($request->ajax()) {
             $query = Booking::with(['participant_user', 'talk', 'finance_currencies', 'cancellation_reason', 'talksBookingsPayouts', 'talksFeedback', 'teacher_user_with_trashed'])->select(sprintf('%s.*', (new Booking)->table))->where('participant_user_id', $id);
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 
@@ -239,9 +238,9 @@ class BookingsController extends Controller
 
         $oBooking = Booking::query()->where('id', $nBookingId)->first();
 
-        $sRequestedExtensionTime     = date('H:i', strtotime($oBooking->end_call . '+' . $nRequestedExtension . ' minutes'));
-        $sRequestedExtensionTimeFull = date('Y-m-d H:i:0', strtotime($oBooking->end_call . '+' . $nRequestedExtension . ' minutes'));
-        $aTeacherTalks               = Talk::query()->where('teacher_user_id', $oBooking->teacher_user_id)->pluck('id')->toArray();
+        $sRequestedExtensionTime = date('H:i', strtotime($oBooking->end_call.'+'.$nRequestedExtension.' minutes'));
+        $sRequestedExtensionTimeFull = date('Y-m-d H:i:0', strtotime($oBooking->end_call.'+'.$nRequestedExtension.' minutes'));
+        $aTeacherTalks = Talk::query()->where('teacher_user_id', $oBooking->teacher_user_id)->pluck('id')->toArray();
 
         $iNextBooking = Booking::query()->whereIn('talk_id', $aTeacherTalks)
             ->whereDate('start_call', date('Y-m-d', strtotime($oBooking->end_call)))
@@ -268,12 +267,11 @@ class BookingsController extends Controller
 
     public static function createBookingProtocolEvent($bookingId, $state)
     {
-        $bookingProtocol             = new BookingsProtocol();
+        $bookingProtocol = new BookingsProtocol;
         $bookingProtocol->booking_id = $bookingId;
-        $bookingProtocol->state      = $state;
+        $bookingProtocol->state = $state;
         $bookingProtocol->save();
     }
-
 
     public static function wallet(Request $request)
     {

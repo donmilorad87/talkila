@@ -9,6 +9,7 @@ use App\Virtual\Models\UserReportType;
  *     type="object",
  *     title="UserReportTypeResource",
  *     description="UserReportType resource",
+ *
  *     @OA\Xml(
  *         name="UserReportTypeResource"
  *     )

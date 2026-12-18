@@ -26,13 +26,10 @@ class NotifyClientTalkStartOneMinute implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $clientId
-     * @param $supplierUsername
      */
     public function __construct($clientId, $supplierUsername)
     {
-        $this->clientId         = $clientId;
+        $this->clientId = $clientId;
         $this->supplierUsername = $supplierUsername;
     }
 
@@ -52,11 +49,11 @@ class NotifyClientTalkStartOneMinute implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->clientId,
+            'user_id' => $this->clientId,
             'notification_value' => $this->clientId,
-            'type'               => __('NOTIFICATION_TALK_START_IN_1_MINUTES'),
+            'type' => __('NOTIFICATION_TALK_START_IN_1_MINUTES'),
             'notification_title' => __('NOTIFICATION_CLIENT_TALK_START_IN_1_MINUTES_TITLE'),
-            'notification_body'  => __('NOTIFICATION_CLIENT_TALK_START_IN_1_MINUTES_BODY', [
+            'notification_body' => __('NOTIFICATION_CLIENT_TALK_START_IN_1_MINUTES_BODY', [
                 'talkSupplier' => $this->supplierUsername,
             ]),
         ];

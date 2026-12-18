@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -25,13 +27,14 @@ use Illuminate\Support\Str;
  * @property string|null $bulgarian
  * @property string|null $turkish
  * @property string|null $danish
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\LanguagesProfil[] $languageLanguagesProfils
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|LanguagesProfil[] $languageLanguagesProfils
  * @property-read int|null $language_languages_profils_count
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Talk[] $languagesTalks
+ * @property-read Collection|Talk[] $languagesTalks
  * @property-read int|null $languages_talks_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Language newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Language newQuery()
  * @method static \Illuminate\Database\Query\Builder|Language onlyTrashed()
@@ -56,6 +59,7 @@ use Illuminate\Support\Str;
  * @method static \Illuminate\Database\Eloquent\Builder|Language whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|Language withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Language withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Language extends Model
@@ -111,11 +115,12 @@ class Language extends Model
      *
      * @return mixed
      */
-    public function getNameAttribute() {
+    public function getNameAttribute()
+    {
         switch (Str::lower(session('language'))) {
-            case('de'):
+            case 'de':
                 return $this->german;
-            case('hr'):
+            case 'hr':
                 return $this->croatian;
             default:
                 return $this->english;

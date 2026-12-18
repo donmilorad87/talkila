@@ -12,22 +12,24 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * App\Models\Payout
  *
- * @property-read \App\Models\FinanceCurrency             $finance_currencies
- * @property mixed                                        $payout_date
- * @property mixed                                        $transferred_date
- * @property-read Collection|\App\Models\BookingsPayout[] $payoutsBookingsPayouts
+ * @property-read FinanceCurrency             $finance_currencies
+ * @property mixed $payout_date
+ * @property mixed $transferred_date
+ * @property-read Collection|BookingsPayout[] $payoutsBookingsPayouts
  * @property-read int|null                                $payouts_bookings_payouts_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Payout newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Payout newQuery()
  * @method static \Illuminate\Database\Query\Builder|Payout onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|Payout query()
  * @method static \Illuminate\Database\Query\Builder|Payout withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Payout withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Payout extends Model
 {
-    use SoftDeletes, Auditable, Serializable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'payouts';
 
@@ -62,8 +64,8 @@ class Payout extends Model
 
     const PAID_WITH = [
         'pending' => 0,
-        'sepa'    => 1,
-        'paypal'  => 2,
+        'sepa' => 1,
+        'paypal' => 2,
     ];
 
     /* Relationship declarations
@@ -108,8 +110,6 @@ class Payout extends Model
 
     /**
      * Returns Payouts revenue.
-     *
-     * @return float
      */
     public function getRevenue(): float
     {
@@ -118,8 +118,6 @@ class Payout extends Model
 
     /**
      * Returns Payouts commission.
-     *
-     * @return float
      */
     public function getCommission(): float
     {
@@ -128,8 +126,6 @@ class Payout extends Model
 
     /**
      * Returns Payouts payout.
-     *
-     * @return float
      */
     public function getPayout(): float
     {
@@ -147,10 +143,8 @@ class Payout extends Model
     /**
      * Get Payout Bookings.
      *
-     * @param  int|null  $limit   Limit the number of Bookings taken.
+     * @param  int|null  $limit  Limit the number of Bookings taken.
      * @param  int|null  $offset  Offset the Booking query.
-     *
-     * @return Collection
      */
     public function getBookings(?int $limit = null, ?int $offset = null): Collection
     {
@@ -161,7 +155,7 @@ class Payout extends Model
             ->when($limit, function ($query) use ($limit) {
                 $query->limit($limit);
             })
-            ->when(is_null($limit), function ($query) use ($limit) {
+            ->when(is_null($limit), function ($query) {
                 $query->limit(3);
             })
             ->when($offset && $limit != 0, function ($query) use ($offset) {
@@ -179,8 +173,6 @@ class Payout extends Model
 
     /**
      * Get Payout Bookings for Admin Page.
-     *
-     * @return Collection
      */
     public function getBookingsForAdminPage(): Collection
     {
@@ -203,11 +195,11 @@ class Payout extends Model
             ->selectRaw(
                 "
                         CASE
-                        WHEN bookings.state = '" . Booking::STATE['paid'] . "' THEN 'paid'
-                        WHEN bookings.state = '" . Booking::STATE['completed'] . "' THEN 'completed'
-                        WHEN bookings.state = '" . Booking::STATE['canceled'] . "' THEN 'canceled'
-                        WHEN bookings.state = '" . Booking::STATE['canceled_without_refund'] . "' THEN 'canceled_without_refund'
-                        WHEN bookings.state = '" . Booking::STATE['postponed'] . "' THEN 'postponed'
+                        WHEN bookings.state = '".Booking::STATE['paid']."' THEN 'paid'
+                        WHEN bookings.state = '".Booking::STATE['completed']."' THEN 'completed'
+                        WHEN bookings.state = '".Booking::STATE['canceled']."' THEN 'canceled'
+                        WHEN bookings.state = '".Booking::STATE['canceled_without_refund']."' THEN 'canceled_without_refund'
+                        WHEN bookings.state = '".Booking::STATE['postponed']."' THEN 'postponed'
                         END as booking_state
                     "
             )
@@ -222,14 +214,14 @@ class Payout extends Model
         foreach ($this->sales_tax as $country_id => $tax) {
             foreach ($tax as $tax_value => $data) {
                 $payouts[] = [
-                    'id'                   => $this->id,
+                    'id' => $this->id,
                     'country_of_residence' => Country::find($country_id)->english,
-                    'vat_value'            => $tax_value,
-                    'bookings_count'       => $data['bookings'],
-                    'revenue'              => round($data['revenue'], 2),
-                    'payout'               => round($data['payout'], 2),
-                    'tax'                  => round($data['tax'], 2),
-                    'net'                  => round($data['net'], 2),
+                    'vat_value' => $tax_value,
+                    'bookings_count' => $data['bookings'],
+                    'revenue' => round($data['revenue'], 2),
+                    'payout' => round($data['payout'], 2),
+                    'tax' => round($data['tax'], 2),
+                    'net' => round($data['net'], 2),
                 ];
             }
         }
@@ -247,15 +239,15 @@ class Payout extends Model
         foreach ($this->sales_tax as $country_id => $tax) {
             foreach ($tax as $tax_value => $data) {
                 $payouts[] = [
-                    'id'                   => $this->id,
-                    'start_date'           => Carbon::parse($this->payout_date)->toDateString(),
+                    'id' => $this->id,
+                    'start_date' => Carbon::parse($this->payout_date)->toDateString(),
                     'country_of_residence' => Country::find($country_id)->english,
-                    'vat_value'            => $tax_value,
-                    'bookings_count'       => $data['bookings'],
-                    'revenue'              => round($data['revenue'], 2),
-                    'payout'               => round($data['payout'], 2),
-                    'tax'                  => round($data['tax'], 2),
-                    'net'                  => round($data['net'], 2),
+                    'vat_value' => $tax_value,
+                    'bookings_count' => $data['bookings'],
+                    'revenue' => round($data['revenue'], 2),
+                    'payout' => round($data['payout'], 2),
+                    'tax' => round($data['tax'], 2),
+                    'net' => round($data['net'], 2),
                 ];
             }
         }
@@ -275,8 +267,6 @@ class Payout extends Model
 
     /**
      * Get Payout Bookings for Admin Page.
-     *
-     * @return float
      */
     public function getPayoutCommission(): float
     {
@@ -285,8 +275,6 @@ class Payout extends Model
 
     /**
      * Get Payout Bookings for Admin Page.
-     *
-     * @return float
      */
     public function getBookingsPayout(): float
     {
@@ -295,8 +283,6 @@ class Payout extends Model
 
     /**
      * Get Payout Bookings for Admin Page.
-     *
-     * @return int
      */
     public function getBookingsCount(): int
     {
@@ -305,8 +291,6 @@ class Payout extends Model
 
     /**
      * Returns all Suppliers.
-     *
-     * @return \Illuminate\Support\Collection
      */
     public function getSuppliers(): \Illuminate\Support\Collection
     {
@@ -330,8 +314,6 @@ class Payout extends Model
 
     /**
      * Returns all Suppliers by Month.
-     *
-     * @return \Illuminate\Support\Collection
      */
     public function getSuppliersByMonth($month): \Illuminate\Support\Collection
     {
@@ -394,8 +376,6 @@ class Payout extends Model
      * Returns a DB value depending on the Client Language.
      *
      * @param  string|null  $language  Client language.
-     *
-     * @return string
      */
     public function setLanguage(?string $language): string
     {
@@ -416,12 +396,12 @@ class Payout extends Model
 
     public function getPayoutDateAttribute($value)
     {
-        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format') . ' ' . config('panel.time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format').' '.config('panel.time_format')) : null;
     }
 
     public function setPayoutDateAttribute($value)
     {
-        $this->attributes['payout_date'] = $value ? Carbon::createFromFormat(config('panel.date_format') . ' ' . config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
+        $this->attributes['payout_date'] = $value ? Carbon::createFromFormat(config('panel.date_format').' '.config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
     }
 
     public function getTransferredDateAttribute($value)
@@ -430,11 +410,11 @@ class Payout extends Model
             return null;
         }
 
-        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format') . ' ' . config('panel.time_format')) : null;
+        return $value ? Carbon::createFromFormat('Y-m-d H:i:s', $value)->format(config('panel.date_format').' '.config('panel.time_format')) : null;
     }
 
     public function setTransferredDateAttribute($value)
     {
-        $this->attributes['transferred_date'] = $value ? Carbon::createFromFormat(config('panel.date_format') . ' ' . config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
+        $this->attributes['transferred_date'] = $value ? Carbon::createFromFormat(config('panel.date_format').' '.config('panel.time_format'), $value)->format('Y-m-d H:i:s') : null;
     }
 }

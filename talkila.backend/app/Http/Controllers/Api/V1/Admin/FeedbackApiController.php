@@ -16,11 +16,14 @@ use App\ModelsApi\Booking;
 use App\ModelsApi\Feedback;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\Talk;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-
 
 /**
  * @OA\Tag(
@@ -36,21 +39,25 @@ use Illuminate\Support\Facades\Mail;
  *      tags={"Feedbacks"},
  *      summary="Get requested fields from form and create new Feedback",
  *      description="Get requested fields from form and create new Feedback",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreFeedbackRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/Feedback")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -60,15 +67,18 @@ use Illuminate\Support\Facades\Mail;
  *      tags={"Feedback"},
  *      summary="Delete Feedback",
  *      description="Take requested Feedback and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="feedback",
  *          description="Feedback id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=204,
  *          description="successful operation"
@@ -176,37 +186,33 @@ use Illuminate\Support\Facades\Mail;
  * )
  */
 
-
 /**
  * Class FeedbackApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class FeedbackApiController extends Controller
 {
     use MediaUploadingTrait;
 
     /**
-     * @param  StoreFeedbackApiRequest  $request
-     *
-     * @return \Illuminate\Http\JsonResponse|object
+     * @return JsonResponse|object
      */
     public function store(StoreFeedbackApiRequest $request)
     {
-        Log::notice("\n\n" . '::FeedbackApiController::store::$request');
+        Log::notice("\n\n".'::FeedbackApiController::store::$request');
         Log::notice($request->all());
 
         try {
             DB::beginTransaction();
             $feedbackData = $request->all();
-            $star_content = (int)$request->input('stars_content');
+            $star_content = (int) $request->input('stars_content');
 
             $feedback_time = date('Y-m-d H:i:s');
-            $user_id       = auth()->user()->id;
+            $user_id = auth()->user()->id;
 
             $feedbackData['user_id'] = $user_id;
 
             if ($request->has('booking_id') && ! empty($request->input('booking_id'))) {
-                $bookingId     = $request->input('booking_id');
+                $bookingId = $request->input('booking_id');
                 $activeBooking = Booking::query()->where('id', $bookingId)->first();
             } else {
                 $activeBooking = Booking::query()->where(function ($query) use ($user_id) {
@@ -270,8 +276,8 @@ class FeedbackApiController extends Controller
             StaticMetric::query()->where('user_id', $request->user()->id)->increment('my_reviews');
 
             $participantData = User::query()->find($booking->participant_user_id);
-            $teacherData     = User::query()->find($booking->teacher_user_id);
-            $language        = $request->header('Application-Language', 'en');
+            $teacherData = User::query()->find($booking->teacher_user_id);
+            $language = $request->header('Application-Language', 'en');
 
             if ($user_id == $activeBooking->participant_user_id) {
                 // TODO: Invoice Mail
@@ -286,16 +292,16 @@ class FeedbackApiController extends Controller
             }
 
             $notificationData = [
-                'user_id'    => $feedback->user_id,
-                'type'       => $talk->headline ?: '',
+                'user_id' => $feedback->user_id,
+                'type' => $talk->headline ?: '',
                 'param_type' => 'name_of_talk',
-                'param_id'   => $talk->id,
-                'talkName'   => $talk->id,
-                'value'      => Notifications::VALUE['new_rating'],
+                'param_id' => $talk->id,
+                'talkName' => $talk->id,
+                'value' => Notifications::VALUE['new_rating'],
             ];
-            $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+            $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::FeedbackApiController::store::$notification');
+            Log::notice("\n\n".'::FeedbackApiController::store::$notification');
             Log::notice($notification);
 
             DB::commit();
@@ -304,27 +310,26 @@ class FeedbackApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::FeedbackApiController::store::$response');
+            Log::notice("\n\n".'::FeedbackApiController::store::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2700, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2700,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2700,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Feedback  $feedback
+     * @return Application|ResponseFactory|Response
      *
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
      * @throws \Exception
      */
     public function destroy(Request $request, Feedback $feedback)
@@ -339,7 +344,7 @@ class FeedbackApiController extends Controller
             Talk::query()->find($booking->talk_id)->decrement('reviews');
             Talk::query()->find($booking->talk_id)->decrement('ratings', $feedback->stars_content);
 
-            $clientData = \App\Models\User::query()->find($feedback->user_id);
+            $clientData = User::query()->find($feedback->user_id);
 
             Mail::to($clientData->email)->queue(new FeedbackDeleted($request->header('Application-Language', 'en'), $clientData->email, 'reason'));
             StaticMetric::query()->where('user_id', $clientData->id)->increment('received_emails');
@@ -354,26 +359,24 @@ class FeedbackApiController extends Controller
             ], 500);
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2701, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2701,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2701,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getRating(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::FeedbackApiController::getRating::$request');
+            Log::notice("\n\n".'::FeedbackApiController::getRating::$request');
             Log::notice($request->all());
 
             $aTeacherBookingList = Booking::query()->where('teacher_user_id', $request->user()->id)->get()
@@ -385,48 +388,46 @@ class FeedbackApiController extends Controller
                 ->whereHas('user')
                 ->first();
 
-            $data     = [
-                'talk_rating'       => number_format($feedbacks->rating, 1),
+            $data = [
+                'talk_rating' => number_format($feedbacks->rating, 1),
                 'talk_total_rating' => $feedbacks->totalRatings,
             ];
             $response = response()->json([
-                'data'    => $data,
+                'data' => $data,
                 'message' => 'Successfully got rating',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+            Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2702, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2702,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2702,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getTeacherRating(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::FeedbackApiController::getTeacherRating::$request');
+            Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$request');
             Log::notice($request->all());
 
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 15);
-            $userId        = $request->input('user_id');
-            $loggedUser    = $request->user();
-            $feedbackType  = $request->input('feedback_type', Feedback::TYPE['received']);
+            $displayLimit = $request->input('limit', 15);
+            $userId = $request->input('user_id');
+            $loggedUser = $request->user();
+            $feedbackType = $request->input('feedback_type', Feedback::TYPE['received']);
 
             if (empty($userId)) {
                 $dataErrors['user_id'] = [
@@ -437,11 +438,11 @@ class FeedbackApiController extends Controller
             if (! empty($dataErrors)) {
                 $response = response()->json([
                     'message' => 'The given data was invalid.',
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::FeedbackApiController::getTeacherRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getTeacherRating::$response');
                 Log::notice($response);
 
                 return $response;
@@ -490,19 +491,18 @@ class FeedbackApiController extends Controller
 
             $feedback = $feedback->first()->toArray();
 
-
             if ($feedback['totalReviews'] == 0) {
                 $response = response()->json([
                     'message' => 'There is no reviews.',
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
                 Log::notice($response);
 
                 return $response;
             }
-            $loggedUser       = $request->user();
+            $loggedUser = $request->user();
             $feedbackComments = Feedback::query()
                 ->select('booking_id', 'feedback.id', 'user_id', 'stars_content', 'feedback.description', 'name', 'feedback.anonym')
                 ->selectRaw("DATE_FORMAT(feedback.created_at, '%Y-%m-%d %H:%i:%s') as created_date")
@@ -522,14 +522,14 @@ class FeedbackApiController extends Controller
                     $feedbackComments->where('user_id', '!=', $loggedUser->id);
                 }
             } else {
-                $users    = User::query()->selectRaw('id, profile_picture');
+                $users = User::query()->selectRaw('id, profile_picture');
                 $bookings = Booking::query()->selectRaw('bookings.id, participant_user_id, profile_picture')
                     ->leftJoinSub($users, 'users', function ($join) {
                         $join
                             ->on('users.id', '=', 'bookings.participant_user_id');
                     });
 
-                $feedbackComments->selectRaw("bookings.profile_picture")
+                $feedbackComments->selectRaw('bookings.profile_picture')
                     ->where('user_id', $userId)
                     ->leftJoinSub($bookings, 'bookings', function ($join) {
                         $join->on('bookings.id', '=', 'feedback.booking_id');
@@ -544,48 +544,46 @@ class FeedbackApiController extends Controller
             $aTeacherBookingList['user_rating'] = $aTeacherBookingList['total_reviews'] > 0 ? round($aTeacherBookingList['total_ratings'] / $aTeacherBookingList['total_reviews'], 2) : 0;
 
             $data = [
-                'user_feedback'     => $aTeacherBookingList,
-                'stars_feedback'    => $feedback,
+                'user_feedback' => $aTeacherBookingList,
+                'stars_feedback' => $feedback,
                 'feedback_comments' => $feedbackComments,
             ];
 
             $response = response()->json([
-                'data'    => $data,
+                'data' => $data,
                 'message' => 'Successfully got rating',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+            Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2703, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2703,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2703,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getTalkRating(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::FeedbackApiController::getRating::$request');
+            Log::notice("\n\n".'::FeedbackApiController::getRating::$request');
             Log::notice($request->all());
 
-            $dataErrors    = [];
+            $dataErrors = [];
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = $request->input('limit', 15);
-            $talk_id       = $request->input('talk_id');
+            $displayLimit = $request->input('limit', 15);
+            $talk_id = $request->input('talk_id');
 
             if (empty($talk_id)) {
                 $dataErrors['talk_id'] = [
@@ -596,11 +594,11 @@ class FeedbackApiController extends Controller
             if (! empty($dataErrors)) {
                 $response = response()->json([
                     'message' => 'The given data was invalid.',
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::FeedbackApiController::getTalkRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getTalkRating::$response');
                 Log::notice($response);
 
                 return $response;
@@ -641,12 +639,12 @@ class FeedbackApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::FeedbackApiController::getRating::$response');
+                Log::notice("\n\n".'::FeedbackApiController::getRating::$response');
                 Log::notice($response);
 
                 return $response;
             }
-            $loggedUser       = $request->user();
+            $loggedUser = $request->user();
             $feedbackComments = Feedback::query()
                 ->select('feedback.id', 'user_id', 'stars_content', 'feedback.description', 'name')
                 ->selectRaw("CASE WHEN users.id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")
@@ -659,7 +657,6 @@ class FeedbackApiController extends Controller
                 ->whereIn('booking_id', $bookingsId)
                 ->offset($displayOffset)->limit($displayLimit);
 
-
             if (! empty($request->input('stars_rating'))) {
                 $feedbackComments->where('stars_content', $request->input('stars_rating'));
             }
@@ -667,28 +664,28 @@ class FeedbackApiController extends Controller
 
             $talkFeedbackData['talk_rating'] = $talkFeedbackData['reviews'] > 0 ? round($talkFeedbackData['ratings'] / $talkFeedbackData['reviews'], 2) : 0;
 
-            $data     = [
-                'talk_feedback'     => $talkFeedbackData,
-                'stars_feedback'    => $feedback,
+            $data = [
+                'talk_feedback' => $talkFeedbackData,
+                'stars_feedback' => $feedback,
                 'feedback_comments' => $feedbackComments,
             ];
             $response = response()->json([
-                'data'    => $data,
+                'data' => $data,
                 'message' => 'Successfully got talk rating',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::FeedbackApiController::getTalkRating::$response');
+            Log::notice("\n\n".'::FeedbackApiController::getTalkRating::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2704, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2704,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2704,
                 'success' => false,
             ], 500);
         }

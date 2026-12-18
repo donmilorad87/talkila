@@ -12,9 +12,9 @@ use App\ModelsApi\StaticProfession;
 use App\ModelsApi\Talk;
 use App\ModelsApi\User;
 use App\ModelsApi\UserFollowed;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-
 
 /**
  * @OA\Tag(
@@ -30,11 +30,14 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Searches"},
  *      summary="Get list of Searches",
  *      description="Returns list of Searches",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/SearchResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -51,21 +54,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Searches"},
  *      summary="Get requested fields from form and create new Searches",
  *      description="Get requested fields from form and create new Searches",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreSearchRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/Search")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -75,20 +82,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Searches"},
  *      summary="Get Searches information",
  *      description="Returns Searches data",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Searches id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/Search")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -106,24 +118,31 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Searches"},
  *      summary="Get Searches update information",
  *      description="Get requested fields from form and update requested Searches",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Searches id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *     @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateSearchRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=202,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/Search")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -141,15 +160,18 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Searches"},
  *      summary="Delete Searches",
  *      description="Take requested Searches and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Searches id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=204,
  *          description="successful operation"
@@ -213,7 +235,6 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Class SearchesApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class SearchesApiController extends Controller
 {
@@ -224,13 +245,11 @@ class SearchesApiController extends Controller
 
     public function __construct()
     {
-        $this->talk = new \App\Models\Talk();
+        $this->talk = new \App\Models\Talk;
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function searchTalks(Request $request)
     {
@@ -238,14 +257,14 @@ class SearchesApiController extends Controller
             Log::notice("\n\n".'::SearchesApiController::searchTalks::$request');
             Log::notice($request->all());
 
-            $requestTimezoneHour    = abs((int)(($request->header('Time-Zone-Offset-UTC')) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->header('Time-Zone-Offset-UTC')) % 60));
-            $requestTimezoneSign    = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->header('Time-Zone-Offset-UTC')) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->header('Time-Zone-Offset-UTC')) % 60));
+            $requestTimezoneSign = $request->header('Time-Zone-Offset-UTC') < 0 ? '-' : '+';
 
             $requestedSubcategoryTerm = $request->input('requested_subcategory');
-            $includedGroupTalks       = $request->input('group_talks_included', 1);
-            $displayOffset            = $request->input('offset');
-            $displayLimit             = $request->input('limit');
+            $includedGroupTalks = $request->input('group_talks_included', 1);
+            $displayOffset = $request->input('offset');
+            $displayLimit = $request->input('limit');
 
             $searchData = [];
 
@@ -286,7 +305,7 @@ class SearchesApiController extends Controller
                     'start_call_date',
                 )
                 ->selectRaw(
-                    "DATE_FORMAT(start_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.":".$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS end_time_call"
+                    "DATE_FORMAT(start_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS start_time_call, DATE_FORMAT(end_time_call + INTERVAL '".$requestTimezoneSign.$requestTimezoneHour.':'.$requestTimezoneMinutes."' HOUR_MINUTE, '%H:%i:%s') AS end_time_call"
                 )
                 ->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END  AS taken_places')
                 ->selectRaw('CASE WHEN talks.teacher_user_id = '.$request->user()->id.' THEN true ELSE false END  AS is_edit_enabled')
@@ -300,19 +319,19 @@ class SearchesApiController extends Controller
                         ->on('languages.id', '=', 'talks.languages_id');
                 });
 
-            if (!empty($displayOffset)) {
+            if (! empty($displayOffset)) {
                 $talkDetails->offset($displayOffset);
             }
-            if (!empty($displayLimit)) {
+            if (! empty($displayLimit)) {
                 $talkDetails->limit($displayLimit);
             }
 
             $talkDetails->groupBy('talks.id')
                 ->orderBy('headline');
 
-            if (!empty($requestedSubcategoryTerm)) {
+            if (! empty($requestedSubcategoryTerm)) {
                 $searchData['filters']['requested_subcategory'] = $requestedSubcategoryTerm;
-                $talkDetails                                    = $talkDetails->where(
+                $talkDetails = $talkDetails->where(
                     'talk_subcategories_id',
                     $requestedSubcategoryTerm
                 );
@@ -345,7 +364,7 @@ class SearchesApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of talks for requested search term..',
-                'data'    => $searchData,
+                'data' => $searchData,
             ]);
 
             Log::notice("\n\n".'::SearchesApiController::searchTalks::$response');
@@ -379,20 +398,18 @@ class SearchesApiController extends Controller
 
         $talk = $this->talk->getTalkById($talkId);
 
-        if (!$talk) {
+        if (! $talk) {
             return response()->error(__('NO_TALK'));
         }
 
         return response()->success([
             'message' => 'Talk details.',
-            'data'    => $talk,
+            'data' => $talk,
         ]);
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function searchUsers(Request $request)
     {
@@ -401,14 +418,13 @@ class SearchesApiController extends Controller
             Log::notice($request->all());
 
             $requestedTerm = $request->input('requested_term');
-            $searchData    = [];
-            $loggedUser    = $request->user();
+            $searchData = [];
+            $loggedUser = $request->user();
 
             $userFollowedTrue = UserFollowed::STATE['valid'];
-            $userBlockedTrue  = UserBlocked::STATE['valid'];
+            $userBlockedTrue = UserBlocked::STATE['valid'];
 
             $talks = Talk::query()->select('teacher_user_id')->groupBy('teacher_user_id');
-
 
             $blockedByUser = UserBlocked::query()->where('blocked_user_id', $loggedUser->id)
                 ->where('state', UserBlocked::STATE['valid'])
@@ -448,7 +464,7 @@ class SearchesApiController extends Controller
                 ->where('verified', true)
                 ->where('approved', true);
 
-            if (!empty($blockedByUser)) {
+            if (! empty($blockedByUser)) {
                 $usersList->whereNotIn('users.id', $blockedByUser);
             }
             $usersList = $usersList->groupBy('users.id')->get()->toArray();
@@ -464,7 +480,7 @@ class SearchesApiController extends Controller
                 return $response;
             }
 
-            if (!empty($requestedTerm)) {
+            if (! empty($requestedTerm)) {
                 $searchData['terms']['requested_term'] = $requestedTerm;
             }
 
@@ -476,7 +492,7 @@ class SearchesApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of talks for requested search term..',
-                'data'    => $searchData,
+                'data' => $searchData,
             ]);
 
             Log::notice("\n\n".'::SearchesApiController::searchUsers::$response');

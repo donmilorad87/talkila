@@ -2,16 +2,17 @@
 
 namespace App\Http\Requests\ApiRequests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class StoreFeedbackApiRequest
- * @package App\Http\Requests\ApiRequests
  */
 class StoreFeedbackApiRequest extends FormRequest
 {
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
@@ -49,17 +50,16 @@ class StoreFeedbackApiRequest extends FormRequest
     }
 
     /**
-     * @param \Illuminate\Contracts\Validation\Validator $validator
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         $response = response()->json([
-            'errors'    => $validator->errors(),
-            'message'   => __('FAILED_FIELDS'),
-            'success'   => false
+            'errors' => $validator->errors(),
+            'message' => __('FAILED_FIELDS'),
+            'success' => false,
         ], 200);
 
-        throw new \Illuminate\Validation\ValidationException($validator, $response);
+        throw new ValidationException($validator, $response);
     }
 }

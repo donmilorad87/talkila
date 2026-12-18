@@ -9,7 +9,6 @@ use Illuminate\Notifications\Notification;
 
 /**
  * Class VerifyUserNotification
- * @package App\Notifications
  */
 class VerifyUserNotification extends Notification
 {
@@ -22,7 +21,6 @@ class VerifyUserNotification extends Notification
 
     /**
      * VerifyUserNotification constructor.
-     * @param User $user
      */
     public function __construct(User $user)
     {
@@ -30,7 +28,6 @@ class VerifyUserNotification extends Notification
     }
 
     /**
-     * @param $notifiable
      * @return string[]
      */
     public function via($notifiable)
@@ -39,7 +36,6 @@ class VerifyUserNotification extends Notification
     }
 
     /**
-     * @param $notifiable
      * @return MailMessage
      */
     public function toMail($notifiable)
@@ -51,7 +47,6 @@ class VerifyUserNotification extends Notification
     }
 
     /**
-     * @param $notifiable
      * @return array
      */
     public function toArray($notifiable)

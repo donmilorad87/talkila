@@ -33,7 +33,7 @@ class SynchronizeCalendarEvents extends Command
     {
         parent::__construct();
 
-        $this->calendar = new CalendarController();
+        $this->calendar = new CalendarController;
     }
 
     /**
@@ -48,7 +48,7 @@ class SynchronizeCalendarEvents extends Command
 
         request()->merge([
             'start_time' => now()->addMonths(2),
-            'end_time'   => now()->addMonths(2)->addDay(),
+            'end_time' => now()->addMonths(2)->addDay(),
         ]);
 
         // Loop through all Calendar Accounts

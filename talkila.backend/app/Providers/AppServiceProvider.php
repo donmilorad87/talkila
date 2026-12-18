@@ -2,13 +2,16 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Services\MicrosoftSocialiteProvider;
+use App\Services\YahooSocialiteProvider;
 use DB;
+use Illuminate\Support\ServiceProvider;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\FacebookProvider;
 use Log;
 
 /**
  * Class AppServiceProvider
- * @package App\Providers
  */
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,23 +34,23 @@ class AppServiceProvider extends ServiceProvider
     {
         // Login providers Socialite has no (working) driver for.
         $socialiteProviders = [
-            'microsoft' => \App\Services\MicrosoftSocialiteProvider::class,
-            'yahoo'     => \App\Services\YahooSocialiteProvider::class,
-            'instagram' => \Laravel\Socialite\Two\FacebookProvider::class, // Meta business app, see config/services.php
+            'microsoft' => MicrosoftSocialiteProvider::class,
+            'yahoo' => YahooSocialiteProvider::class,
+            'instagram' => FacebookProvider::class, // Meta business app, see config/services.php
         ];
 
         foreach ($socialiteProviders as $name => $class) {
-            \Laravel\Socialite\Facades\Socialite::extend($name, fn () => \Laravel\Socialite\Facades\Socialite::buildProvider(
+            Socialite::extend($name, fn () => Socialite::buildProvider(
                 $class,
                 config("services.{$name}")
             ));
         }
 
         //
-       /* DB::listen(function($query) {
-            Log::info($query->sql);
-            Log::info($query->bindings);
-            Log::info($query->time);
+        /* DB::listen(function($query) {
+             Log::info($query->sql);
+             Log::info($query->bindings);
+             Log::info($query->time);
 //            try {
 //                $test = vsprintf(str_replace('?', '`%s`', $query->sql), $query->bindings);
 //                Log::info($test);
@@ -55,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
 //                return false;
 //            }
 //
-            Log::info('-----------------------------------------------------------------------------------------'. "\n\r");
-        });*/
+             Log::info('-----------------------------------------------------------------------------------------'. "\n\r");
+         });*/
     }
 }

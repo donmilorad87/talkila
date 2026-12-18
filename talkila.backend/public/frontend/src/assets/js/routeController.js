@@ -75,26 +75,26 @@ function logged_inF() {
     }
 
     if (document.getElementsByClassName('shareTalk')[0]) {
-        let shareTalks = document.getElementsByClassName('shareTalk')
+        const shareTalks = document.getElementsByClassName('shareTalk')
         for (let i = 0; i < shareTalks.length; i++) {
             shareTalks[i].addEventListener('click', function () {
 
-                let talkId = shareTalks[i].parentElement.getElementsByClassName('dataTalkId')[0].dataset.talkId
-                let talkName = shareTalks[i].parentElement.getElementsByClassName('headlineTextSpecific')[0].textContent
-                let talkIdHolder = document.getElementById('shareProfilePopUp').getElementsByClassName('profile-path-holder22')[0]
+                const talkId = shareTalks[i].parentElement.getElementsByClassName('dataTalkId')[0].dataset.talkId
+                const talkName = shareTalks[i].parentElement.getElementsByClassName('headlineTextSpecific')[0].textContent
+                const talkIdHolder = document.getElementById('shareProfilePopUp').getElementsByClassName('profile-path-holder22')[0]
 
                 talkIdHolder.value = talkIdHolder.value.substring(0, talkIdHolder.value.lastIndexOf('/')) + '/' + talkId
 
-                let nativeShareLink = document.getElementById('shareProfilePopUp').getElementsByClassName('nativeSharez')[0]
+                const nativeShareLink = document.getElementById('shareProfilePopUp').getElementsByClassName('nativeSharez')[0]
                 nativeShareLink.dataset.link = nativeShareLink.dataset.linker + talkId
 
-                let talkSherers = document.getElementById('shareProfilePopUp').getElementsByClassName('talkSherer')
+                const talkSherers = document.getElementById('shareProfilePopUp').getElementsByClassName('talkSherer')
                 for (let i = 0; i < talkSherers.length; i++) {
                     talkSherers[i].href = talkSherers[i].href + talkId
 
                 }
 
-                let talk_headline = document.getElementById('shareProfilePopUp').getElementsByClassName('talk_headline')[0]
+                const talk_headline = document.getElementById('shareProfilePopUp').getElementsByClassName('talk_headline')[0]
                 talk_headline.textContent = talkName
             })
 
@@ -148,7 +148,7 @@ function loginF() {
 
     if (getCookie('registrationMessage') !== '') {
         if (document.getElementsByClassName('messageForEmail')[0]) {
-            let m = document.getElementsByClassName('messageForEmail')[0];
+            const m = document.getElementsByClassName('messageForEmail')[0];
             m.textContent = getPoTranslate('PLEASE_CHECK_EMAIL')
             m.classList.add('messageForEmailCorrection');
             document.cookie = 'registrationMessage=; Path=/account/login; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
@@ -172,7 +172,7 @@ function loginF() {
     if (message) {
 
         if (document.getElementsByClassName('messageForEmail')[0]) {
-            let m = document.getElementsByClassName('messageForEmail')[0];
+            const m = document.getElementsByClassName('messageForEmail')[0];
             m.textContent = message
             m.classList.add('messageForEmailCorrection')
 
@@ -262,7 +262,7 @@ function settingsProfileF() {
             return
         }
 
-        let languageItemLists = document.getElementById('languagePopUp').getElementsByClassName('languageItemList')
+        const languageItemLists = document.getElementById('languagePopUp').getElementsByClassName('languageItemList')
 
         for (let i = 0; i < languageItemLists.length; i++) {
 
@@ -284,7 +284,7 @@ function settingsProfileF() {
     }
 
     if (document.getElementById('feedbackPopUp')) {
-        let rateApp = document.getElementById('feedbackPopUp').getElementsByClassName('rateApp');
+        const rateApp = document.getElementById('feedbackPopUp').getElementsByClassName('rateApp');
         for (let i = 0; i < rateApp.length; i++) {
             rateApp[i].addEventListener('click', function () {
                 if (document.getElementById('feedbackPopUp').getElementsByClassName('selected')[0]) {
@@ -322,7 +322,7 @@ function settingsProfileF() {
 
     function getReviewXMLHttpRequestFunction() {
 
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
         xhr.onloadend = function () {
             hideLoading()
@@ -335,13 +335,13 @@ function settingsProfileF() {
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.response);
+                const response = JSON.parse(this.response);
 
                 if (response.success === true) {
 
 
                     if (response.data) {
-                        let rateApps = document.getElementById('feedbackPopUp').getElementsByClassName('rateApp');
+                        const rateApps = document.getElementById('feedbackPopUp').getElementsByClassName('rateApp');
                         for (let i = 0; i < rateApps.length; i++) {
                             if (rateApps[i].dataset.feedback == response.data.rating) {
                                 rateApps[i].classList.add('selected')
@@ -383,9 +383,9 @@ function settingsProfileF() {
 
     function submitReviewXMLHttpRequestFunction() {
 
-        let xhr = new XMLHttpRequest();
+        const xhr = new XMLHttpRequest();
 
-        let data = {
+        const data = {
             'rating': document.getElementById('feedbackPopUp').getElementsByClassName('selected')[0].dataset.feedback,
             'comment': document.getElementById('feedbackText').value,
         };
@@ -400,7 +400,7 @@ function settingsProfileF() {
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
-                let response = JSON.parse(this.response)
+                const response = JSON.parse(this.response)
 
                 if (response.success === true) {
                     toastify(response.message)
@@ -438,7 +438,7 @@ function settingsProfileF() {
 
         if (document.getElementsByClassName('form-wrapperZ')[0]) {
 
-            let form = document.getElementsByClassName('form-wrapperZ')[0]
+            const form = document.getElementsByClassName('form-wrapperZ')[0]
 
             if (window.innerWidth < 640) {
                 document.getElementsByClassName('setPageForm')[0].appendChild(form)
@@ -470,7 +470,7 @@ function settingsNotificationF() {
             showLoading()
 
 
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
             xhr.onloadstart = function () {
                 showLoading()
@@ -479,10 +479,10 @@ function settingsNotificationF() {
             xhr.onreadystatechange = function () {
 
                 if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response);
+                    const response = JSON.parse(this.response);
 
                     if (response.success === true) {
-                        let notificationWrappers = document.getElementById('notificationWrapper')
+                        const notificationWrappers = document.getElementById('notificationWrapper')
                             .getElementsByTagName('a')
                         for (let i = 0; i < notificationWrappers.length; i++) {
                             notificationWrappers[i].getElementsByTagName('small')[0].classList.remove(
@@ -540,7 +540,7 @@ function settingsNotificationF() {
             showLoading()
 
 
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
             xhr.onloadstart = function () {
                 showLoading()
@@ -549,7 +549,7 @@ function settingsNotificationF() {
             xhr.onreadystatechange = function () {
 
                 if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response);
+                    const response = JSON.parse(this.response);
 
                     if (response.success === true) {
                         document.getElementById('notificationWrapper').remove()
@@ -650,7 +650,7 @@ function talks() {
     resizeObserver.observe(divElem);
 
     if (document.getElementsByClassName('searchPageLinks')[0]) {
-        let searchPageLinks = document.getElementsByClassName('searchPageLinks')
+        const searchPageLinks = document.getElementsByClassName('searchPageLinks')
         for (let i = 0; i < searchPageLinks.length; i++) {
             searchPageLinks[i].addEventListener('click', function (e) {
                 if (window.innerWidth < 768) {
@@ -686,7 +686,7 @@ function talkCategorySubcategoryF() {
 
     })
 
-    let items = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
+    const items = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
 
     for (let i = 0; i < items.length; i++) {
 
@@ -700,7 +700,7 @@ function talkCategorySubcategoryF() {
         //location change on click o carousel item
         items[i].addEventListener('click', function () {
 
-            let items2 = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
+            const items2 = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
 
             for (let i = 0; i < items2.length; i++) {
 
@@ -741,8 +741,8 @@ function accountVerificationF() {
 
     });
 
-    let urlParams = new URLSearchParams(location.search);
-    let myParam = urlParams.get('opensharepopup');
+    const urlParams = new URLSearchParams(location.search);
+    const myParam = urlParams.get('opensharepopup');
 
     if (myParam === '1') {
         openPopup('shareProfilePopUp2');
@@ -764,12 +764,12 @@ function jtcSetPayoutOptions() {
 function jtcSetPayoutOptionsF() {
 
 
-    let paypalEnv = document.getElementById('ppenv').value
+    const paypalEnv = document.getElementById('ppenv').value
 
 
 
-    let settingsPayoutPayPalReturnUrl = document.getElementById('appUrl').value + '/settings/payout';
-    let settingsPayoutPayPalAppid = document.getElementById('settingsAppId').value;
+    const settingsPayoutPayPalReturnUrl = document.getElementById('appUrl').value + '/settings/payout';
+    const settingsPayoutPayPalAppid = document.getElementById('settingsAppId').value;
 
     paypal.use(['login'], function (login) {
         login.render({
@@ -798,7 +798,7 @@ function talksAndAvailabilityF() {
 
 
 
-            let courseItem = document.getElementsByClassName('dataTalkId');
+            const courseItem = document.getElementsByClassName('dataTalkId');
 
             for (let i = 0; i < courseItem.length; i++) {
                 courseItem[i].addEventListener('click', function () {
@@ -812,10 +812,10 @@ function talksAndAvailabilityF() {
                 });
             }
 
-            let talk = location.href.split('talk=')[1];
+            const talk = location.href.split('talk=')[1];
 
             if (talk != undefined) {
-                let modal = document.querySelector('[data-talk-id="' + talk + '"]');
+                const modal = document.querySelector('[data-talk-id="' + talk + '"]');
                 modal.click();
             }
         });
@@ -851,7 +851,7 @@ function talksAndAvailabilityF() {
 
             showLoading()
 
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
             xhr.onreadystatechange = function () {
 
@@ -860,11 +860,11 @@ function talksAndAvailabilityF() {
                     document.getElementById('blankPopupPopuper').innerHTML = this.response;
 
                     if (document.getElementsByClassName('testimonialAboutMe')[0]) {
-                        let owls = document.getElementsByClassName('testimonialAboutMe')
+                        const owls = document.getElementsByClassName('testimonialAboutMe')
 
                         for (let i = 0; i < owls.length; i++) {
 
-                            let owl1 = new Carousel(owls[i], {
+                            const owl1 = new Carousel(owls[i], {
                                 margin: 10,
                                 dots: true,
                                 nav: false,
@@ -882,11 +882,11 @@ function talksAndAvailabilityF() {
                     calculatePopUpHeight(document.getElementById('blankPopup'))
                     hideLoading()
 
-                    let groupC = document.getElementsByClassName('groupC')[0];
-                    let privateC = document.getElementsByClassName('privateC')[0];
+                    const groupC = document.getElementsByClassName('groupC')[0];
+                    const privateC = document.getElementsByClassName('privateC')[0];
 
-                    let buttons = document.getElementsByClassName('bMySlotsButtonsCont');
-                    let bottomLine = document.getElementsByClassName('buttonLine')[0];
+                    const buttons = document.getElementsByClassName('bMySlotsButtonsCont');
+                    const bottomLine = document.getElementsByClassName('buttonLine')[0];
 
                     for (let i = 0; i < buttons.length; i++) {
                         buttons[i].addEventListener('click', function () {
@@ -925,11 +925,11 @@ function talksAndAvailabilityF() {
                         })
                     }
 
-                    let switches = document.getElementsByClassName('switch');
+                    const switches = document.getElementsByClassName('switch');
                     for (let i = 0; i < switches.length; i++) {
                         switches[i].addEventListener('click', function () {
 
-                            let input = switches[i].getElementsByTagName('input')[0];
+                            const input = switches[i].getElementsByTagName('input')[0];
 
                             if (input.checked) {
                                 input.checked = false;
@@ -992,7 +992,7 @@ function book_slotF() {
     if (document.getElementById('teacherAvailabilityDatesTime')) {
         if (document.getElementById('teacherAvailabilityDatesTime').value) {
 
-            let teacherAvailabilityDatesTime = JSON.parse(document.getElementById('teacherAvailabilityDatesTime').value.trim())
+            const teacherAvailabilityDatesTime = JSON.parse(document.getElementById('teacherAvailabilityDatesTime').value.trim())
 
             getBookingTalkAvailability(Object.keys(teacherAvailabilityDatesTime)[0])
 
@@ -1002,8 +1002,8 @@ function book_slotF() {
     // ova sekcija je za rebook time, pokusavamo da nadjemo isto vreme
     // da bi se ovo trigerovalo korisnik mora da ode na rebook preko booking stranice
 
-    let urlParams = new URLSearchParams(window.location.search);
-    let reebok_time = urlParams.get('reebok_time');
+    const urlParams = new URLSearchParams(window.location.search);
+    const reebok_time = urlParams.get('reebok_time');
 
     if (reebok_time) {
         if (reebok_time.length > 1) {
@@ -1011,7 +1011,7 @@ function book_slotF() {
             d = addZero(d.getHours()) + ':' + addZero(d.getMinutes())
 
 
-            let weeklyTimes = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
+            const weeklyTimes = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
             for (let i = 0; i < weeklyTimes.length; i++) {
 
                 if (weeklyTimes[i].textContent === d) {
@@ -1031,9 +1031,9 @@ function book_slotF() {
     //prikupljamo rating za prikazivanje ratinga sa leve strane
     setTimeout(function () {
 
-        let xhr = new XMLHttpRequest()
-        let user_id = document.getElementsByClassName('step1name')[0].dataset.id
-        let url = '/get-rating/' + user_id
+        const xhr = new XMLHttpRequest()
+        const user_id = document.getElementsByClassName('step1name')[0].dataset.id
+        const url = '/get-rating/' + user_id
 
         xhr.onreadystatechange = function () {
 
@@ -1062,7 +1062,7 @@ function book_slotF() {
     calendarLogics()
 
     if (document.getElementsByClassName('calendarFunnelHighlightingState')[0]) {
-        let calendarFunnelHighlightingState = document.getElementsByClassName('calendarFunnelHighlightingState')[0]
+        const calendarFunnelHighlightingState = document.getElementsByClassName('calendarFunnelHighlightingState')[0]
 
         calendarFunnelHighlightingState.addEventListener('click', function () {
             if (calendarFunnelHighlightingState.dataset.clicked === '1') {
@@ -1096,7 +1096,7 @@ function bookingF() {
 
 function feedbackComments() {
 
-    let buttons = document.getElementsByClassName('bMySlotsButtonsCont')
+    const buttons = document.getElementsByClassName('bMySlotsButtonsCont')
 
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener('click', function () {
@@ -1124,17 +1124,17 @@ function feedbackComments() {
 
         function getFeedbackCommentss(target, offset) {
 
-            let pointer = target.dataset.reviews // pointer is 1 for
-            let url = '/settings/reviews-partial' + '?offset=' + offset + '&limit=2' + '&pointer=' + pointer
+            const pointer = target.dataset.reviews // pointer is 1 for
+            const url = '/settings/reviews-partial' + '?offset=' + offset + '&limit=2' + '&pointer=' + pointer
 
 
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
             xhr.onreadystatechange = function () {
 
                 if (this.readyState == 4 && this.status == 200) {
 
-                    let response = JSON.parse(this.response);
+                    const response = JSON.parse(this.response);
 
                     target.closest('.review-right').getElementsByClassName('feedback-comments')[0].innerHTML += response.html
 
@@ -1167,7 +1167,7 @@ function feedbackComments() {
 
         if (document.getElementsByClassName('profile-reviews__more')[0]) {
 
-            let seeMores = document.getElementsByClassName('profile-reviews__more')
+            const seeMores = document.getElementsByClassName('profile-reviews__more')
             for (let i = 0; i < seeMores.length; i++) {
 
                 if (typeof seeMores[i].dataset.eventLoaded === 'undefined') {
@@ -1175,7 +1175,7 @@ function feedbackComments() {
 
                         showLoading()
 
-                        let offset = seeMores[i].closest('.review-right').getElementsByClassName('feedback-comments')[0].getElementsByClassName('each-review').length
+                        const offset = seeMores[i].closest('.review-right').getElementsByClassName('feedback-comments')[0].getElementsByClassName('each-review').length
 
 
                         if (this.dataset.type === "1") {
@@ -1198,24 +1198,24 @@ function feedbackComments() {
 
         function getFeedbackComments(star, offset, pointer, sourcePointer) {
 
-            let totalFeedbacks = parseInt(document.getElementById('totalFeedbackCount').value)
-            let limit = 2
+            const totalFeedbacks = parseInt(document.getElementById('totalFeedbackCount').value)
+            const limit = 2
             star = star ? star : 5
 
             offset = offset ? offset : 0
 
-            let pointer2 = pointer ? '&pointer=' + pointer : ''
+            const pointer2 = pointer ? '&pointer=' + pointer : ''
 
-            let url = document.getElementById('feedbackCommentsUrl').value + '?star=' + star + '&offset=' + offset + '&limit=' + limit + pointer2
+            const url = document.getElementById('feedbackCommentsUrl').value + '?star=' + star + '&offset=' + offset + '&limit=' + limit + pointer2
 
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
             xhr.onreadystatechange = function () {
 
                 if (this.readyState == 4 && this.status == 200) {
 
 
-                    let response = JSON.parse(this.response)
+                    const response = JSON.parse(this.response)
 
                     if (response.hasOwnProperty('noData')) {
                         if (response.noData === true) {
@@ -1268,7 +1268,7 @@ function feedbackComments() {
 
                                 document.getElementById('reviews-empty-received').classList.add('dn')
 
-                                let commentsPresent = document.getElementById('reviews-list-received').getElementsByClassName('each-review').length
+                                const commentsPresent = document.getElementById('reviews-list-received').getElementsByClassName('each-review').length
                                 if (response.stars_total > commentsPresent) {
 
                                     document.getElementById('reviews-more-received').classList.remove('dn')
@@ -1290,7 +1290,7 @@ function feedbackComments() {
 
                                 document.getElementById('reviews-empty-given').classList.add('dn');
 
-                                let commentsPresent = document.getElementById('reviews-list-given').getElementsByClassName('each-review').length
+                                const commentsPresent = document.getElementById('reviews-list-given').getElementsByClassName('each-review').length
 
                                 if (response.stars_total > commentsPresent) {
                                     document.getElementById('reviews-more-given').classList.remove('dn')
@@ -1327,7 +1327,7 @@ function feedbackComments() {
 
         }
 
-        let progresStars = document.getElementsByClassName('progress-star');
+        const progresStars = document.getElementsByClassName('progress-star');
         for (let i = 0; i < progresStars.length; i++) {
             if (progresStars[i].dataset.eventAdded !== "1") {
                 progresStars[i].addEventListener('click', function () {
@@ -1380,7 +1380,7 @@ function feedbackComments() {
 
     if (document.getElementsByClassName('profile-rating__total')[0]) {
 
-        let allRatingS = document.getElementsByClassName('profile-rating__total');
+        const allRatingS = document.getElementsByClassName('profile-rating__total');
 
         for (let i = 0; i < allRatingS.length; i++) {
             allRatingS[i].addEventListener('click', function () {
@@ -1400,16 +1400,16 @@ function feedbackComments() {
 
 
 
-                    let pointer = this.dataset.pointer; //pointer for recieved = 1; pointer for given = 2;
+                    const pointer = this.dataset.pointer; //pointer for recieved = 1; pointer for given = 2;
                     showLoading();
-                    let xhttp = new XMLHttpRequest();
-                    let url = '/settings/reviews?pointer=' + pointer
+                    const xhttp = new XMLHttpRequest();
+                    const url = '/settings/reviews?pointer=' + pointer
 
                     xhttp.onreadystatechange = function () {
 
                         if (this.readyState == 4 && this.status == 200) {
 
-                            let response = JSON.parse(this.response)
+                            const response = JSON.parse(this.response)
 
 
                             if (response.hasOwnProperty('noData')) {
@@ -1493,7 +1493,7 @@ function videoConferenceF() {
                     selectCardForPayment()
 
                     if (document.getElementsByClassName('extendLessonDuration')[0]) {
-                        let extendLessonDuration = document.getElementsByClassName('extendLessonDuration');
+                        const extendLessonDuration = document.getElementsByClassName('extendLessonDuration');
                         for (let i = 0; i < extendLessonDuration.length; i++) {
                             extendLessonDuration[i].addEventListener('click', function () {
 
@@ -1503,7 +1503,7 @@ function videoConferenceF() {
                                 document.getElementById('extendLessonTime').value = '';
                                 document.getElementById('priceHours').value = '';
 
-                                let that = this;
+                                const that = this;
 
                                 submitValidationForm(that.dataset.popup);
 
@@ -1544,7 +1544,7 @@ function videoConferenceF() {
                                                     document.getElementsByClassName('textForExtend')[0].classList.remove('dn');
                                                     document.getElementsByClassName('submitButtonsForExtend')[0].classList.remove('dn');
 
-                                                    let obj = response.data;
+                                                    const obj = response.data;
 
                                                     for (let i = 0; i < Object.keys(obj).length; i++) {
 
@@ -1552,32 +1552,32 @@ function videoConferenceF() {
 
                                                             /* <span class="btn extCal"><span class="minutes">15</span> Minutes - <span class="prices">15</span> €</span> */
 
-                                                            let extendionItem = document.createElement('div');
+                                                            const extendionItem = document.createElement('div');
                                                             extendionItem.className = 'btn mt16 posrelative expanded extCal';
 
 
-                                                            let firsterDiv = document.createElement('div')
+                                                            const firsterDiv = document.createElement('div')
                                                             firsterDiv.className = 'firsterDivier'
 
-                                                            let minutesSpan = document.createElement('span')
+                                                            const minutesSpan = document.createElement('span')
                                                             minutesSpan.className = 'minutes'
-                                                            let minutes = Object.keys(obj)[i].split('_')
-                                                            let minutesLast = minutes[minutes.length - 1]
+                                                            const minutes = Object.keys(obj)[i].split('_')
+                                                            const minutesLast = minutes[minutes.length - 1]
                                                             minutesSpan.textContent = minutesLast + ' Minutes'
 
                                                             firsterDiv.append(minutesSpan)
 
-                                                            let seccerDikvie = document.createElement('div')
+                                                            const seccerDikvie = document.createElement('div')
                                                             seccerDikvie.className = 'rightSideofExtendSlots df aic jcc'
 
-                                                            let pricesSpan = document.createElement('span')
+                                                            const pricesSpan = document.createElement('span')
                                                             pricesSpan.className = 'prices mr4'
                                                             pricesSpan.textContent = new Intl.NumberFormat(getCookie('activeLang'), {
                                                                 style: 'currency',
                                                                 currency: 'EUR'
                                                             }).format(parseFloat(obj[Object.keys(obj)[i]].price).toFixed(2)).replace(/[^0-9.,]/g, '')
 
-                                                            let chartIconDivExtend = document.createElement('div')
+                                                            const chartIconDivExtend = document.createElement('div')
                                                             chartIconDivExtend.className = 'chartIconDivExtend'
                                                             chartIconDivExtend.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.591 8.42484H12.6669C12.9816 8.42484 13.2289 8.16461 13.2289 7.8508C13.2289 7.52934 12.9816 7.27677 12.6669 7.27677H10.591C10.2762 7.27677 10.0289 7.52934 10.0289 7.8508C10.0289 8.16461 10.2762 8.42484 10.591 8.42484ZM15.1324 4.44562C15.5896 4.44562 15.8893 4.60635 16.1891 4.95843C16.4889 5.3105 16.5413 5.81565 16.4739 6.27412L15.7619 11.295C15.627 12.2602 14.8177 12.9712 13.8659 12.9712H5.68979C4.69307 12.9712 3.86871 12.1913 3.78627 11.181L3.09681 2.83755L1.96519 2.63855C1.66543 2.58498 1.45559 2.28648 1.50805 1.98032C1.56051 1.66728 1.85278 1.45987 2.16004 1.50655L3.9474 1.78133C4.2022 1.82801 4.38955 2.04156 4.41204 2.30179L4.55443 4.01624C4.57691 4.26193 4.77176 4.44562 5.01157 4.44562H15.1324ZM5.56974 14.1809C4.94023 14.1809 4.43063 14.7014 4.43063 15.3443C4.43063 15.9795 4.94023 16.5 5.56974 16.5C6.19176 16.5 6.70136 15.9795 6.70136 15.3443C6.70136 14.7014 6.19176 14.1809 5.56974 14.1809ZM14.0007 14.1809C13.3712 14.1809 12.8616 14.7014 12.8616 15.3443C12.8616 15.9795 13.3712 16.5 14.0007 16.5C14.6227 16.5 15.1323 15.9795 15.1323 15.3443C15.1323 14.7014 14.6227 14.1809 14.0007 14.1809Z" fill="white"/></svg>';
 
@@ -1604,7 +1604,7 @@ function videoConferenceF() {
                                                     document.getElementsByClassName('textForExtend')[0].classList.add('dn')
                                                     document.getElementsByClassName('submitButtonsForExtend')[0].classList.add('dn')
 
-                                                    let infoAboutExtend = document.createElement('p')
+                                                    const infoAboutExtend = document.createElement('p')
                                                     infoAboutExtend.className = 'infoAboutExtend'
                                                     infoAboutExtend.textContent = getPoTranslate('NO_TALK_EXTENSION_TIME_SLOT')
                                                     document.getElementsByClassName('innerExtendCall')[0].append(infoAboutExtend)
@@ -1617,7 +1617,7 @@ function videoConferenceF() {
 
                                                 document.getElementsByClassName('innerExtendCall')[0].textContent = ''
 
-                                                let infoAboutExtend = document.createElement('p')
+                                                const infoAboutExtend = document.createElement('p')
                                                 infoAboutExtend.className = 'infoAboutExtend'
                                                 infoAboutExtend.textContent = getPoTranslate('NO_TALK_EXTENSION_TIME_SLOT')
                                                 document.getElementsByClassName('innerExtendCall')[0].append(infoAboutExtend)
@@ -1646,7 +1646,7 @@ function videoConferenceF() {
                     }
 
                     if (document.getElementsByClassName('closePopup')[0]) {
-                        let closePopups = document.getElementsByClassName('closePopup');
+                        const closePopups = document.getElementsByClassName('closePopup');
                         for (let i = 0; i < closePopups.length; i++) {
                             closePopups[i].addEventListener('click', function () {
                                 if (this.dataset.closePopup) {
@@ -1657,7 +1657,7 @@ function videoConferenceF() {
                     }
 
                     if (document.getElementsByClassName('pencilOpener')[0]) {
-                        let pencilOpener = document.getElementsByClassName('pencilOpener')[0]
+                        const pencilOpener = document.getElementsByClassName('pencilOpener')[0]
 
                         pencilOpener.addEventListener('click', function () {
 
@@ -1721,12 +1721,12 @@ function book_slot_paymentF() {
         initializeStripe()
 
         if (document.getElementById('vat_id')) {
-            let vatSelect = document.querySelector('#vat_id');
-            let vatInput = document.querySelector('input#vat_id');
-            let base = document.querySelector('#bookingBase');
-            let VAT = document.querySelector('#bookingVAT');
-            let percentage = document.querySelector('#bookingVATPercentage');
-            let price = parseFloat(document.getElementById('moneyConta').textContent.substring(0, document.getElementById('moneyConta').textContent.length - 1))
+            const vatSelect = document.querySelector('#vat_id');
+            const vatInput = document.querySelector('input#vat_id');
+            const base = document.querySelector('#bookingBase');
+            const VAT = document.querySelector('#bookingVAT');
+            const percentage = document.querySelector('#bookingVATPercentage');
+            const price = parseFloat(document.getElementById('moneyConta').textContent.substring(0, document.getElementById('moneyConta').textContent.length - 1))
 
             if (document.querySelector('#bookingBase')) {
                 vatSelect.addEventListener('change', updateVAT)
@@ -1738,7 +1738,7 @@ function book_slot_paymentF() {
              * Update VAT values in the Payment Header.
              */
             function updateVAT() {
-                let vat = vatSelect.options[vatSelect.selectedIndex];
+                const vat = vatSelect.options[vatSelect.selectedIndex];
 
                 base.innerHTML = setBase(vat);
                 VAT.innerHTML = setVAT(vat);
@@ -1782,17 +1782,17 @@ function book_slot_paymentF() {
         }
 
 
-        let payPallButtonPay = document.getElementsByClassName('payPallButtonPay')
+        const payPallButtonPay = document.getElementsByClassName('payPallButtonPay')
         for (let i = 0; i < payPallButtonPay.length; i++) {
             payPallButtonPay[i].addEventListener('click', function () {
 
                 showLoading()
 
-                let form = payPallButtonPay[i].parentElement.getElementsByTagName('form')[0].elements
+                const form = payPallButtonPay[i].parentElement.getElementsByTagName('form')[0].elements
 
-                let xhr = new XMLHttpRequest();
+                const xhr = new XMLHttpRequest();
 
-                let params = {
+                const params = {
                     account_id: form['account_id'].value,
                     talk_id: form['talk_id'].value,
                     amount: form['amount'].value,
@@ -1808,7 +1808,7 @@ function book_slot_paymentF() {
 
                     if (this.readyState == 4 && this.status == 200) {
 
-                        let response = JSON.parse(this.response);
+                        const response = JSON.parse(this.response);
 
                         if (response.success === true) {
 
@@ -1821,7 +1821,7 @@ function book_slot_paymentF() {
                             openPopup('specialLoading')
                             document.getElementById('loadingText').textContent = response.message
 
-                            let helperButton = document.createElement('a')
+                            const helperButton = document.createElement('a')
                             helperButton.className = 'btn'
                             helperButton.textContent = 'Please try pay directly on PayPal'
                             helperButton.href = response.data.errors.approval_link
@@ -1852,7 +1852,7 @@ function book_slot_paymentF() {
 
         loadScript('/frontend/assets/js/step5Validation.js' + version, function () {
             if (document.getElementsByClassName('pencilOpener')[0]) {
-                let pencilOpener = document.getElementsByClassName('pencilOpener')[0]
+                const pencilOpener = document.getElementsByClassName('pencilOpener')[0]
 
                 pencilOpener.addEventListener('click', function () {
 
@@ -1892,7 +1892,7 @@ function settings_wallets() {
             initializePayPal('capture')
 
             if (document.getElementsByClassName('calculateHeighter')[0]) {
-                let calculateHeighters = document.getElementsByClassName('calculateHeighter')
+                const calculateHeighters = document.getElementsByClassName('calculateHeighter')
                 for (let i = 0; i < calculateHeighters.length; i++) {
                     calculateHeighters[i].addEventListener('click', function () {
                         setTimeout(function () {
@@ -1911,7 +1911,7 @@ function settings_wallets() {
     })
 
     //when 3ds payment is done we put succes query parameter to show message to user
-    let params = new URLSearchParams(window.location.search)
+    const params = new URLSearchParams(window.location.search)
     if (params.has('success')) {
         toastify(getPoTranslate('YOUR_PAYMENT_SUCCESS'))
         history.pushState({}, document.title, location.origin + location.pathname)
@@ -1925,7 +1925,7 @@ function settings_wallets() {
 
 function settings_payouts() {
     hideLoading()
-    let transactionHistoryTrLinks = document.getElementsByClassName('transactionHistoryLink')
+    const transactionHistoryTrLinks = document.getElementsByClassName('transactionHistoryLink')
     for (let i = 0; i < transactionHistoryTrLinks.length; i++) {
         transactionHistoryTrLinks[i].addEventListener('click', function () {
 
@@ -1964,7 +1964,7 @@ function talkCategoryF() {
 
     })
 
-    let items = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
+    const items = document.getElementById('categoryCarousel').getElementsByClassName('tabs-title');
     for (let i = 0; i < items.length; i++) {
 
         items[i].addEventListener('click', function () {
@@ -2000,7 +2000,7 @@ function booking_thank_you_page() {
     function resizeDots() {
         let maxHeight;
         if (document.getElementsByClassName('thankyou-item')[0]) {
-            let heights = document.getElementsByClassName('thankyou-item');
+            const heights = document.getElementsByClassName('thankyou-item');
             maxHeight = heights[0].offsetHeight;
             for (let i = 0; i < heights.length; i++) {
                 if (heights[i].offsetHeight > maxHeight) {
@@ -2014,7 +2014,7 @@ function booking_thank_you_page() {
             document.getElementById('styledResizer').remove();
         }
 
-        let style = document.createElement('style');
+        const style = document.createElement('style');
         style.id = 'styledResizer';
         style.innerHTML = '.icon-re-size::before {height:' + (maxHeight - 64) + 'px!important}';
 
@@ -2032,7 +2032,7 @@ function about_meF() {
 
 
 function talkDetailFunction() {
-    let follow_user = document.getElementsByClassName('profile-follow__follow');
+    const follow_user = document.getElementsByClassName('profile-follow__follow');
     for (let i = 0; i < follow_user.length; i++) {
         follow_user[i].addEventListener('click', function () {
             followFunction(this, false);
@@ -2046,11 +2046,11 @@ function jtc_welcomeF() {
 
 
     if (document.getElementById('getStartedJtc')) {
-        let getStartedJtc = document.getElementById('getStartedJtc');
+        const getStartedJtc = document.getElementById('getStartedJtc');
         getStartedJtc.addEventListener('click', function () {
-            let xhr = new XMLHttpRequest()
+            const xhr = new XMLHttpRequest()
 
-            let params = {
+            const params = {
                 '_token': token,
             };
 
@@ -2061,10 +2061,10 @@ function jtc_welcomeF() {
             xhr.onreadystatechange = function () {
 
                 if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response);
+                    const response = JSON.parse(this.response);
 
                     if (response.success === true) {
-                        let partnerId = document.querySelector("meta[name='partner_id']")
+                        const partnerId = document.querySelector("meta[name='partner_id']")
                         if (loggedIn) {
                             location.href = '/jtc/create-profile';
                         } else {
@@ -2098,23 +2098,23 @@ function jtc_welcomeF() {
 }
 
 function settingsPayoutExclusive() {
-    let cpPayments = document.getElementsByClassName('cpPayment');
+    const cpPayments = document.getElementsByClassName('cpPayment');
     let hasEventListener = false;
 
     for (let i = 0; i < cpPayments.length; i++) {
         cpPayments[i].addEventListener('click', function () {
             //this.dataset.date, uzimamo date i saljemo ga preko ajaxa serveru, server nam vraca podatke za payment popup
-            let xhr = new XMLHttpRequest();
+            const xhr = new XMLHttpRequest();
 
             // Payout Data from clicked element.
-            let data = {
+            const data = {
                 payout: this.getAttribute('data-payout'),
             };
 
             let url = '/v1/payouts/' + data.payout;
 
             // Popup element.
-            let popup = document.getElementById(cpPayments[i].dataset.popup);
+            const popup = document.getElementById(cpPayments[i].dataset.popup);
 
 
             if (data.payout === 'currentEarnings') {
@@ -2130,7 +2130,7 @@ function settingsPayoutExclusive() {
 
             xhr.onreadystatechange = function () {
                 if (this.readyState == 4 && this.status == 200) {
-                    let response = JSON.parse(this.response);
+                    const response = JSON.parse(this.response);
 
                     populatePopup(response.data)
 
@@ -2144,8 +2144,8 @@ function settingsPayoutExclusive() {
              * @param data
              */
             function populatePopup(data) {
-                let popupBookingsContainer = popup.querySelector('.paymentItemsContainer');
-                let popupBookings = popup.querySelectorAll('.paymentItemsPaymentPopup');
+                const popupBookingsContainer = popup.querySelector('.paymentItemsContainer');
+                const popupBookings = popup.querySelectorAll('.paymentItemsPaymentPopup');
 
                 popup.querySelector('.add-time-title').innerHTML = (url !== '/v1/payouts/current-earnings' ? getPoTranslate('PAYOUT') : getPoTranslate('TOTAL')) + ' ' + getPoTranslate('MONTH_' + data.month.toUpperCase() + '_LONG') + ' ' + data.year;
                 popup.querySelector('.payoutPopupMethodTotal').innerHTML = '€ ' + data.payout;
@@ -2168,7 +2168,7 @@ function settingsPayoutExclusive() {
                 }
 
                 data.bookings.forEach(booking => {
-                    let popupBooking = popupBookings[0].cloneNode(true);
+                    const popupBooking = popupBookings[0].cloneNode(true);
 
                     popupBooking.querySelector('.payoutTableBlackText').innerHTML = booking.headline;
                     popupBooking.querySelector('.stateOfPaymentPayout').innerHTML = booking.date + ' ' + (booking.extension ? '(Extension)' : '');
@@ -2186,7 +2186,7 @@ function settingsPayoutExclusive() {
              * @param payout
              */
             function sendPayoutMail(payout) {
-                let xhr = new XMLHttpRequest();
+                const xhr = new XMLHttpRequest();
                 xhr.open('POST', '/v1/payouts/' + payout + '/send-payout-summary');
                 xhr.setRequestHeader('Content-Type', 'application/json');
                 xhr.setRequestHeader('Authorization', bearerToken);
@@ -2195,7 +2195,7 @@ function settingsPayoutExclusive() {
 
                 xhr.onreadystatechange = function () {
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response);
+                        const response = JSON.parse(this.response);
                         toastify(response.message);
                     }
                 };
@@ -2216,29 +2216,29 @@ function settings_followingF() {
     //reject user from private fallowing list
     if (document.getElementsByClassName('rejectFollowerPrivate')[0]) {
 
-        let rejectFollowerPrivate = document.getElementsByClassName('rejectFollowerPrivate')
+        const rejectFollowerPrivate = document.getElementsByClassName('rejectFollowerPrivate')
 
         for (let i = 0; i < rejectFollowerPrivate.length; i++) {
 
             rejectFollowerPrivate[i].addEventListener('click', function (e) {
                 e.preventDefault()
                 showLoading()
-                let xhr = new XMLHttpRequest()
-                let url = envAppBackendUrl + '/reject-follow-request/' + e.currentTarget.dataset.userId
+                const xhr = new XMLHttpRequest()
+                const url = envAppBackendUrl + '/reject-follow-request/' + e.currentTarget.dataset.userId
 
-                let params = {
+                const params = {
                     '_token': token
                 }
 
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
-                        let response = JSON.parse(this.response)
+                        const response = JSON.parse(this.response)
 
                         if (response.success === true) {
 
 
-                            let parent = rejectFollowerPrivate[i].parentElement.parentElement.parentElement
+                            const parent = rejectFollowerPrivate[i].parentElement.parentElement.parentElement
                             parent.style.scale = '0'
                             parent.style.opacity = '0'
                             setTimeout(function () {
@@ -2247,7 +2247,7 @@ function settings_followingF() {
                                 if (document.getElementById('privatePendingContainer').getElementsByClassName('followRequestContainer').length === 0) {
                                     document.getElementById('privatePendingContainer').innerHTML = ''
                                 } else {
-                                    let numberOfFollowers = document.getElementsByClassName('numberOfFollowers')
+                                    const numberOfFollowers = document.getElementsByClassName('numberOfFollowers')
                                     for (let i = 0; i < numberOfFollowers.length; i++) {
                                         numberOfFollowers[i].textContent = parseInt(numberOfFollowers[i].textContent) - 1
                                     }
@@ -2302,7 +2302,7 @@ function settings_followingF() {
     //remove user from private fallowing list
     if (document.getElementsByClassName('removeUserFromFollowingList')[0]) {
 
-        let removeUserFromFollowingList = document.getElementsByClassName('removeUserFromFollowingList')
+        const removeUserFromFollowingList = document.getElementsByClassName('removeUserFromFollowingList')
 
         for (let i = 0; i < removeUserFromFollowingList.length; i++) {
 
@@ -2317,7 +2317,7 @@ function settings_followingF() {
 
 
     if (document.getElementsByClassName('acceptFollowerPrivate')[0]) {
-        let acceptFollowerPrivate = document.getElementsByClassName('acceptFollowerPrivate')
+        const acceptFollowerPrivate = document.getElementsByClassName('acceptFollowerPrivate')
 
         for (let i = 0; i < acceptFollowerPrivate.length; i++) {
 
@@ -2364,8 +2364,8 @@ function jtc2_add_your_first_talkF() {
 
                     clearForm(document.getElementById('private-talk-form'))
 
-                    let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
-                    let data = app_talk_categories.talk_categories.data
+                    const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+                    const data = app_talk_categories.talk_categories.data
 
                     inputCategories()
 
@@ -2388,7 +2388,7 @@ function jtc2_add_your_first_talkF() {
                 })
             }
 
-            let courseItem = document.getElementsByClassName('dataTalkId');
+            const courseItem = document.getElementsByClassName('dataTalkId');
 
             for (let i = 0; i < courseItem.length; i++) {
                 courseItem[i].addEventListener('click', function () {
@@ -2446,7 +2446,7 @@ function password_resetF() {
 
 export function routeController() {
 
-    let pageName = document.body.className
+    const pageName = document.body.className
 
     // Pages already moved to their own class are fetched on demand; the rest are still handled below.
     if (PAGES[pageName]) {

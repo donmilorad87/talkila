@@ -4,11 +4,11 @@ function initSetPrivateProfile() {
 
     if (document.getElementById("edit_private_profile_form")) {
 
-        let setPrivateProfileForm = document.getElementById("edit_private_profile_form").elements
+        const setPrivateProfileForm = document.getElementById("edit_private_profile_form").elements
 
         document.getElementById("setPrivateProfileSubmit").addEventListener("click", handleSubmit)
 
-        let privateProfileOnOff = setPrivateProfileForm["privateProfileOnOff"]
+        const privateProfileOnOff = setPrivateProfileForm["privateProfileOnOff"]
 
 
 
@@ -18,7 +18,7 @@ function initSetPrivateProfile() {
 
         function submitValidationForm() {
 
-            let token = document.getElementById("_token").getElementsByTagName("input")[0].value;
+            const token = document.getElementById("_token").getElementsByTagName("input")[0].value;
 
             ajax({
                 type: 'POST',

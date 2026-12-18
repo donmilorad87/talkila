@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Affiliate;
 
 use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
-use App\Models\Affiliates\Affiliate;
 use App\Models\Affiliates\Subaffiliate;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -20,13 +18,13 @@ class DashboardController extends Controller
                 ->where('state', Subaffiliate::STATE['active'])
                 ->select(sprintf('%s.*', (new Subaffiliate)->table));
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('actions', '&nbsp;');
             $table->editColumn('actions', function ($row) {
-                $viewGate      = false;
-                $editGate      = false;
-                $deleteGate    = true;
+                $viewGate = false;
+                $editGate = false;
+                $deleteGate = true;
                 $crudRoutePart = 'subaffiliate';
 
                 return view('affiliate.layout.partials.affiliateDatatableActions', compact(
@@ -38,12 +36,11 @@ class DashboardController extends Controller
                 ));
             });
 
-
             $table->editColumn('name', function ($row) {
-                return $row->name ? $row->name : "";
+                return $row->name ? $row->name : '';
             });
             $table->editColumn('email', function ($row) {
-                return $row->email ? $row->email : "";
+                return $row->email ? $row->email : '';
             });
             $table->editColumn('registration', function ($row) {
                 return $row->users->count();
@@ -62,15 +59,14 @@ class DashboardController extends Controller
         }
 
         return view('affiliate.home', [
-            'referral_link' => Helpers::createAffiliateReferralLink($request)
+            'referral_link' => Helpers::createAffiliateReferralLink($request),
         ]);
     }
 
     public function payout(Request $request)
     {
         return view('affiliate.payout', [
-            'referral_link' => Helpers::createAffiliateReferralLink($request)
+            'referral_link' => Helpers::createAffiliateReferralLink($request),
         ]);
     }
-
 }

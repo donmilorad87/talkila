@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Feedback;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyFeedbackRequest
- * @package App\Http\Requests
  */
 class MassDestroyFeedbackRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyFeedbackRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:feedback,id',
         ];
     }

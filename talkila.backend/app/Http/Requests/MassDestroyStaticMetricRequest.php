@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticMetric;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyStaticMetricRequest
- * @package App\Http\Requests
  */
 class MassDestroyStaticMetricRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyStaticMetricRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:static_metrics,id',
         ];
     }

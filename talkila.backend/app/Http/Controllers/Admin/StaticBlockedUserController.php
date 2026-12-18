@@ -23,15 +23,15 @@ class StaticBlockedUserController extends Controller
 
         if ($request->ajax()) {
             $query = StaticBlockedUser::query()->select(sprintf('%s.*', (new StaticBlockedUser)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'static_blocked_user_show';
-                $editGate      = 'static_blocked_user_edit';
-                $deleteGate    = 'static_blocked_user_delete';
+                $viewGate = 'static_blocked_user_show';
+                $editGate = 'static_blocked_user_edit';
+                $deleteGate = 'static_blocked_user_delete';
                 $crudRoutePart = 'static-blocked-users';
 
                 return view('partials.datatablesActions', compact(
@@ -44,10 +44,10 @@ class StaticBlockedUserController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->editColumn('email', function ($row) {
-                return $row->email ? $row->email : "";
+                return $row->email ? $row->email : '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);

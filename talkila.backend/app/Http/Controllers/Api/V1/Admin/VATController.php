@@ -34,17 +34,17 @@ class VATController extends Controller
             })
             ->get([
                 'id',
-                userLanguage() . ' as country',
+                userLanguage().' as country',
                 'shorter_code as country_code',
                 'vat_value as value',
             ]);
 
         $response = response()->success([
             'message' => 'List of all VAT entries.',
-            'data'    => $countries,
+            'data' => $countries,
         ]);
 
-        Log::notice("\n\n" . '::VATController::index::$response');
+        Log::notice("\n\n".'::VATController::index::$response');
         Log::notice($response);
 
         return $response;

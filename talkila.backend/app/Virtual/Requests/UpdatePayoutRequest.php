@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdatePayoutRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdatePayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdatePayoutRequest
      *
      * @var \DateTime
      */
-
     public $payout_date;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdatePayoutRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdatePayoutRequest
      *
      * @var string
      */
-
     public $invoice_number;
-
 
     /**
      * @OA\Property(
@@ -83,11 +75,9 @@ class UpdatePayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $sales_tax;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdatePayoutRequest
      *
      * @var string
      */
-
     public $reference;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdatePayoutRequest
      *
      * @var \DateTime
      */
-
     public $transferred_date;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdatePayoutRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdatePayoutRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdatePayoutRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -173,10 +153,7 @@ class UpdatePayoutRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
-
 }

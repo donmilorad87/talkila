@@ -1,5 +1,8 @@
 <?php
 
+use Spatie\WebhookServer\BackoffStrategy\ExponentialBackoffStrategy;
+use Spatie\WebhookServer\Signer\DefaultSigner;
+
 return [
 
     /*
@@ -17,7 +20,7 @@ return [
      * the headers of the webhook request. A webhook client can use the signature
      * to verify the request hasn't been tampered with.
      */
-    'signer' => \Spatie\WebhookServer\Signer\DefaultSigner::class,
+    'signer' => DefaultSigner::class,
 
     /*
      * This is the name of the header where the signature will be added.
@@ -45,7 +48,7 @@ return [
     /*
      * This class determines how many seconds there should be between attempts.
      */
-    'backoff_strategy' => \Spatie\WebhookServer\BackoffStrategy\ExponentialBackoffStrategy::class,
+    'backoff_strategy' => ExponentialBackoffStrategy::class,
 
     /*
      * By default we will verify that the ssl certificate of the destination

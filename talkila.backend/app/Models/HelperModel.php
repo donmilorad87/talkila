@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\Admin\NotificationsApiController;
 use App\ModelsApi\Availability;
 use App\ModelsApi\DisposalDomain;
 use App\ModelsApi\DisposalEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -18,23 +19,24 @@ use Illuminate\Support\Facades\Log;
  * @method static \Illuminate\Database\Eloquent\Builder|HelperModel newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|HelperModel newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|HelperModel query()
+ *
  * @mixin \Eloquent
  */
 class HelperModel extends Model
 {
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
+     * @param  Builder  $builder
      */
     public static function getSql($builder, $string = false)
     {
-        $sql      = $builder->toSql();
+        $sql = $builder->toSql();
         $bindings = $builder->getBindings();
 
         foreach ($bindings as $binding) {
             $pos = strpos($sql, '?');
 
             if ($pos !== false) {
-                $sql = substr_replace($sql, is_numeric($binding) || is_bool($binding) ? $binding : "'" . $binding . "'", $pos, strlen('?'));
+                $sql = substr_replace($sql, is_numeric($binding) || is_bool($binding) ? $binding : "'".$binding."'", $pos, strlen('?'));
             }
         }
 
@@ -42,28 +44,28 @@ class HelperModel extends Model
             return $sql;
         } else {
             echo $sql;
-            die();
+            exit();
         }
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
+     * @param  Builder  $builder
      */
     public static function maskString($payout, $maskingCharacter = '*')
     {
         $payoutValue = $payout->value;
 
         if ($payout->method == 1) {
-            return substr($payoutValue, 0, 4) . str_repeat($maskingCharacter, strlen($payoutValue) - 4);
+            return substr($payoutValue, 0, 4).str_repeat($maskingCharacter, strlen($payoutValue) - 4);
         } else {
             $firstPartEmail = strtok($payoutValue, '@');
 
-            return substr($firstPartEmail, 0, 1) . str_repeat($maskingCharacter, strlen($firstPartEmail) - 1) . '@paypal.com';
+            return substr($firstPartEmail, 0, 1).str_repeat($maskingCharacter, strlen($firstPartEmail) - 1).'@paypal.com';
         }
     }
 
     /**
-     * @param  \Illuminate\Database\Eloquent\Builder  $builder
+     * @param  Builder  $builder
      */
     public static function validateEmail($registrationEmail)
     {
@@ -71,7 +73,7 @@ class HelperModel extends Model
             $disposedEmail = DisposalEmail::query()->where('email', $registrationEmail)->exists();
 
             if ($disposedEmail) {
-                //Increment statistics count if user try registration with forbidden email
+                // Increment statistics count if user try registration with forbidden email
                 DisposalEmail::query()->where('email', $registrationEmail)->increment('statistics');
 
                 $response = response()->error(__('EMAIL_BLOCKED'), 401);
@@ -87,7 +89,7 @@ class HelperModel extends Model
             $disposedDomain = DisposalDomain::query()->where('domain', $domain)->exists();
 
             if ($disposedDomain) {
-                //Increment statistics count if user try registration with blocked domain
+                // Increment statistics count if user try registration with blocked domain
                 DisposalDomain::query()->where('domain', $domain)->increment('statistics');
 
                 $response = response()->error(__('DOMAIN_BLOCKED'), 401);
@@ -102,10 +104,9 @@ class HelperModel extends Model
         } catch (\Exception $exception) {
             Log::error(var_export($exception, true));
 
-            return response()->error(__('REQUEST_FAILED') . ' ' . $exception->getMessage(), 500);
+            return response()->error(__('REQUEST_FAILED').' '.$exception->getMessage(), 500);
         }
     }
-
 
     public static function validateName($requestedName)
     {
@@ -113,7 +114,7 @@ class HelperModel extends Model
             $forbiddenName = StaticForbiddenName::query()->where('name', $requestedName)->exists();
 
             if ($forbiddenName) {
-                //Increment statistics count if user try registration with forbidden name
+                // Increment statistics count if user try registration with forbidden name
                 StaticForbiddenName::query()->where('name', $requestedName)->increment('statistics');
 
                 $response = response()->error(__('NAME_OR_USERNAME_FORBIDDEN'), 200);
@@ -128,7 +129,7 @@ class HelperModel extends Model
         } catch (\Exception $exception) {
             Log::error(var_export($exception, true));
 
-            return response()->error(__('REQUEST_FAILED') . ' ' . $exception->getMessage(), 500);
+            return response()->error(__('REQUEST_FAILED').' '.$exception->getMessage(), 500);
         }
     }
 
@@ -137,20 +138,20 @@ class HelperModel extends Model
         try {
             $teacher = User::query()->find($data['user_id']);
 
-            $notification = new Notification();
+            $notification = new Notification;
 
             $payload = [
                 'registration_ids' => [$teacher->firebase_id],
-                'data'             => [
-                    'type'         => $data['type'] ?? null,
-                    'value'        => $data['notification_value'] ?? null,
+                'data' => [
+                    'type' => $data['type'] ?? null,
+                    'value' => $data['notification_value'] ?? null,
                     'click_action' => 'FLUTTER_NOTIFICATION_CLICK',
-                    'action'       => $data['action'] ?? null,
+                    'action' => $data['action'] ?? null,
                 ],
-                'priority'         => 'high',
-                'notification'     => [
+                'priority' => 'high',
+                'notification' => [
                     'title' => $data['notification_title'] ?? null,
-                    'body'  => $data['notification_body'] ?? null,
+                    'body' => $data['notification_body'] ?? null,
                 ],
             ];
 
@@ -158,7 +159,7 @@ class HelperModel extends Model
 
             return response()->success(__('SUCCESSFULLY_PUSHED_NOTIFICATION'));
         } catch (\Exception $exception) {
-            \Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            \Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_3900, self::class, __FUNCTION__);
 
@@ -184,7 +185,7 @@ class HelperModel extends Model
                     self::applyFilterByDynamicValue($model, $filterIndex, $filterItems);
                     break;
                 case 'order_by':
-                    if (!empty($filter['order_by'])) {
+                    if (! empty($filter['order_by'])) {
                         $param = $filter['order_by'];
                         if ($param == 'rating') {
                             $param = 'ratings';
@@ -202,8 +203,8 @@ class HelperModel extends Model
 
     public static function applyFilterByConfigValue($talks, $filterIndex, $filterItems, $teacherAvailability = false)
     {
-        $configField  = config('variables.filter.' . $filterIndex . '.field');
-        $configValues = config('variables.filter.' . $filterIndex . '.values');
+        $configField = config('variables.filter.'.$filterIndex.'.field');
+        $configValues = config('variables.filter.'.$filterIndex.'.values');
 
         $talks->where(function ($query) use ($configField, $configValues, $filterItems, $teacherAvailability) {
             foreach ($filterItems as $itemIndex => $filterItem) {
@@ -222,7 +223,7 @@ class HelperModel extends Model
                 }
             }
 
-            if (!empty($teacherAvailability)) {
+            if (! empty($teacherAvailability)) {
                 $query->orWhereIn('teacher_user_id', $teacherAvailability);
             }
         });
@@ -241,7 +242,7 @@ class HelperModel extends Model
 
     public static function applyFilterByDynamicValue($talks, $filterIndex, $filterItems)
     {
-        $configField = config('variables.filter.' . $filterIndex . '.field');
+        $configField = config('variables.filter.'.$filterIndex.'.field');
 
         $talks->where(function ($query) use ($configField, $filterItems) {
             if (is_array($filterItems)) {
@@ -259,9 +260,8 @@ class HelperModel extends Model
         /* $tokenType      = session('token_type');
         $accessToken    = session('access_token'); */
 
-
-        $notificationsCountObject = new NotificationsApiController();
-        $notificationsCount       = $notificationsCountObject->countUnreadNotifications($request)->getData(true);
+        $notificationsCountObject = new NotificationsApiController;
+        $notificationsCount = $notificationsCountObject->countUnreadNotifications($request)->getData(true);
         /* $notificationsCount = Http::withHeaders([
             'Accept'                => 'application/json',
             'Authorization'         => "$tokenType $accessToken",
@@ -270,11 +270,10 @@ class HelperModel extends Model
         ])->get(config('app.appBackendServerUrl', '') . '/notifications-unread-count', [
         ]); */
 
-        if (!empty($notificationsCount['data'])) {
+        if (! empty($notificationsCount['data'])) {
             return $notificationsCount['data'];
         } else {
             return 0;
         }
     }
-
 }

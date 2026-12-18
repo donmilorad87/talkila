@@ -1,6 +1,6 @@
 export function getTalkData(id) {
 
-    let xhttp = new XMLHttpRequest()
+    const xhttp = new XMLHttpRequest()
 
     xhttp.onreadystatechange = function () {
 
@@ -10,13 +10,13 @@ export function getTalkData(id) {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             document.getElementById('acceptRemovingCourse').dataset.talkId = response.data.id
             if (response.data.call_type === consts.ONE_TO_ONE) {
                 //input languages
-                let app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-                let languages = app_languages.data.languages
+                const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
+                const languages = app_languages.data.languages
 
                 inputLanguages()
 
@@ -24,8 +24,8 @@ export function getTalkData(id) {
                 select_language(parseInt(response.data.languages_id))
 
                 //input categories
-                let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
-                let data = app_talk_categories.talk_categories.data
+                const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+                const data = app_talk_categories.talk_categories.data
                 inputCategories()
 
                 //select and input sub category
@@ -41,8 +41,8 @@ export function getTalkData(id) {
 
                 talkInputP.focus()
 
-                let talk_data = response.data
-                let form = document.getElementById('private-talk-form').elements
+                const talk_data = response.data
+                const form = document.getElementById('private-talk-form').elements
 
                 form['talkIdP'].value = talk_data.id
                 form['nameP'].classList.add('ok')
@@ -52,7 +52,7 @@ export function getTalkData(id) {
 
 
                 //set duration
-                let durationPOptions = durationP.options
+                const durationPOptions = durationP.options
                 for (let i = 0; i < durationPOptions.length; i++) {
                     if (durationPOptions[i].value == talk_data.duration) {
                         durationP.selectedIndex = i
@@ -81,19 +81,19 @@ export function getTalkData(id) {
                 openPopup('addPrivateTalk')
             } else if (response.data.call_type === consts.GROUP) {
 
-                let form = document.getElementById('group-talk-form').elements
+                const form = document.getElementById('group-talk-form').elements
 
                 //input languages
-                let app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-                let languages = app_languages.data.languages
+                const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
+                const languages = app_languages.data.languages
 
                 inputGroupLanguages()
 
                 select_group_language(getLanguageId())
 
                 //input categories
-                let app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
-                let data = app_talk_categories.talk_categories.data
+                const app_talk_categories = JSON.parse(localStorage.getItem('app_talk_categories_' + getCookie('activeLang')))
+                const data = app_talk_categories.talk_categories.data
                 inputGroupCategories()
 
                 //select and input sub category
@@ -103,8 +103,8 @@ export function getTalkData(id) {
 
                 hideLoading()
 
-                let maxParticipantsOptions = participantsG.options
-                let talk_data = response.data
+                const maxParticipantsOptions = participantsG.options
+                const talk_data = response.data
 
                 for (let k = 0; k < maxParticipantsOptions.length; k++) {
 
@@ -128,7 +128,7 @@ export function getTalkData(id) {
                 form['priceG'].value = parseFloat(talk_data.price)
                 form['priceG'].classList.add('ok')
 
-                let options = talkInteractionTypeG.options
+                const options = talkInteractionTypeG.options
                 if(talk_data.interactive_mode){
                     for (let k = 0; k < options.length; k++) {
 
@@ -149,7 +149,7 @@ export function getTalkData(id) {
                 document.getElementById('group-talk-form').getElementsByClassName('pauseWrap')[0].classList.remove('dn')
 
                 document.getElementById('group-talk-form').getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].classList.remove('active')
-                let daysDivs = document.getElementById('group-talk-form').getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
+                const daysDivs = document.getElementById('group-talk-form').getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
                 for (let i = 0; i < daysDivs.length; i++) {
                     if (daysDivs[i].dataset.index == talk_data.weekday) {
                         daysDivs[i].classList.add('active')
@@ -158,8 +158,8 @@ export function getTalkData(id) {
                 }
 
 
-                let start_time_call = new Date('1987.07.25. ' + talk_data.start_time_call)
-                let end_time_call = new Date('1987.07.25. ' + talk_data.end_time_call)
+                const start_time_call = new Date('1987.07.25. ' + talk_data.start_time_call)
+                const end_time_call = new Date('1987.07.25. ' + talk_data.end_time_call)
 
 
                 setDrums(
@@ -178,7 +178,7 @@ export function getTalkData(id) {
                 document.getElementById('group-talk-form').getElementsByClassName('deleteTalkButtoner')[0].classList.remove('dn')
 
 
-                let pageTitlePoperAva = document.getElementById('addGroupTalk').getElementsByClassName('pageTitlePoperAva')
+                const pageTitlePoperAva = document.getElementById('addGroupTalk').getElementsByClassName('pageTitlePoperAva')
 
                 for (let i = 0; i < pageTitlePoperAva.length; i++) {
                     pageTitlePoperAva[i].textContent = getPoTranslate('EDIT_GALLERY_TALK')
@@ -212,11 +212,11 @@ export function getTalkData(id) {
 export function uploadFile(file) {
 
 
-    var url = envAppBackendUrl + '/edit-profile-photo'
+    const url = envAppBackendUrl + '/edit-profile-photo'
 
-    var xhr = new XMLHttpRequest()
+    const xhr = new XMLHttpRequest()
 
-    var formData = new FormData()
+    const formData = new FormData()
     formData.append('_token', token)
     xhr.open('POST', url, true)
 
@@ -243,7 +243,7 @@ export function uploadFile(file) {
     xhr.addEventListener('readystatechange', function (e) {
         if (xhr.readyState == 4 && xhr.status == 200) {
 
-            let obj = JSON.parse(this.responseText)
+            const obj = JSON.parse(this.responseText)
 
             if (obj.success == false) {
                 toastify(obj.message)
@@ -282,13 +282,13 @@ function uploadCamPictureHelper(x, f) {
 
     if (x === 1) {
 
-        var reader = new FileReader();
+        const reader = new FileReader();
         reader.readAsDataURL(f);
         reader.onloadend = function () {
-            var base64data = reader.result;
+            const base64data = reader.result;
 
-            let img = document.createElement('img')
-            let img2 = document.createElement('img')
+            const img = document.createElement('img')
+            const img2 = document.createElement('img')
 
             img.src = base64data
             img2.src = base64data

@@ -80,5 +80,5 @@ class TopHeader {
 
 
 (function () {
-    let topHeader = new TopHeader()
+    const topHeader = new TopHeader()
 })()

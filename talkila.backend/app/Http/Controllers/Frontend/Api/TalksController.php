@@ -20,12 +20,11 @@ class TalksController extends Controller
             return redirect()->route('login');
         }
 
-        $addTalkObject = new TalksApiController();
-        $addTalk       = $addTalkObject->store($request)->getData(true);
+        $addTalkObject = new TalksApiController;
+        $addTalk = $addTalkObject->store($request)->getData(true);
 
         return $addTalk;
     }
-
 
     public function editTalks(Request $request)
     {
@@ -36,8 +35,8 @@ class TalksController extends Controller
         if (isset($talk_id) && ! empty($talk_id)) {
             $request->merge(['talk_id' => $talk_id]);
 
-            $requestedTalkDataObject = new TalksApiController();
-            $requestedTalkData       = $requestedTalkDataObject->teacherTalks($request, $loggedUser['data']['id'])->getData(true);
+            $requestedTalkDataObject = new TalksApiController;
+            $requestedTalkData = $requestedTalkDataObject->teacherTalks($request, $loggedUser['data']['id'])->getData(true);
 
             $requestedTalk = $requestedTalkData['data'][0] ?? [];
         } else {
@@ -53,8 +52,8 @@ class TalksController extends Controller
     {
         $talk = Talk::query()->where('id', $talk_id)->first();
 
-        $deleteTalkObject = new TalksApiController();
-        $deleteTalk       = $deleteTalkObject->destroy($request, $talk)->getData(true);
+        $deleteTalkObject = new TalksApiController;
+        $deleteTalk = $deleteTalkObject->destroy($request, $talk)->getData(true);
 
         return $deleteTalk;
     }
@@ -65,8 +64,8 @@ class TalksController extends Controller
             return redirect()->route('login');
         }
 
-        $pauseTalkObject = new TalksApiController();
-        $pauseTalk       = $pauseTalkObject->pauseUnpauseTalk($request, $talkId, 2)->getData(true);
+        $pauseTalkObject = new TalksApiController;
+        $pauseTalk = $pauseTalkObject->pauseUnpauseTalk($request, $talkId, 2)->getData(true);
 
         return $pauseTalk;
     }
@@ -77,8 +76,8 @@ class TalksController extends Controller
             return redirect()->route('login');
         }
 
-        $unPauseTalkObject = new TalksApiController();
-        $unPauseTalk       = $unPauseTalkObject->pauseUnpauseTalk($request, $talkId, 1)->getData(true);
+        $unPauseTalkObject = new TalksApiController;
+        $unPauseTalk = $unPauseTalkObject->pauseUnpauseTalk($request, $talkId, 1)->getData(true);
 
         return $unPauseTalk;
     }
@@ -91,8 +90,8 @@ class TalksController extends Controller
 
         $talk = Talk::query()->where('id', $request->input('talkId'))->first();
 
-        $updateTalkObject = new TalksApiController();
-        $updateTalk       = $updateTalkObject->update($request, $talk)->getData(true);
+        $updateTalkObject = new TalksApiController;
+        $updateTalk = $updateTalkObject->update($request, $talk)->getData(true);
 
         return $updateTalk;
     }
@@ -103,8 +102,8 @@ class TalksController extends Controller
             return redirect()->route('login');
         }
 
-        $storeTalkObject = new TalksApiController();
-        $storeTalk       = $storeTalkObject->store($request)->getData(true);
+        $storeTalkObject = new TalksApiController;
+        $storeTalk = $storeTalkObject->store($request)->getData(true);
 
         return $storeTalk;
     }
@@ -115,9 +114,8 @@ class TalksController extends Controller
             return redirect()->route('login');
         }
 
-        $storeTalkObject = new FeedbackApiController();
-        $storeTalk       = $storeTalkObject->store($request)->getData(true);
-
+        $storeTalkObject = new FeedbackApiController;
+        $storeTalk = $storeTalkObject->store($request)->getData(true);
 
         return $storeTalk;
     }

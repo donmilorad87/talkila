@@ -26,34 +26,34 @@ class SocketRoomController extends Controller
         $durations = $query->pluck('duration')->unique()->sort()->values()->all();
 
         if ($request->ajax()) {
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
 
             $table->editColumn('talk_id', function ($row) {
-                return $row->talk_id ?: "";
+                return $row->talk_id ?: '';
             });
 
             $table->editColumn('room_name', function ($row) {
-                return $row->room_name ?: "";
+                return $row->room_name ?: '';
             });
 
             $table->editColumn('talk_start_time', function ($row) {
-                return Carbon::parse($row->talk_start_time)->format('Y-m-d h:i') ?: "";
+                return Carbon::parse($row->talk_start_time)->format('Y-m-d h:i') ?: '';
             });
 
             $table->editColumn('talk_end_time', function ($row) {
-                return Carbon::parse($row->talk_end_time)->format('Y-m-d h:i') ?: "";
+                return Carbon::parse($row->talk_end_time)->format('Y-m-d h:i') ?: '';
             });
 
             $table->editColumn('duration', function ($row) {
-                return $row->duration . ' minutes' ?: "";
+                return $row->duration.' minutes' ?: '';
             });
 
             $table->editColumn('call_type', function ($row) {
-                return $row->call_type ?: "";
+                return $row->call_type ?: '';
             });
 
             $table->editColumn('teacher_joined', function ($row) {
@@ -65,7 +65,7 @@ class SocketRoomController extends Controller
             });
 
             $table->editColumn('state', function ($row) {
-                return $row->state ?: "";
+                return $row->state ?: '';
             });
 
             return $table->addIndexColumn()->make(true);
@@ -78,17 +78,15 @@ class SocketRoomController extends Controller
 
     /**
      * Show the form for creating a new resource.
-     *
-     * @return View
      */
     public function create(): View
     {
-        $currentTime  = Carbon::now()->format('Y-m-d\TH:i');
-        $talks        = Talk::all();
+        $currentTime = Carbon::now()->format('Y-m-d\TH:i');
+        $talks = Talk::all();
         $participants = User::query()
             ->where('id', '>', 1)
             ->get();
-        $suppliers    = User::query()
+        $suppliers = User::query()
             ->select('id', 'name', 'username', 'email')
             ->where('type', User::TYPE['supplier'])
             ->whereHas('talks', function ($query) {
@@ -101,10 +99,10 @@ class SocketRoomController extends Controller
             ->toArray();
 
         return view('admin.socketRooms.create', [
-            'currentTime'  => $currentTime,
-            'talks'        => $talks,
+            'currentTime' => $currentTime,
+            'talks' => $talks,
             'participants' => $participants,
-            'suppliers'    => $suppliers,
+            'suppliers' => $suppliers,
         ]);
     }
 
@@ -140,6 +138,7 @@ class SocketRoomController extends Controller
 
             DB::rollBack();
         }
+
         return redirect()->route('index');
     }
 

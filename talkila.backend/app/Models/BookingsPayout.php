@@ -3,26 +3,28 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
 
 /**
  * App\Models\BookingsPayout
  *
- * @property-read \App\Models\Booking $calls
- * @property-read \App\Models\Payout $payouts
+ * @property-read Booking $calls
+ * @property-read Payout $payouts
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPayout newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPayout newQuery()
  * @method static \Illuminate\Database\Query\Builder|BookingsPayout onlyTrashed()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPayout query()
  * @method static \Illuminate\Database\Query\Builder|BookingsPayout withTrashed()
  * @method static \Illuminate\Database\Query\Builder|BookingsPayout withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class BookingsPayout extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'bookings_payouts';
 

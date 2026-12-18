@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Class UserVerificationRequests
  *
- * @package App\Models
  * @property int $user_id
  * @property string $image
  * @property int $state
@@ -17,7 +16,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $created_at
  * @property string $updated_at
  * @property int $id
- * @property-read \App\Models\User|null $user
+ * @property-read User|null $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages query()
@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserImages whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class UserImages extends Model
@@ -51,9 +52,9 @@ class UserImages extends Model
     ];
 
     const STATE = [
-      'pending'     => '0',
-      'approved'    => '1',
-      'declined'    => '2',
+        'pending' => '0',
+        'approved' => '1',
+        'declined' => '2',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

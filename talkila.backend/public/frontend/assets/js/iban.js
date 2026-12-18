@@ -20,14 +20,14 @@
             if (this === void 0 || this === null)
                 throw new TypeError();
 
-            var t = Object(this);
-            var len = t.length >>> 0;
+            const t = Object(this);
+            const len = t.length >>> 0;
             if (typeof fun !== "function")
                 throw new TypeError();
 
-            var res = new Array(len);
-            var thisArg = arguments.length >= 2 ? arguments[1] : void 0;
-            for (var i = 0; i < len; i++)
+            const res = new Array(len);
+            const thisArg = arguments.length >= 2 ? arguments[1] : void 0;
+            for (let i = 0; i < len; i++)
             {
                 // NOTE: Absolute correctness would demand Object.defineProperty
                 //       be used.  But this method is fairly new, and failure is
@@ -42,7 +42,7 @@
         };
     }
 
-    var A = 'A'.charCodeAt(0),
+    const A = 'A'.charCodeAt(0),
         Z = 'Z'.charCodeAt(0);
 
     /**
@@ -57,7 +57,7 @@
         iban = iban.substr(4) + iban.substr(0,4);
 
         return iban.split('').map(function(n){
-            var code = n.charCodeAt(0);
+            const code = n.charCodeAt(0);
             if (code >= A && code <= Z){
                 // A = 10, B = 11, ... Z = 35
                 return code - A + 10;
@@ -74,7 +74,7 @@
      * @returns {number}
      */
     function iso7064Mod97_10(iban) {
-        var remainder = iban,
+        let remainder = iban,
             block;
 
         while (remainder.length > 2){
@@ -96,10 +96,10 @@
      */
     function parseStructure(structure){
         // split in blocks of 3 chars
-        var regex = structure.match(/(.{3})/g).map(function(block){
+        const regex = structure.match(/(.{3})/g).map(function(block){
 
             // parse each structure block (1-char + 2-digits)
-            var format,
+            let format,
                 pattern = block.slice(0, 1),
                 repeats = parseInt(block.slice(1), 10);
 
@@ -190,7 +190,7 @@
             throw new Error('Invalid BBAN');
         }
 
-        var remainder = iso7064Mod97_10(iso13616Prepare(this.countryCode + '00' + bban)),
+        const remainder = iso7064Mod97_10(iso13616Prepare(this.countryCode + '00' + bban)),
             checkDigit = ('0' + (98 - remainder)).slice(-2);
 
         return this.countryCode + checkDigit + bban;
@@ -209,7 +209,7 @@
             && this._regex().test(bban);
     };
 
-    var countries = {};
+    const countries = {};
 
     function addSpecification(IBAN){
         countries[IBAN.countryCode] = IBAN;
@@ -347,7 +347,7 @@
      * @returns {boolean} true if the passed variable is a String, false otherwise.
      */
     function isString(v){
-        return (typeof v == 'string' || v instanceof String);
+        return (typeof v === 'string' || v instanceof String);
     }
 
     /**
@@ -361,7 +361,7 @@
             return false;
         }
         iban = electronicFormat(iban);
-        var countryStructure = countries[iban.slice(0,2)];
+        const countryStructure = countries[iban.slice(0,2)];
         return !!countryStructure && countryStructure.isValid(iban);
     };
 
@@ -373,11 +373,11 @@
      * @returns {string|*}
      */
     exports.toBBAN = function(iban, separator){
-        if (typeof separator == 'undefined'){
+        if (typeof separator === 'undefined'){
             separator = ' ';
         }
         iban = electronicFormat(iban);
-        var countryStructure = countries[iban.slice(0,2)];
+        const countryStructure = countries[iban.slice(0,2)];
         if (!countryStructure) {
             throw new Error('No country with code ' + iban.slice(0,2));
         }
@@ -394,7 +394,7 @@
      * @returns {string} the IBAN
      */
     exports.fromBBAN = function(countryCode, bban){
-        var countryStructure = countries[countryCode];
+        const countryStructure = countries[countryCode];
         if (!countryStructure) {
             throw new Error('No country with code ' + countryCode);
         }
@@ -411,7 +411,7 @@
         if (!isString(bban)){
             return false;
         }
-        var countryStructure = countries[countryCode];
+        const countryStructure = countries[countryCode];
         return countryStructure && countryStructure.isValidBBAN(electronicFormat(bban));
     };
 
@@ -422,7 +422,7 @@
      * @returns {string}
      */
     exports.printFormat = function(iban, separator){
-        if (typeof separator == 'undefined'){
+        if (typeof separator === 'undefined'){
             separator = ' ';
         }
         return electronicFormat(iban).replace(EVERY_FOUR_CHARS, "$1" + separator);

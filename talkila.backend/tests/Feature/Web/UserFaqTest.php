@@ -79,8 +79,8 @@ class UserFaqTest extends TestCase
     public function test_nobody_else_can_touch_a_users_faq(): void
     {
         $alice = $this->teacher('Alice');
-        $bob   = $this->teacher('Bob');
-        $faq   = $alice->faqs()->create(['question' => 'Mine', 'answer' => 'Hands off']);
+        $bob = $this->teacher('Bob');
+        $faq = $alice->faqs()->create(['question' => 'Mine', 'answer' => 'Hands off']);
 
         $this->actingAs($bob)->put("/settings/faq/{$faq->id}", ['question' => 'Hacked', 'answer' => 'x'])->assertNotFound();
         $this->actingAs($bob)->delete("/settings/faq/{$faq->id}")->assertNotFound();

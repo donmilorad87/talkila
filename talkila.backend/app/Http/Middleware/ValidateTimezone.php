@@ -13,19 +13,17 @@ class ValidateTimezone
     /**
      * Handle an incoming request.
      *
-     * @param  Request                                        $request
      * @param  Closure(Request): (Response|RedirectResponse)  $next
-     *
      * @return Response|RedirectResponse
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->hasHeader('Time-Zone-Offset-UTC')) {
+        if (! $request->hasHeader('Time-Zone-Offset-UTC')) {
             Log::notice('::Middleware::ValidateTimezone::$headers', [
                 'Application-Language' => $request->header('Application-Language'),
                 'Time-Zone-Offset-UTC' => $request->header('Time-Zone-Offset-UTC'),
-                'Time-Zone-Name'       => $request->header('Time-Zone-Name'),
-                'Is-Mobile-App'        => $request->header('Is-Mobile-App'),
+                'Time-Zone-Name' => $request->header('Time-Zone-Name'),
+                'Is-Mobile-App' => $request->header('Is-Mobile-App'),
             ]);
 
             $request->headers->set('Time-Zone-Offset-UTC', 0);

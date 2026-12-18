@@ -9,6 +9,7 @@ use App\Virtual\Models\TalksBooking;
  *     type="object",
  *     title="TalksBookingResource",
  *     description="TalksBooking resource",
+ *
  *     @OA\Xml(
  *         name="TalksBookingResource"
  *     )

@@ -5,7 +5,6 @@ namespace App\Mail;
 use App\Http\Controllers\Admin\EmailHistoriesLogController;
 use Illuminate\Bus\Queueable;
 use Illuminate\Container\Container;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Markdown;
 use Illuminate\Queue\SerializesModels;
@@ -23,7 +22,7 @@ class JtcIntroduction extends Mailable
      */
     public function __construct($requested_email)
     {
-        $this->requested_email      = $requested_email;
+        $this->requested_email = $requested_email;
     }
 
     /**
@@ -33,10 +32,10 @@ class JtcIntroduction extends Mailable
      */
     public function build()
     {
-        $address    = 'mail@talkila.com';
-        $subject    = __('JTC_INTRODUCTION_SUBJECT');
-        $name       = 'Talkila';
-        $message    = $this->getMessage();
+        $address = 'mail@talkila.com';
+        $subject = __('JTC_INTRODUCTION_SUBJECT');
+        $name = 'Talkila';
+        $message = $this->getMessage();
 
         EmailHistoriesLogController::createHistoryEmailLog($this->requested_email, $subject, $message);
 
@@ -44,8 +43,8 @@ class JtcIntroduction extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'requested_email'       => $this->requested_email,
-                'jtc_route'             => route('api.jtc_availabilities'),
+                'requested_email' => $this->requested_email,
+                'jtc_route' => route('api.jtc_availabilities'),
             ]);
     }
 
@@ -53,8 +52,8 @@ class JtcIntroduction extends Mailable
     {
         $markdown = Container::getInstance()->make(Markdown::class);
         $html = $markdown->render('emails.jtc_introduction', [
-            'requested_email'       => $this->requested_email,
-            'jtc_route'             => route('api.jtc_availabilities'),
+            'requested_email' => $this->requested_email,
+            'jtc_route' => route('api.jtc_availabilities'),
         ]);
 
         return $html;

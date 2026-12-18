@@ -23,8 +23,8 @@ class BookingClientBillingAddressSeeder extends Seeder
 
         foreach ($bookings as $booking) {
             $booking->update([
-                'vat_id'                    => $booking->participant_user->billing ? $booking->participant_user->billing->countries_id : Country::GERMANY,
-                'vat'                       => $booking->participant_user->billing ? $booking->participant_user->billing->countries->vat_value : 19,
+                'vat_id' => $booking->participant_user->billing ? $booking->participant_user->billing->countries_id : Country::GERMANY,
+                'vat' => $booking->participant_user->billing ? $booking->participant_user->billing->countries->vat_value : 19,
                 'client_billing_address_id' => $booking->participant_user->billing_address_id,
             ]);
         }

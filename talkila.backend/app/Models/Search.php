@@ -3,20 +3,22 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\Search
  *
  * @property int $id
  * @property string|null $term
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Search newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Search newQuery()
  * @method static \Illuminate\Database\Query\Builder|Search onlyTrashed()
@@ -29,11 +31,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|Search whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|Search withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Search withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Search extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'searches';
 

@@ -3,6 +3,10 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\LanguagesProfil;
+use App\Models\Talk;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\Language
@@ -22,13 +26,14 @@ use App\Models;
  * @property string|null $bulgarian
  * @property string|null $turkish
  * @property string|null $danish
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\LanguagesProfil[] $languageLanguagesProfils
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|LanguagesProfil[] $languageLanguagesProfils
  * @property-read int|null $language_languages_profils_count
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Talk[] $languagesTalks
+ * @property-read Collection|Talk[] $languagesTalks
  * @property-read int|null $languages_talks_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Language newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Language newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Language query()
@@ -50,6 +55,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|Language whereSpanish($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Language whereTurkish($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Language whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Language extends Models\Language

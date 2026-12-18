@@ -6,6 +6,7 @@ namespace App\Virtual\Models;
  * @OA\Schema(
  *     title="BookingsPayout",
  *     description="BookingsPayout - model",
+ *
  *     @OA\Xml(
  *         name="BookingsPayout"
  *     )
@@ -13,7 +14,7 @@ namespace App\Virtual\Models;
  */
 class BookingsPayout
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -24,11 +25,9 @@ class BookingsPayout
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,9 +40,7 @@ class BookingsPayout
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -56,9 +53,7 @@ class BookingsPayout
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -71,9 +66,7 @@ class BookingsPayout
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -83,11 +76,9 @@ class BookingsPayout
      *      format="int64"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $payouts_id;
-
 
     /**
      * @OA\Property(
@@ -98,11 +89,9 @@ class BookingsPayout
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bookings_id;
-
 
     /**
      * @OA\Property(
@@ -111,10 +100,7 @@ class BookingsPayout
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\Payout
+     * @var Payout
      */
-
     public $payouts;
-
-
 }

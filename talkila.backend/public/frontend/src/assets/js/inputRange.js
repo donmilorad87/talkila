@@ -31,18 +31,18 @@ function isOlderEdgeOrIE() {
 
   function updateRangeEl(rangeEl) {
 
-    var ratio = valueTotalRatio(rangeEl.value, rangeEl.min, rangeEl.max);
+    const ratio = valueTotalRatio(rangeEl.value, rangeEl.min, rangeEl.max);
     rangeEl.style.backgroundImage = getLinearGradientCSS(ratio, '#ffffff', '#8e949f');
 
   }
 
   export function inputRange() {
-    let rangeInput = document.getElementsByClassName('rangeInput')
+    const rangeInput = document.getElementsByClassName('rangeInput')
 
     for(let i =0; i<rangeInput.length; i++){
 
-      let rangeEl = rangeInput[i].querySelector('input[type=range]');
-      let textEl = rangeInput[i].querySelector('input[type=text]');
+      const rangeEl = rangeInput[i].querySelector('input[type=range]');
+      const textEl = rangeInput[i].querySelector('input[type=text]');
 
       /**
        * IE/Older Edge FIX

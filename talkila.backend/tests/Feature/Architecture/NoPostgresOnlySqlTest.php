@@ -14,11 +14,11 @@ class NoPostgresOnlySqlTest extends TestCase
 {
     private const POSTGRES_ONLY = [
         '/::\s*(numeric|text|integer|int|date|timestamp|boolean|bigint|varchar|float|interval|json|jsonb)\b(?!\s*\()/i' => 'x::type cast — use CAST(x AS …) / DATE(x)',
-        '/\bTO_CHAR\s*\(/i'                                      => 'TO_CHAR() — use DATE_FORMAT()',
+        '/\bTO_CHAR\s*\(/i' => 'TO_CHAR() — use DATE_FORMAT()',
         '/\b(bool_or|bool_and|array_agg|string_agg|json_agg)\s*\(/i' => 'PostgreSQL aggregate — use MAX(cond)/MIN(cond)/GROUP_CONCAT()',
-        '/\bAS\s+(NUMERIC|TEXT|BOOLEAN|DOUBLE PRECISION)\b/i'    => 'CAST type — use DECIMAL / CHAR / SIGNED',
-        '/\bDISTINCT\s+ON\s*\(/i'                                => 'DISTINCT ON — dedupe with ->unique() or a GROUP BY subquery',
-        '/\bILIKE\b/i'                                           => 'ILIKE — use LIKE (MariaDB collations are case-insensitive)',
+        '/\bAS\s+(NUMERIC|TEXT|BOOLEAN|DOUBLE PRECISION)\b/i' => 'CAST type — use DECIMAL / CHAR / SIGNED',
+        '/\bDISTINCT\s+ON\s*\(/i' => 'DISTINCT ON — dedupe with ->unique() or a GROUP BY subquery',
+        '/\bILIKE\b/i' => 'ILIKE — use LIKE (MariaDB collations are case-insensitive)',
         "/INTERVAL\s+'[^']*'(?!\s*(HOUR_MINUTE|HOUR|MINUTE|DAY|SECOND|MONTH|YEAR))/i" => "INTERVAL '…' needs a unit, e.g. INTERVAL '+2:0' HOUR_MINUTE",
     ];
 

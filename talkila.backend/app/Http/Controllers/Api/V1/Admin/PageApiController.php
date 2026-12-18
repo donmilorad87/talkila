@@ -5,19 +5,19 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
 use App\ModelsApi\Pages;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
 
 /**
  * Class PageApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class PageApiController extends Controller
 {
     /**
-     * @param Request $request
-     * @param $slug
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     * @return Application|Factory|View
      */
 
     /**
@@ -46,8 +46,9 @@ class PageApiController extends Controller
     public function dynamic_page(Request $request, $slug)
     {
         try {
-            if ($slug == 'recaptcha')
+            if ($slug == 'recaptcha') {
                 return view('admin.pages.recaptcha');
+            }
 
             $content = Pages::query()->where('slug', $slug)->first();
 
@@ -60,14 +61,13 @@ class PageApiController extends Controller
                 'data' => $content,
             ]);
 
-            Log::notice("\n\n" . '::ProfilCvApiController::userCv::$response');
+            Log::notice("\n\n".'::ProfilCvApiController::userCv::$response');
             Log::notice($response);
 
             return $response;
 
-        }
-        catch (\Exception $exception) {
-            Log::notice(self::class.'::'. __FUNCTION__ .' (ERROR)::');
+        } catch (\Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_3100, self::class, __FUNCTION__);
 

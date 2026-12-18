@@ -5,7 +5,7 @@ function fileTooBigMessage() {
     return getPoTranslate('FILE_IS_TO_BIG').replace(':max_mb', '10 MB')
 }
 var fileInput
-let uploadValidationMessage = document.getElementById('uploadValidationMessage')
+const uploadValidationMessage = document.getElementById('uploadValidationMessage')
 if (document.getElementsByClassName("drop-area")[0]) {
 
     if (document.getElementById('uploadDropArea')) {
@@ -30,7 +30,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
 
         if (document.getElementsByClassName('cropper-hidden')[0]) {
-            let hiddenOriginalImages = document.getElementsByClassName('cropper-hidden')
+            const hiddenOriginalImages = document.getElementsByClassName('cropper-hidden')
             for (let i = 0; i < hiddenOriginalImages.length; i++) {
                 hiddenOriginalImages[i].remove()
 
@@ -47,7 +47,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
         clearAfterDestroyCropper()
 
         if (document.getElementsByClassName('icon-deletes')[0]) {
-            let iconsDelete = document.getElementsByClassName('icon-deletes')
+            const iconsDelete = document.getElementsByClassName('icon-deletes')
             for (let i = 0; i < iconsDelete.length; i++) {
                 iconsDelete[i].style.display = 'none'
 
@@ -55,7 +55,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
         }
 
         if (document.getElementsByClassName('uploadButton')) {
-            let uploadButtons = document.getElementsByClassName('uploadButton')
+            const uploadButtons = document.getElementsByClassName('uploadButton')
             for (let i = 0; i < uploadButtons.length; i++) {
                 uploadButtons[i].style.display = 'block'
 
@@ -100,7 +100,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
     // ************************ Drag and drop ***************** //
 
-    let dropArea = document.getElementsByClassName("drop-area")
+    const dropArea = document.getElementsByClassName("drop-area")
 
 
         // Prevent default drag behaviors
@@ -150,8 +150,8 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
     function handleDrop(e) {
 
-        let dt = e.dataTransfer
-        let files = dt.files
+        const dt = e.dataTransfer
+        const files = dt.files
 
         handleFiles(files, e.target)
     }
@@ -170,7 +170,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
     function updateProgress(fileNumber, percent) {
         uploadProgress[fileNumber] = percent
-        let total = uploadProgress.reduce((tot, curr) => tot + curr, 0) / uploadProgress.length
+        const total = uploadProgress.reduce((tot, curr) => tot + curr, 0) / uploadProgress.length
 
         document.getElementById('progress-bar').value = total
     }
@@ -197,8 +197,8 @@ if (document.getElementsByClassName("drop-area")[0]) {
     function handleFiles(files, target) {
 
         fileInput = target;
-        var filePath = fileInput.value;
-        var allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif|\.avif|\.svg|\.webp)$/i;
+        const filePath = fileInput.value;
+        const allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif|\.avif|\.svg|\.webp)$/i;
 
         if (
             (target.id === 'fileElem3' && document.body.className === 'jtc_account_verification') ||
@@ -214,7 +214,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
             initializeProgress(files.length)
             previewFile(window.files[0], target)
 
-            let checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
+            const checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
 
             for (let i = 0; i < checkImageBeforeUpload.length; i++) {
 
@@ -231,18 +231,18 @@ if (document.getElementsByClassName("drop-area")[0]) {
             } else {
 
                 //Initiate the FileReader object.
-                var reader = new FileReader()
+                const reader = new FileReader()
                 //Read the contents of Image File.
                 reader.readAsDataURL(files[0])
                 reader.onload = function (e) {
                     //Initiate the JavaScript Image object.
-                    var image = new Image()
+                    const image = new Image()
                     //Set the Base64 string return from FileReader as source.
                     image.src = e.target.result
                     image.onload = function () {
                         //Determine the Height and Width.
-                        var height = this.height
-                        var width = this.width
+                        const height = this.height
+                        const width = this.width
 
 
                         if (height < 799 & width < 799) {
@@ -277,13 +277,13 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                             showLoading()
                                             setTimeout(function () {
                                                 const image = document.getElementsByClassName('gallery')[0].getElementsByTagName('img')[0];
-                                                let croppero = new Cropper(image, {
+                                                const croppero = new Cropper(image, {
                                                     aspectRatio: 1 / 1,
                                                     minCropBoxWidth: 300,
                                                     minCropBoxHeight: 300,
                                                     crop(event) {
                                                         hideLoading()
-                                                        let kr = croppero.getCroppedCanvas()
+                                                        const kr = croppero.getCroppedCanvas()
                                                         initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
 
                                                         fetch(initialAvatarURL)
@@ -297,7 +297,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
                                                 window.cropper.push(croppero)
 
-                                                let checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
+                                                const checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
 
                                                 for (let i = 0; i < checkImageBeforeUpload.length; i++) {
 
@@ -308,7 +308,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                                             }, 300)
                                         }
 
-                                        let checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
+                                        const checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
 
                                         for (let i = 0; i < checkImageBeforeUpload.length; i++) {
 
@@ -322,13 +322,13 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
                                         setTimeout(function () {
                                             const image = document.getElementsByClassName('gallery')[0].getElementsByTagName('img')[0];
-                                            let croppero = new Cropper(image, {
+                                            const croppero = new Cropper(image, {
                                                 aspectRatio: 1 / 1,
                                                 minCropBoxWidth: 300,
                                                 minCropBoxHeight: 300,
                                                 crop(event) {
                                                     hideLoading()
-                                                    let kr = croppero.getCroppedCanvas()
+                                                    const kr = croppero.getCroppedCanvas()
                                                     initialAvatarURL = kr.toDataURL('image/jpeg', 0.9)
 
                                                     fetch(initialAvatarURL)
@@ -342,7 +342,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
                                             window.cropper.push(croppero)
 
-                                            let checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
+                                            const checkImageBeforeUpload = document.getElementsByClassName('checkImageBeforeUpload')
 
                                             for (let i = 0; i < checkImageBeforeUpload.length; i++) {
 
@@ -394,7 +394,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
     function previewFile(file, target) {
 
-        let reader = new FileReader()
+        const reader = new FileReader()
         reader.readAsDataURL(file)
 
         reader.onloadend = function () {
@@ -404,7 +404,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                 }
                 document.getElementsByClassName('uploadButton')[1].style.display = 'none'
 
-                let img = document.createElement('img')
+                const img = document.createElement('img')
                 img.src = reader.result
 
                 document.getElementsByClassName('gallery')[1].appendChild(img)
@@ -421,7 +421,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
                 document.getElementsByClassName('uploadButton')[0].style.display = 'none'
 
-                let img = document.createElement('img')
+                const img = document.createElement('img')
                 img.src = reader.result
 
                 document.getElementsByClassName('gallery')[0].appendChild(img)
@@ -463,12 +463,12 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
     function uploadToServer(file, pointer, jtcObj = false) {
 
-        let i = 0
+        const i = 0
         let url
 
-        let xhr = new XMLHttpRequest()
+        const xhr = new XMLHttpRequest()
 
-        let formData = new FormData()
+        const formData = new FormData()
 
 
         if (document.body.className === 'verification') {
@@ -585,11 +585,11 @@ if (document.getElementsByClassName("drop-area")[0]) {
                 uploadFormReset()
             } else {
 
-                var reader = new FileReader()
+                const reader = new FileReader()
                 reader.readAsDataURL(f)
                 reader.onloadend = function () {
 
-                    var base64data = reader.result
+                    const base64data = reader.result
 
                     if (document.getElementsByClassName('loggedPic')[0]) {
                         if (window.verificationSuccess == 1){
@@ -614,7 +614,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
                 if ( document.body.className === 'settings_profile') {
                     if (typeof document.getElementsByClassName('middleLine')[0] === 'undefined' || document.getElementsByClassName('middleLine')[0] === null) {
-                        let middleLine = document.createElement('span')
+                        const middleLine = document.createElement('span')
                         middleLine.className = 'middleLine'
                         middleLine.textContent = ' - '
 
@@ -623,7 +623,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
 
                     if (typeof document.getElementById('removePhoto') === 'undefined' || document.getElementById('removePhoto') === null) {
-                        let removePhoto = document.createElement('strong')
+                        const removePhoto = document.createElement('strong')
                         removePhoto.id = 'removePhoto'
                         removePhoto.textContent = 'Remove Photo'
 
@@ -641,14 +641,14 @@ if (document.getElementsByClassName("drop-area")[0]) {
         }
     }
 
-    let iconDeletes = document.getElementsByClassName('icon-deletes')
+    const iconDeletes = document.getElementsByClassName('icon-deletes')
 
     for (let i = 0; i < iconDeletes.length; i++) {
         iconDeletes[i].addEventListener('click', function () {
 
 
 
-            let fileInputs = iconDeletes[i].parentElement.parentElement.getElementsByClassName('fileInputs')[0]
+            const fileInputs = iconDeletes[i].parentElement.parentElement.getElementsByClassName('fileInputs')[0]
 
 
             fileInputs.value = ''
@@ -657,7 +657,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
 
             this.style.display = 'none'
             if (iconDeletes[i].dataset.pointer === '1') {
-                let iconDeletes2 = document.getElementsByClassName('icon-deletes')
+                const iconDeletes2 = document.getElementsByClassName('icon-deletes')
                 for (let i = 0; i < iconDeletes2.length; i++) {
                     if (iconDeletes2[i].parentElement.getElementsByTagName('img')[0]) {
                         iconDeletes2[i].parentElement.removeChild(iconDeletes2[i].parentElement.getElementsByTagName('img')[0])
@@ -688,14 +688,14 @@ if (document.getElementsByClassName("drop-area")[0]) {
 function uploadFormReset() {
     window.files = []
 
-    let uploadButton = document.getElementsByClassName('uploadButton')
+    const uploadButton = document.getElementsByClassName('uploadButton')
     for (let i = 0; i < uploadButton.length; i++) {
         uploadButton[i].style.cssText = 'display: block;width: 100%;padding: 20px;'
     }
 
     if (document.getElementsByClassName('gallery')[0].getElementsByTagName('img')[0]) {
 
-        let galleries = document.getElementsByClassName('gallery')
+        const galleries = document.getElementsByClassName('gallery')
         for (let i = 0; i < galleries.length; i++) {
 
             if (galleries[i].getElementsByTagName('img')[0]) {
@@ -717,7 +717,7 @@ function uploadFormReset() {
 
     }
 
-    let iconDelets = document.getElementsByClassName('icon-deletes')
+    const iconDelets = document.getElementsByClassName('icon-deletes')
 
     for (let i = 0; i < iconDelets.length; i++) {
         iconDelets[i].style.display = 'none'

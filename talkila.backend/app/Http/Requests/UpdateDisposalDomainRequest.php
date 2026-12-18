@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\DisposalDomain;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateDisposalDomainRequest
- * @package App\Http\Requests
  */
 class UpdateDisposalDomainRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateDisposalDomainRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

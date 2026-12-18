@@ -1,5 +1,7 @@
 <?php
 
+use Laravel\Cashier\Coupon\FixedDiscountHandler;
+
 return [
 
     /** Settings applied to every coupon. Can be overridden per coupon. */
@@ -9,7 +11,7 @@ return [
          * The class responsible for validating and applying the coupon discount.
          * Must extend \Cashier\Discount\BaseCouponHandler
          */
-        //'handler' => '\SomeHandler',
+        // 'handler' => '\SomeHandler',
 
         /**
          * The number of times this coupon will be applied. I.e. If you'd like to prove 6 months discount on a
@@ -33,11 +35,11 @@ return [
              * The class responsible for validating and applying the coupon discount.
              * Must extend \Cashier\Discount\BaseCouponHandler
              */
-            'handler' => \Laravel\Cashier\Coupon\FixedDiscountHandler::class,
+            'handler' => FixedDiscountHandler::class,
 
             /** Any context you want to pass to the handler */
             'context' => [
-                'description' => 'Welcome to ' . config('app.name'),
+                'description' => 'Welcome to '.config('app.name'),
                 'discount' => [
                     'currency' => 'EUR', // Make sure the currency matches the subscription plan it's being applied to
                     'value' => '5.00',

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class SocketParticipantRequest
- * @package App\Http\Requests
  */
 class SocketParticipantRequest extends FormRequest
 {

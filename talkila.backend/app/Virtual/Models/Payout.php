@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="Payout",
  *     description="Payout - model",
+ *
  *     @OA\Xml(
  *         name="Payout"
  *     )
  * )
  */
-
 class Payout
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class Payout
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="payout_date",
      *      description="payout_date - datetime",
@@ -41,11 +40,9 @@ class Payout
      *
      * @var \DateTime
      */
-
     public $payout_date;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="price",
      *      description="price - decimal",
@@ -56,11 +53,9 @@ class Payout
      *
      * @var number
      */
-
     public $price;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="invoice_number",
      *      description="invoice_number - string",
@@ -70,11 +65,9 @@ class Payout
      *
      * @var string
      */
-
     public $invoice_number;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="sales_tax",
      *      description="sales_tax - int",
@@ -83,13 +76,11 @@ class Payout
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $sales_tax;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="reference",
      *      description="reference - string",
@@ -99,11 +90,9 @@ class Payout
      *
      * @var string
      */
-
     public $reference;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="transferred_date",
      *      description="transferred_date - datetime",
@@ -114,11 +103,9 @@ class Payout
      *
      * @var \DateTime
      */
-
     public $transferred_date;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -129,11 +116,9 @@ class Payout
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -144,11 +129,9 @@ class Payout
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -159,11 +142,9 @@ class Payout
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="finance_currencies_id",
      *      description="finance_currencies_id - int",
@@ -172,23 +153,18 @@ class Payout
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="payoutsBookingsPayouts",
      *      description="payoutsBookingsPayouts - BookingsPayout",
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\BookingsPayout
+     * @var BookingsPayout
      */
-
     public $payoutsBookingsPayouts;
-
-
 }

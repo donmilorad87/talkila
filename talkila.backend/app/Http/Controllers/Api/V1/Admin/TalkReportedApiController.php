@@ -7,20 +7,19 @@ use App\Http\Controllers\Controller;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\Talk;
 use App\ModelsApi\TalkReported;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 /**
  * Class TalkReportedApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class TalkReportedApiController extends Controller
 {
     /**
-     * @param  Request  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function reportTalk(Request $request)
@@ -30,8 +29,8 @@ class TalkReportedApiController extends Controller
             Log::notice($request->all());
 
             $reporter_talk_id = $request->input('talk_id');
-            $reason_id        = $request->input('reason_id');
-            $reason_text      = $request->input('reason_text');
+            $reason_id = $request->input('reason_id');
+            $reason_text = $request->input('reason_text');
 
             $timeErrors = [];
 
@@ -43,11 +42,11 @@ class TalkReportedApiController extends Controller
                 $timeErrors['reason'] = 'Reason id or reason text is required';
             }
 
-            if (!empty($timeErrors)) {
+            if (! empty($timeErrors)) {
 
                 $response = response()->error([
                     'message' => __('FAILED_FIELDS'),
-                    'data'    => [
+                    'data' => [
                         'errors' => $timeErrors,
                     ],
                 ], 400);
@@ -92,18 +91,18 @@ class TalkReportedApiController extends Controller
             } else {
                 DB::beginTransaction();
 
-                $state   = TalkReported::STATE['valid'];
+                $state = TalkReported::STATE['valid'];
                 $message = __('TALK_REPORTED');
 
                 // Increment talks reported in static metrics
                 StaticMetric::query()->where('user_id', $request->user()->id)->increment('talks_reported');
 
-                $followUser                   = new TalkReported;
-                $followUser->state            = $state;
+                $followUser = new TalkReported;
+                $followUser->state = $state;
                 $followUser->reported_talk_id = $reporter_talk_id;
-                $followUser->reason_id        = $reason_id;
-                $followUser->reason_text      = $reason_text;
-                $followUser->created_at       = date('Y-m-d H:i:s');
+                $followUser->reason_id = $reason_id;
+                $followUser->reason_text = $reason_text;
+                $followUser->created_at = date('Y-m-d H:i:s');
                 $followUser->save();
 
                 DB::commit();

@@ -4,6 +4,7 @@ namespace App\ModelsApi;
 
 use App\Models;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\TalkReported
@@ -12,11 +13,12 @@ use App\Scopes\UserApiScope;
  * @property string|null $reason_text
  * @property int $reason_id
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $reported_talk_id
+ *
  * @mixin \Eloquent
  */
 class TalkReported extends Models\TalkReported
@@ -26,7 +28,7 @@ class TalkReported extends Models\TalkReported
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

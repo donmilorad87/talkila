@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\Log;
  * )
  */
 
-
 /**
  * @OA\Get(
  *      path="/v1/blocked-users",
@@ -25,11 +24,14 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Blockeds"},
  *      summary="Get list of UserBlocked",
  *      description="Returns list of UserBlocked",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UserFollowedResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -41,7 +43,6 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Class UserBlockedApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserReportedTypeApiController extends Controller
 {
@@ -74,7 +75,7 @@ class UserReportedTypeApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of report reasons.',
-                'data'    => [
+                'data' => [
                     'reasons' => $cancellationReason,
                 ],
             ]);

@@ -9,6 +9,7 @@ use App\Virtual\Models\StaticForbiddenName;
  *     type="object",
  *     title="StaticForbiddenNameResource",
  *     description="StaticForbiddenName resource",
+ *
  *     @OA\Xml(
  *         name="StaticForbiddenNameResource"
  *     )

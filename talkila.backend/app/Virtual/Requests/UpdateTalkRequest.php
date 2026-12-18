@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateTalkRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym_call;
-
 
     /**
      * @OA\Property(
@@ -53,11 +49,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $call_type;
-
 
     /**
      * @OA\Property(
@@ -68,11 +62,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_type;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateTalkRequest
      *
      * @var string
      */
-
     public $headline;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateTalkRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -113,11 +101,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateTalkRequest
      *
      * @var decimal
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -143,11 +127,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $max_participiants;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdateTalkRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -175,9 +155,7 @@ class UpdateTalkRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -190,9 +168,7 @@ class UpdateTalkRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -203,11 +179,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $teacher_user_id;
-
 
     /**
      * @OA\Property(
@@ -218,11 +192,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $languages_id;
-
 
     /**
      * @OA\Property(
@@ -233,11 +205,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -248,11 +218,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $billing_address_id;
-
 
     /**
      * @OA\Property(
@@ -263,11 +231,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_categories_id;
-
 
     /**
      * @OA\Property(
@@ -278,11 +244,9 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_subcategories_id;
-
 
     /**
      * @OA\Property(
@@ -293,12 +257,7 @@ class UpdateTalkRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
-
-
-
 }

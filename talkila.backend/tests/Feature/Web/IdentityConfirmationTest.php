@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Web;
 
+use App\Http\Controllers\Frontend\IdentityController;
 use App\Models\User;
 use App\Models\VerifiedSocialProviders;
 use Database\Seeders\CountriesTableSeeder;
@@ -54,7 +55,7 @@ class IdentityConfirmationTest extends TestCase
     /** Start the flow, then come back through the provider's normal login callback address. */
     private function confirm(string $network, ?User $as = null)
     {
-        $driver = \App\Http\Controllers\Frontend\IdentityController::PROVIDERS[$network];
+        $driver = IdentityController::PROVIDERS[$network];
         $this->actingAs($as ?? $this->user)->get("/identity/confirm/{$network}")->assertRedirect("https://provider.example/{$driver}");
 
         return $this->get("/auth/{$driver}/callback?code=c&state=s");

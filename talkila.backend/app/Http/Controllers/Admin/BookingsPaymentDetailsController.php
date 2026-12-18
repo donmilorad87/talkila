@@ -19,6 +19,7 @@ use App\Models\BookingsPayout;
 use App\Models\Payout;
 use App\Models\SocketParticipant;
 use App\Models\SocketRoom;
+use App\Models\User;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\Talk;
 use Gate;
@@ -34,20 +35,20 @@ class BookingsPaymentDetailsController extends Controller
 
     public function index(Request $request)
     {
-        //dd('tu');
-//        abort_if(Gate::denies('bookings_payout_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+        // dd('tu');
+        //        abort_if(Gate::denies('bookings_payout_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
             $query = BookingsPaymentDetails::with(['payouts', 'calls'])->select(sprintf('%s.*', (new BookingsPaymentDetails)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'bookings_payout_show';
-                $editGate      = 'bookings_payout_edit';
-                $deleteGate    = 'bookings_payout_delete';
+                $viewGate = 'bookings_payout_show';
+                $editGate = 'bookings_payout_edit';
+                $deleteGate = 'bookings_payout_delete';
                 $crudRoutePart = 'bookings-payout-invoices';
 
                 return view(
@@ -63,7 +64,7 @@ class BookingsPaymentDetailsController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('payouts_invoice_number', function ($row) {
                 return $row->payouts ? $row->payouts->invoice_number : '';
@@ -94,7 +95,7 @@ class BookingsPaymentDetailsController extends Controller
     {
         BookingsPaymentDetails::create($requestBookingPayment);
         $bookingState = null;
-        $exception    = false;
+        $exception = false;
 
         if ($requestBookingPayment['event_code'] == 'AUTHORISATION' && $requestBookingPayment['status'] == 1) {
             // MARK BOOKING AS PAID
@@ -102,12 +103,12 @@ class BookingsPaymentDetailsController extends Controller
 
             // Increment booked hours in static metrics
             $booking = Booking::query()->find($requestBookingPayment['booking_id']);
-            $talk    = Talk::query()->find($booking->talk_id)->toArray();
+            $talk = Talk::query()->find($booking->talk_id)->toArray();
             StaticMetric::query()->where('user_id', $booking->teacher_user_id)->increment('received_booked_hours', $booking->duration);
             StaticMetric::query()->where('user_id', $booking->participant_user_id)->increment('my_booked_hours', $booking->duration);
 
-            $teacherData = \App\Models\User::query()->find($booking->teacher_user_id);
-            $clientData  = \App\Models\User::query()->find($booking->participant_user_id);
+            $teacherData = User::query()->find($booking->teacher_user_id);
+            $clientData = User::query()->find($booking->participant_user_id);
 
             // Create socket room if not exist
             $socketRoom = SocketRoom::query()->where('talk_id', $talk['id'])
@@ -116,53 +117,53 @@ class BookingsPaymentDetailsController extends Controller
 
             if (empty($socketRoom)) {
                 if ($talk['call_type'] == CallTypes::ONE_TO_ONE) {
-                    $room_name = 'tkp_room_' . $talk['id'] . '_' . $booking->id . '_' . date('Y-m-d');
+                    $room_name = 'tkp_room_'.$talk['id'].'_'.$booking->id.'_'.date('Y-m-d');
                 } else {
-                    $room_name = 'tkg_room_' . $talk['id'] . '_' . $booking->id . '_' . date('Y-m-d');
+                    $room_name = 'tkg_room_'.$talk['id'].'_'.$booking->id.'_'.date('Y-m-d');
                 }
 
                 $socketRoomRequest = $requestBookingPayment;
 
-                $socketRoomRequest['talk_id']   = $talk['id'];
+                $socketRoomRequest['talk_id'] = $talk['id'];
                 $socketRoomRequest['room_name'] = $room_name;
-                $socketRoomRequest['duration']  = $talk['duration'];
+                $socketRoomRequest['duration'] = $talk['duration'];
                 /* Call Type Change */
-                $socketRoomRequest['call_type']       = $talk['talk_type'];
+                $socketRoomRequest['call_type'] = $talk['talk_type'];
                 $socketRoomRequest['talk_start_time'] = $booking->start_call;
-                $socketRoomRequest['talk_end_time']   = $booking->end_call;
-                $socketRoomRequest['state']           = StateTypes::YES;
-                $socketRoomRequest['booking_id']      = $booking->id;
+                $socketRoomRequest['talk_end_time'] = $booking->end_call;
+                $socketRoomRequest['state'] = StateTypes::YES;
+                $socketRoomRequest['booking_id'] = $booking->id;
 
                 $socketRoom = SocketRoom::create($socketRoomRequest);
 
-                //Populate Socket Room with Teacher
-                $socketParticipantRequest                        = $requestBookingPayment;
-                $socketParticipantRequest['socket_room_id']      = $socketRoom->id;
-                $socketParticipantRequest['booking_id']          = $booking->id;
-                $socketParticipantRequest['user_id']             = $teacherData->id;
-                $socketParticipantRequest['name_of_user']        = $teacherData->name;
-                $socketParticipantRequest['user_image']          = $teacherData->profile_picture;
-                $socketParticipantRequest['firebase_id']         = $teacherData->firebase_id;
+                // Populate Socket Room with Teacher
+                $socketParticipantRequest = $requestBookingPayment;
+                $socketParticipantRequest['socket_room_id'] = $socketRoom->id;
+                $socketParticipantRequest['booking_id'] = $booking->id;
+                $socketParticipantRequest['user_id'] = $teacherData->id;
+                $socketParticipantRequest['name_of_user'] = $teacherData->name;
+                $socketParticipantRequest['user_image'] = $teacherData->profile_picture;
+                $socketParticipantRequest['firebase_id'] = $teacherData->firebase_id;
                 $socketParticipantRequest['twilio_access_token'] = $teacherData->profile_picture;
-                $socketParticipantRequest['is_active']           = StateTypes::YES;
-                $socketParticipantRequest['is_anonym']           = $talk['anonym_call'];
-                $socketParticipantRequest['user_type']           = UserTypes::PROVIDER;
+                $socketParticipantRequest['is_active'] = StateTypes::YES;
+                $socketParticipantRequest['is_anonym'] = $talk['anonym_call'];
+                $socketParticipantRequest['user_type'] = UserTypes::PROVIDER;
 
                 SocketParticipant::create($socketParticipantRequest);
             }
 
-            //Populate Socket Room with participant
-            $socketParticipantTwoRequest                        = $requestBookingPayment;
-            $socketParticipantTwoRequest['socket_room_id']      = $socketRoom->id;
-            $socketParticipantTwoRequest['booking_id']          = $booking->id;
-            $socketParticipantTwoRequest['user_id']             = $clientData->id;
-            $socketParticipantTwoRequest['name_of_user']        = $talk['anonym_call'] ? $clientData->name : 'Anonym';
-            $socketParticipantTwoRequest['user_image']          = $talk['anonym_call'] ? $clientData->profile_picture : '';
-            $socketParticipantTwoRequest['firebase_id']         = $clientData->firebase_id;
+            // Populate Socket Room with participant
+            $socketParticipantTwoRequest = $requestBookingPayment;
+            $socketParticipantTwoRequest['socket_room_id'] = $socketRoom->id;
+            $socketParticipantTwoRequest['booking_id'] = $booking->id;
+            $socketParticipantTwoRequest['user_id'] = $clientData->id;
+            $socketParticipantTwoRequest['name_of_user'] = $talk['anonym_call'] ? $clientData->name : 'Anonym';
+            $socketParticipantTwoRequest['user_image'] = $talk['anonym_call'] ? $clientData->profile_picture : '';
+            $socketParticipantTwoRequest['firebase_id'] = $clientData->firebase_id;
             $socketParticipantTwoRequest['twilio_access_token'] = $clientData->profile_picture;
-            $socketParticipantTwoRequest['is_active']           = StateTypes::YES;
-            $socketParticipantTwoRequest['is_anonym']           = $talk['anonym_call'];
-            $socketParticipantTwoRequest['user_type']           = UserTypes::CLIENT;
+            $socketParticipantTwoRequest['is_active'] = StateTypes::YES;
+            $socketParticipantTwoRequest['is_anonym'] = $talk['anonym_call'];
+            $socketParticipantTwoRequest['user_type'] = UserTypes::CLIENT;
 
             SocketParticipant::create($socketParticipantTwoRequest);
 
@@ -192,9 +193,9 @@ class BookingsPaymentDetailsController extends Controller
                     $teacherData->username,
                     $talk['id'],
                     $talk['headline'],
-                    convertToUserTimezone($booking->start_call,'d.m.Y'),
-                    convertToUserTimezone($booking->start_time,'H:i'),
-                    convertToUserTimezone($booking->end_time,'H:i'),
+                    convertToUserTimezone($booking->start_call, 'd.m.Y'),
+                    convertToUserTimezone($booking->start_time, 'H:i'),
+                    convertToUserTimezone($booking->end_time, 'H:i'),
                     $talk['duration'],
                     $talk['price'],
                     $talk['talk_type'] == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk',

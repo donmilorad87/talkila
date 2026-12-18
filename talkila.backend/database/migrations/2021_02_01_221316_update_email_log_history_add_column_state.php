@@ -13,7 +13,7 @@ class UpdateEmailLogHistoryAddColumnState extends Migration
      */
     public function up()
     {
-        Schema::table('email_histories_log', function (Blueprint $table){
+        Schema::table('email_histories_log', function (Blueprint $table) {
             $table->boolean('state')->default(0);
         });
     }
@@ -25,7 +25,7 @@ class UpdateEmailLogHistoryAddColumnState extends Migration
      */
     public function down()
     {
-        Schema::table('email_histories_log', function (Blueprint $table){
+        Schema::table('email_histories_log', function (Blueprint $table) {
             $table->dropColumn('state');
         });
     }

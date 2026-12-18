@@ -20,7 +20,7 @@ class StoreUserRequest
      *     example=1
      * )
      *
-     * @var integer
+     * @var int
      */
     private $id;
 
@@ -33,6 +33,7 @@ class StoreUserRequest
      * @var string
      */
     private $name;
+
     /**
      * @OA\Property(
      *     title="Email",
@@ -53,7 +54,7 @@ class StoreUserRequest
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $email_verified_at;
 
@@ -66,7 +67,7 @@ class StoreUserRequest
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $created_at;
 
@@ -79,7 +80,7 @@ class StoreUserRequest
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $updated_at;
 
@@ -92,7 +93,7 @@ class StoreUserRequest
      *     type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
     private $deleted_at;
 }

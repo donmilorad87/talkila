@@ -178,7 +178,7 @@ function openReviewPopup() {
     }).then(() => {
         calculatePopUpHeight(document.getElementById('reviewPopUp'))
     }).then(() => {
-        let popupers = document.getElementsByClassName('popuper')
+        const popupers = document.getElementsByClassName('popuper')
         for (let i = 0; i < popupers.length; i++) {
             if (popupers[i].parentElement.id !== 'reviewPopUp') {
                 closePopup(popupers[i].parentElement.id)
@@ -205,8 +205,8 @@ function SingleUserNotify_Socket_Listen_Function(call) {
         document.getElementById('talkDuration').textContent = parseInt(data.total_duration)
         document.getElementById('timeGone').textContent = parseInt(data.total_duration) - parseInt(data.message)
 
-        let call_type = call.call_type == CallTypes.ONE_TO_ONE ? 'ONE TO ONE' : 'GROUP'
-        let talk_type = call.talk_type == 1 ? 'VOICE' : 'VIDEO'
+        const call_type = call.call_type == CallTypes.ONE_TO_ONE ? 'ONE TO ONE' : 'GROUP'
+        const talk_type = call.talk_type == 1 ? 'VOICE' : 'VIDEO'
 
         /* let start = new Date(data.start_time)
         let end = new Date( data.end_time)
@@ -292,7 +292,7 @@ function SingleUserExtension_Socket_Listen_Function(call) {
             timeShift = parseInt(getCookie('timezone'))
         }
 
-        let callEndTime = isSafari ? data.end_time.replaceAll('-', '/') : data.end_time
+        const callEndTime = isSafari ? data.end_time.replaceAll('-', '/') : data.end_time
 
         let endTime = new Date(callEndTime)
         endTime.setMinutes(endTime.getMinutes() + (timeShift > 0 ? timeShift : 0)) // timestamp
@@ -300,7 +300,7 @@ function SingleUserExtension_Socket_Listen_Function(call) {
 
         document.getElementById('endCallTime').textContent = addZero(endTime.getHours()) + ':' + addZero(endTime.getMinutes())
 
-        let end = new Date(data.end_time)
+        const end = new Date(data.end_time)
 
         /*  document.getElementById('startCalltime').textContent    = addZero(start.getHours()) + ':' + addZero(start.getMinutes()) */
         document.getElementById('endCallTime').textContent = addZero(end.getHours()) + ':' + addZero(end.getMinutes())
@@ -370,8 +370,8 @@ function CallActionRequest_Socket_Listen_Function(call, userObj) {
 
 function addMuteStudentVideo(data) {
 
-    let videoBox = document.getElementsByClassName('videoBox')
-    let participantVideoFrame = getParticipantVideoFrame(data.user_id)
+    const videoBox = document.getElementsByClassName('videoBox')
+    const participantVideoFrame = getParticipantVideoFrame(data.user_id)
     for (let i = 0; i < videoBox.length; i++) {
         if (videoBox[i].dataset.id == data.user_id) {
             if (data.action === 'video') {
@@ -395,11 +395,11 @@ function addMuteStudentVideo(data) {
                         }, 320)
 
                     }, 310)
-                    let dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
+                    const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                     if (call.user_type == UserTypes.PROVIDER) {
 
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].dataset.video = '0'
-                        let videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
+                        const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
                         if (window.isProffessor !== 1) {
 
                             //videoBoxOptionButtonSpans[1].textContent = 'Video muted by student'
@@ -431,9 +431,9 @@ function addMuteStudentVideo(data) {
                         }, 320)
                     }, 310)
                     if (call.user_type == UserTypes.PROVIDER) {
-                        let dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
+                        const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].dataset.video = '1'
-                        let videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
+                        const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
 
                         videoBoxOptionButtonSpans[1].textContent = getPoTranslate('TURN_OFF_VIDEO')
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].style.pointerEvents = 'all'
@@ -479,7 +479,7 @@ function addAudioMuteProfesorIcon(data) {
     if (data.action === 'voice') {
         if (data.action_state === 'off') {
             if (document.getElementsByClassName('videoBoxProfesor')[0]) {
-                let muteAudioDiv = document.createElement('div')
+                const muteAudioDiv = document.createElement('div')
                 muteAudioDiv.className = 'mutedMicrophoneProfessor'
                 muteAudioDiv.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.99995 9.41421L1.29285 2.70711L2.70706 1.29289L22.7071 21.2929L21.2928 22.7071L16.9056 18.3199C15.7991 19.18 14.4607 19.756 13 19.9381V21H16V23H7.99995V21H11V19.9381C7.05364 19.446 3.99995 16.0796 3.99995 12V10H5.99995V12C5.99995 15.3137 8.68624 18 12 18C13.2958 18 14.4957 17.5892 15.4765 16.8907L14.0319 15.4462C13.4364 15.7981 12.7418 16 12 16C9.79081 16 7.99995 14.2091 7.99995 12V9.41421ZM12.518 13.9323C12.3528 13.9764 12.1791 14 12 14C10.8954 14 9.99995 13.1046 9.99995 12V11.4142L12.518 13.9323ZM14 5V9.78579L16 11.7858V5C16 2.79086 14.2091 1 12 1C10.1613 1 8.61234 2.24059 8.14456 3.93039L9.99995 5.78579V5C9.99995 3.89543 10.8954 3 12 3C13.1045 3 14 3.89543 14 5ZM19.3584 15.1442L17.7907 13.5765C17.9271 13.0741 18 12.5456 18 12V10H20V12C20 13.1162 19.7713 14.1791 19.3584 15.1442Z" fill="#ffffff"></path></svg>'
 
@@ -504,7 +504,7 @@ function addAudioMuteProfesorIcon(data) {
 
 function addAudioMuteStudentIcon(data) {
 
-    let videoBox = document.getElementsByClassName('videoBox')
+    const videoBox = document.getElementsByClassName('videoBox')
     for (let i = 0; i < videoBox.length; i++) {
 
         if (videoBox[i].dataset.id == data.user_id) {
@@ -512,7 +512,7 @@ function addAudioMuteStudentIcon(data) {
             if (data.action === 'voice') {
                 if (data.action_state === 'off') {
 
-                    let muteAudioDiv = document.createElement('div')
+                    const muteAudioDiv = document.createElement('div')
                     muteAudioDiv.className = 'mutedMicrophoneStudent'
                     muteAudioDiv.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.99995 9.41421L1.29285 2.70711L2.70706 1.29289L22.7071 21.2929L21.2928 22.7071L16.9056 18.3199C15.7991 19.18 14.4607 19.756 13 19.9381V21H16V23H7.99995V21H11V19.9381C7.05364 19.446 3.99995 16.0796 3.99995 12V10H5.99995V12C5.99995 15.3137 8.68624 18 12 18C13.2958 18 14.4957 17.5892 15.4765 16.8907L14.0319 15.4462C13.4364 15.7981 12.7418 16 12 16C9.79081 16 7.99995 14.2091 7.99995 12V9.41421ZM12.518 13.9323C12.3528 13.9764 12.1791 14 12 14C10.8954 14 9.99995 13.1046 9.99995 12V11.4142L12.518 13.9323ZM14 5V9.78579L16 11.7858V5C16 2.79086 14.2091 1 12 1C10.1613 1 8.61234 2.24059 8.14456 3.93039L9.99995 5.78579V5C9.99995 3.89543 10.8954 3 12 3C13.1045 3 14 3.89543 14 5ZM19.3584 15.1442L17.7907 13.5765C17.9271 13.0741 18 12.5456 18 12V10H20V12C20 13.1162 19.7713 14.1791 19.3584 15.1442Z" fill="#ffffff"></path></svg>'
                     if (videoBox[i].getElementsByClassName('mutedMicrophoneStudent')[0]) {
@@ -521,9 +521,9 @@ function addAudioMuteStudentIcon(data) {
                     videoBox[i].append(muteAudioDiv)
 
                     if (call.user_type == UserTypes.PROVIDER) {
-                        let dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
+                        const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonMuted')[0].dataset.muted = '1'
-                        let videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
+                        const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
 
                         videoBoxOptionButtonSpans[1].textContent = 'Muted by student'
                         /*  dropDownMenu.getElementsByClassName('optionButtonMuted')[0].style.pointerEvents ='none' */
@@ -541,9 +541,9 @@ function addAudioMuteStudentIcon(data) {
                         videoBox[i].getElementsByClassName('mutedMicrophoneStudent')[0].remove()
                     }
                     if (call.user_type == UserTypes.PROVIDER) {
-                        let dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
+                        const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonMuted')[0].dataset.muted = '0'
-                        let videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
+                        const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
 
                         videoBoxOptionButtonSpans[1].textContent = getPoTranslate('MUTE_USER')
                         /*  dropDownMenu.getElementsByClassName('optionButtonMuted')[0].style.pointerEvents ='auto' */
@@ -574,7 +574,7 @@ function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
             document.getElementById('reasonForCallEnd').classList.remove('dn')
             document.getElementById("reasonForCallEnd").innerHTML = getPoTranslate('TALK_ENDED')
         }
-        let popupers = document.getElementsByClassName('popuper')
+        const popupers = document.getElementsByClassName('popuper')
         for (let i = 0; i < popupers.length; i++) {
             if (popupers[i].parentElement.id !== 'reviewPopUp') {
                 closePopup(popupers[i].parentElement.id)
@@ -606,28 +606,28 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
     window.Echo.channel("room." + call.socket_room_id).listen("ClientRaiseHand", function (data) {
         console.log('data received for ClientRaiseHand: ' + data, data)
 
-        let client = others.filter(other => other.user_id === data.client_id)[0]
+        const client = others.filter(other => other.user_id === data.client_id)[0]
 
         if (call.user_type == UserTypes.CLIENT) {
             if (document.getElementById('raise_hand_list')) {
-                let orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
+                const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
 
-                let checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
+                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
 
                 if (checkIfItIsAllreadyRaised.length === 0) {
-                    let listItem = document.createElement('li')
+                    const listItem = document.createElement('li')
                     listItem.dataset.userId = client.user_id
                     listItem.className = 'raised_hand_student_list_item'
 
-                    let listItemInner = document.createElement('div')
+                    const listItemInner = document.createElement('div')
                     listItemInner.className = 'df aic listItemInner'
 
-                    let listItemInnerImage = document.createElement('img')
+                    const listItemInnerImage = document.createElement('img')
                     listItemInnerImage.src = client.user_image
 
                     listItemInner.append(listItemInnerImage)
 
-                    let listItemInnerParagraf = document.createElement('p')
+                    const listItemInnerParagraf = document.createElement('p')
                     listItemInnerParagraf.innerHTML = client.name_of_user
 
                     listItemInner.append(listItemInnerParagraf)
@@ -643,29 +643,29 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
         } else if (call.user_type == UserTypes.PROVIDER) {
 
             if (document.getElementById('raise_hand_list')) {
-                let orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
+                const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
 
-                let checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
+                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
 
                 if (checkIfItIsAllreadyRaised.length === 0) {
-                    let listItem = document.createElement('li')
+                    const listItem = document.createElement('li')
                     listItem.dataset.userId = client.user_id
                     listItem.className = 'raised_hand_student_list_item'
 
-                    let listItemInner = document.createElement('div')
+                    const listItemInner = document.createElement('div')
                     listItemInner.className = 'df aic listItemInner'
 
-                    let listItemInnerImage = document.createElement('img')
+                    const listItemInnerImage = document.createElement('img')
                     listItemInnerImage.src = client.user_image
 
                     listItemInner.append(listItemInnerImage)
 
-                    let listItemInnerParagraf = document.createElement('p')
+                    const listItemInnerParagraf = document.createElement('p')
                     listItemInnerParagraf.innerHTML = client.name_of_user
 
                     listItemInner.append(listItemInnerParagraf)
 
-                    let teacherRejectRaisedHand = document.createElement('div')
+                    const teacherRejectRaisedHand = document.createElement('div')
                     teacherRejectRaisedHand.textContent = '✖'
                     teacherRejectRaisedHand.className = 'acceptOrReject'
 
@@ -676,7 +676,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
 
                     listItemInner.append(teacherRejectRaisedHand)
 
-                    let teacherAcceptRaisedHand = document.createElement('div')
+                    const teacherAcceptRaisedHand = document.createElement('div')
                     teacherAcceptRaisedHand.className = 'acceptOrReject reject'
                     teacherAcceptRaisedHand.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.64998 14.1999L18.8499 5L20.2499 6.40006L9.64998 17L4 11.35L5.40006 9.94996L9.64998 14.1999Z" fill="#358b04"></path></svg>'
 
@@ -684,7 +684,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
                         listItem.remove()
                         SUPPLIER_ACCEPT_RAISED_HAND_Send_Event_Function(call, client.user_id)
 
-                        let stop_raise_handa = document.getElementById('stop_raise_hand')
+                        const stop_raise_handa = document.getElementById('stop_raise_hand')
 
                         stop_raise_handa.classList.remove('dn')
                         if(stop_raise_handa.dataset.event === '0'){
@@ -733,9 +733,9 @@ function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
     window.Echo.channel("room." + call.socket_room_id).listen("SupplierAcceptRaisedHand", function (data) {
         console.log('data received for SupplierAcceptRaisedHand: ', data)
 
-        let provider = others.filter(other => other.user_id === call.provider_id)[0]
-        let client = others.filter(other => other.user_id === data.client_id)[0]
-        let orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
+        const provider = others.filter(other => other.user_id === call.provider_id)[0]
+        const client = others.filter(other => other.user_id === data.client_id)[0]
+        const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
         Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)[0].remove()
 
         Toastify({
@@ -756,7 +756,7 @@ function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
             muteUnmuteVideo()
             muteUnmute()
 
-            let stop_raise_handa = document.getElementById('stop_raise_hand')
+            const stop_raise_handa = document.getElementById('stop_raise_hand')
 
             stop_raise_handa.classList.remove('dn')
 
@@ -780,9 +780,9 @@ function SupplierRejectRaisedHand_Socket_Listen_Function(call, others) {
     window.Echo.channel("room." + call.socket_room_id).listen("SupplierRejectRaisedHand", function (data) {
         console.log('data received for SupplierRejectRaisedHand: ', data)
 
-        let provider = others.filter(other => other.user_id === call.provider_id)[0]
-        let client = others.filter(other => other.user_id === data.client_id)[0]
-        let orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
+        const provider = others.filter(other => other.user_id === call.provider_id)[0]
+        const client = others.filter(other => other.user_id === data.client_id)[0]
+        const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
         Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)[0].remove()
 
         Toastify({

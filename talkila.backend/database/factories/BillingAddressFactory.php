@@ -1,9 +1,11 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
 use App\Models\BillingAddress;
+use App\Models\Country;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 
 $factory->define(BillingAddress::class, function (Faker $faker) use ($factory) {
     return [
@@ -14,6 +16,6 @@ $factory->define(BillingAddress::class, function (Faker $faker) use ($factory) {
         'tax_number' => $faker->ean13,
         'email' => $faker->safeEmail,
         'tel_number' => $faker->e164PhoneNumber,
-        'countries_id' => $factory->create(App\Models\Country::class)->id,
+        'countries_id' => $factory->create(Country::class)->id,
     ];
 });

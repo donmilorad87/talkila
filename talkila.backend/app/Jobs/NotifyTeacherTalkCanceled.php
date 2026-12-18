@@ -42,20 +42,14 @@ class NotifyTeacherTalkCanceled implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $supplierId
-     * @param $bookingId
-     * @param $talkName
-     * @param $talkDate
-     * @param $talkTime
      */
     public function __construct($supplierId, $bookingId, $talkName, $talkDate, $talkTime)
     {
         $this->supplierId = $supplierId;
-        $this->bookingId  = $bookingId;
-        $this->talkName   = $talkName;
-        $this->talkDate   = $talkDate;
-        $this->talkTime   = $talkTime;
+        $this->bookingId = $bookingId;
+        $this->talkName = $talkName;
+        $this->talkDate = $talkDate;
+        $this->talkTime = $talkTime;
     }
 
     /**
@@ -74,16 +68,16 @@ class NotifyTeacherTalkCanceled implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->supplierId,
+            'user_id' => $this->supplierId,
             'notification_value' => $this->bookingId,
-            'action'             => Notifications::VALUE['canceled_by_supplier'],
-            'type'               => __('NOTIFICATION_TALK_CANCELED_BY_CLIENT', [
+            'action' => Notifications::VALUE['canceled_by_supplier'],
+            'type' => __('NOTIFICATION_TALK_CANCELED_BY_CLIENT', [
                 'talkName' => $this->talkName,
             ]),
             'notification_title' => __('NOTIFICATION_TALK_CANCELED_BY_CLIENT_TITLE', [
                 'talkName' => $this->talkName,
             ]),
-            'notification_body'  => __('NOTIFICATION_TALK_CANCELED_BY_CLIENT_BODY', [
+            'notification_body' => __('NOTIFICATION_TALK_CANCELED_BY_CLIENT_BODY', [
                 'talkName' => $this->talkName,
                 'talkDate' => $this->talkDate,
                 'talkTime' => $this->talkTime,

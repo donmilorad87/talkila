@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\FinanceCurrency;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyFinanceCurrencyRequest
- * @package App\Http\Requests
  */
 class MassDestroyFinanceCurrencyRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyFinanceCurrencyRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:finance_currencies,id',
         ];
     }

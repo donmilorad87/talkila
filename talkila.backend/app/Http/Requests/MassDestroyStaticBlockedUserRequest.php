@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticBlockedUser;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyStaticBlockedUserRequest
- * @package App\Http\Requests
  */
 class MassDestroyStaticBlockedUserRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyStaticBlockedUserRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:static_blocked_users,id',
         ];
     }

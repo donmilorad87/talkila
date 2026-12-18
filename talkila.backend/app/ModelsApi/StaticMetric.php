@@ -3,6 +3,8 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\StaticMetric
@@ -18,11 +20,12 @@ use App\Models;
  * @property int|null $visited_user_profils_per_day
  * @property int|null $dont_show_again
  * @property int|null $visited
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric query()
@@ -41,6 +44,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric whereUserId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric whereVisited($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric whereVisitedUserProfilsPerDay($value)
+ *
  * @mixin \Eloquent
  */
 class StaticMetric extends Models\StaticMetric

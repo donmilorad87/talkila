@@ -38,7 +38,7 @@ class CheckNotVerifiedAccounts extends Command
      */
     public function handle()
     {
-        $updateUsers = new UsersController();
+        $updateUsers = new UsersController;
         $updateUsers->checkNotVerifiedUsers();
     }
 }

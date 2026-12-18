@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * App\Models\AuditLog
@@ -13,10 +15,11 @@ use \DateTimeInterface;
  * @property int|null $subject_id
  * @property string|null $subject_type
  * @property int|null $user_id
- * @property \Illuminate\Support\Collection|null $properties
+ * @property Collection|null $properties
  * @property string|null $host
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog query()
@@ -29,6 +32,7 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog whereSubjectType($value)
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|AuditLog whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class AuditLog extends Model

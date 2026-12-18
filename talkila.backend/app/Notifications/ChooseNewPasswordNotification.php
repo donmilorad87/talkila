@@ -14,6 +14,7 @@ class ChooseNewPasswordNotification extends Notification
      * @var string New Password Verification token.
      */
     public string $token;
+
     /**
      * Create a new notification instance.
      *
@@ -39,11 +40,11 @@ class ChooseNewPasswordNotification extends Notification
      * Get the mail representation of the notification.
      *
      * @param  mixed  $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
+     * @return MailMessage
      */
     public function toMail($notifiable)
     {
-        $url = config('app.frontend_url') . '/password/reset/' . $this->token . '?email=' . $notifiable->email;
+        $url = config('app.frontend_url').'/password/reset/'.$this->token.'?email='.$notifiable->email;
 
         return (new MailMessage)
             ->subject(__('APP_PERMISSIONS_REVOKED_SUBJECT'))

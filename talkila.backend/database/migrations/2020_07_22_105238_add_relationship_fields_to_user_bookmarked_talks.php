@@ -20,5 +20,4 @@ class AddRelationshipFieldsToUserBookmarkedTalks extends Migration
             $table->foreign('talks_id', 'talks_fk_1673227')->references('id')->on('talks');
         });
     }
-
 }

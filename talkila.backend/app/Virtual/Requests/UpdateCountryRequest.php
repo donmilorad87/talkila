@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateCountryRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateCountryRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -40,9 +38,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $short_code;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateCountryRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateCountryRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateCountryRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $shorter_code;
-
 
     /**
      * @OA\Property(
@@ -160,9 +142,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $spanish;
-
 
     /**
      * @OA\Property(
@@ -175,9 +155,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $french;
-
 
     /**
      * @OA\Property(
@@ -190,9 +168,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $italian;
-
 
     /**
      * @OA\Property(
@@ -205,9 +181,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $dutch;
-
 
     /**
      * @OA\Property(
@@ -220,9 +194,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $polish;
-
 
     /**
      * @OA\Property(
@@ -235,9 +207,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $danish;
-
 
     /**
      * @OA\Property(
@@ -250,9 +220,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $hungarian;
-
 
     /**
      * @OA\Property(
@@ -265,9 +233,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $portuguese;
-
 
     /**
      * @OA\Property(
@@ -280,9 +246,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $russian;
-
 
     /**
      * @OA\Property(
@@ -295,9 +259,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $turkish;
-
 
     /**
      * @OA\Property(
@@ -310,9 +272,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $bulgarian;
-
 
     /**
      * @OA\Property(
@@ -325,9 +285,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $romanian;
-
 
     /**
      * @OA\Property(
@@ -340,9 +298,7 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $slovak;
-
 
     /**
      * @OA\Property(
@@ -355,8 +311,5 @@ class UpdateCountryRequest
      *
      * @var string
      */
-
     public $czech;
-
-
 }

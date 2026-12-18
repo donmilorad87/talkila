@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\TalkReported
@@ -14,16 +15,17 @@ use \DateTimeInterface;
  * @property string|null $reason_text
  * @property int $reason_id
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $reported_talk_id
+ *
  * @mixin \Eloquent
  */
 class TalkReported extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'reported_talks';
 
@@ -44,10 +46,9 @@ class TalkReported extends Model
         'deleted_at',
     ];
 
-
     const STATE = [
         'not_valid' => 0,
-        'valid'     => 1,
+        'valid' => 1,
     ];
 
     protected function serializeDate(DateTimeInterface $date)

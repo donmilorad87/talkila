@@ -14,8 +14,11 @@ use Illuminate\Queue\SerializesModels;
 class ExtensionRejected implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
+
     public $message;
+
     public $roomId;
+
     /**
      * Create a new event instance.
      *
@@ -30,10 +33,10 @@ class ExtensionRejected implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("user.".$this->roomId);
+        return new Channel('user.'.$this->roomId);
     }
 }

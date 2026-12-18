@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\User;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserRequest
- * @package App\Http\Requests
  */
 class UpdateUserRequest extends FormRequest
 {
@@ -24,30 +22,30 @@ class UpdateUserRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'name'    => [
+            'name' => [
                 'required',
             ],
-            'state'    => [
+            'state' => [
                 'required',
             ],
-            'username'    => [
+            'username' => [
                 'nullable',
                 'max:100',
-                'unique:users,username,' . request()->route('user')->id,
+                'unique:users,username,'.request()->route('user')->id,
             ],
-            'email'   => [
+            'email' => [
                 'required',
-                'unique:users,email,' . request()->route('user')->id,
+                'unique:users,email,'.request()->route('user')->id,
             ],
             'roles.*' => [
                 'integer',
             ],
-            'roles'   => [
+            'roles' => [
                 'required',
                 'array',
             ],

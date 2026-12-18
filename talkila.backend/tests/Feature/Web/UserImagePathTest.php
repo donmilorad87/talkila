@@ -53,7 +53,7 @@ class UserImagePathTest extends TestCase
         $this->assertSame('https://talkila.example.com/assets/images/user/2/97298836.jpeg', $user->fresh()->profile_picture);
         $this->assertSame(1, (int) $image->fresh()->state);
         $this->assertSame(1, Notifications::where('users_id', $user->id)->where('values', Notifications::VALUE['image_verified'])->count(), 'in-app notification, like account verification');
-        $this->assertSame('Your profile picture has been approved.', __('NOTIFICATION_' . Notifications::VALUE['image_verified'], [], 'en'));
+        $this->assertSame('Your profile picture has been approved.', __('NOTIFICATION_'.Notifications::VALUE['image_verified'], [], 'en'));
         Queue::assertPushed(NotifyUserImageApproved::class);
     }
 

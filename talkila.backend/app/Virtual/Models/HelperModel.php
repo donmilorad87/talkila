@@ -6,6 +6,7 @@ namespace App\Virtual\Models;
  * @OA\Schema(
  *     title="HelperModel",
  *     description="HelperModel - model",
+ *
  *     @OA\Xml(
  *         name="HelperModel"
  *     )
@@ -13,6 +14,6 @@ namespace App\Virtual\Models;
  */
 class HelperModel
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
 }

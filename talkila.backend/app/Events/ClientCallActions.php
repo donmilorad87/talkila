@@ -12,10 +12,12 @@ class ClientCallActions implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
+    public $action_on; // video or voice
 
-    public $action_on; //video or voice
-    public $action; //mute or unmute
+    public $action; // mute or unmute
+
     public $identity;
+
     /**
      * Create a new event instance.
      *
@@ -31,10 +33,10 @@ class ClientCallActions implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel('user.'. $this->identity);
+        return new Channel('user.'.$this->identity);
     }
 }

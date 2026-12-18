@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\DisposalEmail;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreDisposalEmailRequest
- * @package App\Http\Requests
  */
 class StoreDisposalEmailRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class StoreDisposalEmailRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

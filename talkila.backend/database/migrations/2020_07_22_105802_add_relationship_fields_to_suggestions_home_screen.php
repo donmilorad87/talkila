@@ -18,5 +18,4 @@ class AddRelationshipFieldsToSuggestionsHomeScreen extends Migration
             $table->foreign('user_id', 'user_fk_1673230')->references('id')->on('users');
         });
     }
-
 }

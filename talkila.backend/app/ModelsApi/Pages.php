@@ -3,6 +3,7 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\Pages
@@ -15,9 +16,10 @@ use App\Models;
  * @property string $body
  * @property string $meta_data
  * @property string $template
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Pages newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Pages newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Pages query()
@@ -32,6 +34,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|Pages whereTemplate($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Pages whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Pages whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Pages extends Models\Pages

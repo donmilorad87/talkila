@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreEmailHistoriesLogRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var string
      */
-
     public $from_user;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var string
      */
-
     public $to_user;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var string
      */
-
     public $subject;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var string
      */
-
     public $message;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var string
      */
-
     public $template_id;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreEmailHistoriesLogRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,5 @@ class StoreEmailHistoriesLogRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
 }

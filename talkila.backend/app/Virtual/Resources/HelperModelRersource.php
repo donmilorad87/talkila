@@ -9,6 +9,7 @@ use App\Virtual\Models\HelperModel;
  *     type="object",
  *     title="HelperModelResource",
  *     description="HelperModel resource",
+ *
  *     @OA\Xml(
  *         name="HelperModelResource"
  *     )

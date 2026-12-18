@@ -4,38 +4,38 @@ window.usernameStatus = {
     isOk: true
 }
 
-let partnerId = document.querySelector("meta[name='partner_id']")
+const partnerId = document.querySelector("meta[name='partner_id']")
 
 
 let nameValue
 let usernameValue
 let arrere
 
-let formData = {}
-let formStatus = {}
+const formData = {}
+const formStatus = {}
 
 
 
 function initJtc2Step1Validators() {
     if (document.getElementById("jtc2Step1Form")) {
 
-        let nameInput = document.getElementsByClassName("name-input")
-        let usernameInput = document.getElementById('desktopUsername')
+        const nameInput = document.getElementsByClassName("name-input")
+        const usernameInput = document.getElementById('desktopUsername')
 
-        let countLabel = document.getElementsByClassName("count-label")
+        const countLabel = document.getElementsByClassName("count-label")
 
-        let nameWarn = document.getElementsByClassName("name-warn")
-        let usernameWarn = document.getElementsByClassName("username-warn")
+        const nameWarn = document.getElementsByClassName("name-warn")
+        const usernameWarn = document.getElementsByClassName("username-warn")
 
-        let nameSvg = document.getElementsByClassName("verified-name-svg")
-        let usernameSvg = document.getElementsByClassName("verified-username-svg")
+        const nameSvg = document.getElementsByClassName("verified-name-svg")
+        const usernameSvg = document.getElementsByClassName("verified-username-svg")
 
-        let usernamePreview = document.getElementsByClassName("username-preview")
+        const usernamePreview = document.getElementsByClassName("username-preview")
 
-        let step1name = document.getElementsByClassName("step1name")
-        let step1username = document.getElementsByClassName("step1username")
+        const step1name = document.getElementsByClassName("step1name")
+        const step1username = document.getElementsByClassName("step1username")
 
-        let submitButton = document.getElementsByClassName("submit-button")
+        const submitButton = document.getElementsByClassName("submit-button")
         let debounceTimer
 
 
@@ -93,7 +93,7 @@ function initJtc2Step1Validators() {
         }
 
         if (document.getElementsByClassName('suggestedUsernameInput')[0]) {
-            let elements = document.getElementsByClassName('suggestedUsernameInput')
+            const elements = document.getElementsByClassName('suggestedUsernameInput')
             for (let i = 0; i < elements.length; i++) {
                 elements[i].addEventListener('click', inputSuggested)
 
@@ -117,7 +117,7 @@ function initJtc2Step1Validators() {
 
         if (loggedIn) {
             try {
-                let name = document.getElementById('fullNameS')
+                const name = document.getElementById('fullNameS')
                 name.addEventListener("input", nameHandler)
 
 
@@ -129,12 +129,12 @@ function initJtc2Step1Validators() {
 
         function nameHandler() {
 
-            let name = document.getElementById('fullNameS')
+            const name = document.getElementById('fullNameS')
 
             nameValue = name.value
 
 
-            let check = nameCheck(nameValue)
+            const check = nameCheck(nameValue)
             nameStatus = check
 
             if (check.isOk) {
@@ -225,22 +225,22 @@ function initJtc2Step1Validators() {
 
         }
 
-        let jtc2Step1Form = document.getElementById("jtc2Step1Form").elements
+        const jtc2Step1Form = document.getElementById("jtc2Step1Form").elements
 
         document.getElementById("submitCreateProfileJtc2").addEventListener("click", handleSubmit)
 
 
         if (!loggedIn) {
 
-            let emailInput = jtc2Step1Form["emails"]
+            const emailInput = jtc2Step1Form["emails"]
 
             emailInput.addEventListener("input", emailHandler)
 
             function emailHandler() {
-                let check = emailCheck(emailInput.value)
-                let emailWarn = emailInput.parentElement.getElementsByClassName('email-warn')[0]
-                let emailSvg = emailInput.parentElement.getElementsByClassName('verified-email-svg')[0]
-                let inputLabel = emailInput.parentElement.getElementsByClassName('input-label')[0]
+                const check = emailCheck(emailInput.value)
+                const emailWarn = emailInput.parentElement.getElementsByClassName('email-warn')[0]
+                const emailSvg = emailInput.parentElement.getElementsByClassName('verified-email-svg')[0]
+                const inputLabel = emailInput.parentElement.getElementsByClassName('input-label')[0]
                 emailStatus = check
                 if (check.isOk) {
                     window.emailer = true
@@ -271,15 +271,15 @@ function initJtc2Step1Validators() {
 
         if (!loggedIn) {
 
-            let passwordInput = jtc2Step1Form["password"]
+            const passwordInput = jtc2Step1Form["password"]
             passwordInput.addEventListener("input", passwordHandler)
 
             function passwordHandler() {
 
-                let passwordValidationFields = passwordInput.parentElement.getElementsByClassName('validationFields')[0]
+                const passwordValidationFields = passwordInput.parentElement.getElementsByClassName('validationFields')[0]
 
-                let passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
-                let passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
+                const passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+                const passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
 
 
                 countLabelDriver({
@@ -287,7 +287,7 @@ function initJtc2Step1Validators() {
                     min: 8,
                     max: 50
                 })
-                let check = passwordCheck(passwordInput.value)
+                const check = passwordCheck(passwordInput.value)
 
 
                 passwordStatus = check
@@ -341,14 +341,14 @@ function initJtc2Step1Validators() {
 
 
 
-        let addBio = jtc2Step1Form["addBio"]
+        const addBio = jtc2Step1Form["addBio"]
 
         addBio.addEventListener("input", descriptionPHandler)
 
 
         function descriptionPHandler() {
 
-            let params = {
+            const params = {
                 el: addBio,
                 type: "input",
                 min: 1,
@@ -761,7 +761,7 @@ function submitAccountDetails() {
 
 
 
-    let xhr = new XMLHttpRequest()
+    const xhr = new XMLHttpRequest()
 
 
     let url
@@ -770,7 +770,7 @@ function submitAccountDetails() {
     if (loggedIn) {
         url = '/frontend/api/edit-profile-name-and-username'
     } else {
-        let slug = document.getElementsByClassName('partnerLogo')[0].getElementsByTagName('img')[0].dataset.partnerSlug
+        const slug = document.getElementsByClassName('partnerLogo')[0].getElementsByTagName('img')[0].dataset.partnerSlug
         if(!slug){
             toastify(getPoTranslate('SOMETHING_WENT_WRONG'))
             return
@@ -778,9 +778,9 @@ function submitAccountDetails() {
         url = envAppBackendUrl + '/' + slug  + '/account/create'
     }
 
-    let form = document.getElementById('jtc2Step1Form').elements
+    const form = document.getElementById('jtc2Step1Form').elements
 
-    let formings = {
+    const formings = {
         name:               form['fullNameS'] ? form['fullNameS'].value : (form['step1username'].value ?? ''),
         username:           form['step1username'].value ?? '',
         password:           typeof form['password'] !== 'undefined' ? form['password'].value : '',
@@ -797,7 +797,7 @@ function submitAccountDetails() {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
 
             if (response.success === true) {
@@ -822,7 +822,7 @@ function submitAccountDetails() {
 
                     if (response.data.hasOwnProperty('errors')) {
 
-                        let errors = response.data.errors
+                        const errors = response.data.errors
 
                         for (const property in errors) {
                             toastify(`${errors[property]}`);
@@ -843,13 +843,13 @@ function submitAccountDetails() {
         } else if (this.readyState == 4 && this.status != 200) {
 
 
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.hasOwnProperty('data')) {
 
                 if (response.data.hasOwnProperty('errors')) {
 
-                    let errors = response.data.errors
+                    const errors = response.data.errors
 
 
                     for (const property in errors) {
@@ -863,7 +863,7 @@ function submitAccountDetails() {
 
             if (response.hasOwnProperty('errors')) {
 
-                let errors = response.errors
+                const errors = response.errors
 
 
 
@@ -906,7 +906,7 @@ function submitAccountDetails() {
 
 function pasteCode(pastedData) {
 
-    let pastedString = pastedData
+    const pastedString = pastedData
 
     if (pastedString[0]) {
         first.value = pastedString[0]

@@ -23,7 +23,7 @@ class VerifiedSocialProviders extends Model
     ];
 
     const PROVIDERS = [
-        'facebook'   => '0',
+        'facebook' => '0',
         'instagram' => '1',
         'linkedin' => '2',
         'twitter' => '3',
@@ -31,8 +31,8 @@ class VerifiedSocialProviders extends Model
         'github' => '4',
     ];
 
-
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 }

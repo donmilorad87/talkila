@@ -3,25 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Admin\AdyenPaymentController;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\Support\Renderable;
 
 /**
  * Class AdyenPaymentPageController
- * @package App\Http\Controllers
  */
 class AdyenPaymentPageController extends Controller
 {
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return Renderable
      */
-
     public function adyenPayment()
     {
-        $adyenPayment = new AdyenPaymentController();
+        $adyenPayment = new AdyenPaymentController;
         $paymentMethods = json_encode($adyenPayment->adyenPaymentMethods());
 
-        return view('adyen_payment', compact( 'paymentMethods'));
+        return view('adyen_payment', compact('paymentMethods'));
     }
 }

@@ -20,13 +20,12 @@ class LoginController extends Controller
             'password' => 'required',
         ]);
 
-
         $credentials = $request->only('email', 'password');
 
         if (Auth::attempt($credentials)) {
             return redirect()->route('affiliate.home');
         }
 
-        return redirect("login");
+        return redirect('login');
     }
 }

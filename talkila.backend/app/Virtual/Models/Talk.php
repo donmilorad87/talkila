@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Talk",
  *     description="Talk - model",
+ *
  *     @OA\Xml(
  *         name="Talk"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Talk
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -41,11 +40,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $anonym_call;
-
 
     /**
      * @OA\Property(
@@ -56,11 +53,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $call_type;
-
 
     /**
      * @OA\Property(
@@ -71,11 +66,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_type;
-
 
     /**
      * @OA\Property(
@@ -87,9 +80,7 @@ class Talk
      *
      * @var string
      */
-
     public $headline;
-
 
     /**
      * @OA\Property(
@@ -101,9 +92,7 @@ class Talk
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -114,11 +103,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $duration;
-
 
     /**
      * @OA\Property(
@@ -131,9 +118,7 @@ class Talk
      *
      * @var number
      */
-
     public $price;
-
 
     /**
      * @OA\Property(
@@ -144,11 +129,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $max_participiants;
-
 
     /**
      * @OA\Property(
@@ -159,11 +142,9 @@ class Talk
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -174,11 +155,9 @@ class Talk
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -189,11 +168,9 @@ class Talk
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -204,11 +181,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $teacher_user_id;
-
 
     /**
      * @OA\Property(
@@ -219,11 +194,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $languages_id;
-
 
     /**
      * @OA\Property(
@@ -234,11 +207,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $finance_currencies_id;
-
 
     /**
      * @OA\Property(
@@ -249,11 +220,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $billing_address_id;
-
 
     /**
      * @OA\Property(
@@ -264,11 +233,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_categories_id;
-
 
     /**
      * @OA\Property(
@@ -279,11 +246,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $talk_subcategories_id;
-
 
     /**
      * @OA\Property(
@@ -294,11 +259,9 @@ class Talk
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -309,8 +272,5 @@ class Talk
      *
      * @var TalksBooking
      */
-
     public $talk_bookings;
-
-
 }

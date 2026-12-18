@@ -2,11 +2,12 @@
 
 namespace App\Http\Requests\ApiRequests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Class StoreTalkRequest
- * @package App\Http\Requests\ApiRequests
  */
 class StoreTalkRequest extends FormRequest
 {
@@ -22,67 +23,67 @@ class StoreTalkRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'languages_id'          => [
+            'languages_id' => [
                 'required',
                 'integer',
             ],
-            'anonym_call'           => [
+            'anonym_call' => [
                 'nullable',
                 'integer',
                 'max:9',
             ],
-            'call_type'             => [
+            'call_type' => [
                 'required',
                 'integer',
                 'max:9',
             ],
-            'talk_type'             => [
+            'talk_type' => [
                 'required',
                 'integer',
                 'max:9',
             ],
-            'interactive_mode'      => [
+            'interactive_mode' => [
                 'sometimes',
                 'nullable',
                 'integer',
                 'in:1,2,3',
             ],
-            'repeat'                => [
+            'repeat' => [
                 'sometimes',
                 'nullable',
                 'boolean',
             ],
-            'headline'              => [
+            'headline' => [
                 'required',
                 'max:100',
             ],
-            'description'           => [
+            'description' => [
                 'nullable',
                 'min:50',
             ],
-            'duration'              => [
+            'duration' => [
                 'integer',
                 'max:999',
             ],
-            'start_time_call'       => [
+            'start_time_call' => [
                 'nullable',
                 'date_format:H:i:00',
             ],
-            'end_time_call'         => [
+            'end_time_call' => [
                 'nullable',
                 'date_format:H:i:00',
             ],
-            'price'                 => [
+            'price' => [
                 'required',
                 'numeric',
                 'between:10,10000',
             ],
-            'max_participiants'     => [
+            'max_participiants' => [
                 'required',
                 'integer',
                 'between:1,50',
@@ -91,7 +92,7 @@ class StoreTalkRequest extends FormRequest
                 'required',
                 'integer',
             ],
-            'talk_categories_id'    => [
+            'talk_categories_id' => [
                 'required',
                 'integer',
             ],
@@ -103,18 +104,16 @@ class StoreTalkRequest extends FormRequest
     }
 
     /**
-     * @param  \Illuminate\Contracts\Validation\Validator  $validator
-     *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
-    protected function failedValidation(\Illuminate\Contracts\Validation\Validator $validator)
+    protected function failedValidation(Validator $validator)
     {
         $response = response()->json([
-            'errors'  => $validator->errors(),
+            'errors' => $validator->errors(),
             'message' => 'Fields validation failed.',
             'success' => false,
         ], 200);
 
-        throw new \Illuminate\Validation\ValidationException($validator, $response);
+        throw new ValidationException($validator, $response);
     }
 }

@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="ProfilPayoutMethod",
  *     description="ProfilPayoutMethod - model",
+ *
  *     @OA\Xml(
  *         name="ProfilPayoutMethod"
  *     )
  * )
  */
-
 class ProfilPayoutMethod
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class ProfilPayoutMethod
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="method",
      *      description="method - int",
@@ -39,13 +38,11 @@ class ProfilPayoutMethod
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $method;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="value",
      *      description="value - string",
@@ -55,11 +52,9 @@ class ProfilPayoutMethod
      *
      * @var string
      */
-
     public $value;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="state",
      *      description="state - int",
@@ -68,13 +63,11 @@ class ProfilPayoutMethod
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -85,11 +78,9 @@ class ProfilPayoutMethod
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -100,11 +91,9 @@ class ProfilPayoutMethod
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -115,11 +104,9 @@ class ProfilPayoutMethod
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user_id",
      *      description="user_id - integer",
@@ -128,13 +115,11 @@ class ProfilPayoutMethod
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user",
      *      description="user - User",
@@ -143,10 +128,7 @@ class ProfilPayoutMethod
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\User
+     * @var User
      */
-
     public $user;
-
-
 }

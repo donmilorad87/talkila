@@ -12,8 +12,7 @@ namespace App\Virtual\Requests;
  */
 class StoreBillingAddressRequest
 {
-// Swagger Deffinition
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,9 +25,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $street;
-
 
     /**
      * @OA\Property(
@@ -41,9 +38,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $zipcode;
-
 
     /**
      * @OA\Property(
@@ -56,9 +51,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $city;
-
 
     /**
      * @OA\Property(
@@ -71,9 +64,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $company_name;
-
 
     /**
      * @OA\Property(
@@ -86,9 +77,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $tax_number;
-
 
     /**
      * @OA\Property(
@@ -101,9 +90,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $email;
-
 
     /**
      * @OA\Property(
@@ -116,9 +103,7 @@ class StoreBillingAddressRequest
      *
      * @var string
      */
-
     public $tel_number;
-
 
     /**
      * @OA\Property(
@@ -129,11 +114,9 @@ class StoreBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $vat;
-
 
     /**
      * @OA\Property(
@@ -146,9 +129,7 @@ class StoreBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -161,9 +142,7 @@ class StoreBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -176,9 +155,7 @@ class StoreBillingAddressRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -189,11 +166,9 @@ class StoreBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -204,12 +179,7 @@ class StoreBillingAddressRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $countries_id;
-
-
-
-
 }

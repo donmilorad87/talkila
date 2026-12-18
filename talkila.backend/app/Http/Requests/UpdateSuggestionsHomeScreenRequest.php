@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\SuggestionsHomeScreen;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateSuggestionsHomeScreenRequest
- * @package App\Http\Requests
  */
 class UpdateSuggestionsHomeScreenRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateSuggestionsHomeScreenRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

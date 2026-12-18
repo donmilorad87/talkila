@@ -42,8 +42,6 @@ class PartnerUser extends Model
 
     /**
      * Get the Partner that owns the User.
-     *
-     * @return BelongsTo
      */
     public function partner(): BelongsTo
     {

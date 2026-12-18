@@ -11,8 +11,8 @@ class SiteSettingsController extends Controller
     public function edit()
     {
         return view('admin.siteSettings.edit', [
-            'googleAnalyticsId'   => SiteSetting::get('google_analytics_id'),
-            'googleTagManagerId'  => SiteSetting::get('google_tag_manager_id'),
+            'googleAnalyticsId' => SiteSetting::get('google_analytics_id'),
+            'googleTagManagerId' => SiteSetting::get('google_tag_manager_id'),
         ]);
     }
 
@@ -20,10 +20,10 @@ class SiteSettingsController extends Controller
     {
         // Strict formats: the IDs are printed into a <script> on every page.
         $validated = $request->validate([
-            'google_analytics_id'   => ['nullable', 'regex:/^G-[A-Z0-9]{4,20}$/'],
+            'google_analytics_id' => ['nullable', 'regex:/^G-[A-Z0-9]{4,20}$/'],
             'google_tag_manager_id' => ['nullable', 'regex:/^GTM-[A-Z0-9]{4,12}$/'],
         ], [
-            'google_analytics_id.regex'   => 'Google Analytics ID looks like G-XXXXXXXXXX.',
+            'google_analytics_id.regex' => 'Google Analytics ID looks like G-XXXXXXXXXX.',
             'google_tag_manager_id.regex' => 'Google Tag Manager ID looks like GTM-XXXXXXX.',
         ]);
 

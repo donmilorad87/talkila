@@ -19,7 +19,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Talk extends Model implements HasMedia
 {
-    use SoftDeletes, InteractsWithMedia, Auditable, Serializable, WithoutGroupTalks;
+    use Auditable, InteractsWithMedia, Serializable, SoftDeletes, WithoutGroupTalks;
 
     public $table = 'talks';
 
@@ -66,25 +66,25 @@ class Talk extends Model implements HasMedia
 
     const ANONYM_CALL = [
         'not_allowed' => '0',
-        'allowed'     => '1',
+        'allowed' => '1',
     ];
 
     const CALL_TYPE = [
-        'voice_call'               => '1',
-        'video_call'               => '2',
+        'voice_call' => '1',
+        'video_call' => '2',
         'voice_call or video_call' => '3',
     ];
 
     const TALK_TYPE = [
         'face_to_face' => '1',
-        'group'        => '2',
+        'group' => '2',
     ];
 
     const STATE = [
-        'deleted'       => '0',
-        'valid'         => '1',
-        'paused'        => '2',
-        'updated'       => '3',
+        'deleted' => '0',
+        'valid' => '1',
+        'paused' => '2',
+        'updated' => '3',
         'inappropriate' => '4',
     ];
 
@@ -93,7 +93,6 @@ class Talk extends Model implements HasMedia
     /**
      * Scope a query to only include talks from eligible suppliers.
      *
-     * @param $query
      *
      * @return mixed
      */
@@ -223,8 +222,6 @@ class Talk extends Model implements HasMedia
 
     /**
      * Slots that the Talk is booked for.
-     *
-     * @return HasMany
      */
     public function bookedSlots(): HasMany
     {
@@ -237,7 +234,6 @@ class Talk extends Model implements HasMedia
     /**
      * Determine whether the talk has been bookmarked by the User.
      *
-     * @param  User  $user
      *
      * @return bool
      */
@@ -250,7 +246,6 @@ class Talk extends Model implements HasMedia
      * Get full Talk Details by ID.
      *
      * @param  int  $id  Talk ID
-     *
      * @return mixed
      */
     public function getTalkById($id)
@@ -283,12 +278,12 @@ class Talk extends Model implements HasMedia
                 'languages_id',
                 "languages.{$langauge} as language_name",
                 'talks.finance_currencies_id',
-                'taken_slots'  => Booking::select(DB::raw('COUNT(*)'))->where('id', $id),
+                'taken_slots' => Booking::select(DB::raw('COUNT(*)'))->where('id', $id),
                 'bookings.start_call as start_call_date',
                 'talks.state',
                 'taken_places' => DB::table('talks')->selectRaw('CASE WHEN taken_slots > 0 THEN taken_slots ELSE 0 END AS taken_places')->where('id', $id),
                 'talks.reviews as total_reviews',
-                'ratings'      => DB::table('talks')->selectRaw('CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS ratings')->where('id', $id),
+                'ratings' => DB::table('talks')->selectRaw('CASE WHEN reviews > 0 THEN ROUND(ratings / reviews, 1) ELSE 0 END AS ratings')->where('id', $id),
             ])
             ->selectRaw('CASE WHEN user_bookmarked_talks.state = 1 THEN 1 ELSE 0 END AS is_favorite')
             ->join('users', 'talks.teacher_user_id', '=', 'users.id')
@@ -310,7 +305,7 @@ class Talk extends Model implements HasMedia
      * Get Reviews for a Talk
      *
      * @param  ?int  $offset  Results offset.
-     * @param  ?int  $limit   Results limit.
+     * @param  ?int  $limit  Results limit.
      */
     public function getTalkReviews(?int $offset, ?int $limit)
     {

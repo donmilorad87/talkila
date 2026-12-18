@@ -46,14 +46,12 @@ class ValidateRoomStatus extends Command
     public function __construct()
     {
         parent::__construct();
-        $this->invalidPendingRecords    = collect();
+        $this->invalidPendingRecords = collect();
         $this->invalidInProgressRecords = collect();
     }
 
     /**
      * Execute the console command.
-     *
-     * @return bool
      */
     public function handle(): bool
     {
@@ -86,20 +84,15 @@ class ValidateRoomStatus extends Command
         Log::error("Invalid Pending Rooms: {$this->invalidPendingRecords->implode(', ')}");
         Log::error("Invalid In Progress Rooms {$this->invalidInProgressRecords->implode(', ')}");
 
-
         return true;
     }
 
     /**
      * Validate the state of Socket Rooms that are Pending.
-     *
-     * @param  SocketRoom  $room
-     *
-     * @return void
      */
     protected function validatePendingRoom(SocketRoom $room): void
     {
-        if ($room->hasStarted() && !$room->hasEnded()) {
+        if ($room->hasStarted() && ! $room->hasEnded()) {
             Log::error("Room {$room->id} should be in progress!");
 
             $this->invalidPendingRecords->push($room->id);
@@ -114,10 +107,6 @@ class ValidateRoomStatus extends Command
 
     /**
      * Validate the state of Socket Rooms that are In Progress.
-     *
-     * @param  SocketRoom  $room
-     *
-     * @return void
      */
     protected function validateRoomInProgress(SocketRoom $room): void
     {

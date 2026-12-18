@@ -6,20 +6,20 @@ function initPasswordValidation() {
     if (document.getElementById("edit_password_form")) {
 
 
-        let passwordInput = document.getElementById("edit_password_form").elements['password']
-        let newPasswordInput = document.getElementById("edit_password_form").elements['new_password']
-        let confirmNewPasswordInput = document.getElementById("edit_password_form").elements['confirm_new_password']
-        let submitButton = document.getElementById("passwordEdit")
+        const passwordInput = document.getElementById("edit_password_form").elements['password']
+        const newPasswordInput = document.getElementById("edit_password_form").elements['new_password']
+        const confirmNewPasswordInput = document.getElementById("edit_password_form").elements['confirm_new_password']
+        const submitButton = document.getElementById("passwordEdit")
 
 
-        let passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
-        let passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+        const passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
+        const passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
-        let newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        let newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+        const newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
+        const newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
-        let confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        let confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+        const confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
+        const confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
 
 
@@ -33,7 +33,7 @@ function initPasswordValidation() {
 
             countLabelDriver({ el: passwordInput, min: 8, max: 50 })
 
-            let check = passwordCheck(passwordInput.value)
+            const check = passwordCheck(passwordInput.value)
 
             passwordStatus = check
             if (check.isOk) {
@@ -65,7 +65,7 @@ function initPasswordValidation() {
 
             countLabelDriver({ el: newPasswordInput, min: 8, max: 50 })
 
-            let check = passwordCheck(newPasswordInput.value)
+            const check = passwordCheck(newPasswordInput.value)
 
             newPasswordStatus = check
             if (check.isOk) {
@@ -111,7 +111,7 @@ function initPasswordValidation() {
 
             countLabelDriver({ el: confirmNewPasswordInput, min: 8, max: 50 })
 
-            let check = passwordCheck(confirmNewPasswordInput.value)
+            const check = passwordCheck(confirmNewPasswordInput.value)
 
             confirmNewPasswordStatus = check
 
@@ -150,13 +150,13 @@ function initPasswordValidation() {
             newPasswordHandler(true)
             confirmNewPasswordHandler(true)
 
-            let postData = {
+            const postData = {
                 password: passwordInput.value,
                 new_password: newPasswordInput.value,
                 confirm_new_password: confirmNewPasswordInput.value,
             }
 
-            let postStatus = {
+            const postStatus = {
                 password: passwordStatus,
                 new_password: newPasswordStatus,
                 confirm_new_password: confirmNewPasswordStatus
@@ -174,7 +174,7 @@ function initPasswordValidation() {
 
         function submitValidationForm(formData)
         {
-            let token = document.getElementById("_token").getElementsByTagName("input")[0].value;
+            const token = document.getElementById("_token").getElementsByTagName("input")[0].value;
 
             ajax({
                 type:'POST',

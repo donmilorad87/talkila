@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Traits\Auditable;
 use App\Traits\Serializable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\CallsCancellationReason
@@ -15,11 +17,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $german
  * @property string $english
  * @property int|null $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Booking[] $cancellationReasonBookings
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|Booking[] $cancellationReasonBookings
  * @property-read int|null $cancellation_reason_bookings_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason newQuery()
  * @method static \Illuminate\Database\Query\Builder|CallsCancellationReason onlyTrashed()
@@ -34,11 +37,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|CallsCancellationReason whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|CallsCancellationReason withTrashed()
  * @method static \Illuminate\Database\Query\Builder|CallsCancellationReason withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class CallsCancellationReason extends Model
 {
-    use SoftDeletes, Auditable, Serializable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'calls_cancellation_reasons';
 
@@ -70,8 +74,8 @@ class CallsCancellationReason extends Model
     ];
 
     const STATE = [
-        'not_valid'   => '0',
-        'valid'       => '1'
+        'not_valid' => '0',
+        'valid' => '1',
     ];
 
     public function cancellationReasonBookings()

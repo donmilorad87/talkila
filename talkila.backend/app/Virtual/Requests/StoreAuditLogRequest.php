@@ -12,9 +12,7 @@ namespace App\Virtual\Requests;
  */
 class StoreAuditLogRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -27,9 +25,7 @@ class StoreAuditLogRequest
      *
      * @var string
      */
-
     public $description;
-
 
     /**
      * @OA\Property(
@@ -40,11 +36,9 @@ class StoreAuditLogRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $subject_id;
-
 
     /**
      * @OA\Property(
@@ -57,9 +51,7 @@ class StoreAuditLogRequest
      *
      * @var string
      */
-
     public $subject_type;
-
 
     /**
      * @OA\Property(
@@ -70,11 +62,9 @@ class StoreAuditLogRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -87,9 +77,7 @@ class StoreAuditLogRequest
      *
      * @var string
      */
-
     public $properties;
-
 
     /**
      * @OA\Property(
@@ -102,9 +90,7 @@ class StoreAuditLogRequest
      *
      * @var string
      */
-
     public $host;
-
 
     /**
      * @OA\Property(
@@ -117,9 +103,7 @@ class StoreAuditLogRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -132,8 +116,5 @@ class StoreAuditLogRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
-
 }

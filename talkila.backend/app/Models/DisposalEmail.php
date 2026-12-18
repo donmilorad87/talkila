@@ -5,15 +5,17 @@ namespace App\Models;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\DisposalEmail
  *
  * @property int $id
  * @property string|null $email
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|DisposalEmail newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|DisposalEmail newQuery()
  * @method static \Illuminate\Database\Query\Builder|DisposalEmail onlyTrashed()
@@ -25,6 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|DisposalEmail whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|DisposalEmail withTrashed()
  * @method static \Illuminate\Database\Query\Builder|DisposalEmail withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class DisposalEmail extends Model

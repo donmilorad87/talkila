@@ -20,18 +20,18 @@ class YahooSocialiteProvider extends AbstractProvider
 
     protected function getAuthUrl($state)
     {
-        return $this->buildAuthUrlFromBase(self::BASE_URL . '/oauth2/request_auth', $state);
+        return $this->buildAuthUrlFromBase(self::BASE_URL.'/oauth2/request_auth', $state);
     }
 
     protected function getTokenUrl()
     {
-        return self::BASE_URL . '/oauth2/get_token';
+        return self::BASE_URL.'/oauth2/get_token';
     }
 
     protected function getUserByToken($token)
     {
-        $response = $this->getHttpClient()->get(self::BASE_URL . '/openid/v1/userinfo', [
-            RequestOptions::HEADERS => ['Authorization' => 'Bearer ' . $token],
+        $response = $this->getHttpClient()->get(self::BASE_URL.'/openid/v1/userinfo', [
+            RequestOptions::HEADERS => ['Authorization' => 'Bearer '.$token],
         ]);
 
         return (array) json_decode($response->getBody(), true);
@@ -40,9 +40,9 @@ class YahooSocialiteProvider extends AbstractProvider
     protected function mapUserToObject(array $user)
     {
         return (new User)->setRaw($user)->map([
-            'id'     => $user['sub'] ?? null,
-            'name'   => $user['name'] ?? null,
-            'email'  => $user['email'] ?? null,
+            'id' => $user['sub'] ?? null,
+            'name' => $user['name'] ?? null,
+            'email' => $user['email'] ?? null,
             'avatar' => $user['picture'] ?? null,
         ]);
     }

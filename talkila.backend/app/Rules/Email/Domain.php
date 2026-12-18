@@ -20,20 +20,20 @@ class Domain implements Rule
      */
     public function __construct()
     {
-        $this->domains = new DisposalDomain();
+        $this->domains = new DisposalDomain;
     }
 
     /**
      * Determine if the validation rule passes.
      *
-     * @param string $attribute
-     * @param mixed  $value
-     *
+     * @param  string  $attribute
+     * @param  mixed  $value
      * @return bool
      */
     public function passes($attribute, $value)
     {
         $domain = Str::of($value)->explode('@')->last();
+
         return $this->domains->where('domain', $domain)->doesntExist();
     }
 

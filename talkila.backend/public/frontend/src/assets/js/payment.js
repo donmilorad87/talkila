@@ -1,5 +1,5 @@
-let bearerToken = document.querySelector('meta[name="access_token"]').content
-let token = document.querySelector('meta[name="csrf-token"]').content
+const bearerToken = document.querySelector('meta[name="access_token"]').content
+const token = document.querySelector('meta[name="csrf-token"]').content
 
 function openPaymentPopuper(x) {
     openPopup('specialLoading')
@@ -8,7 +8,7 @@ function openPaymentPopuper(x) {
 
 export function initializePayPal(intentValue) {
 
-    let paypal_client_id = document.getElementById('ppbpci').value
+    const paypal_client_id = document.getElementById('ppbpci').value
 
     loadScript("https://www.paypal.com/sdk/js?intent=" + intentValue + "&vault=false&client-id=" + paypal_client_id + "&disable-funding=credit,card,giropay,sofort,sepa&currency=EUR", function () {
 
@@ -19,7 +19,7 @@ export function initializePayPal(intentValue) {
         }
 
         function initPayPal() {
-            let payPalEnvironment = document.getElementById('ppenv').value
+            const payPalEnvironment = document.getElementById('ppenv').value
 
             paypal.Buttons({
 
@@ -45,8 +45,8 @@ export function initializePayPal(intentValue) {
                         total_amount = parseFloat(document.getElementById('online_amount').value.replace(',', '.')).toFixed(2)
                     } else if (document.body.className === "video_conference") {
 
-                        let userBalance = parseFloat(document.getElementById('upperBallance').textContent.replace(',', '.'))
-                        let extendionPrice = parseFloat(document.getElementById('paymentWalletPopUp').getElementsByClassName('extend_call_price')[0].textContent.replace(',', '.'))
+                        const userBalance = parseFloat(document.getElementById('upperBallance').textContent.replace(',', '.'))
+                        const extendionPrice = parseFloat(document.getElementById('paymentWalletPopUp').getElementsByClassName('extend_call_price')[0].textContent.replace(',', '.'))
 
                         if (userBalance > 0) {
                             total_amount = parseFloat(extendionPrice - userBalance).toFixed(2)
@@ -79,9 +79,9 @@ export function initializePayPal(intentValue) {
 
                     }
 
-                    let payment_type = document.getElementById('payment_type').value
+                    const payment_type = document.getElementById('payment_type').value
 
-                    let params = {
+                    const params = {
                         item_amt: total_amount,
                         total_amt: total_amount,
                         currency: 'EUR',
@@ -109,7 +109,7 @@ export function initializePayPal(intentValue) {
                 // Wait for the payment to be authorized by the customer
                 onApprove: function (data, actions) {
 
-                    let bookingObj = document.body.className === 'book_slot_payment' ? JSON.parse(getCookie('bookingObj')) : null
+                    const bookingObj = document.body.className === 'book_slot_payment' ? JSON.parse(getCookie('bookingObj')) : null
                     let amount, talk_id, start_call, extension_time, url
 
                     if (document.body.className === 'book_slot_payment') {
@@ -137,7 +137,7 @@ export function initializePayPal(intentValue) {
                     }
 
 
-                    let params = {
+                    const params = {
                         order_id: data.orderID,
                         _token: token,
                         payment_type: 'paypal',
@@ -177,7 +177,7 @@ export function initializePayPal(intentValue) {
 
                                 if (document.body.className === "settings_wallets") {
 
-                                    let available_balance = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(parseFloat(res.data.available_balance)).replace(/[^0-9.,]/g, '')
+                                    const available_balance = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(parseFloat(res.data.available_balance)).replace(/[^0-9.,]/g, '')
 
                                     document.getElementsByClassName('available_balance')[0].textContent = available_balance
                                     closePopup('addCoinsPaymentPopUp')
@@ -271,14 +271,14 @@ export function extendTalkPaymentInitialize() {
 
 
 
-        let url = envAppBackendUrl + "/get-wallet-balance"
-        let xhr = new XMLHttpRequest()
+        const url = envAppBackendUrl + "/get-wallet-balance"
+        const xhr = new XMLHttpRequest()
 
         xhr.onreadystatechange = function () {
 
             if (this.readyState == 4 && this.status == 200) {
 
-                let response = JSON.parse(this.responseText)
+                const response = JSON.parse(this.responseText)
 
 
                 if (response.success == true) {
@@ -287,7 +287,7 @@ export function extendTalkPaymentInitialize() {
                     document.getElementById('upperBallance').textContent = walletBalance
                     closePopup('extendAnswer')
 
-                    let walletBalanceContainer = document.getElementsByClassName('wallet_balance_section')[0]
+                    const walletBalanceContainer = document.getElementsByClassName('wallet_balance_section')[0]
 
                     if(parseFloat(response.data.available_balance_regular_format) == 0){
 
@@ -309,7 +309,7 @@ export function extendTalkPaymentInitialize() {
                     openPopup('paymentWalletPopUp')
                    if (parseFloat(walletBalance) > parseFloat(document.getElementsByClassName('extend_call_price')[0].textContent)) {
 
-                        let peregarders = document.getElementsByClassName('peregarder')
+                        const peregarders = document.getElementsByClassName('peregarder')
                         for (let i = 0; i < peregarders.length; i++) {
                             peregarders[i].classList.add('dn')
 
@@ -321,13 +321,13 @@ export function extendTalkPaymentInitialize() {
 
                     } else if ((parseFloat(document.getElementsByClassName('extend_call_price')[0].textContent) - parseFloat(walletBalance)) > 0) {
 
-                        let peregarders = document.getElementsByClassName('peregarder')
+                        const peregarders = document.getElementsByClassName('peregarder')
                         for (let i = 0; i < peregarders.length; i++) {
                             peregarders[i].classList.remove('dn')
 
                         }
                         document.getElementById("pay_via_stripe_cachsier").textContent = getPoTranslate('PAY_USING_STRIPE')
-                        let price = document.createElement('span')
+                        const price = document.createElement('span')
                         price.id = "stripePricer"
                         price.textContent = ' (' + new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format((parseFloat(document.getElementsByClassName('extend_call_price')[0].textContent) - parseFloat(document.getElementsByClassName('greenInfo')[0].dataset.realPrice)).toFixed(2)) + ')'
                         document.getElementById("pay_via_stripe_cachsier").append(price)
@@ -398,9 +398,9 @@ function addCreditCardSubmit(stripe) {
 
         if (document.getElementById("submitAddCreditCard")) {
 
-            let nameInput = document.getElementById('card_holder_name')
-            let nameWarn = nameInput.parentElement.getElementsByClassName("default-warn")[0]
-            let nameSvg = nameInput.parentElement.getElementsByClassName("verified-svg")[0]
+            const nameInput = document.getElementById('card_holder_name')
+            const nameWarn = nameInput.parentElement.getElementsByClassName("default-warn")[0]
+            const nameSvg = nameInput.parentElement.getElementsByClassName("verified-svg")[0]
 
             nameInput.parentElement.getElementsByClassName('clear-button')[0].addEventListener('click',function(){
                 this.parentElement.classList.remove('active')
@@ -414,7 +414,7 @@ function addCreditCardSubmit(stripe) {
             function nameHandler() {
                 nameValue = nameInput.value
 
-                let check = nameCheck(nameValue)
+                const check = nameCheck(nameValue)
                 nameStatus = check
 
                 if (check.isOk) {
@@ -458,11 +458,11 @@ function addCreditCardSubmit(stripe) {
 
                 nameHandler()
 
-                let postData = {
+                const postData = {
                     name: nameValue
                 }
 
-                let postStatus = {
+                const postStatus = {
                     name: nameStatus
                 }
 
@@ -494,7 +494,7 @@ function addCreditCardSubmit(stripe) {
 
 
                                 if (document.getElementById('creditCardMesasge')) {
-                                    let creditCardMesasge = document.getElementById('creditCardMesasge')
+                                    const creditCardMesasge = document.getElementById('creditCardMesasge')
                                     creditCardMesasge.style.display = 'block'
                                     setTimeout(function () {
 
@@ -532,18 +532,18 @@ function addCreditCardSubmit(stripe) {
 
                             } else {
 
-                                let params = {
+                                const params = {
                                     payment_method: result.setupIntent.payment_method,
                                     _token: token
                                 }
 
-                                let xhr = new XMLHttpRequest()
+                                const xhr = new XMLHttpRequest()
 
                                 xhr.onreadystatechange = function () {
 
                                     if (this.readyState == 4 && this.status == 200) {
 
-                                        let response = JSON.parse(this.responseText)
+                                        const response = JSON.parse(this.responseText)
 
                                         toastify(response.message)
 
@@ -561,9 +561,9 @@ function addCreditCardSubmit(stripe) {
 
                                         if (response.data.cards.hasOwnProperty('deleted')) {
 
-                                            let cards = document.getElementsByClassName('set_default_card')
+                                            const cards = document.getElementsByClassName('set_default_card')
                                             for (let i = 0; i < cards.length; i++) {
-                                                let cardItem = cards[i]
+                                                const cardItem = cards[i]
                                                 if (cardItem.dataset.cardId === response.data.cards.deleted.card_id) {
 
                                                     cardItem.parentElement.style.scale = '0'
@@ -662,8 +662,8 @@ function addCreditCardSubmit(stripe) {
 }
 
 function appendClonedElement(cardItem) {
-    let clonedElementWithDelete = createClonedElement(cardItem)
-    let clonedElementWithoutDelete = createClonedElement(cardItem)
+    const clonedElementWithDelete = createClonedElement(cardItem)
+    const clonedElementWithoutDelete = createClonedElement(cardItem)
 
     clonedElementWithDelete.querySelector(".set_default_card").addEventListener('click', selectDefaultCardHelper)
     clonedElementWithDelete.querySelector(".delete_card").addEventListener('click', deleteCardHelper)
@@ -674,7 +674,7 @@ function appendClonedElement(cardItem) {
 
     if (document.getElementsByClassName('noCardsAdded')[0]) {
 
-        let noCardsAdded = document.getElementsByClassName('noCardsAdded')
+        const noCardsAdded = document.getElementsByClassName('noCardsAdded')
 
         for (let i = noCardsAdded.length - 1; i >= 0; i--) {
 
@@ -684,7 +684,7 @@ function appendClonedElement(cardItem) {
 
     }
     if (document.body.className === 'settings_wallets') {
-        let cardList = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
+        const cardList = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
 
         if (cardList.length === 1) {
             document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')[0].classList.remove('dn')
@@ -699,8 +699,8 @@ function appendClonedElement(cardItem) {
 }
 
 function createClonedElement(cardObject) {
-    let cardItemTemplate = document.getElementById("cardItemTemplate")
-    let clonedTemplate = cardItemTemplate.content.cloneNode(true)
+    const cardItemTemplate = document.getElementById("cardItemTemplate")
+    const clonedTemplate = cardItemTemplate.content.cloneNode(true)
 
     clonedTemplate.querySelector(".set_default_card").dataset.cardId = cardObject.card_id
     clonedTemplate.querySelector(".card-select").dataset.cardId = cardObject.card_id
@@ -721,55 +721,55 @@ function getCardIcon(card_brand) {
         case 'visa':
 
             if (document.getElementById('visaCard')) {
-                let cardIconTemplate = document.getElementById("visaCard")
+                const cardIconTemplate = document.getElementById("visaCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
 
         case 'mastercard':
 
             if (document.getElementById('mastercardCard')) {
-                let cardIconTemplate = document.getElementById("mastercardCard")
+                const cardIconTemplate = document.getElementById("mastercardCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
 
         case 'amex':
             if (document.getElementById('amexCard')) {
-                let cardIconTemplate = document.getElementById("amexCard")
+                const cardIconTemplate = document.getElementById("amexCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'Discover':
             if (document.getElementById('discoverCard')) {
-                let cardIconTemplate = document.getElementById("discoverCard")
+                const cardIconTemplate = document.getElementById("discoverCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'Diners Club':
             if (document.getElementById('dinersClubCard')) {
-                let cardIconTemplate = document.getElementById("dinersClubCard")
+                const cardIconTemplate = document.getElementById("dinersClubCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'UnionPay':
             if (document.getElementById('unionPayCard')) {
-                let cardIconTemplate = document.getElementById("unionPayCard")
+                const cardIconTemplate = document.getElementById("unionPayCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'JCB':
             if (document.getElementById('JCBCard')) {
-                let cardIconTemplate = document.getElementById("JCBCard")
+                const cardIconTemplate = document.getElementById("JCBCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'Cartes Bancaires':
             if (document.getElementById('cartesBancairesCard')) {
-                let cardIconTemplate = document.getElementById("cartesBancairesCard")
+                const cardIconTemplate = document.getElementById("cartesBancairesCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'paypal':
             if (document.getElementById('paypalCard')) {
-                let cardIconTemplate = document.getElementById("paypalCard")
+                const cardIconTemplate = document.getElementById("paypalCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
         case 'Interac':
             if (document.getElementById('interacCard')) {
-                let cardIconTemplate = document.getElementById("interacCard")
+                const cardIconTemplate = document.getElementById("interacCard")
                 return cardIconTemplate.content.cloneNode(true)
             }
     }
@@ -778,9 +778,9 @@ function getCardIcon(card_brand) {
 export function initializeStripe() {
     loadScript('https://js.stripe.com/v3/', function () {
 
-        let stripe_key = document.getElementById('spck').value
-        var stripe = Stripe(stripe_key)
-        var elements = stripe.elements()
+        const stripe_key = document.getElementById('spck').value
+        const stripe = Stripe(stripe_key)
+        const elements = stripe.elements()
 
         window.styleZ = {
             base: {
@@ -843,14 +843,14 @@ bookingPayment()
                     if (document.body.className === "settings_wallets") {
                         //this part is used for add coins from wallet payments: stripe and automatic pay pal payment
 
-                        let activeCard = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
+                        const activeCard = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
                         if (!activeCard) {
                             closePopup('specialLoading')
                             toastify(getPoTranslate('PLEASE_SELECT_A_CARD'))
                             return
                         }
-                        let defaultCardElement = activeCard.dataset.cardId
-                        let amount = parseFloat(document.getElementById('online_amount').value)
+                        const defaultCardElement = activeCard.dataset.cardId
+                        const amount = parseFloat(document.getElementById('online_amount').value)
                         let payment_type, url
 
 
@@ -858,7 +858,7 @@ bookingPayment()
                         url = "/frontend/api/deposite-in-wallet"
 
 
-                        let params = {
+                        const params = {
 
                             selected_card_data: {
                                 "card_id": defaultCardElement
@@ -868,19 +868,19 @@ bookingPayment()
                             payment_type: payment_type
                         }
 
-                        let xhr = new XMLHttpRequest()
+                        const xhr = new XMLHttpRequest()
 
                         xhr.onreadystatechange = function () {
                             if (this.readyState == 4 && this.status == 200) {
 
-                                let response = JSON.parse(this.responseText)
+                                const response = JSON.parse(this.responseText)
 
                                 if (response.depositeInWallet.success == true) {
 
                                     if (response.depositeInWallet.hasOwnProperty('data')) {
 
                                         if (response.depositeInWallet.data.hasOwnProperty('redirect')) {
-                                            let origins = location.origin
+                                            const origins = location.origin
 
                                             if (origins.includes('www.')) {
                                                 origins.replace('www.', '')
@@ -893,9 +893,9 @@ bookingPayment()
 
                                         toastify(response.depositeInWallet.message)
 
-                                        let ballance = response.wallet_balance
-                                        let ballanceDiv = document.getElementById('Profile').getElementsByClassName('available_balance')[0]
-                                        let coinsToAdd = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(parseFloat(ballance) ).replace(/[^0-9.,]/g, '')
+                                        const ballance = response.wallet_balance
+                                        const ballanceDiv = document.getElementById('Profile').getElementsByClassName('available_balance')[0]
+                                        const coinsToAdd = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(parseFloat(ballance) ).replace(/[^0-9.,]/g, '')
 
                                         ballanceDiv.textContent = coinsToAdd
                                         closePopup('specialLoading')
@@ -931,22 +931,22 @@ bookingPayment()
 
                         //this part is used for video talk extend payments: stripe and automatic pay pal payment
 
-                        let activeCardEl = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
+                        const activeCardEl = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
                         if (!activeCardEl) {
                             closePopup('specialLoading')
                             toastify(getPoTranslate('PLEASE_SELECT_A_CARD'))
                             return
                         }
-                        let defaultCardElement = activeCardEl.parentElement.parentElement
+                        const defaultCardElement = activeCardEl.parentElement.parentElement
                         let  url, payment_type, date_time
 
                         url = "/frontend/api/book-extension"
                         payment_type = 'stripe'
 
 
-                        let booking_obj = JSON.parse(document.getElementById('bookingObjVideoTalk').textContent)
+                        const booking_obj = JSON.parse(document.getElementById('bookingObjVideoTalk').textContent)
 
-                        let params = {
+                        const params = {
                             booking_id: booking_obj.id,
                             talk_id: booking_obj.talk_id,
                             selected_card_data: {
@@ -961,11 +961,11 @@ bookingPayment()
 
 
 
-                        let xhr = new XMLHttpRequest()
+                        const xhr = new XMLHttpRequest()
                         xhr.onreadystatechange = function () {
                             if (this.readyState == 4 && this.status == 200) {
 
-                                let response = JSON.parse(this.responseText)
+                                const response = JSON.parse(this.responseText)
 
                                 if (response.success == true) {
 
@@ -1002,7 +1002,7 @@ bookingPayment()
                                             closePopup('specialLoading')
                                         } else {
                                             document.getElementById('specialLoading').style.zIndex = '9999999999999999999999999999999999999'
-                                            let origins = location.origin
+                                            const origins = location.origin
 
                                             if (origins.includes('www.')) {
                                                 origins.replace('www.', '')
@@ -1021,7 +1021,7 @@ bookingPayment()
                                     hideLoading()
 
                                     if (document.getElementById('errorMessageVideoTalk')) {
-                                        let errorMessageVideoTalk = document.getElementById('errorMessageVideoTalk')
+                                        const errorMessageVideoTalk = document.getElementById('errorMessageVideoTalk')
                                         errorMessageVideoTalk.classList.remove('dn')
                                         errorMessageVideoTalk.textContent = response.message
                                         setTimeout(function () {
@@ -1057,21 +1057,21 @@ bookingPayment()
 
                     }else{
 
-                        let activeCard = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
+                        const activeCard = document.getElementById('stripeerCont')?.getElementsByClassName('active')[0]
                         if (!activeCard) {
                             closePopup('specialLoading')
                             toastify(getPoTranslate('PLEASE_SELECT_A_CARD'))
                             return
                         }
-                        let defaultCardElement = activeCard.dataset.cardId
-                        let amount = parseFloat(document.getElementById('online_amount').value)
+                        const defaultCardElement = activeCard.dataset.cardId
+                        const amount = parseFloat(document.getElementById('online_amount').value)
                         let payment_type, url
 
 
                             payment_type = 'stripe'
                             url = "/frontend/api/deposite-in-wallet"
 
-                        let params = {
+                        const params = {
 
                             selected_card_data: {
                                 "card_id": defaultCardElement
@@ -1081,12 +1081,12 @@ bookingPayment()
                             payment_type: payment_type
                         }
 
-                        let xhr = new XMLHttpRequest()
+                        const xhr = new XMLHttpRequest()
 
                         xhr.onreadystatechange = function () {
                             if (this.readyState == 4 && this.status == 200) {
 
-                                let response = JSON.parse(this.responseText)
+                                const response = JSON.parse(this.responseText)
 
 
                                 if (response.depositeInWallet.success == true) {
@@ -1094,7 +1094,7 @@ bookingPayment()
                                     if (response.depositeInWallet.hasOwnProperty('data')) {
 
                                         if (response.depositeInWallet.data.hasOwnProperty('redirect')) {
-                                            let origins = location.origin
+                                            const origins = location.origin
 
                                             if (origins.includes('www.')) {
                                                 origins.replace('www.', '')
@@ -1177,7 +1177,7 @@ bookingPayment()
 
         //this is for adding stripe cards
         if (document.getElementsByClassName('creditCardReset')[0]) {
-            let creditCardResets = document.getElementsByClassName('creditCardReset')
+            const creditCardResets = document.getElementsByClassName('creditCardReset')
 
             for (let i = 0; i < creditCardResets.length; i++) {
                 creditCardResets[i].addEventListener('click', function () {
@@ -1195,7 +1195,7 @@ bookingPayment()
 
                     function getCreditCard() {
 
-                        let xhr = new XMLHttpRequest()
+                        const xhr = new XMLHttpRequest()
 
                         xhr.onloadstart = function () {
                             showLoading()
@@ -1205,7 +1205,7 @@ bookingPayment()
 
                             if (this.readyState == 4 && this.status == 200) {
 
-                                let response = JSON.parse(this.response)
+                                const response = JSON.parse(this.response)
 
                                 if (response) {
 
@@ -1257,8 +1257,8 @@ bookingPayment()
 
                     }
 
-                    let cardHolderInput = document.getElementById('card_holder_name')
-                    let parent = cardHolderInput.parentElement
+                    const cardHolderInput = document.getElementById('card_holder_name')
+                    const parent = cardHolderInput.parentElement
 
                     cardHolderInput.classList.remove('ok')
                     cardHolderInput.classList.remove('error')
@@ -1294,15 +1294,15 @@ bookingPayment()
 
                 try {
 
-                    let activeCard = document.getElementsByClassName('stripe_cards_without_delete')[0]?.getElementsByClassName('active')[0]
+                    const activeCard = document.getElementsByClassName('stripe_cards_without_delete')[0]?.getElementsByClassName('active')[0]
 
-                    let paymentMethod = document.getElementById('paymentTabsUl')?.getElementsByClassName('is-active')[0].dataset.card
+                    const paymentMethod = document.getElementById('paymentTabsUl')?.getElementsByClassName('is-active')[0].dataset.card
 
                     try {
-                        let bookingObj = JSON.parse(getCookie('bookingObj'))
-                        let token = document.querySelector('meta[name="csrf-token"]').content
+                        const bookingObj = JSON.parse(getCookie('bookingObj'))
+                        const token = document.querySelector('meta[name="csrf-token"]').content
 
-                        let amount = parseFloat(document.getElementById('moneyContar').value)
+                        const amount = parseFloat(document.getElementById('moneyContar').value)
                         let payment_type, url
 
                         if (activeCard) {
@@ -1317,7 +1317,7 @@ bookingPayment()
                             url = "/frontend/api/bookings"
                         }
 
-                        let params = {
+                        const params = {
                             account_id: activeCard?.dataset.cardId,
                             selected_card_data: {
                                 "card_id": activeCard?.dataset.cardId
@@ -1335,18 +1335,18 @@ bookingPayment()
 
                         }
 
-                        let xhr = new XMLHttpRequest()
+                        const xhr = new XMLHttpRequest()
                         xhr.onreadystatechange = function () {
                             if (this.readyState == 4 && this.status == 200) {
 
-                                let response = JSON.parse(this.responseText)
+                                const response = JSON.parse(this.responseText)
 
                                 if (response.success == true) {
                                     if (response.hasOwnProperty('data')) {
                                         if (response.data.hasOwnProperty('redirect')) {
 
 
-                                            let origins = location.origin
+                                            const origins = location.origin
                                             if (origins.includes('www.')) {
                                                 origins.replace('www.', '')
                                             }
@@ -1448,7 +1448,7 @@ bookingPayment()
 //chose card for payment, not set as default
 export function selectCardForPayment() {
     if(document.getElementById('stripeerCont')?.getElementsByClassName("set_default_card")[0]){
-        let cardItems = document.getElementById('stripeerCont').getElementsByClassName("set_default_card")
+        const cardItems = document.getElementById('stripeerCont').getElementsByClassName("set_default_card")
 
         for (let i = 0; i < cardItems.length; i++) {
 
@@ -1460,7 +1460,7 @@ export function selectCardForPayment() {
 
 function selectPaymentCard(e) {
 
-    let cardForPayment = e.currentTarget
+    const cardForPayment = e.currentTarget
 
     if (document.getElementById('stripeerCont').getElementsByClassName('active')[0]) {
         document.getElementById('stripeerCont').getElementsByClassName('active')[0].classList.remove('active')
@@ -1474,7 +1474,7 @@ function selectPaymentCard(e) {
 
 export function selectDefaultCard() {
 
-    let set_default_cards = document.getElementsByClassName('card-list')[0].getElementsByClassName('set_default_card')
+    const set_default_cards = document.getElementsByClassName('card-list')[0].getElementsByClassName('set_default_card')
     for (let i = 0; i < set_default_cards.length; i++) {
         set_default_cards[i].addEventListener('click', selectDefaultCardHelper)
 
@@ -1485,25 +1485,25 @@ export function selectDefaultCard() {
 function selectDefaultCardHelper(e) {
 
 
-    let defaultCardElement = e.currentTarget
+    const defaultCardElement = e.currentTarget
     showLoading()
-    let xhr = new XMLHttpRequest()
-    let url = envAppBackendUrl + '/payment-methods/update'
+    const xhr = new XMLHttpRequest()
+    const url = envAppBackendUrl + '/payment-methods/update'
 
-    let params = {
+    const params = {
         'id': defaultCardElement.dataset.cardId
     }
 
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
 
                 removeActivePointerCreditCardsPointers()
 
-                let cardItems = document.getElementById('stripeerCont').getElementsByClassName('set_default_card')
+                const cardItems = document.getElementById('stripeerCont').getElementsByClassName('set_default_card')
                 for (let j = 0; j < cardItems.length; j++) {
                     if (cardItems[j].dataset.cardId === defaultCardElement.dataset.cardId) {
                         cardItems[j].getElementsByClassName('card-select')[0].classList.add('active')
@@ -1577,7 +1577,7 @@ function removeActivePointers(cardList) {
 
     if (cardList.getElementsByClassName('delete_card')[0]) {
 
-        let deleteCards = cardList.getElementsByClassName('delete_card')
+        const deleteCards = cardList.getElementsByClassName('delete_card')
         for (let i = 0; i < deleteCards.length; i++) {
             if (deleteCards[i].classList.contains('dn')) {
                 deleteCards[i].classList.remove('dn')
@@ -1589,7 +1589,7 @@ function removeActivePointers(cardList) {
 
 export function deleteCards() {
 
-    let deleteButtons = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
+    const deleteButtons = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
 
     for (let i = 0; i < deleteButtons.length; i++) {
         deleteButtons[i].addEventListener('click', function () {
@@ -1626,10 +1626,10 @@ function cardDelete() {
 
 
     showLoading()
-    let xhr = new XMLHttpRequest()
-    let url = envAppBackendUrl + '/payment-methods/delete'
+    const xhr = new XMLHttpRequest()
+    const url = envAppBackendUrl + '/payment-methods/delete'
 
-    let params = {
+    const params = {
         'id': document.getElementById('delete_card_id').value
 
     }
@@ -1638,7 +1638,7 @@ function cardDelete() {
     xhr.onreadystatechange = function () {
 
         if (this.readyState == 4 && this.status == 200) {
-            let response = JSON.parse(this.response)
+            const response = JSON.parse(this.response)
 
             if (response.success === true) {
 
@@ -1649,16 +1649,16 @@ function cardDelete() {
 
 
 
-                let cards = document.getElementsByClassName('set_default_card')
+                const cards = document.getElementsByClassName('set_default_card')
                 for (let j = 0; j < cards.length; j++) {
                     if (cards[j].dataset.cardId === document.getElementById('delete_card_id').value) {
-                        let cardWrapper = cards[j].parentElement
+                        const cardWrapper = cards[j].parentElement
                         cardWrapper.style.scale = '0'
                         setTimeout(function () {
                             cardWrapper.remove()
 
                             setTimeout(function () {
-                                let deleteButtons = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
+                                const deleteButtons = document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card')
 
                                 if (deleteButtons.length === 1) {
                                     deleteButtons[0].classList.remove('dn')
@@ -1681,7 +1681,7 @@ function cardDelete() {
 
                 if (document.getElementsByClassName('card-list')[0].getElementsByClassName('delete_card').length === 1) {
 
-                    let coinsAddPopupNoCards = document.createElement('p')
+                    const coinsAddPopupNoCards = document.createElement('p')
                     coinsAddPopupNoCards.className = 'noCardsAdded text-center m0'
                     coinsAddPopupNoCards.textContent = getPoTranslate('NO_CARDS')
 

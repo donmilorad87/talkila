@@ -15,15 +15,12 @@ use App\ModelsApi\UserFollowed;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
-
 /**
- *
  * @OA\Tag(
  *     name="Talk Categories",
  *     description="API Endpoints of TalkCategories"
  * )
  */
-
 
 /**
  * @OA\Post(
@@ -32,21 +29,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Talk Categories"},
  *      summary="Get requested fields from form and create new autocomplete tag",
  *      description="Get requested fields from form and create new autocomplete tag",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreTalkCategoriesRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/TalkCategories")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -56,20 +57,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Talk Categories"},
  *      summary="Get Talk Categories information",
  *      description="Returns Talk Categories data",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Talk Categories id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/TalkCategories")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -87,24 +93,31 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Talk Categories"},
  *      summary="Get Talk Categories update information",
  *      description="Get requested fields from form and update requested Talk Categories",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Talk Categories id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *     @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateTalkCategoriesRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=202,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/TalkCategories")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -122,20 +135,25 @@ use Illuminate\Support\Facades\Log;
  *      tags={"Talk Categories"},
  *      summary="Delete Talk Categories",
  *      description="Take requested Talk Categories and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="id",
  *          description="Talk Categories id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=204,
  *          description="successful operation",
+ *
  *          @OA\JsonContent()
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -145,7 +163,6 @@ use Illuminate\Support\Facades\Log;
  *     },
  * )
  */
-
 
 /**
  * @OA\Get(
@@ -199,23 +216,23 @@ class TalkCategoriesApiController extends Controller
     public function getTalkCategories(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkCategories::$request');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkCategories::$request');
             Log::notice($request->all());
 
             // Include / Exclude categories and subcategories without talks (search)
             // 1 = include (default)
             // 0 = exclude
             $includedCatAndSubcatWithoutTalks = $request->input('subcategories_with_no_talks_included', 1);
-            $includedGroupTalks               = $request->input('group_talks_included', 1);
-            $includedOnlyTeachers             = $request->input('only_active_teachers', null);
-            $includedTeachersFavorites        = $request->input('teacher_favorites', null);
-            $userLanguage                     = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language') ?: session('language')];
+            $includedGroupTalks = $request->input('group_talks_included', 1);
+            $includedOnlyTeachers = $request->input('only_active_teachers', null);
+            $includedTeachersFavorites = $request->input('teacher_favorites', null);
+            $userLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language') ?: session('language')];
 
             $talkCategories = TalkCategories::query()
-                ->select(['id', $userLanguage . ' as value', 'english as engname'])
+                ->select(['id', $userLanguage.' as value', 'english as engname'])
                 ->with([
                     'subcategories' => function ($query) use ($userLanguage, $includedGroupTalks, $includedOnlyTeachers, $includedTeachersFavorites, $includedCatAndSubcatWithoutTalks) {
-                        $query->select('id', $userLanguage . ' as value', 'talk_categories_id', 'english as engname');
+                        $query->select('id', $userLanguage.' as value', 'talk_categories_id', 'english as engname');
                         $query->withCount([
                             'talks' => function ($item) use ($includedGroupTalks, $includedOnlyTeachers, $includedTeachersFavorites) {
                                 $item->where('talks.state', Talk::STATE['valid']);
@@ -239,7 +256,7 @@ class TalkCategoriesApiController extends Controller
                                             ->where('user_id', auth()->user()->id)
                                             ->pluck('follower_user_id')
                                             ->toArray();
-                                        $teacherTalks    = Talk::query()->select('id')->whereIn('teacher_user_id', $bookmarkedUsers)->get()->pluck('id')->toArray();
+                                        $teacherTalks = Talk::query()->select('id')->whereIn('teacher_user_id', $bookmarkedUsers)->get()->pluck('id')->toArray();
                                         $item->whereIn('id', $teacherTalks);
                                     }
                                 }
@@ -249,7 +266,7 @@ class TalkCategoriesApiController extends Controller
                             $query->having('talks_count', '>', 0);
                         }
                     },
-                    'talks'         => function ($query) {
+                    'talks' => function ($query) {
                         $query->select(['talks.id', 'talks.headline', 'talks.description', 'talks.duration', 'talks.price', 'talks.talk_type', 'talks.reviews', 'talks.anonym_call as is_anonymous_allowed', 'talks.state', 'talks.talk_categories_id', 'talks.teacher_user_id']);
                         $query->selectRaw('CAST(CASE WHEN SUM(reviews) > 0 THEN ROUND(SUM(ratings) / SUM(reviews), 1) ELSE 0 END AS DECIMAL(10,1)) AS ratings');
                         $query->where('talks.state', Talk::STATE['valid']);
@@ -264,7 +281,7 @@ class TalkCategoriesApiController extends Controller
             if ($talkCategories->count() < 1) {
                 $response = response()->error(__('NO_CATEGORIES'));
 
-                Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkCategories::$response');
+                Log::notice("\n\n".'::TalkCategoriesApiController::getTalkCategories::$response');
                 Log::notice($response);
 
                 return $response;
@@ -290,35 +307,35 @@ class TalkCategoriesApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of talk categories',
-                'data'    => $talkCategoriesData,
+                'data' => $talkCategoriesData,
             ]);
 
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkCategories::$response');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkCategories::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_3800, self::class, __FUNCTION__);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3800, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3800, 500);
         }
     }
 
     public function getTalkSubcategories(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkSubcategories::$request');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkSubcategories::$request');
             Log::notice($request->all());
 
             $talkCategories = TalkSubcategories::query()->where('talk_categories_id', $request->input('category_id'))
-                ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as value')
+                ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as value')
                 ->get();
 
             if ($talkCategories->count() < 1) {
                 $response = response()->error(__('NO_SUBCATEGORIES'));
 
-                Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkSubcategories::$response');
+                Log::notice("\n\n".'::TalkCategoriesApiController::getTalkSubcategories::$response');
                 Log::notice($response);
 
                 return $response;
@@ -332,15 +349,15 @@ class TalkCategoriesApiController extends Controller
 
             $response = response()->success([
                 'message' => 'List of talk categories',
-                'data'    => $talkCategories,
+                'data' => $talkCategories,
             ]);
 
-            Log::notice("\n\n" . '::TalkCategoriesApiController::getTalkSubcategories::$response');
+            Log::notice("\n\n".'::TalkCategoriesApiController::getTalkSubcategories::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_3801, self::class, __FUNCTION__);
 
@@ -348,7 +365,7 @@ class TalkCategoriesApiController extends Controller
             //     'message' => 'Error: '.Handler::TYPE_EXCEPTION_3801,
             //     'success' => false
             // ], 500);
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3801, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3801, 500);
         }
     }
 }

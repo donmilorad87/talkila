@@ -13,7 +13,7 @@ class UpdateLanguagesTableAddSortColumn extends Migration
      */
     public function up()
     {
-        Schema::table('languages', function (Blueprint $table){
+        Schema::table('languages', function (Blueprint $table) {
             $table->tinyInteger('order_by')->nullable();
         });
     }
@@ -25,7 +25,7 @@ class UpdateLanguagesTableAddSortColumn extends Migration
      */
     public function down()
     {
-        Schema::table('languages', function (Blueprint $table){
+        Schema::table('languages', function (Blueprint $table) {
             $table->dropColumn('order_by');
         });
     }

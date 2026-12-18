@@ -10,9 +10,6 @@ class ValidateRole
     /**
      * Handle an incoming request.
      *
-     * @param Request $request
-     * @param Closure $next
-     * @param string  $role
      * @return mixed|void
      */
     public function handle(Request $request, Closure $next, string $role)

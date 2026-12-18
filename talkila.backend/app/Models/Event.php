@@ -13,17 +13,11 @@ class Event extends Model
 
     protected $guarded = [];
 
-    /**
-     * @return BelongsToMany
-     */
     public function calendars(): BelongsToMany
     {
         return $this->belongsToMany(Calendar::class);
     }
 
-    /**
-     * @return BelongsToMany
-     */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);

@@ -1,15 +1,15 @@
 function initAddCoinsValidation() {
 
-    let postStatus = {}
-    let postData = {}
+    const postStatus = {}
+    const postData = {}
 
 
     if (document.getElementById("addCoinsToWalletForm")) {
-        let saveBtn = document.getElementById("add_coins")
+        const saveBtn = document.getElementById("add_coins")
 
         saveBtn.addEventListener("click", handleSubmitCoinsAdd)
 
-        let coins = document.getElementById('coins')
+        const coins = document.getElementById('coins')
 
         coins.addEventListener("input", coinsHandler)
 
@@ -18,7 +18,7 @@ function initAddCoinsValidation() {
 
     function coinsHandler() {
 
-        let params = { el: coins, type: "number", min: 1, max: 10000, svg: false, warn: false, msg: 'You can add minimum 1 talkila coin, maxium 10000 talkila coins' }
+        const params = { el: coins, type: "number", min: 1, max: 10000, svg: false, warn: false, msg: 'You can add minimum 1 talkila coin, maxium 10000 talkila coins' }
         postData["coins"] = coins.value
         postStatus["coins"] = inputDriver(params)
     }
@@ -30,10 +30,10 @@ function initAddCoinsValidation() {
         showLoading()
         coinsHandler()
 
-        let isDataIsOK = Object.keys(postStatus).filter(function (el) { return !postStatus[el].isOk }).length > 0 ? false : true
+        const isDataIsOK = Object.keys(postStatus).filter(function (el) { return !postStatus[el].isOk }).length > 0 ? false : true
         if (isDataIsOK) {
 
-            let coinsToAdd = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(coins.value).replace(/[^0-9.,]/g, '')
+            const coinsToAdd = new Intl.NumberFormat(getCookie('activeLang'), { style: 'currency', currency: 'EUR' }).format(coins.value).replace(/[^0-9.,]/g, '')
 
 
 
@@ -46,8 +46,8 @@ function initAddCoinsValidation() {
                 document.getElementsByClassName('online_amount')[0].textContent = coinsToAdd
                 openPopup('addCoinsPaymentPopUp')
 
-                let defaultElement = document.getElementsByClassName('card-list')[0].getElementsByClassName('active')[0]
-                let defaultCardElements = document.getElementsByClassName('stripe_cards_without_delete')[0].getElementsByClassName('set_default_card')
+                const defaultElement = document.getElementsByClassName('card-list')[0].getElementsByClassName('active')[0]
+                const defaultCardElements = document.getElementsByClassName('stripe_cards_without_delete')[0].getElementsByClassName('set_default_card')
 
                 for (let i = 0; i < defaultCardElements.length; i++) {
                     if (defaultCardElements[i].dataset.cardId === defaultElement.dataset.cardId) {

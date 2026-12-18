@@ -16,9 +16,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Class PayoutsMethodsApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
-
 
 /**
  * @OA\Tag(
@@ -77,13 +75,11 @@ use Illuminate\Support\Facades\Log;
 class PayoutsMethodsApiController extends Controller
 {
     /**
-     * @param  Request  $request
-     *
      * @return JsonResponse
      */
     public function userPayoutMethods(Request $request)
     {
-        Log::notice("\n\n" . '::PayoutsMethodsApiController::userPayoutMethods::$request');
+        Log::notice("\n\n".'::PayoutsMethodsApiController::userPayoutMethods::$request');
         Log::notice($request->all());
 
         try {
@@ -104,9 +100,9 @@ class PayoutsMethodsApiController extends Controller
                 $payoutBillingAddress = $payoutMethod['user']['user_billing_address'];
 
                 if ($payoutMethod['method'] == ProfilPayoutMethod::METHOD['iban']) {
-                    $data['iban']           = $payoutMethod['value'];
+                    $data['iban'] = $payoutMethod['value'];
                     $data['iban_recipient'] = empty($payoutBillingAddress['iban_recipient_name']) ? ($payoutBillingAddress['company_name'] ?? '') : $payoutBillingAddress['iban_recipient_name'];
-                    $data['iban_email']     = $payoutBillingAddress['email'] ?? '';
+                    $data['iban_email'] = $payoutBillingAddress['email'] ?? '';
                 } else {
                     $data['paypal_email'] = $payoutMethod['value'] ?? '';
                 }
@@ -116,11 +112,10 @@ class PayoutsMethodsApiController extends Controller
                 }
             }
 
-
             if (empty($data)) {
                 $response = response()->success(__('NO_PAYOUTS'));
 
-                Log::notice("\n\n" . '::PayoutsMethodsApiController::userPayoutMethods::$response');
+                Log::notice("\n\n".'::PayoutsMethodsApiController::userPayoutMethods::$response');
                 Log::notice($response);
 
                 return $response;
@@ -134,15 +129,15 @@ class PayoutsMethodsApiController extends Controller
 
             $response = response()->success([
                 'message' => 'User profile payout methods.',
-                'data'    => $data,
+                'data' => $data,
             ]);
 
-            Log::notice("\n\n" . '::PayoutsMethodsApiController::userPayoutMethods::$response');
+            Log::notice("\n\n".'::PayoutsMethodsApiController::userPayoutMethods::$response');
             Log::notice($response);
 
             return $response;
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -157,20 +152,18 @@ class PayoutsMethodsApiController extends Controller
             //     'success' => false
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3300, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3300, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $methodId
-     *
+     * @param  $methodId
      * @return JsonResponse
      */
     public function setPayoutMethodToUser(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::PayoutsMethodsApiController::setPayoutMethodToUser::$request');
+            Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$request');
             Log::notice($request->all());
 
             // Get the user from Request object.
@@ -182,8 +175,8 @@ class PayoutsMethodsApiController extends Controller
             // In case no Billing info exists, create it.
             if ($billing_address->isEmpty()) {
                 $billing = $user->billingAddress()->create([
-                    'countries_id'        => Country::GERMANY,
-                    'email'               => $user->email,
+                    'countries_id' => Country::GERMANY,
+                    'email' => $user->email,
                     'iban_recipient_name' => $user->name,
                 ]);
 
@@ -219,12 +212,12 @@ class PayoutsMethodsApiController extends Controller
                     if (! empty($dataErrors)) {
                         $response = response()->error([
                             'message' => 'The given data was invalid.',
-                            'data'    => [
+                            'data' => [
                                 'errors' => $dataErrors,
                             ],
                         ]);
 
-                        Log::notice("\n\n" . '::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
+                        Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
                         Log::notice($response);
 
                         return $response;
@@ -237,12 +230,12 @@ class PayoutsMethodsApiController extends Controller
                     if (empty($request->input('paypal_email'))) {
                         $response = response()->error([
                             'message' => 'The given data was invalid.',
-                            'data'    => [
+                            'data' => [
                                 'errors' => $dataErrors,
                             ],
                         ]);
 
-                        Log::notice("\n\n" . '::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
+                        Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
                         Log::notice($response);
 
                         return $response;
@@ -256,7 +249,7 @@ class PayoutsMethodsApiController extends Controller
 
                 auth()->user()->payoutMethod()->create([
                     'method' => $request->input('method'),
-                    'value'  => $request->input($methodId == ProfilPayoutMethod::METHOD['iban'] ? 'iban' : 'paypal_email'),
+                    'value' => $request->input($methodId == ProfilPayoutMethod::METHOD['iban'] ? 'iban' : 'paypal_email'),
                 ]);
 
                 $requestedUserBilling = $request->user();
@@ -301,9 +294,9 @@ class PayoutsMethodsApiController extends Controller
                         );
                         */
                     } else {
-                        $dataUpdate['user_id']      = $requestedUserBilling->id;
+                        $dataUpdate['user_id'] = $requestedUserBilling->id;
                         $dataUpdate['countries_id'] = BillingAddress::DEFAULT_COUNTRY;
-                        $billing_address            = BillingAddress::create($dataUpdate);
+                        $billing_address = BillingAddress::create($dataUpdate);
 
                         //  Set billing for user
                         if ($requestedUserBilling->billing_address_id == 1) {
@@ -311,7 +304,6 @@ class PayoutsMethodsApiController extends Controller
                         }
                     }
                 }
-
 
                 $joinTheClubStepFour = JoinTheClub::query()->where('users_id', $request->user()->id)->first();
 
@@ -323,7 +315,7 @@ class PayoutsMethodsApiController extends Controller
 
                 $response = response()->success(__('SUCCESSFULLY_UPDATED_PAYOUT_METHODS'));
 
-                Log::notice("\n\n" . '::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
+                Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
                 Log::notice($response);
 
                 return $response;
@@ -332,21 +324,21 @@ class PayoutsMethodsApiController extends Controller
 
                 $response = response()->error([
                     'message' => 'Payment method is missing',
-                    'data'    => [
+                    'data' => [
                         'errors' => [
                             'method' => 'Method is required',
                         ],
                     ],
                 ]);
 
-                Log::notice("\n\n" . '::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
+                Log::notice("\n\n".'::PayoutsMethodsApiController::setPayoutMethodToUser::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -361,7 +353,7 @@ class PayoutsMethodsApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3301, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3301, 500);
         }
     }
 }

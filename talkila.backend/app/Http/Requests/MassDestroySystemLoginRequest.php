@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\SystemLogin;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroySystemLoginRequest
- * @package App\Http\Requests
  */
 class MassDestroySystemLoginRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroySystemLoginRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:system_logins,id',
         ];
     }

@@ -24,15 +24,15 @@ class PayoutsMethodsController extends Controller
 
         if ($request->ajax()) {
             $query = ProfilPayoutMethod::with(['user'])->select(sprintf('%s.*', (new ProfilPayoutMethod)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'profil_payout_method_show';
-                $editGate      = 'profil_payout_method_edit';
-                $deleteGate    = 'profil_payout_method_delete';
+                $viewGate = 'profil_payout_method_show';
+                $editGate = 'profil_payout_method_edit';
+                $deleteGate = 'profil_payout_method_delete';
                 $crudRoutePart = 'profile-payout-methods';
 
                 return view('partials.datatablesActions', compact(
@@ -45,20 +45,20 @@ class PayoutsMethodsController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_name', function ($row) {
                 return $row->user ? $row->user->name : '';
             });
 
             $table->editColumn('method', function ($row) {
-                return $row->method ? $row->method : "";
+                return $row->method ? $row->method : '';
             });
             $table->editColumn('value', function ($row) {
-                return $row->value ? $row->value : "";
+                return $row->value ? $row->value : '';
             });
             $table->editColumn('state', function ($row) {
-                return $row->state ? $row->state : "";
+                return $row->state ? $row->state : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user']);
@@ -66,13 +66,13 @@ class PayoutsMethodsController extends Controller
             return $table->make(true);
         }
 
-//        $users = User::get()->pluck('name')->toArray();
+        //        $users = User::get()->pluck('name')->toArray();
 
-        $adyenPayment = new AdyenPaymentController();
+        $adyenPayment = new AdyenPaymentController;
         $paymentMethods = json_encode($adyenPayment->adyenPaymentMethods());
-//        dd($paymentMethods);
+        //        dd($paymentMethods);
 
-        return view('admin.payoutsMethods.index', compact( 'paymentMethods'));
+        return view('admin.payoutsMethods.index', compact('paymentMethods'));
     }
 
     public function create()
@@ -123,7 +123,7 @@ class PayoutsMethodsController extends Controller
         if ($request->ajax()) {
             $query = ProfilPayoutMethod::with(['user'])->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 

@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class SocketParticipant extends Model
 {
     use HasFactory;
+
     public $timestamps = false;
+
     public $table = 'socket_participants';
 
     protected $fillable = [
@@ -23,9 +25,9 @@ class SocketParticipant extends Model
         'is_anonym',
         'user_type',
         'room_joined',
-        'room_end'
+        'room_end',
     ];
-    
+
     public function room()
     {
         return $this->belongsTo(SocketRoom::class);

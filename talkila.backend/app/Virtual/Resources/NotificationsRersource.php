@@ -2,11 +2,14 @@
 
 namespace App\Virtual\Resources;
 
+use App\Virtual\Models\Notifications;
+
 /**
-* @OA\Schema(
-*     type="object",
-*     title="NotificationsResource",
+ * @OA\Schema(
+ *     type="object",
+ *     title="NotificationsResource",
  *     description="Notifications resource",
+ *
  *     @OA\Xml(
  *         name="NotificationsResource"
  *     )
@@ -20,7 +23,7 @@ class NotificationsResource
      *     description="Data wrapper"
      * )
      *
-     * @var \App\Virtual\Models\Notifications[]
+     * @var Notifications[]
      */
     private $data;
 }

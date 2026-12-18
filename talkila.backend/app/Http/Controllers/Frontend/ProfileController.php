@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Controller;
 use App\Models\Talk;
 use App\Models\User;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -18,19 +19,19 @@ class ProfileController extends Controller
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return Renderable
      */
     public function getUserAvailability(Request $request)
     {
         $request->headers->set('Time-Zone-Offset-UTC', getLocalTimeZone());
-        $userAvailabilityObject = new UserProfileApiController();
-        $userAvailability       = $userAvailabilityObject->getUserAvailability($request)->getData(true);
+        $userAvailabilityObject = new UserProfileApiController;
+        $userAvailability = $userAvailabilityObject->getUserAvailability($request)->getData(true);
 
-        $start       = strtotime('00:00');
-        $end         = strtotime('23:45');
-        $lowestTime  = null;
+        $start = strtotime('00:00');
+        $end = strtotime('23:45');
+        $lowestTime = null;
         $highestTime = null;
-        $takenTime   = [];
+        $takenTime = [];
 
         if (! empty($userAvailability['data'])) {
             foreach ($userAvailability['data'] as $availability) {
@@ -70,22 +71,19 @@ class ProfileController extends Controller
 
         return [
             'availability' => $userAvailability['data'] ?? [],
-            'takenTime'    => $takenTime,
-            'lowestTime'   => $lowestTime != '00:00:00' ? date('H:i', strtotime("-15 minutes", strtotime($lowestTime))) : date('H:i', strtotime($lowestTime)),
-            'highestTime'  => $highestTime != '00:00:00' ? date('H:i', strtotime("+15 minutes", strtotime($highestTime))) : date('H:i', strtotime($highestTime)),
+            'takenTime' => $takenTime,
+            'lowestTime' => $lowestTime != '00:00:00' ? date('H:i', strtotime('-15 minutes', strtotime($lowestTime))) : date('H:i', strtotime($lowestTime)),
+            'highestTime' => $highestTime != '00:00:00' ? date('H:i', strtotime('+15 minutes', strtotime($highestTime))) : date('H:i', strtotime($highestTime)),
         ];
     }
 
     public function userProfile(Request $request, User $user)
     {
 
-
-
         $loggedUser = UserController::loggedUserData($request);
 
-
-        $userObject = new UserProfileApiController();
-        $userData   = $userObject->show($request, $user->username)->getData(true);
+        $userObject = new UserProfileApiController;
+        $userData = $userObject->show($request, $user->username)->getData(true);
 
         if (empty($userData['data'])) {
             return redirect()->route('home');
@@ -95,6 +93,7 @@ class ProfileController extends Controller
 
         if (empty($requestedUser)) {
             Session::flash('alert-success', $userData['message']);
+
             return redirect()->route('home');
         }
 
@@ -104,23 +103,22 @@ class ProfileController extends Controller
 
         if ($requestedUser['type'] && $requestedUser['approved'] != true) {
             Session::flash('alert-info', 'Requested teacher is not approved and cannot be visited.');
+
             return redirect()->back();
         }
 
         $request->merge(['user_id' => $requestedUser['id']]);
-        $userFeedbackRatingObject = new UserProfileApiController();
-        $userFeedbackRating       = $userFeedbackRatingObject->getTeacherRating($request)->getData(true);
+        $userFeedbackRatingObject = new UserProfileApiController;
+        $userFeedbackRating = $userFeedbackRatingObject->getTeacherRating($request)->getData(true);
 
         // $request->merge(['call_type' => CallTypes::ONE_TO_ONE]);
         $request->merge(['limit' => 5]);
         $request->merge(['offset' => 0]);
-        $userPublicTalksObject = new TalksApiController();
-        $userPublicTalks       = $userPublicTalksObject->teacherTalks($request, $requestedUser['id'])->getData(true);
+        $userPublicTalksObject = new TalksApiController;
+        $userPublicTalks = $userPublicTalksObject->teacherTalks($request, $requestedUser['id'])->getData(true);
 
-
-
-        $userExperienceObject = new ProfilCvApiController();
-        $userExperience       = $userExperienceObject->userCv($request)->getData(true);
+        $userExperienceObject = new ProfilCvApiController;
+        $userExperience = $userExperienceObject->userCv($request)->getData(true);
 
         $request->merge(['user_id' => $requestedUser['id']]);
 
@@ -165,27 +163,26 @@ class ProfileController extends Controller
                 ->values();
         }
 
-
         $user->seedFaqs();
 
         return view('frontend.pages.profile', [
-            'userData'         => $userData['data'] ?? [],
-            'faqs'             => $user->faqs,
-            'verifiedSocials'  => $user->verifiedSocialProviders()->whereNotNull('profile_url')->orderBy('social_providers')->get(),
-            'loggedUserData'   => $loggedUser['data'] ?? [],
+            'userData' => $userData['data'] ?? [],
+            'faqs' => $user->faqs,
+            'verifiedSocials' => $user->verifiedSocialProviders()->whereNotNull('profile_url')->orderBy('social_providers')->get(),
+            'loggedUserData' => $loggedUser['data'] ?? [],
             /*  'takenTime'               => $takenTime,
              'userAvailability'        => $userAvailability,
              'userLowestAvailability'  => $availabilityData['lowestTime'],
              'userHighestAvailability' => $availabilityData['highestTime'], */
             'userPrivateTalks' => $userPublicTalks['data'] ?? []/* $user->talks()->where('state', '!=', 2)->paginate(5) */,
-            'userPublicTalks'  => $userPublicTalks['data'] ?? [],
-            'userExperience'   => $userExperience['data'] ?? [],
-            'teacherFeedback'  => $userFeedbackRating['data'] ?? [],
-            'category'         => $category,
-            'talks_count'      => isset($userPublicTalks['talks_count']) ? $userPublicTalks['talks_count'] : 0,
-            'subcategory'      => $subcategory,
-            'otherTeachers'    => $otherTeachers,
-            'message'          => $userPublicTalks['message']
+            'userPublicTalks' => $userPublicTalks['data'] ?? [],
+            'userExperience' => $userExperience['data'] ?? [],
+            'teacherFeedback' => $userFeedbackRating['data'] ?? [],
+            'category' => $category,
+            'talks_count' => isset($userPublicTalks['talks_count']) ? $userPublicTalks['talks_count'] : 0,
+            'subcategory' => $subcategory,
+            'otherTeachers' => $otherTeachers,
+            'message' => $userPublicTalks['message'],
         ]);
     }
 

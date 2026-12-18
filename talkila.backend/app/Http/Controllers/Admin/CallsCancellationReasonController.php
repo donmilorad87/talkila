@@ -14,22 +14,21 @@ use Yajra\DataTables\Facades\DataTables;
 
 class CallsCancellationReasonController extends Controller
 {
-
     public function index(Request $request)
     {
         abort_if(Gate::denies('calls_cancellation_reason_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
             $query = CallsCancellationReason::query()->select(sprintf('%s.*', (new CallsCancellationReason)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'calls_cancellation_reason_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'calls_cancellation_reason_delete';
                 $crudRoutePart = 'calls-cancellation-reasons';
 
                 return view('partials.datatablesActions', compact(
@@ -42,25 +41,25 @@ class CallsCancellationReasonController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->editColumn('croatian', function ($row) {
-                return $row->croatian ?: "";
+                return $row->croatian ?: '';
             });
             $table->editColumn('german', function ($row) {
-                return $row->german ?: "";
+                return $row->german ?: '';
             });
             $table->editColumn('english', function ($row) {
-                return $row->english ?: "";
+                return $row->english ?: '';
             });
             $table->editColumn('polish', function ($row) {
-                return $row->polish ?: "";
+                return $row->polish ?: '';
             });
             $table->editColumn('state', function ($row) {
-                return $row->state ?: "";
+                return $row->state ?: '';
             });
             $table->editColumn('type', function ($row) {
-                return $row->type ?: "";
+                return $row->type ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);

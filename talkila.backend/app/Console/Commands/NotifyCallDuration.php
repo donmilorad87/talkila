@@ -61,6 +61,7 @@ class NotifyCallDuration extends Command
      * For extended calls, checks the current open extensions and notify each user.
      * Kicks the user with expired extension.
      * Closes room, once all extensions are expired.
+     *
      * @return int
      */
     public function handle()
@@ -71,44 +72,46 @@ class NotifyCallDuration extends Command
 
     /**
      * Record server end call
+     *
      * @return void
      */
     private function endRoom($room_id, $room_name, $reason, $provider_id)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("room_id: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('room_id: ');
         Log::notice($room_id);
-        Log::notice("room_name: ");
+        Log::notice('room_name: ');
         Log::notice($room_name);
-        Log::notice("reason: ");
+        Log::notice('reason: ');
         Log::notice($reason);
-        Log::notice("provider_id: ");
+        Log::notice('provider_id: ');
         Log::notice($provider_id);
 
         try {
-            $socket_call_protocol                 = new SocketCallsProtocol();
+            $socket_call_protocol = new SocketCallsProtocol;
             $socket_call_protocol->socket_room_id = $room_id;
 
             // using provider id to avoid foreign key constraint
             $socket_call_protocol->socket_participant_id = $provider_id;
-            $socket_call_protocol->event                 = Events::TALK_END;
-            $socket_call_protocol->support_data          = "room-name: " . $room_name . "||reason: " . $reason;
-            $socket_call_protocol->created_at            = new DateTime();
+            $socket_call_protocol->event = Events::TALK_END;
+            $socket_call_protocol->support_data = 'room-name: '.$room_name.'||reason: '.$reason;
+            $socket_call_protocol->created_at = new DateTime;
             $socket_call_protocol->save();
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9700, self::class, __FUNCTION__);
         }
     }
 
     /**
      * Notify provider with the updated time for all clients
+     *
      * @return void
      */
     private function notifyTeacher($room_info)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("room_info: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('room_info: ');
         Log::notice($room_info);
 
         try {
@@ -117,27 +120,27 @@ class NotifyCallDuration extends Command
             $participant_with_duration = [];
 
             foreach ($room_participants as $participant) {
-                $current_time                                     = Carbon::now();
-                $room_end_time                                    = Carbon::parse($participant->room_end);
-                $current_duration                                 = (int) $current_time->diffInMinutes($room_end_time, true);
+                $current_time = Carbon::now();
+                $room_end_time = Carbon::parse($participant->room_end);
+                $current_duration = (int) $current_time->diffInMinutes($room_end_time, true);
                 $participant_with_duration[$participant->user_id] = $current_duration;
             }
 
             event(new NotifyProvider($participant_with_duration, $supplier->user_id));
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9701, self::class, __FUNCTION__);
         }
     }
 
     private function notifyOpenRooms()
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
 
         try {
-            $twilio        = new Twilio();
+            $twilio = new Twilio;
             $time_to_start = Carbon::now();
-            $active_rooms  = SocketRoom::query()
+            $active_rooms = SocketRoom::query()
                 ->where('state', '=', RoomStates::ROOM_IN_PROGRESS)
                 ->where('talk_start_time', '<=', $time_to_start)
                 ->get();
@@ -147,12 +150,12 @@ class NotifyCallDuration extends Command
             foreach ($active_rooms as $room_info) {
                 DB::beginTransaction();
 
-                $supplier                = $room_info->participants->where('user_type', UserTypes::PROVIDER)->first();
-                $client                  = $room_info->participants->where('user_type', UserTypes::CLIENT)->first();
-                $booking                 = $room_info->booking;
-                $talk                    = $room_info->talk;
-                $type                    = $room_info->talk_type === TalkTypes::VOICE_CALL ? 'Voice Call' : 'Video Call';
-                $duration                = (int) Carbon::now()->diffInMinutes(Carbon::parse($room_info->talk_end_time), false);
+                $supplier = $room_info->participants->where('user_type', UserTypes::PROVIDER)->first();
+                $client = $room_info->participants->where('user_type', UserTypes::CLIENT)->first();
+                $booking = $room_info->booking;
+                $talk = $room_info->talk;
+                $type = $room_info->talk_type === TalkTypes::VOICE_CALL ? 'Voice Call' : 'Video Call';
+                $duration = (int) Carbon::now()->diffInMinutes(Carbon::parse($room_info->talk_end_time), false);
                 $contributor_pickup_time = $room_info->duration > 15 ? config('duration.room.long') : config('duration.room.short');
 
                 Log::notice('room', [$room_info->id]);
@@ -244,7 +247,7 @@ class NotifyCallDuration extends Command
                             'state' => RoomStates::ROOM_DONE,
                         ]);
 
-                    $this->endRoom($room_info->id, $room_info->room_name, "Talk finished.", 1);
+                    $this->endRoom($room_info->id, $room_info->room_name, 'Talk finished.', 1);
 
                     SocketParticipant::query()
                         ->where('socket_room_id', '=', $room_info->id)
@@ -291,7 +294,7 @@ class NotifyCallDuration extends Command
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9702, self::class, __FUNCTION__);
         }
     }
@@ -301,13 +304,13 @@ class NotifyCallDuration extends Command
     */
     private function kickUsersWithExpiredTime($socket_room_id)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("socket_room_id: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('socket_room_id: ');
         Log::notice($socket_room_id);
         DB::beginTransaction();
 
         try {
-            $twilio               = new Twilio();
+            $twilio = new Twilio;
             $expired_participants = SocketParticipant::where('socket_room_id', '=', $socket_room_id)
                 ->whereIn('is_active', [ParticipantStates::INACTIVE, ParticipantStates::JOINED, ParticipantStates::REJOINED, ParticipantStates::DECLINED])
                 ->where('user_type', '=', UserTypes::CLIENT)
@@ -317,13 +320,13 @@ class NotifyCallDuration extends Command
                 $twilio->kickParticipant($socket_room_id, $participant->user_id);
                 SocketParticipant::where('id', '=', $participant->id)
                     ->update(['is_active' => ParticipantStates::TIME_ENDED]);
-                event(new SingleUserEndCall("End Call", $participant->user_id, false, ""));
+                event(new SingleUserEndCall('End Call', $participant->user_id, false, ''));
             }
             DB::commit();
         } catch (Exception $exception) {
             DB::rollBack();
 
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9703, self::class, __FUNCTION__);
         }
     }
@@ -333,8 +336,8 @@ class NotifyCallDuration extends Command
     */
     private function notifyUsersOfTime($socket_room)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("socket_room: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('socket_room: ');
         Log::notice($socket_room);
 
         try {
@@ -346,9 +349,9 @@ class NotifyCallDuration extends Command
 
             foreach ($active_participants as $participant) {
                 $current_duration = (int) Carbon::now()->diffInMinutes($participant->room_end, true);
-                $total_duration   = (int) Carbon::parse($participant->room_end)->diffInMinutes(Carbon::parse($participant->room_joined), true);
-                $start_time       = Carbon::parse($participant->room_joined)->addMinutes($participant->user->timezone)->toDateTimeString();
-                $end_time         = Carbon::parse($participant->room_end)->addMinutes($participant->user->timezone)->toDateTimeString();
+                $total_duration = (int) Carbon::parse($participant->room_end)->diffInMinutes(Carbon::parse($participant->room_joined), true);
+                $start_time = Carbon::parse($participant->room_joined)->addMinutes($participant->user->timezone)->toDateTimeString();
+                $end_time = Carbon::parse($participant->room_end)->addMinutes($participant->user->timezone)->toDateTimeString();
 
                 // This is how it used to be:
                 // event(new SingleUserNotify($current_duration, $total_duration, $participant->room_joined, $participant->room_end, $participant->user_id));
@@ -356,7 +359,7 @@ class NotifyCallDuration extends Command
                 event(new SingleUserNotify($current_duration, $total_duration, $start_time, $end_time, $participant->user_id));
             }
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9704, self::class, __FUNCTION__);
         }
     }
@@ -366,8 +369,8 @@ class NotifyCallDuration extends Command
     */
     private function notifyProviderOfTime($socket_room)
     {
-        Log::notice("\n\n" . self::class . '::' . __FUNCTION__ . '::$request');
-        Log::notice("socket_room: ");
+        Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
+        Log::notice('socket_room: ');
         Log::notice($socket_room);
 
         try {
@@ -376,12 +379,12 @@ class NotifyCallDuration extends Command
                 ->where('user_type', '=', UserTypes::PROVIDER)
                 ->first();
             if ($provider) {
-                $current_time   = Carbon::now();
-                $room_end_time  = Carbon::parse($socket_room->talk_end_time);
-                $duration       = (int) $current_time->diffInMinutes($room_end_time, true);
+                $current_time = Carbon::now();
+                $room_end_time = Carbon::parse($socket_room->talk_end_time);
+                $duration = (int) $current_time->diffInMinutes($room_end_time, true);
                 $total_duration = (int) Carbon::parse($socket_room->talk_end_time)->diffInMinutes(Carbon::parse($socket_room->talk_start_time), true);
-                $start_time     = Carbon::parse($socket_room->talk_start_time)->addMinutes($provider->user->timezone)->toDateTimeString();
-                $end_time       = Carbon::parse($socket_room->talk_end_time)->addMinutes($provider->user->timezone)->toDateTimeString();
+                $start_time = Carbon::parse($socket_room->talk_start_time)->addMinutes($provider->user->timezone)->toDateTimeString();
+                $end_time = Carbon::parse($socket_room->talk_end_time)->addMinutes($provider->user->timezone)->toDateTimeString();
 
                 // This is how it used to be:
                 // event(new SingleUserNotify($duration, $total_duration, $socket_room->talk_start_time, $socket_room->talk_end_time, $provider->user_id));
@@ -389,7 +392,7 @@ class NotifyCallDuration extends Command
                 event(new SingleUserNotify($duration, $total_duration, $start_time, $end_time, $provider->user_id));
             }
         } catch (Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_9705, self::class, __FUNCTION__);
         }
     }

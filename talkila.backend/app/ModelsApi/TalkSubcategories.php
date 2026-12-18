@@ -3,6 +3,8 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\TalkSubcategories
@@ -11,12 +13,13 @@ use App\Models;
  * @property string $croatian
  * @property string $german
  * @property string $english
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $courses_categories_id
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\ModelsApi\Talk[] $talks
+ * @property-read Collection|Talk[] $talks
  * @property-read int|null $talks_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories query()
@@ -28,6 +31,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories whereGerman($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|TalkSubcategories whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class TalkSubcategories extends Models\TalkSubcategories
@@ -37,4 +41,3 @@ class TalkSubcategories extends Models\TalkSubcategories
         parent::boot();
     }
 }
-

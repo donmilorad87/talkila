@@ -9,6 +9,7 @@ use App\Virtual\Models\SystemLogin;
  *     type="object",
  *     title="SystemLoginResource",
  *     description="SystemLogin resource",
+ *
  *     @OA\Xml(
  *         name="SystemLoginResource"
  *     )

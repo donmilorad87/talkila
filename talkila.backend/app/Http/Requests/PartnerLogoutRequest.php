@@ -2,11 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Rules\Password\Lowercase;
-use App\Rules\Password\Number;
-use App\Rules\Password\SpecialCharacter;
-use App\Rules\Password\Uppercase;
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Symfony\Component\HttpFoundation\Response;
@@ -15,8 +10,6 @@ class PartnerLogoutRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -25,8 +18,6 @@ class PartnerLogoutRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {

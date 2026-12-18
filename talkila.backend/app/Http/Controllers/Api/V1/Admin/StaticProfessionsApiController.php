@@ -7,19 +7,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreStaticProfessionRequest;
 use App\ModelsApi\StaticProfession;
 use App\ModelsApi\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class StaticProfessionsApiController extends Controller
 {
     /**
-     * @param  StoreStaticProfessionRequest  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function store(StoreStaticProfessionRequest $request)
     {
-        Log::notice("\n\n" . '::StaticProfessionsApiController::store::$request');
+        Log::notice("\n\n".'::StaticProfessionsApiController::store::$request');
         Log::notice($request->all());
 
         try {
@@ -30,9 +29,8 @@ class StaticProfessionsApiController extends Controller
                 $request->input('profession')
             )->first();
 
-
             if (empty($existingProfession)) {
-                $staticProfession                     = new StaticProfession;
+                $staticProfession = new StaticProfession;
                 $staticProfession[$requestedLanguage] = $request->input('profession');
                 $staticProfession->save();
 
@@ -44,12 +42,12 @@ class StaticProfessionsApiController extends Controller
 
                 $response = response()->error([
                     'message' => 'You\'re trying to add already existing profession.',
-                    'data'    => [
+                    'data' => [
                         'professions' => $staticProfession,
                     ],
                 ]);
 
-                Log::notice("\n\n" . '::StaticProfessionsApiController::store::$response');
+                Log::notice("\n\n".'::StaticProfessionsApiController::store::$response');
                 Log::notice($response);
 
                 return $response;
@@ -78,22 +76,22 @@ class StaticProfessionsApiController extends Controller
 
                 $response = response()->error([
                     'message' => 'You\'re trying to add already existing profession.',
-                    'data'    => [
-                        'request'             => $request->all(),
-                        'profession'          => $request->input('profession'),
-                        'language'            => $requestedLanguage,
+                    'data' => [
+                        'request' => $request->all(),
+                        'profession' => $request->input('profession'),
+                        'language' => $requestedLanguage,
                         'existing_profession' => $existingProfession,
-                        'error'               => 'You\'re trying to add already existing profession.',
+                        'error' => 'You\'re trying to add already existing profession.',
                     ],
                 ]);
 
-                Log::notice("\n\n" . '::StaticProfessionsApiController::store::$response');
+                Log::notice("\n\n".'::StaticProfessionsApiController::store::$response');
                 Log::notice($response);
 
                 return $response;
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -108,38 +106,35 @@ class StaticProfessionsApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3700, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3700, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getProfession(Request $request)
     {
-        Log::notice("\n\n" . '::StaticProfessionsApiController::getProfession::$request');
+        Log::notice("\n\n".'::StaticProfessionsApiController::getProfession::$request');
         Log::notice($request->all());
 
         try {
             $requestedLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
-            $requestedSearch   = $request->input('search');
-
+            $requestedSearch = $request->input('search');
 
             $staticProfessions = StaticProfession::query()
                 ->select([
                     'id',
-                    StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as value',
+                    StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as value',
                 ])
-                ->where($requestedLanguage, 'LIKE', '%' . $requestedSearch . '%')
+                ->where($requestedLanguage, 'LIKE', '%'.$requestedSearch.'%')
                 ->get()
                 ->toArray();
 
             if (empty($staticProfessions)) {
                 $response = response()->error(__('NO_PROFESSIONS'));
 
-                Log::notice("\n\n" . '::StaticProfessionsApiController::getProfession::$response');
+                Log::notice("\n\n".'::StaticProfessionsApiController::getProfession::$response');
                 Log::notice($response);
 
                 return $response;
@@ -147,15 +142,15 @@ class StaticProfessionsApiController extends Controller
 
             $response = response()->success([
                 'message' => __('LIST_PROFESSIONS'),
-                'data'    => $staticProfessions,
+                'data' => $staticProfessions,
             ]);
 
-            Log::notice("\n\n" . '::StaticProfessionsApiController::getProfession::$response');
+            Log::notice("\n\n".'::StaticProfessionsApiController::getProfession::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -170,35 +165,32 @@ class StaticProfessionsApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3700, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3700, 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     * @param           $professionId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function setUserProfession(Request $request, $professionId)
     {
         try {
-            Log::notice("\n\n" . '::StaticProfessionsApiController::setUserProfession::$request');
+            Log::notice("\n\n".'::StaticProfessionsApiController::setUserProfession::$request');
             Log::notice($request->all());
 
-            Log::notice("\n\n" . '::StaticProfessionsApiController::setUserProfession::$professionId');
+            Log::notice("\n\n".'::StaticProfessionsApiController::setUserProfession::$professionId');
             Log::notice($professionId);
 
             User::query()->find($request->user()->id)->update(['profession_id' => $professionId]);
 
             $response = response()->success(__('SUCCESSFULLY_CREATED_PROFESSION'));
 
-            Log::notice("\n\n" . '::StaticProfessionsApiController::setUserProfession::$response');
+            Log::notice("\n\n".'::StaticProfessionsApiController::setUserProfession::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -213,7 +205,7 @@ class StaticProfessionsApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_3701, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_3701, 500);
         }
     }
 }

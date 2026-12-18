@@ -9,6 +9,7 @@ use App\Virtual\Models\UserBlocked;
  *     type="object",
  *     title="UserBlockedResource",
  *     description="UserBlocked resource",
+ *
  *     @OA\Xml(
  *         name="UserBlockedResource"
  *     )

@@ -10,8 +10,6 @@ use App\Models\TalkCategories;
 use App\Models\User;
 use Illuminate\Http\Request;
 
-
-
 class FavoriteController extends Controller
 {
     /**
@@ -41,16 +39,15 @@ class FavoriteController extends Controller
      */
     public function __construct()
     {
-        $this->categories = new TalkCategories();
-        $this->user       = new User();
-        $this->filters    = new Filters();
-        $this->talks_api  = new TalksApiController();
-        $this->pages      = config('pages.names');
+        $this->categories = new TalkCategories;
+        $this->user = new User;
+        $this->filters = new Filters;
+        $this->talks_api = new TalksApiController;
+        $this->pages = config('pages.names');
     }
 
     public function showMoreFavoriteUsers(Request $request, $offset)
     {
-
 
         if (auth()->user()) {
 
@@ -63,15 +60,15 @@ class FavoriteController extends Controller
                 $favoriteUsers = auth()->user()->followings()->paginate($limit);
 
                 return [
-                    'succes'                => true,
-                    'data'                  => $favoriteUsers->toArray()['data'] ?? [],
-                    'total_favorite_users'  => count(auth()->user()->followings) ?? 0,
-                    'message'               => __('NO_FAVORITE_PROFILES_FOUND')
+                    'succes' => true,
+                    'data' => $favoriteUsers->toArray()['data'] ?? [],
+                    'total_favorite_users' => count(auth()->user()->followings) ?? 0,
+                    'message' => __('NO_FAVORITE_PROFILES_FOUND'),
                 ];
             } catch (\Throwable $th) {
                 return [
-                    'succes'                => false,
-                    'message'               => __('SOMETHING_WENT_WRONG')
+                    'succes' => false,
+                    'message' => __('SOMETHING_WENT_WRONG'),
                 ];
             }
 
@@ -98,44 +95,45 @@ class FavoriteController extends Controller
 
         $request->merge(['favorite_type' => 1]);
 
-        $favoritesUsersDataObject = new UserFollowedApiController();
-        $favoritesUsersData       = $favoritesUsersDataObject->userTalkFollowers($request)->getData(true);
+        $favoritesUsersDataObject = new UserFollowedApiController;
+        $favoritesUsersData = $favoritesUsersDataObject->userTalkFollowers($request)->getData(true);
 
         if ($pointer) {
             if ($request->ajax()) {
                 return [
-                    'html'        => view('frontend.partials.pages.favorites._pagination_favorite_users2', [
-                        'userFavoritesData'  => $favoritesUsersData['data'] ?? [],
+                    'html' => view('frontend.partials.pages.favorites._pagination_favorite_users2', [
+                        'userFavoritesData' => $favoritesUsersData['data'] ?? [],
                         'favoritesUsersData' => $favoritesUsersData['data'] ?? [],
                     ])->render(),
                     'total_users' => $favoritesUsersData['data']['users_total'] ?? [],
-                    'success'     => true,
+                    'success' => true,
 
                 ];
             }
+
             return view('frontend.pages.favorites_users', [
-                'page_name'         => __('FAVORITE_USERS'),
-                'loggedUserData'    => $loggedUserData['data'] ?? [],
+                'page_name' => __('FAVORITE_USERS'),
+                'loggedUserData' => $loggedUserData['data'] ?? [],
                 'userFavoritesData' => $favoritesUsersData ?? [],
             ]);
         } else {
             if ($request->ajax()) {
 
                 return [
-                    'html'        => view('frontend.partials.pages.favorites._pagination_favorite_users', [
+                    'html' => view('frontend.partials.pages.favorites._pagination_favorite_users', [
                         'favoritesUsersData' => $favoritesUsersData['data'] ?? [],
                     ])->render(),
-                    'html2'       => view('frontend.partials.pages.favorites._pagination_favorite_users2', [
+                    'html2' => view('frontend.partials.pages.favorites._pagination_favorite_users2', [
                         'userFavoritesData' => $favoritesUsersData['data'] ?? [],
                     ])->render(),
                     'total_users' => $favoritesUsersData['data']['users_total'] ?? [],
-                    'success'     => true,
+                    'success' => true,
                 ];
             }
 
             return view('frontend.pages.favorites_users', [
-                'page_name'         => $this->pages['favorites'],
-                'loggedUserData'    => $loggedUserData['data'] ?? [],
+                'page_name' => $this->pages['favorites'],
+                'loggedUserData' => $loggedUserData['data'] ?? [],
                 'userFavoritesData' => $favoritesUsersData['data'] ?? [],
             ]);
         }
@@ -147,20 +145,19 @@ class FavoriteController extends Controller
     public function favoriteTalks(Request $request)
     {
 
-
-        if (!$request->has('offset')) {
+        if (! $request->has('offset')) {
             $request->merge(['offset' => 0]);
         }
 
-        if (!$request->has('limit')) {
+        if (! $request->has('limit')) {
             $request->merge(['limit' => config('app.show_more_talks')]);
         }
 
-        if (!$request->has('filter')) {
+        if (! $request->has('filter')) {
             $request->merge(['filter' => []]);
         }
 
-        if (!$request->has('favorite_type')) {
+        if (! $request->has('favorite_type')) {
             $request->merge(['favorite_type' => 1]);
         }
 
@@ -171,31 +168,29 @@ class FavoriteController extends Controller
         // Get active filters for given talks.
         $activeFilters = $this->talks_api->checkActiveFilters($request, 'favorites', 'talks')->getData(true);
 
-
         if ($request->ajax()) {
 
             // Get filtered Talks.
             $talks = $this->talks_api->getTalkSearch($request, 'favorites', 'talks')->getData(true);
 
             return [
-                'html'        => view('frontend.partials.pages.courses._paginate_new_talks2', [
+                'html' => view('frontend.partials.pages.courses._paginate_new_talks2', [
                     'talks' => $talks['data'],
                 ])->render(),
-                'htmlMobile'  => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
+                'htmlMobile' => view('frontend.partials.pages.courses._paginate_new_talks_mobile', [
                     'talks' => $talks['data'],
                 ])->render(),
                 'talks_count' => $talks['talks_count'],
-                'talks'       => $talks['data'],
-                'success'     => true,
+                'talks' => $talks['data'],
+                'success' => true,
             ];
         }
 
-
         return view('frontend.pages.favorites_talks', [
-            'categories'  => $this->categories->all(),
-            'filters'     => $activeFilters['data'],
-            'page_name'   => $this->pages['favorites'],
-            'talks'       => $talks['data'],
+            'categories' => $this->categories->all(),
+            'filters' => $activeFilters['data'],
+            'page_name' => $this->pages['favorites'],
+            'talks' => $talks['data'],
             'talks_count' => $talks['talks_count'],
         ]);
     }

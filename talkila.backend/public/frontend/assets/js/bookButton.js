@@ -1,10 +1,10 @@
 (function () {
-    let gropings = document.getElementsByClassName('gropings')[0]
-    let groupC = document.getElementsByClassName('groupC')[0]
-    let privateC = document.getElementsByClassName('privateC')[0]
-    let bMySlotsButtons = document.getElementsByClassName('bMySlotsButtons')[0]
-    let buttons = document.getElementsByClassName('bMySlotsButtonsCont')
-    let bottomLine = document.getElementsByClassName('buttonLine')[0]
+    const gropings = document.getElementsByClassName('gropings')[0]
+    const groupC = document.getElementsByClassName('groupC')[0]
+    const privateC = document.getElementsByClassName('privateC')[0]
+    const bMySlotsButtons = document.getElementsByClassName('bMySlotsButtons')[0]
+    const buttons = document.getElementsByClassName('bMySlotsButtonsCont')
+    const bottomLine = document.getElementsByClassName('buttonLine')[0]
 
     for (let i = 0; i < buttons.length; i++) {
         buttons[i].addEventListener('click', function () {

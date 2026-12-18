@@ -1,11 +1,11 @@
 function billingPaymentValidation() {
 
-    let formStatus = {};
-    let postData   = {};
+    const formStatus = {};
+    const postData   = {};
 
     if (document.getElementById('billing-information-formclient')) {
 
-        let form = document.getElementById('billing-information-formclient').elements;
+        const form = document.getElementById('billing-information-formclient').elements;
 
         if (form['accountingId']) {
             postData['accountingId'] = form['accountingId'].value;
@@ -14,13 +14,13 @@ function billingPaymentValidation() {
             postData['billing_type'] = form['billing_type'].value;
         }
 
-        let name          = form['name'];
-        let address       = form['address'];
-        let city          = form['city'];
-        let zipCode       = form['zipCode'];
-        let vatCheckbox   = form['vat_cbclient'];
-        let country       = form['country'];
-        let taxPercentage = form['taxPercentage'];
+        const name          = form['name'];
+        const address       = form['address'];
+        const city          = form['city'];
+        const zipCode       = form['zipCode'];
+        const vatCheckbox   = form['vat_cbclient'];
+        const country       = form['country'];
+        const taxPercentage = form['taxPercentage'];
 
         name.addEventListener('input', nameHandler);
         address.addEventListener('input', addressHandler);
@@ -31,21 +31,21 @@ function billingPaymentValidation() {
         country.addEventListener('change', countryHandler);
         taxPercentage.addEventListener('change', taxPercentageHandler);
 
-        let submitBtn = document.getElementsByClassName('submit-button-client');
+        const submitBtn = document.getElementsByClassName('submit-button-client');
         for (let i = 0; i < submitBtn.length; i++) {
             submitBtn[i].addEventListener('click', handleSubmit);
 
         }
 
         function nameHandler() {
-            let params               = { el: name, type: 'input', min: 4, max: 50, svg: true, warn: true, msg: false };
+            const params               = { el: name, type: 'input', min: 4, max: 50, svg: true, warn: true, msg: false };
             formStatus['nameStatus'] = inputDriver(params);
             postData['name']         = name.value;
             countLabelDriver({ el: name, min: params.min, max: params.max });
         }
 
         function addressHandler() {
-            let params                  = {
+            const params                  = {
                 el  : address,
                 type: 'input',
                 min : 4,
@@ -61,7 +61,7 @@ function billingPaymentValidation() {
 
         function cityHandler() {
 
-            let params               = {
+            const params               = {
                 el  : city,
                 type: 'input',
                 min : 1,
@@ -76,7 +76,7 @@ function billingPaymentValidation() {
         }
 
         function zipCodeHandler() {
-            let params                  = {
+            const params                  = {
                 el  : zipCode,
                 type: 'datalist',
                 min : 1,
@@ -91,7 +91,7 @@ function billingPaymentValidation() {
         }
 
         function vatCBHandler() {
-            let params = {
+            const params = {
                 el  : vatCheckbox,
                 type: 'checkbox',
             };
@@ -100,7 +100,7 @@ function billingPaymentValidation() {
         }
 
         function countryHandler() {
-            let params                  = {
+            const params                  = {
                 el  : country,
                 type: 'select',
                 min : 1,
@@ -115,7 +115,7 @@ function billingPaymentValidation() {
         }
 
         function taxPercentageHandler() {
-            let params                        = {
+            const params                        = {
                 el  : taxPercentage,
                 type: 'select',
                 min : 1,
@@ -139,7 +139,7 @@ function billingPaymentValidation() {
             taxPercentageHandler()
 
 
-            let isDataOk = Object.keys(formStatus).filter(function (el) { return ! formStatus[el].isOk; }).length > 0 ? false : true;
+            const isDataOk = Object.keys(formStatus).filter(function (el) { return ! formStatus[el].isOk; }).length > 0 ? false : true;
 
             if (isDataOk) {
                 console.log('Post Success', postData)
@@ -154,7 +154,7 @@ function billingPaymentValidation() {
 
 
             function submitValidationForm(formData) {
-                let token = document.getElementById('billing-information-form').elements['_token'].value
+                const token = document.getElementById('billing-information-form').elements['_token'].value
 
                 ajax({
                     type      : 'POST',
@@ -191,7 +191,7 @@ function billingPaymentValidation() {
                                 toastify(response.message)
                             }else if (document.body.className === 'book_slot_payment') {
                                 toastify(response.message)
-                                let billingDropdown = document.getElementsByClassName('billingDropdown')[0]
+                                const billingDropdown = document.getElementsByClassName('billingDropdown')[0]
                                 billingDropdown.style.transform = 'scale(0)'
                                 billingDropdown.style.opacity = '0'
                                 setTimeout(function(){

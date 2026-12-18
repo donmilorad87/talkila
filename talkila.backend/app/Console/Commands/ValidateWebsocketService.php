@@ -33,17 +33,15 @@ class ValidateWebsocketService extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return bool
      */
     public function handle(): bool
     {
         Log::notice('Validating Laravel Websockets service...');
 
-        $output    = shell_exec("ps aux | grep -i websocket:serve");
-        $isRunning = !empty($output);
+        $output = shell_exec('ps aux | grep -i websocket:serve');
+        $isRunning = ! empty($output);
 
-        if (!$isRunning) {
+        if (! $isRunning) {
             Log::error('Laravel Websockets service is not running!');
 
             return false;

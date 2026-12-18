@@ -15,30 +15,26 @@ class PartnerCreateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
-        return !auth()->check();
+        return ! auth()->check();
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
         return [
-            'name'        => ['required', 'string', 'min:2', 'max:100'],
-            'email'       => ['required', 'string', 'email', 'unique:users,email'],
-            'password'    => ['required', 'string', 'min:8', 'max:50', new Uppercase(), new Lowercase(), new Number(), new SpecialCharacter()],
-            'username'    => ['required', 'string', 'min:3', 'max:20', 'unique:users,username'],
-            'image'       => ['sometimes', 'nullable', 'string'],
+            'name' => ['required', 'string', 'min:2', 'max:100'],
+            'email' => ['required', 'string', 'email', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'max:50', new Uppercase, new Lowercase, new Number, new SpecialCharacter],
+            'username' => ['required', 'string', 'min:3', 'max:20', 'unique:users,username'],
+            'image' => ['sometimes', 'nullable', 'string'],
             'description' => ['sometimes', 'nullable', 'max:1000'],
-            'country'     => ['sometimes', 'nullable', 'string'],
-            'language'    => ['sometimes', 'nullable', 'string'],
+            'country' => ['sometimes', 'nullable', 'string'],
+            'language' => ['sometimes', 'nullable', 'string'],
         ];
     }
 
@@ -59,7 +55,6 @@ class PartnerCreateRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -71,7 +66,7 @@ class PartnerCreateRequest extends FormRequest
             response()->json([
                 'success' => false,
                 'message' => __('REQUEST_FAILED'),
-                'errors'  => $validator->errors(),
+                'errors' => $validator->errors(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY)
         );
     }

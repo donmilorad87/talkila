@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreLanguageRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreLanguageRequest
      *
      * @var string
      */
-
     public $code;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreLanguageRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreLanguageRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreLanguageRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreLanguageRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreLanguageRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -120,10 +105,5 @@ class StoreLanguageRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
 }

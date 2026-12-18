@@ -2,7 +2,7 @@
     "use strict";
     jQuery(document).on('ready', function() {
 
-        var options = {
+        const options = {
             chart: {
                 width: '100%',
                 height: 391,
@@ -27,7 +27,7 @@
             }
         }
 
-        var chart = new ApexCharts(
+        const chart = new ApexCharts(
             document.querySelector("#sales-by-countries"),
             options
         );

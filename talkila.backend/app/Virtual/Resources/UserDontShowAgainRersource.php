@@ -9,6 +9,7 @@ use App\Virtual\Models\UserDontShowAgain;
  *     type="object",
  *     title="UserDontShowAgainResource",
  *     description="UserDontShowAgain resource",
+ *
  *     @OA\Xml(
  *         name="UserDontShowAgainResource"
  *     )

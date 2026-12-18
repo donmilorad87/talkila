@@ -37,18 +37,13 @@ class NotifyTeacherTalkBooked implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $bookingId
-     * @param $talkName
-     * @param $talkDate
-     * @param $talkTime
      */
     public function __construct($bookingId, $talkName, $talkDate, $talkTime)
     {
         $this->bookingId = $bookingId;
-        $this->talkName  = $talkName;
-        $this->talkDate  = $talkDate;
-        $this->talkTime  = $talkTime;
+        $this->talkName = $talkName;
+        $this->talkDate = $talkDate;
+        $this->talkTime = $talkTime;
     }
 
     /**
@@ -70,16 +65,16 @@ class NotifyTeacherTalkBooked implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $booking->teacher_user_id,
+            'user_id' => $booking->teacher_user_id,
             'notification_value' => $this->bookingId,
-            'action'             => Notifications::VALUE['new_booking'],
-            'type'               => __('NOTIFICATION_TALK_BOOKED_BY_CLIENT', [
+            'action' => Notifications::VALUE['new_booking'],
+            'type' => __('NOTIFICATION_TALK_BOOKED_BY_CLIENT', [
                 'talkName' => $this->talkName,
             ]),
             'notification_title' => __('SUPPLIER_TALK_BOOKED_TITLE', [
                 'talkName' => $this->talkName,
             ]),
-            'notification_body'  => __('SUPPLIER_TALK_BOOKED_BODY', [
+            'notification_body' => __('SUPPLIER_TALK_BOOKED_BODY', [
                 'talkName' => $this->talkName,
                 'talkDate' => $this->talkDate,
                 'talkTime' => $this->talkTime,

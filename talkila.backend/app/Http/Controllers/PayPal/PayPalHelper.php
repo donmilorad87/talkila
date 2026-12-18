@@ -7,24 +7,23 @@ namespace App\Http\Controllers\PayPal;
 
 /**
  *    PayPal helper class for REST API requests.
- *
  */
 session_start();
 
 class PayPalHelper
 {
-
     private $_http = null;
+
     private $_apiUrl = null;
+
     private $_token = null;
 
     /**
      *    Class constructor.
-     *
      */
     public function __construct()
     {
-        $this->_http   = new HttpHelper;
+        $this->_http = new HttpHelper;
         $this->_apiUrl = config('talkila.paypal.endpoints');
     }
 
@@ -35,7 +34,7 @@ class PayPalHelper
      */
     private function _setDefaultHeaders()
     {
-        $this->_http->addHeader("PayPal-Partner-Attribution-Id: " . config('talkila.paypal.sbn_code'));
+        $this->_http->addHeader('PayPal-Partner-Attribution-Id: '.config('talkila.paypal.sbn_code'));
     }
 
     /**
@@ -44,15 +43,14 @@ class PayPalHelper
      *    Use the configurations and combine resources to create the endpoint.
      *
      * @param  string  $resource  Url to be called using curl
-     *
      * @return string REST API url depending on environment.
      */
     private function _createApiUrl($resource, $version = null)
     {
         if ($resource == 'oauth2/token') {
-            return $this->_apiUrl . ($version ?: "/v1/") . $resource;
+            return $this->_apiUrl.($version ?: '/v1/').$resource;
         } else {
-            return $this->_apiUrl . "/" . ($version ?: config('paypal.rest_version')) . "/" . $resource;
+            return $this->_apiUrl.'/'.($version ?: config('paypal.rest_version')).'/'.$resource;
         }
     }
 
@@ -72,10 +70,10 @@ class PayPalHelper
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->setUrl($this->_createApiUrl("oauth2/token"));
-        $this->_http->setAuthentication(config('paypal.client_id') . ":" . config('paypal.secret'));
-        $this->_http->setBody("grant_type=client_credentials");
-        $returnData   = $this->_http->sendRequest();
+        $this->_http->setUrl($this->_createApiUrl('oauth2/token'));
+        $this->_http->setAuthentication(config('paypal.client_id').':'.config('paypal.secret'));
+        $this->_http->setBody('grant_type=client_credentials');
+        $returnData = $this->_http->sendRequest();
         $this->_token = $returnData['access_token'];
     }
 
@@ -94,10 +92,10 @@ class PayPalHelper
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->setUrl($this->_createApiUrl("oauth2/token"));
-        $this->_http->setAuthentication(config('paypal.client_id') . ":" . config('paypal.secret'));
+        $this->_http->setUrl($this->_createApiUrl('oauth2/token'));
+        $this->_http->setAuthentication(config('paypal.client_id').':'.config('paypal.secret'));
         $this->_http->setBody("grant_type=authorization_code&code=$code");
-        $returnData   = $this->_http->sendRequest();
+        $returnData = $this->_http->sendRequest();
         $this->_token = $returnData['access_token'];
     }
 
@@ -116,9 +114,10 @@ class PayPalHelper
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("identity/oauth2/userinfo?schema=paypalv1.1", 'v1'));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('identity/oauth2/userinfo?schema=paypalv1.1', 'v1'));
+
         return $this->_http->sendRequest();
     }
 
@@ -132,17 +131,17 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST create response
      */
     private function _createOrder($postData)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("checkout/orders"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders'));
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -155,16 +154,16 @@ class PayPalHelper
      *    Set curl url.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST execute response
      */
     private function _getOrderDetails()
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("checkout/orders/" . $_SESSION['order_id']));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$_SESSION['order_id']));
+
         return $this->_http->sendRequest();
     }
 
@@ -178,17 +177,17 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST execute response
      */
     private function _patchOrder($postData)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("checkout/orders/" . $_SESSION['order_id']));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$_SESSION['order_id']));
         $this->_http->setPatchBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -202,18 +201,18 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST capture response
      */
     private function _authorizeOrder($orderId)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("checkout/orders/" . $orderId . "/authorize"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$orderId.'/authorize'));
         $postData = '{}';
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -227,18 +226,18 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST capture response
      */
     private function _captureOrder($orderId)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("checkout/orders/" . $orderId . "/capture"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.$orderId.'/capture'));
         $postData = '{}';
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -252,18 +251,18 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST capture response
      */
     private function _captureAuthorizedOrder($orderId)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("payments/authorizations/" . $orderId . "/capture"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('payments/authorizations/'.$orderId.'/capture'));
         $postData = '{}';
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -277,18 +276,18 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST capture response
      */
     private function _cancelOrder($orderId)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("payments/authorizations/" . $orderId . "/void"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('payments/authorizations/'.$orderId.'/void'));
         $postData = '{}';
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -302,18 +301,18 @@ class PayPalHelper
      *    Set curl body.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array PayPal REST capture response
      */
     private function _refundPayment($orderId)
     {
         $this->_http->resetHelper();
         $this->_setDefaultHeaders();
-        $this->_http->addHeader("Content-Type: application/json");
-        $this->_http->addHeader("Authorization: Bearer " . $this->_token);
-        $this->_http->setUrl($this->_createApiUrl("payments/captures/" . $orderId . "/refund"));
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('payments/captures/'.$orderId.'/refund'));
         $postData = '{}';
         $this->_http->setBody($postData);
+
         return $this->_http->sendRequest();
     }
 
@@ -324,7 +323,6 @@ class PayPalHelper
      *    Call internal REST userinfo function.
      *
      * @param  string  $code  Authorization code
-     *
      * @return array Formatted API response
      */
     public function userInfo($code): array
@@ -333,8 +331,8 @@ class PayPalHelper
         $returnData = $this->_getUserInfo();
 
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -345,7 +343,6 @@ class PayPalHelper
      *    Call internal REST create order function.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderCreate($postData)
@@ -353,13 +350,14 @@ class PayPalHelper
         if ($this->_token === null) {
             $this->_getToken();
         }
-        $returnData           = $this->_createOrder($postData);
+        $returnData = $this->_createOrder($postData);
         $_SESSION['order_id'] = $returnData['id'];
+
         return [
-            "ack"  => true,
-            "data" => [
-                "id"            => $returnData['id'],
-                "approval_link" => $returnData['links'][1]['href'],
+            'ack' => true,
+            'data' => [
+                'id' => $returnData['id'],
+                'approval_link' => $returnData['links'][1]['href'],
             ],
         ];
     }
@@ -371,7 +369,6 @@ class PayPalHelper
      *    Call internal REST get order details function.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderGet()
@@ -380,9 +377,10 @@ class PayPalHelper
             $this->_getToken();
         }
         $returnData = $this->_getOrderDetails();
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -393,7 +391,6 @@ class PayPalHelper
      *    Call internal REST patch order function.
      *
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderPatch($postData)
@@ -402,9 +399,10 @@ class PayPalHelper
             $this->_getToken();
         }
         $returnData = $this->_patchOrder($postData);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -414,9 +412,7 @@ class PayPalHelper
      *    Check for bearer token.
      *    Call internal REST capture order function.
      *
-     * @param         $orderId
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderAuthorize($orderId = null)
@@ -430,9 +426,10 @@ class PayPalHelper
         }
 
         $returnData = $this->_authorizeOrder($orderId);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -442,9 +439,7 @@ class PayPalHelper
      *    Check for bearer token.
      *    Call internal REST capture order function.
      *
-     * @param         $orderId
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderCapture($orderId = null)
@@ -458,9 +453,10 @@ class PayPalHelper
         }
 
         $returnData = $this->_captureOrder($orderId);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -470,9 +466,7 @@ class PayPalHelper
      *    Check for bearer token.
      *    Call internal REST capture order function.
      *
-     * @param         $orderId
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderCaptureAuthorized($orderId = null)
@@ -486,9 +480,10 @@ class PayPalHelper
         }
 
         $returnData = $this->_captureAuthorizedOrder($orderId);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -498,9 +493,7 @@ class PayPalHelper
      *    Check for bearer token.
      *    Call internal REST capture order function.
      *
-     * @param         $orderId
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function orderCancel($orderId = null)
@@ -514,9 +507,10 @@ class PayPalHelper
         }
 
         $returnData = $this->_cancelOrder($orderId);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 
@@ -526,9 +520,7 @@ class PayPalHelper
      *    Check for bearer token.
      *    Call internal REST capture order function.
      *
-     * @param         $orderId
      * @param  array  $postData  Url to be called using curl
-     *
      * @return array Formatted API response
      */
     public function paymentRefund($orderId = null)
@@ -542,9 +534,10 @@ class PayPalHelper
         }
 
         $returnData = $this->_refundPayment($orderId);
+
         return [
-            "ack"  => true,
-            "data" => $returnData,
+            'ack' => true,
+            'data' => $returnData,
         ];
     }
 }

@@ -38,7 +38,7 @@ class CheckInactiveUsers extends Command
      */
     public function handle()
     {
-        $updateUsers = new UsersController();
+        $updateUsers = new UsersController;
         $updateUsers->checkAndUpdateInactiveUsers();
     }
 }

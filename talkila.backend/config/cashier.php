@@ -1,5 +1,7 @@
 <?php
 
+use Laravel\Cashier\Order\OrderNumberGenerator;
+
 return [
 
     /**
@@ -11,7 +13,9 @@ return [
     /**
      * The default locale passed to Mollie for configuring the checkout screen. Set to null to let Mollie handle it for
      * you.
+     *
      * @link https://docs.mollie.com/reference/v2/payments-api/create-payment#parameters
+     *
      * @example 'nl_NL'
      */
     'locale' => null,
@@ -24,7 +28,7 @@ return [
         /**
          * The model used for Order Numbers. You can extend and override it here to implement your own logic.
          */
-        'model' => \Laravel\Cashier\Order\OrderNumberGenerator::class,
+        'model' => OrderNumberGenerator::class,
 
         /**
          * The offset used by the Order Number Generator.
@@ -35,6 +39,7 @@ return [
     /**
      * A first payment requires a customer to go through the Mollie checkout screen in order to create a Mandate for
      * future recurring payments.
+     *
      * @link https://docs.mollie.com/payments/recurring#payments-recurring-first-payment
      */
     'first_payment' => [
@@ -48,6 +53,7 @@ return [
         /**
          * A comma-separated list of allowed Mollie payment methods for the first payment. Make sure the methods are
          * enabled in the Mollie dashboard. Set to NULL to let Mollie handle this for you. Can be overridden per plan.
+         *
          * @example 'ideal,creditcard'
          */
         'method' => null,
@@ -80,7 +86,7 @@ return [
         /**
          * The default description for the first payment, visible on both the invoice and the customer bank records.
          */
-        'description' => 'Welcome to ' . config('app.name'),
+        'description' => 'Welcome to '.config('app.name'),
     ],
 
 ];

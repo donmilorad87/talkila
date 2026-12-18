@@ -11,8 +11,6 @@ class StoreUserAdditionalInfoRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -21,8 +19,6 @@ class StoreUserAdditionalInfoRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -34,7 +30,6 @@ class StoreUserAdditionalInfoRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -45,7 +40,7 @@ class StoreUserAdditionalInfoRequest extends FormRequest
         throw new HttpResponseException(
             response()->json([
                 'message' => 'Invalid data given,',
-                'data'    => [
+                'data' => [
                     'errors' => $validator->errors(),
                 ],
             ], Response::HTTP_UNPROCESSABLE_ENTITY)

@@ -9,6 +9,7 @@ use App\Virtual\Models\Role;
  *     type="object",
  *     title="RoleResource",
  *     description="Role resource",
+ *
  *     @OA\Xml(
  *         name="RoleResource"
  *     )

@@ -14,10 +14,15 @@ use Illuminate\Queue\SerializesModels;
 class SingleUserExtension implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
+
     public $message;
+
     public $end_time;
+
     public $identity;
+
     public $total_duration;
+
     /**
      * Create a new event instance.
      *
@@ -34,10 +39,10 @@ class SingleUserExtension implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel("user.".$this->identity);
+        return new Channel('user.'.$this->identity);
     }
 }

@@ -6,13 +6,9 @@ use Illuminate\View\View;
 
 class IsAppleComposer
 {
-
     /**
      * Bind data to the view.
-     *
-     * @param  View  $view
      */
-
     public function compose(View $view)
     {
         $userAgent = request()->header('User-Agent');
@@ -23,7 +19,6 @@ class IsAppleComposer
             $isIOSDevice = true;
         }
 
-
         $userAgent = request()->header('User-Agent');
 
         $patternMAC = '/(Mac)/i';
@@ -32,8 +27,7 @@ class IsAppleComposer
             $isMacDevice = true;
         }
 
-        $view->with('isApple', ['isIOSDevice' => $isIOSDevice,'isMacDevice' =>  $isMacDevice]);
-
+        $view->with('isApple', ['isIOSDevice' => $isIOSDevice, 'isMacDevice' => $isMacDevice]);
 
     }
 }

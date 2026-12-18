@@ -44,8 +44,6 @@ class ValidateTwilioToken extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return bool
      */
     public function handle(): bool
     {
@@ -59,7 +57,6 @@ class ValidateTwilioToken extends Command
             ])
             ->where('socket_rooms.state', RoomStates::ROOM_IN_PROGRESS)
             ->get();
-
 
         foreach ($participants as $participant) {
             if (! $participant->hasTwilioToken()) {

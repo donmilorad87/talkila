@@ -1,5 +1,5 @@
 function showHidePassword(){
-    let passwordEyes = document.getElementsByClassName('eye-icon-mange')
+    const passwordEyes = document.getElementsByClassName('eye-icon-mange')
     for(let i = 0; i < passwordEyes.length; i++){
         passwordEyes[i].addEventListener('click', function(e){
             if(this.dataset.showing === "0"){
@@ -21,7 +21,7 @@ function showHidePassword(){
 }
 
 function showHidePasswordSettings(){
-    let passwordEyes = document.getElementsByClassName('eye-icon-mange')
+    const passwordEyes = document.getElementsByClassName('eye-icon-mange')
     for(let i = 0; i < passwordEyes.length; i++){
         passwordEyes[i].addEventListener('click', function(e){
 

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @see https://github.com/Edujugon/PushNotification
  */
@@ -15,8 +16,8 @@ return [
         'apiKey' => 'My_ApiKey',
     ],
     'apn' => [
-        'certificate' => __DIR__ . '/iosCertificates/talkila_production.pem',
-        'passPhrase' => '', //Optional
+        'certificate' => __DIR__.'/iosCertificates/talkila_production.pem',
+        'passPhrase' => '', // Optional
         'dry_run' => true,
     ],
 ];

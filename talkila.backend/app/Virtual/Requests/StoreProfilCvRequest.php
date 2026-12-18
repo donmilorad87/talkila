@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreProfilCvRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreProfilCvRequest
      *
      * @var date
      */
-
     public $start_date;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreProfilCvRequest
      *
      * @var date
      */
-
     public $end_date;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreProfilCvRequest
      *
      * @var string
      */
-
     public $company_name;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreProfilCvRequest
      *
      * @var string
      */
-
     public $profession;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StoreProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -148,11 +129,9 @@ class StoreProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -163,11 +142,9 @@ class StoreProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $profession_id;
-
 
     /**
      * @OA\Property(
@@ -180,9 +157,7 @@ class StoreProfilCvRequest
      *
      * @var string
      */
-
     public $location;
-
 
     /**
      * @OA\Property(
@@ -193,13 +168,7 @@ class StoreProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $work_here;
-
-
-
-
-
 }

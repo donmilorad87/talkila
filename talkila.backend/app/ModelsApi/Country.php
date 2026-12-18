@@ -3,6 +3,7 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\Country
@@ -12,9 +13,9 @@ use App\Models;
  * @property string|null $english
  * @property string|null $german
  * @property string|null $croatian
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property string|null $shorter_code
  * @property string|null $spanish
  * @property string|null $french
@@ -30,6 +31,7 @@ use App\Models;
  * @property string|null $romanian
  * @property string|null $slovak
  * @property string|null $czech
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Country newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Country newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Country query()
@@ -56,6 +58,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|Country whereSpanish($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Country whereTurkish($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Country whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Country extends Models\Country

@@ -11,6 +11,7 @@ class Blocked implements Rule
      * Disposable Emails model.
      */
     public $emails;
+
     /**
      * Create a new rule instance.
      *
@@ -18,7 +19,7 @@ class Blocked implements Rule
      */
     public function __construct()
     {
-        $this->emails = new DisposalEmail();
+        $this->emails = new DisposalEmail;
     }
 
     /**

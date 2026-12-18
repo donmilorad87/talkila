@@ -3,6 +3,8 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\EmailHistoriesLog
@@ -13,10 +15,11 @@ use App\Models;
  * @property string|null $subject
  * @property string|null $message
  * @property string|null $template_id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \App\Models\User $user
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog query()
@@ -29,6 +32,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog whereTemplateId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog whereToUser($value)
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class EmailHistoriesLog extends Models\EmailHistoriesLog

@@ -19,9 +19,9 @@ class VATController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @param  Request  $request
      *
      * @return View
+     *
      * @throws Exception
      */
     public function index(Request $request)
@@ -30,14 +30,14 @@ class VATController extends Controller
 
         if ($request->ajax()) {
             $query = VAT::query();
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'vat_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'vat_delete';
                 $crudRoutePart = 'vat';
 
                 return view('partials.datatablesActions', compact('viewGate', 'editGate', 'deleteGate', 'crudRoutePart', 'row'));
@@ -64,7 +64,7 @@ class VATController extends Controller
             });
 
             $table->editColumn('value', function ($row) {
-                return $row->value . '%' ?: '';
+                return $row->value.'%' ?: '';
             });
 
             $table->rawColumns(['actions']);
@@ -89,10 +89,6 @@ class VATController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param  StoreVATRequest  $request
-     *
-     * @return RedirectResponse
      */
     public function store(StoreVATRequest $request): RedirectResponse
     {
@@ -105,7 +101,6 @@ class VATController extends Controller
      * Display the specified resource.
      *
      * @param  int  $id
-     *
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -116,7 +111,6 @@ class VATController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  VAT  $vat
      *
      * @return View
      */
@@ -131,11 +125,6 @@ class VATController extends Controller
 
     /**
      * Update the specified resource in storage.
-     *
-     * @param  UpdateVATRequest  $request
-     * @param  VAT               $vat
-     *
-     * @return RedirectResponse
      */
     public function update(UpdateVATRequest $request, VAT $vat): RedirectResponse
     {
@@ -146,10 +135,6 @@ class VATController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param  VAT  $vat
-     *
-     * @return RedirectResponse
      */
     public function destroy(VAT $vat): RedirectResponse
     {

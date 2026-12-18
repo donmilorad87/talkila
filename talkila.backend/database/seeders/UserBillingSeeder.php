@@ -24,9 +24,9 @@ class UserBillingSeeder extends Seeder
             if (! $exist_billing) {
                 $billing = BillingAddress::create([
                     'countries_id' => Country::GERMANY,
-                    'email'        => $user->email,
+                    'email' => $user->email,
                     'company_name' => $user->name,
-                    'user_id'      => $user->id,
+                    'user_id' => $user->id,
                 ]);
 
                 $user->update([

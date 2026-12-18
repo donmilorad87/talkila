@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateUserVerificationRequestsRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateUserVerificationRequestsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateUserVerificationRequestsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var string
      */
-
     public $name;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var string
      */
-
     public $image;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $request_date;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $approve_date;
-
 
     /**
      * @OA\Property(
@@ -113,11 +101,9 @@ class UpdateUserVerificationRequestsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $status;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -160,10 +142,5 @@ class UpdateUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
 }

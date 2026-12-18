@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateProfilCvRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateProfilCvRequest
      *
      * @var date
      */
-
     public $start_date;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateProfilCvRequest
      *
      * @var date
      */
-
     public $end_date;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateProfilCvRequest
      *
      * @var string
      */
-
     public $company_name;
-
 
     /**
      * @OA\Property(
@@ -100,9 +90,7 @@ class UpdateProfilCvRequest
      *
      * @var string
      */
-
     public $profession;
-
 
     /**
      * @OA\Property(
@@ -115,9 +103,7 @@ class UpdateProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -130,9 +116,7 @@ class UpdateProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -145,9 +129,7 @@ class UpdateProfilCvRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -158,11 +140,9 @@ class UpdateProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -173,11 +153,9 @@ class UpdateProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $profession_id;
-
 
     /**
      * @OA\Property(
@@ -190,9 +168,7 @@ class UpdateProfilCvRequest
      *
      * @var string
      */
-
     public $location;
-
 
     /**
      * @OA\Property(
@@ -203,11 +179,7 @@ class UpdateProfilCvRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $work_here;
-
-
-
 }

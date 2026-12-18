@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreSystemLoginRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $login_type;
-
 
     /**
      * @OA\Property(
@@ -43,11 +38,9 @@ class StoreSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreSystemLoginRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -103,13 +90,7 @@ class StoreSystemLoginRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
-
-
 }

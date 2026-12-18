@@ -3,12 +3,12 @@ let emailStatus = {}
 function initEmailValidation() {
     if (document.getElementById("edit_email_form")) {
 
-        let emailInput = document.getElementById("edit_email_form").elements['email']
-        let submitButton = document.getElementById("emailSubmit")
+        const emailInput = document.getElementById("edit_email_form").elements['email']
+        const submitButton = document.getElementById("emailSubmit")
 
 
-        let emailWarn = document.getElementById("edit_email_form").getElementsByClassName("email-warn")[0]
-        let emailSvg = document.getElementById("edit_email_form").getElementsByClassName("verified-email-svg")[0]
+        const emailWarn = document.getElementById("edit_email_form").getElementsByClassName("email-warn")[0]
+        const emailSvg = document.getElementById("edit_email_form").getElementsByClassName("verified-email-svg")[0]
 
 
 
@@ -18,7 +18,7 @@ function initEmailValidation() {
 
 
         function emailHandler() {
-            let check = emailCheck(emailInput.value)
+            const check = emailCheck(emailInput.value)
             emailStatus = check
             if (check.isOk) {
                 emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
@@ -43,11 +43,11 @@ function initEmailValidation() {
             e.preventDefault()
             emailHandler(true)
 
-            let postData = {
+            const postData = {
                 email: emailInput.value,
             }
 
-            let postStatus = {
+            const postStatus = {
                 email: emailStatus,
             }
 
@@ -63,7 +63,7 @@ function initEmailValidation() {
 
         function submitValidationForm(formData)
         {
-            let token = document.querySelector('meta[name="csrf-token"]').content
+            const token = document.querySelector('meta[name="csrf-token"]').content
 
             ajax({
                 type:'POST',

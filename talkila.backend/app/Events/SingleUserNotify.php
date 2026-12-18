@@ -14,10 +14,15 @@ use Illuminate\Queue\SerializesModels;
 class SingleUserNotify implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
+
     public $message;
+
     public $identity;
+
     public $total_duration;
+
     public $end_time;
+
     public $start_time;
 
     /**
@@ -37,10 +42,10 @@ class SingleUserNotify implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel('user.'. $this->identity);
+        return new Channel('user.'.$this->identity);
     }
 }

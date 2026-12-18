@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\LanguagesProfil;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyLanguagesProfilRequest
- * @package App\Http\Requests
  */
 class MassDestroyLanguagesProfilRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyLanguagesProfilRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:languages_profils,id',
         ];
     }

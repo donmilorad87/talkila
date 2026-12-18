@@ -27,8 +27,6 @@ class BookingsBookedSlots extends Model
 
     /**
      * User that owns the Booking slot.
-     *
-     * @return BelongsTo
      */
     public function teacher_user(): BelongsTo
     {
@@ -37,8 +35,6 @@ class BookingsBookedSlots extends Model
 
     /**
      * User that booked the Booking slot.
-     *
-     * @return BelongsTo
      */
     public function participant_user(): BelongsTo
     {
@@ -47,8 +43,6 @@ class BookingsBookedSlots extends Model
 
     /**
      * Booking that owns the Booking slot.
-     *
-     * @return BelongsTo
      */
     public function booking(): BelongsTo
     {
@@ -57,8 +51,6 @@ class BookingsBookedSlots extends Model
 
     /**
      * Talk that owns the Booking slot.
-     *
-     * @return BelongsTo
      */
     public function talk(): BelongsTo
     {

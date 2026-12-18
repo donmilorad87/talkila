@@ -11,25 +11,25 @@ class FinanceCurrenciesTableSeeder extends Seeder
     {
         $roles = [
             [
-                'id'    => 1,
+                'id' => 1,
                 'iso_code' => 'EUR',
                 'name' => 'Euro',
                 'symbol' => '€',
             ],
             [
-                'id'    => 2,
+                'id' => 2,
                 'iso_code' => 'HRK',
                 'name' => 'Kuna',
                 'symbol' => 'kn',
             ],
             [
-                'id'    => 3,
+                'id' => 3,
                 'iso_code' => 'GBP',
                 'name' => 'Pound',
                 'symbol' => '£',
             ],
             [
-                'id'    => 4,
+                'id' => 4,
                 'iso_code' => 'USD',
                 'name' => 'US Dollar',
                 'symbol' => '$',

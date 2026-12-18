@@ -3,21 +3,23 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\UserVisited
  *
  * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int|null $user_id
  * @property int|null $visited_user_id
- * @property-read \App\Models\User|null $user
- * @property-read \App\Models\User|null $visited_user
+ * @property-read User|null $user
+ * @property-read User|null $visited_user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserVisited newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserVisited newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserVisited onlyTrashed()
@@ -30,11 +32,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|UserVisited whereVisitedUserId($value)
  * @method static \Illuminate\Database\Query\Builder|UserVisited withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserVisited withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserVisited extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'user_visiteds';
 

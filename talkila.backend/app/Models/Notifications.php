@@ -6,6 +6,7 @@ use App\Traits\Auditable;
 use App\Traits\Serializable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\Notifications
@@ -16,9 +17,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $values
  * @property string $pushed_at
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Notifications newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Notifications newQuery()
  * @method static \Illuminate\Database\Query\Builder|Notifications onlyTrashed()
@@ -34,11 +36,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Notifications whereValues($value)
  * @method static \Illuminate\Database\Query\Builder|Notifications withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Notifications withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Notifications extends Model
 {
-    use SoftDeletes, Auditable, Serializable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'notifications';
 
@@ -58,27 +61,27 @@ class Notifications extends Model
     const STATE = [
         'read' => '0',
         'seen' => '1',
-        'new'  => '2',
+        'new' => '2',
     ];
 
     const VALUE = [
-        'new_booking'               => 101,
-        'canceled_by_supplier'      => 102,
-        'booking_postponed'         => 103,
-        'following_user'            => 201,
-        'following_talk'            => 202,
-        'offer_your_talks'          => 401,
-        'account_verified'          => 403,
-        'account_not_verified'      => 404,
-        'image_verified'            => 405,
-        'new_talk'                  => 501,
-        'talk_unpaused'             => 502,
-        'talk_deleted'              => 503,
-        'talk_paused'               => 505,
-        'new_rating'                => 601,
-        'about_me_changed'          => 701,
-        'new_cv'                    => 702,
+        'new_booking' => 101,
+        'canceled_by_supplier' => 102,
+        'booking_postponed' => 103,
+        'following_user' => 201,
+        'following_talk' => 202,
+        'offer_your_talks' => 401,
+        'account_verified' => 403,
+        'account_not_verified' => 404,
+        'image_verified' => 405,
+        'new_talk' => 501,
+        'talk_unpaused' => 502,
+        'talk_deleted' => 503,
+        'talk_paused' => 505,
+        'new_rating' => 601,
+        'about_me_changed' => 701,
+        'new_cv' => 702,
         'language_settings_changed' => 703,
-        'profession_changed'        => 704,
+        'profession_changed' => 704,
     ];
 }

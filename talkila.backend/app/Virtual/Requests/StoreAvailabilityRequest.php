@@ -12,11 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreAvailabilityRequest
 {
-// Swagger Deffinition
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -27,11 +25,9 @@ class StoreAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $weekday;
-
 
     /**
      * @OA\Property(
@@ -42,11 +38,9 @@ class StoreAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -59,9 +53,7 @@ class StoreAvailabilityRequest
      *
      * @var time
      */
-
     public $start_time;
-
 
     /**
      * @OA\Property(
@@ -74,9 +66,7 @@ class StoreAvailabilityRequest
      *
      * @var time
      */
-
     public $end_time;
-
 
     /**
      * @OA\Property(
@@ -89,9 +79,7 @@ class StoreAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -104,9 +92,7 @@ class StoreAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -119,9 +105,7 @@ class StoreAvailabilityRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -132,12 +116,7 @@ class StoreAvailabilityRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
-
-
-
 }

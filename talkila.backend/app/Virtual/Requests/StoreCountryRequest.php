@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreCountryRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $short_code;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreCountryRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreCountryRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreCountryRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $shorter_code;
-
 
     /**
      * @OA\Property(
@@ -150,9 +131,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $spanish;
-
 
     /**
      * @OA\Property(
@@ -165,9 +144,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $french;
-
 
     /**
      * @OA\Property(
@@ -180,9 +157,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $italian;
-
 
     /**
      * @OA\Property(
@@ -195,9 +170,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $dutch;
-
 
     /**
      * @OA\Property(
@@ -210,9 +183,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $polish;
-
 
     /**
      * @OA\Property(
@@ -225,9 +196,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $danish;
-
 
     /**
      * @OA\Property(
@@ -240,9 +209,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $hungarian;
-
 
     /**
      * @OA\Property(
@@ -255,9 +222,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $portuguese;
-
 
     /**
      * @OA\Property(
@@ -270,9 +235,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $russian;
-
 
     /**
      * @OA\Property(
@@ -285,9 +248,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $turkish;
-
 
     /**
      * @OA\Property(
@@ -300,9 +261,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $bulgarian;
-
 
     /**
      * @OA\Property(
@@ -315,9 +274,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $romanian;
-
 
     /**
      * @OA\Property(
@@ -330,9 +287,7 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $slovak;
-
 
     /**
      * @OA\Property(
@@ -345,8 +300,5 @@ class StoreCountryRequest
      *
      * @var string
      */
-
     public $czech;
-
-
 }

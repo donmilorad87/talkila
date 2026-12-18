@@ -25,27 +25,27 @@ class TalkSubcategoriesController extends Controller
         abort_if(Gate::denies('talk_subcategories_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
-            $query = TalkSubcategories::query()->with(['category:id,english','talks'])->leftJoin('talk_categories', 'talk_subcategories.talk_categories_id', '=',  'talk_categories.id')->select(['talk_subcategories.*', 'talk_categories.english as category'])->get();
-            $table = Datatables::of($query);
+            $query = TalkSubcategories::query()->with(['category:id,english', 'talks'])->leftJoin('talk_categories', 'talk_subcategories.talk_categories_id', '=', 'talk_categories.id')->select(['talk_subcategories.*', 'talk_categories.english as category'])->get();
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'talk_subcategories_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'talk_subcategories_delete';
                 $crudRoutePart = 'talk-subcategories';
 
                 return view('partials.datatablesActions', compact('viewGate', 'editGate', 'deleteGate', 'crudRoutePart', 'row'));
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->editColumn('category', function ($row) {
                 // if ($row->category) {
-                    return $row->category ?: "";
+                return $row->category ?: '';
                 // }
             });
             $table->editColumn('talks', function ($row) {
@@ -54,16 +54,16 @@ class TalkSubcategoriesController extends Controller
                 }
             });
             $table->editColumn('croatian', function ($row) {
-                return $row->croatian ?: "";
+                return $row->croatian ?: '';
             });
             $table->editColumn('german', function ($row) {
-                return $row->german ?: "";
+                return $row->german ?: '';
             });
             $table->editColumn('english', function ($row) {
-                return $row->english ?: "";
+                return $row->english ?: '';
             });
             $table->editColumn('polish', function ($row) {
-                return $row->polish ?: "";
+                return $row->polish ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -83,7 +83,7 @@ class TalkSubcategoriesController extends Controller
         abort_if(Gate::denies('talk_subcategories_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         $talks = TalkCategories::query()
-            ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as headline')
+            ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as headline')
             ->get()
             ->pluck('headline', 'id')
             ->toArray();
@@ -102,8 +102,8 @@ class TalkSubcategoriesController extends Controller
     {
         abort_if(Gate::denies('talk_subcategories_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         $talksSubcategories = TalkSubcategories::query()->find($id);
-        $talks              = TalkCategories::query()
-            ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')] . ' as headline')
+        $talks = TalkCategories::query()
+            ->select('id', StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')].' as headline')
             ->get()
             ->pluck('headline', 'id')
             ->toArray();

@@ -16,6 +16,7 @@ use App\ModelsApi\BillingAddress;
 use App\ModelsApi\Country;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -23,7 +24,6 @@ use Illuminate\Support\Facades\Mail;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- *
  * @OA\Tag(
  *     name="JoinTheClub/Availability",
  *     description="API Endpoints of JoinTheClub/Availability"
@@ -155,23 +155,22 @@ class JoinTheClubApiController extends Controller
 
     public function __construct()
     {
-        $this->user = new User();
+        $this->user = new User;
     }
 
     /**
-     * @param  Request  $request
-     * @param  null     $requested_user
+     * @param  null  $requested_user
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public static function joinTheClubAvailabilityCompleted(Request $request, $requested_user = null)
     {
         try {
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailabilityCompleted::$request');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailabilityCompleted::$request');
             Log::notice($request->all());
 
-            if (!empty($requested_user)) {
+            if (! empty($requested_user)) {
                 $userId = $requested_user;
             } else {
                 $userId = $request->user()->id;
@@ -181,25 +180,26 @@ class JoinTheClubApiController extends Controller
 
             $joinTheClub = JoinTheClub::query()->where('users_id', $userId)->first();
 
-            if (!$joinTheClub) {
+            if (! $joinTheClub) {
                 DB::rollBack();
+
                 return response()->json([
                     'message' => 'JoinTheClub record not found for user.',
-                    'data'    => [
-                        'jtc_started'    => false,
-                        'step_1'         => false,
-                        'step_2'         => false,
-                        'step_3'         => false,
-                        'step_4'         => false,
-                        'jtc_completed'  => false,
+                    'data' => [
+                        'jtc_started' => false,
+                        'step_1' => false,
+                        'step_2' => false,
+                        'step_3' => false,
+                        'step_4' => false,
+                        'jtc_completed' => false,
                     ],
                     'success' => true,
                 ]);
             }
 
-            $started              = $joinTheClub->jtc_started;
-            $existingBasicInfo    = $joinTheClub->step_1;
-            $existingTalks        = $joinTheClub->step_2;
+            $started = $joinTheClub->jtc_started;
+            $existingBasicInfo = $joinTheClub->step_1;
+            $existingTalks = $joinTheClub->step_2;
             $existingAvailability = $joinTheClub->step_3;
             $existingVerification = $joinTheClub->step_4;
 
@@ -233,47 +233,45 @@ class JoinTheClubApiController extends Controller
             }
             DB::commit();
             $response = response()->json([
-                'data'    => [
-                    'jtc_started'         => $started,
-                    'step_basic_info'     => $existingBasicInfo,
-                    'step_talks'          => $existingTalks,
+                'data' => [
+                    'jtc_started' => $started,
+                    'step_basic_info' => $existingBasicInfo,
+                    'step_talks' => $existingTalks,
                     'step_availabilities' => $existingAvailability,
-                    'step_verification'   => $existingVerification,
+                    'step_verification' => $existingVerification,
                 ],
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailabilityCompleted::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailabilityCompleted::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2800, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2800,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2800,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function getUserAvailability(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$request');
+            Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$request');
             Log::notice($request->all());
 
-            $requestTimezoneHour    = abs((int)(($request->user()->timezone) / 60));
-            $requestTimezoneMinutes = abs((int)(($request->user()->timezone) % 60));
-            $requestTimezoneSign    = $request->user()->timezone < 0 ? '-' : '+';
+            $requestTimezoneHour = abs((int) (($request->user()->timezone) / 60));
+            $requestTimezoneMinutes = abs((int) (($request->user()->timezone) % 60));
+            $requestTimezoneSign = $request->user()->timezone < 0 ? '-' : '+';
 
             if ($request->has('user_id') && $request->input('user_id')) {
                 $user_id = $request->input('user_id');
@@ -283,7 +281,7 @@ class JoinTheClubApiController extends Controller
 
             $availability = \App\Models\Availability::query()
                 ->select(['id', 'weekday', 'state', 'start_time', 'end_time'])
-                //->selectRaw("DATE_FORMAT(CONVERT_TZ(start_time,'+00:00','" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "'),'%H:%i:%s') AS start_time, DATE_FORMAT(CONVERT_TZ(end_time,'+00:00','" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "'),'%H:%i:%s') AS end_time")
+                // ->selectRaw("DATE_FORMAT(CONVERT_TZ(start_time,'+00:00','" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "'),'%H:%i:%s') AS start_time, DATE_FORMAT(CONVERT_TZ(end_time,'+00:00','" . $requestTimezoneSign . $requestTimezoneHour . ":" . $requestTimezoneMinutes . "'),'%H:%i:%s') AS end_time")
                 ->where('user_id', $user_id)
                 ->when($user_id != $request->user()->id, function ($query) {
                     $query->where('state', 1);
@@ -296,22 +294,22 @@ class JoinTheClubApiController extends Controller
             $adjustedAvailability = [];
 
             foreach ($availability as $value) {
-                $start_time = date('H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($value['start_time'])));
-                $end_time   = date('H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($value['end_time'])));
+                $start_time = date('H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($value['start_time'])));
+                $end_time = date('H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($value['end_time'])));
 
-                $start_time_control_date = date('Y-m-d', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($value['start_time'])));
-                $today_date              = date('Y-m-d');
+                $start_time_control_date = date('Y-m-d', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($value['start_time'])));
+                $today_date = date('Y-m-d');
 
                 $weekday = $value['weekday'];
                 if ($start_time_control_date > $today_date) {
-                    ++$weekday;
+                    $weekday++;
 
                     if ($weekday > 7) {
                         $weekday = 1;
                     }
                 } else {
                     if ($start_time_control_date < $today_date) {
-                        --$weekday;
+                        $weekday--;
 
                         if ($weekday < 1) {
                             $weekday = 7;
@@ -320,8 +318,8 @@ class JoinTheClubApiController extends Controller
                 }
 
                 $value['start_time'] = $start_time;
-                $value['end_time']   = $end_time;
-                $value['weekday']    = $weekday;
+                $value['end_time'] = $end_time;
+                $value['weekday'] = $weekday;
 
                 $adjustedAvailability[] = $value;
             }
@@ -332,7 +330,7 @@ class JoinTheClubApiController extends Controller
                     'success' => true,
                 ]);
 
-                Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$response');
+                Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$response');
                 Log::notice($response);
 
                 return $response;
@@ -340,49 +338,48 @@ class JoinTheClubApiController extends Controller
 
             $response = response()->success([
                 'message' => 'Teacher availabilities',
-                'data'    => [
+                'data' => [
                     'availabilities' => $adjustedAvailability,
                 ],
             ]);
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::getUserAvailability::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::getUserAvailability::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2801, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2801,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2801,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  StoreAvailabilityRequest  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function joinTheClubAvailability(StoreAvailabilityRequest $request)
     {
         try {
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailability::$request');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$request');
             Log::notice($request->all());
 
-            $timezone               = intval($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone);
-            $requestTimezoneHour    = abs($timezone / 60);
+            $timezone = intval($request->header('Time-Zone-Offset-UTC') ?? $request->user()->timezone);
+            $requestTimezoneHour = abs($timezone / 60);
             $requestTimezoneMinutes = abs($timezone % 60);
-            $requestTimezoneSign    = $timezone < 0 ? '+' : '-';
-            $timezoneDifference     = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
+            $requestTimezoneSign = $timezone < 0 ? '+' : '-';
+            $timezoneDifference = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
 
             DB::beginTransaction();
 
             $dataErrors = [];
-            $weekday    = $request->input('weekday');
+            $weekday = $request->input('weekday');
 
             if (empty($request->input('start_time'))) {
                 $dataErrors['start_time'] = [
@@ -400,15 +397,15 @@ class JoinTheClubApiController extends Controller
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 DB::rollBack();
                 $response = response()->json([
                     'message' => 'The given data was invalid.',
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailability::$response');
+                Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$response');
                 Log::notice($response);
 
                 return $response;
@@ -422,27 +419,27 @@ class JoinTheClubApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailability::$response');
+                Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            $start_time = date('H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($request->input('start_time'))));
-            $end_time   = date('H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($request->input('end_time'))));
+            $start_time = date('H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($request->input('start_time'))));
+            $end_time = date('H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($request->input('end_time'))));
 
-            $start_time_control_date = date('Y-m-d', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime($request->input('start_time'))));
-            $today_date              = date('Y-m-d');
+            $start_time_control_date = date('Y-m-d', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime($request->input('start_time'))));
+            $today_date = date('Y-m-d');
 
             if ($start_time_control_date > $today_date) {
-                ++$weekday;
+                $weekday++;
 
                 if ($weekday > 7) {
                     $weekday = 1;
                 }
             } else {
                 if ($start_time_control_date < $today_date) {
-                    --$weekday;
+                    $weekday--;
 
                     if ($weekday < 1) {
                         $weekday = 7;
@@ -453,24 +450,24 @@ class JoinTheClubApiController extends Controller
             $newAvailability = new Availability;
 
             $availabilityId = $request->input('id') > 0 ? $request->input('id') : null;
-            $stateFromInput = (!empty($request->input('state')) || $request->input('state') == 0) ? $request->input('state') : Availability::STATE['valid'];
+            $stateFromInput = (! empty($request->input('state')) || $request->input('state') == 0) ? $request->input('state') : Availability::STATE['valid'];
 
             if ($availabilityId > 0) {
                 $newAvailability = \App\Models\Availability::query()->whereKey($availabilityId)->first();
 
-                if (!$newAvailability) {
+                if (! $newAvailability) {
                     return response()->error(__('SOMETHING_WENT_WRONG'), Response::HTTP_NOT_FOUND);
                 }
 
-                $newAvailability->state      = $stateFromInput;
+                $newAvailability->state = $stateFromInput;
                 $newAvailability->start_time = $start_time;
-                $newAvailability->end_time   = $end_time;
+                $newAvailability->end_time = $end_time;
                 $newAvailability->save();
             }
 
             if ($stateFromInput == Availability::STATE['valid']) {
                 $existingAvailability = $this->checkExistAvailability($request->user()->id, $weekday, $start_time, $end_time)->getData(true);
-                if (!empty($existingAvailability['data'])) {
+                if (! empty($existingAvailability['data'])) {
                     foreach ($existingAvailability['data'] as $index => $tmpAvailability) {
                         if ($index == 0) {
                             $newAvailability = Availability::query()->where('id', $tmpAvailability['id'])->first();
@@ -490,14 +487,14 @@ class JoinTheClubApiController extends Controller
 
                 $noAvailabilities = $this->countActiveAvailabilities($request, $weekday, $newAvailability->id);
 
-                if (!$noAvailabilities) {
+                if (! $noAvailabilities) {
                     DB::rollBack();
                     $response = response()->json([
                         'message' => 'Cannot have more then two active availability in one day',
                         'success' => false,
                     ], 200);
 
-                    Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailability::$response');
+                    Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$response');
                     Log::notice($response);
 
                     return $response;
@@ -509,10 +506,10 @@ class JoinTheClubApiController extends Controller
                 //     $joinTheClubStepThree->update(['step_3' => 1]);
                 // }
 
-                $newAvailability->weekday    = $weekday;
+                $newAvailability->weekday = $weekday;
                 $newAvailability->start_time = $start_time;
-                $newAvailability->end_time   = $end_time;
-                $newAvailability->state      = $stateFromInput;
+                $newAvailability->end_time = $end_time;
+                $newAvailability->state = $stateFromInput;
                 $newAvailability->save();
             }
 
@@ -520,7 +517,7 @@ class JoinTheClubApiController extends Controller
 
             // We are flipping the timezone sign, in order to retrieve the data accurately.
             $requestTimezoneSign = $timezone < 0 ? '-' : '+';
-            $timezoneDifference  = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
+            $timezoneDifference = "{$requestTimezoneSign}{$requestTimezoneHour}:{$requestTimezoneMinutes}";
 
             $availabilities = $request->user()
                 ->availabilities()
@@ -533,7 +530,7 @@ class JoinTheClubApiController extends Controller
 
             if (is_null($availabilityId)) {
                 $message = __('SUCCESSFULLY_ADDED_AVAILABILITY');
-                $status  = Response::HTTP_CREATED;
+                $status = Response::HTTP_CREATED;
             } else {
                 if ($newAvailability->state) {
                     $message = __('SUCCESSFULLY_UNPAUSED_AVAILABILITY');
@@ -544,61 +541,58 @@ class JoinTheClubApiController extends Controller
 
             $response = response()->success([
                 'message' => $message,
-                'data'    => [
+                'data' => [
                     'availabilities' => $availabilities,
                 ],
             ], $status ?? Response::HTTP_CREATED);
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAvailability::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAvailability::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2802, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2802,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2802,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param        $request
-     * @param        $weekday
      * @param  null  $availabilityId
-     *
-     * @return bool|\Illuminate\Http\JsonResponse
+     * @return bool|JsonResponse
      */
     public function countActiveAvailabilities($request, $weekday, $availabilityId = null)
     {
-        $timezone               = $request->user()->timezone;
-        $requestTimezoneHour    = abs((int)(($timezone) / 60));
-        $requestTimezoneMinutes = abs((int)(($timezone) % 60));
-        $requestTimezoneSign    = $timezone < 0 ? '+' : '-';
-        $timeDifference         = date('H:i:s', strtotime($requestTimezoneSign . $requestTimezoneHour . ' hours ' . $requestTimezoneSign . $requestTimezoneMinutes . ' minutes', strtotime('00:00:00')));
+        $timezone = $request->user()->timezone;
+        $requestTimezoneHour = abs((int) (($timezone) / 60));
+        $requestTimezoneMinutes = abs((int) (($timezone) % 60));
+        $requestTimezoneSign = $timezone < 0 ? '+' : '-';
+        $timeDifference = date('H:i:s', strtotime($requestTimezoneSign.$requestTimezoneHour.' hours '.$requestTimezoneSign.$requestTimezoneMinutes.' minutes', strtotime('00:00:00')));
 
         $countAvailabilities = Availability::query()
             ->where('user_id', $request->user()->id)
             ->where('state', Availability::STATE['valid']);
 
-        if (!empty($availabilityId)) {
+        if (! empty($availabilityId)) {
             $countAvailabilities->where('id', '!=', $availabilityId);
         }
 
-        $countAvailabilities->where(function ($q) use ($weekday, $timezone, $timeDifference, $requestTimezoneHour, $requestTimezoneMinutes, $requestTimezoneSign) {
+        $countAvailabilities->where(function ($q) use ($weekday, $timezone, $timeDifference) {
             /* @var $q \Illuminate\Database\Eloquent\Builder */
 
             $q->where('weekday', $weekday);
 
-            $q->orWhere(function ($q2) use ($weekday, $timezone, $timeDifference, $requestTimezoneHour, $requestTimezoneMinutes, $requestTimezoneSign) {
+            $q->orWhere(function ($q2) use ($weekday, $timezone, $timeDifference) {
                 /* @var $q2 \Illuminate\Database\Eloquent\Builder */
 
                 if ($timezone > 0) {
-                    --$weekday;
+                    $weekday--;
 
                     if ($weekday < 1) {
                         $weekday = 7;
@@ -612,7 +606,7 @@ class JoinTheClubApiController extends Controller
                     });
                 } else {
                     if ($timezone < 0) {
-                        ++$weekday;
+                        $weekday++;
 
                         if ($weekday > 7) {
                             $weekday = 1;
@@ -633,17 +627,12 @@ class JoinTheClubApiController extends Controller
     }
 
     /**
-     * @param        $teacher_id
-     * @param        $workday
-     * @param        $start_time
-     * @param        $end_time
      * @param  null  $availabilityId
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function checkExistAvailability($teacher_id, $workday, $start_time, $end_time, $availabilityId = null)
     {
-        Log::notice("\n\n" . '::JoinTheClubApiController::checkExistAvailability::$teacher_id');
+        Log::notice("\n\n".'::JoinTheClubApiController::checkExistAvailability::$teacher_id');
         Log::notice([$teacher_id, $workday, $start_time, $end_time, $availabilityId]);
 
         try {
@@ -667,54 +656,53 @@ class JoinTheClubApiController extends Controller
 
                     $q->orWhere('start_time', $start_time)->orWhere('end_time', $end_time);
 
-                    $q->orWhere(function ($q2) use ($start_time, $end_time) {
+                    $q->orWhere(function ($q2) use ($start_time) {
                         /* @var $q2 \Illuminate\Database\Eloquent\Builder */
 
                         $q2->whereRaw("'{$start_time}' >= start_time")->whereRaw("'{$start_time}' <= end_time");
                     });
                 });
 
-            if (!empty($availabilityId)) {
+            if (! empty($availabilityId)) {
                 $existingAvailability->where('id', '!=', $availabilityId);
             }
 
             $response = response()->json([
-                'data'    => $existingAvailability->get(),
+                'data' => $existingAvailability->get(),
                 'message' => 'Check if exist availability',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::checkExistAvailability::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::checkExistAvailability::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2803, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2803,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2803,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param $id
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function joinTheClubDeleteAvailability($id)
     {
         try {
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubDeleteAvailability::$id');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubDeleteAvailability::$id');
             Log::notice($id);
 
             DB::beginTransaction();
 
-            $user                 = request()->user();
+            $user = request()->user();
             $availabilities_count = $user->availabilities->count();
 
             if ($user->type == UserTypes::PROVIDER && $availabilities_count === 1) {
@@ -723,7 +711,7 @@ class JoinTheClubApiController extends Controller
                     'message' => __('CANNOT_DELETED_LAST_AVAILABILITY'),
                 ]);
 
-                Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubDeleteAvailability::$response');
+                Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubDeleteAvailability::$response');
                 Log::notice($response);
 
                 return $response;
@@ -742,32 +730,31 @@ class JoinTheClubApiController extends Controller
 
             $response = response()->success(__('SUCCESSFULLY_DELETED_AVAILABILITY'));
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubDeleteAvailability::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubDeleteAvailability::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2805, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2805,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2805,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  StoreBillingAddressRequest  $request
+     * @return JsonResponse
      *
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Throwable
      */
     public function joinTheClubAccounting(StoreBillingAddressRequest $request)
     {
         try {
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAccounting::$request');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAccounting::$request');
             Log::notice($request->all());
 
             $checkBillingAddress = BillingAddress::query()
@@ -791,11 +778,11 @@ class JoinTheClubApiController extends Controller
 
             DB::beginTransaction();
 
-            $user          = User::query()->where('id', $request->user()->id)->first();
-            $new_country   = Country::query()->where('id', $request->input('countries_id'))->first();
+            $user = User::query()->where('id', $request->user()->id)->first();
+            $new_country = Country::query()->where('id', $request->input('countries_id'))->first();
             $localizedName = $this->getCountryNameLocalized($user->last_language);
 
-            if (!empty($checkBillingAddress)) {
+            if (! empty($checkBillingAddress)) {
                 $existingBillingAddress = $checkBillingAddress;
                 $checkBillingAddress->update($request->all());
                 $mailPointer = false;
@@ -812,10 +799,10 @@ class JoinTheClubApiController extends Controller
                     }
                 } */
 
-                if (!empty($request->input('id')) && $request->input('id') != null) {
-                    $activeBilling                     = BillingAddress::query()->select('iban_recipient_name', 'email')->find($request->input('id'));
+                if (! empty($request->input('id')) && $request->input('id') != null) {
+                    $activeBilling = BillingAddress::query()->select('iban_recipient_name', 'email')->find($request->input('id'));
                     $dataUpdate['iban_recipient_name'] = $activeBilling->iban_recipient_name;
-                    $dataUpdate['email']               = $activeBilling->email;
+                    $dataUpdate['email'] = $activeBilling->email;
 
                     BillingAddress::query()->find($request->input('id'))->update(['state' => Availability::STATE['not_valid']]);
                     /* if ($dataUpdate['type'] !== BillingAddress::TYPE['client']) {
@@ -852,7 +839,6 @@ class JoinTheClubApiController extends Controller
                     $joinTheClubStepFive->update(['step_5' => 1]);
                 }
             }
-
 
             /* if($request->has('jtc_billing') || $request->has('settings_supplier')){
                 $request->user()->billingAddress()->update(['TYPE' => BillingAddress::TYPE['supplier']]);
@@ -901,7 +887,6 @@ class JoinTheClubApiController extends Controller
                 );
             }
 
-
             DB::commit();
 
             $response = response()->json([
@@ -909,18 +894,18 @@ class JoinTheClubApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubAccounting::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubAccounting::$response');
             Log::notice($response);
 
             return $response;
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2806, self::class, __FUNCTION__);
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_2806,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2806,
                 'success' => false,
             ], 500);
         }
@@ -939,9 +924,9 @@ class JoinTheClubApiController extends Controller
     /**
      * Complete JTC step.
      *
-     * @param  Request  $request
      *
      * @return mixed
+     *
      * @throws \Throwable
      */
     public function joinTheClubComplete(Request $request)
@@ -954,17 +939,17 @@ class JoinTheClubApiController extends Controller
             $user = $request->user();
             $step = $request->input('step');
 
-            if ($step == 1 && !$user->isPartner()) {
-                if (!$user->hasTalks()) {
+            if ($step == 1 && ! $user->isPartner()) {
+                if (! $user->hasTalks()) {
                     $user->createTalks();
                 }
 
-                if (!$user->hasAvailabilities()) {
+                if (! $user->hasAvailabilities()) {
                     $user->createAvailabilities();
                 }
             }
 
-            if ($step == 4 && !$user->hasCompletedJTCStep(4) && $user->isPartner()) {
+            if ($step == 4 && ! $user->hasCompletedJTCStep(4) && $user->isPartner()) {
                 $dashboard = $user->partner->dashboard;
                 $dashboard->update([
                     'total_jtc_finished' => DB::raw('total_jtc_finished + 1'),
@@ -973,17 +958,17 @@ class JoinTheClubApiController extends Controller
 
             $user->completeJTCStep($step);
 
-            $addProfileVerificationObject = new JoinTheClubApiController();
+            $addProfileVerificationObject = new JoinTheClubApiController;
             $addProfileVerificationObject->joinTheClubAvailabilityCompleted($request);
 
             $response = response()->success("JTC step {$step} completed successfully!");
 
-            Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubComplete::$response');
+            Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubComplete::$response');
             Log::notice(json_encode($response));
 
             return $response;
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2807, self::class, __FUNCTION__);
 
             return response()->error(__('SOMETHING_WENT_WRONG'));

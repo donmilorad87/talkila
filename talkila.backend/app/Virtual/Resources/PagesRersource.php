@@ -9,6 +9,7 @@ use App\Virtual\Models\Pages;
  *     type="object",
  *     title="PagesResource",
  *     description="Pages resource",
+ *
  *     @OA\Xml(
  *         name="PagesResource"
  *     )

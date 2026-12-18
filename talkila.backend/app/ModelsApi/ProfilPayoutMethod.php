@@ -3,15 +3,18 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
 use App\Scopes\UserApiScope;
 
 /**
  * App\ModelsApi\ProfilPayoutMethod
  *
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProfilPayoutMethod query()
+ *
  * @mixin \Eloquent
  */
 class ProfilPayoutMethod extends Models\ProfilPayoutMethod
@@ -21,7 +24,7 @@ class ProfilPayoutMethod extends Models\ProfilPayoutMethod
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

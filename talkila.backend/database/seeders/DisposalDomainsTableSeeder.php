@@ -11,1655 +11,1655 @@ class DisposalDomainsTableSeeder extends Seeder
     {
         $disposalDomains = [
             [
-                "domain" => "0815.ru"
+                'domain' => '0815.ru',
             ],
             [
-                "domain" => "0wnd.net"
+                'domain' => '0wnd.net',
             ],
             [
-                "domain" => "0wnd.org"
+                'domain' => '0wnd.org',
             ],
             [
-                "domain" => "10minutemail.co.za"
+                'domain' => '10minutemail.co.za',
             ],
             [
-                "domain" => "10minutemail.com"
+                'domain' => '10minutemail.com',
             ],
             [
-                "domain" => "123-m.com"
+                'domain' => '123-m.com',
             ],
             [
-                "domain" => "1fsdfdsfsdf.tk"
+                'domain' => '1fsdfdsfsdf.tk',
             ],
             [
-                "domain" => "1pad.de"
+                'domain' => '1pad.de',
             ],
             [
-                "domain" => "20minutemail.com"
+                'domain' => '20minutemail.com',
             ],
             [
-                "domain" => "21cn.com"
+                'domain' => '21cn.com',
             ],
             [
-                "domain" => "2fdgdfgdfgdf.tk"
+                'domain' => '2fdgdfgdfgdf.tk',
             ],
             [
-                "domain" => "2prong.com"
+                'domain' => '2prong.com',
             ],
             [
-                "domain" => "30minutemail.com"
+                'domain' => '30minutemail.com',
             ],
             [
-                "domain" => "33mail.com"
+                'domain' => '33mail.com',
             ],
             [
-                "domain" => "3trtretgfrfe.tk"
+                'domain' => '3trtretgfrfe.tk',
             ],
             [
-                "domain" => "4gfdsgfdgfd.tk"
+                'domain' => '4gfdsgfdgfd.tk',
             ],
             [
-                "domain" => "4warding.com"
+                'domain' => '4warding.com',
             ],
             [
-                "domain" => "5ghgfhfghfgh.tk"
+                'domain' => '5ghgfhfghfgh.tk',
             ],
             [
-                "domain" => "6hjgjhgkilkj.tk"
+                'domain' => '6hjgjhgkilkj.tk',
             ],
             [
-                "domain" => "6paq.com"
+                'domain' => '6paq.com',
             ],
             [
-                "domain" => "7tags.com"
+                'domain' => '7tags.com',
             ],
             [
-                "domain" => "9ox.net"
+                'domain' => '9ox.net',
             ],
             [
-                "domain" => "a-bc.net"
+                'domain' => 'a-bc.net',
             ],
             [
-                "domain" => "agedmail.com"
+                'domain' => 'agedmail.com',
             ],
             [
-                "domain" => "ama-trade.de"
+                'domain' => 'ama-trade.de',
             ],
             [
-                "domain" => "amilegit.com"
+                'domain' => 'amilegit.com',
             ],
             [
-                "domain" => "amiri.net"
+                'domain' => 'amiri.net',
             ],
             [
-                "domain" => "amiriindustries.com"
+                'domain' => 'amiriindustries.com',
             ],
             [
-                "domain" => "anonmails.de"
+                'domain' => 'anonmails.de',
             ],
             [
-                "domain" => "anonymbox.com"
+                'domain' => 'anonymbox.com',
             ],
             [
-                "domain" => "antichef.com"
+                'domain' => 'antichef.com',
             ],
             [
-                "domain" => "antichef.net"
+                'domain' => 'antichef.net',
             ],
             [
-                "domain" => "antireg.ru"
+                'domain' => 'antireg.ru',
             ],
             [
-                "domain" => "antispam.de"
+                'domain' => 'antispam.de',
             ],
             [
-                "domain" => "antispammail.de"
+                'domain' => 'antispammail.de',
             ],
             [
-                "domain" => "armyspy.com"
+                'domain' => 'armyspy.com',
             ],
             [
-                "domain" => "artman-conception.com"
+                'domain' => 'artman-conception.com',
             ],
             [
-                "domain" => "azmeil.tk"
+                'domain' => 'azmeil.tk',
             ],
             [
-                "domain" => "baxomale.ht.cx"
+                'domain' => 'baxomale.ht.cx',
             ],
             [
-                "domain" => "beefmilk.com"
+                'domain' => 'beefmilk.com',
             ],
             [
-                "domain" => "bigstring.com"
+                'domain' => 'bigstring.com',
             ],
             [
-                "domain" => "binkmail.com"
+                'domain' => 'binkmail.com',
             ],
             [
-                "domain" => "bio-muesli.net"
+                'domain' => 'bio-muesli.net',
             ],
             [
-                "domain" => "bobmail.info"
+                'domain' => 'bobmail.info',
             ],
             [
-                "domain" => "bodhi.lawlita.com"
+                'domain' => 'bodhi.lawlita.com',
             ],
             [
-                "domain" => "bofthew.com"
+                'domain' => 'bofthew.com',
             ],
             [
-                "domain" => "bootybay.de"
+                'domain' => 'bootybay.de',
             ],
             [
-                "domain" => "boun.cr"
+                'domain' => 'boun.cr',
             ],
             [
-                "domain" => "bouncr.com"
+                'domain' => 'bouncr.com',
             ],
             [
-                "domain" => "breakthru.com"
+                'domain' => 'breakthru.com',
             ],
             [
-                "domain" => "brefmail.com"
+                'domain' => 'brefmail.com',
             ],
             [
-                "domain" => "bsnow.net"
+                'domain' => 'bsnow.net',
             ],
             [
-                "domain" => "bspamfree.org"
+                'domain' => 'bspamfree.org',
             ],
             [
-                "domain" => "bugmenot.com"
+                'domain' => 'bugmenot.com',
             ],
             [
-                "domain" => "bund.us"
+                'domain' => 'bund.us',
             ],
             [
-                "domain" => "burstmail.info"
+                'domain' => 'burstmail.info',
             ],
             [
-                "domain" => "buymoreplays.com"
+                'domain' => 'buymoreplays.com',
             ],
             [
-                "domain" => "byom.de"
+                'domain' => 'byom.de',
             ],
             [
-                "domain" => "c2.hu"
+                'domain' => 'c2.hu',
             ],
             [
-                "domain" => "card.zp.ua"
+                'domain' => 'card.zp.ua',
             ],
             [
-                "domain" => "casualdx.com"
+                'domain' => 'casualdx.com',
             ],
             [
-                "domain" => "cek.pm"
+                'domain' => 'cek.pm',
             ],
             [
-                "domain" => "centermail.com"
+                'domain' => 'centermail.com',
             ],
             [
-                "domain" => "centermail.net"
+                'domain' => 'centermail.net',
             ],
             [
-                "domain" => "chammy.info"
+                'domain' => 'chammy.info',
             ],
             [
-                "domain" => "childsavetrust.org"
+                'domain' => 'childsavetrust.org',
             ],
             [
-                "domain" => "chogmail.com"
+                'domain' => 'chogmail.com',
             ],
             [
-                "domain" => "choicemail1.com"
+                'domain' => 'choicemail1.com',
             ],
             [
-                "domain" => "clixser.com"
+                'domain' => 'clixser.com',
             ],
             [
-                "domain" => "cmail.net"
+                'domain' => 'cmail.net',
             ],
             [
-                "domain" => "cmail.org"
+                'domain' => 'cmail.org',
             ],
             [
-                "domain" => "coldemail.info"
+                'domain' => 'coldemail.info',
             ],
             [
-                "domain" => "cool.fr.nf"
+                'domain' => 'cool.fr.nf',
             ],
             [
-                "domain" => "courriel.fr.nf"
+                'domain' => 'courriel.fr.nf',
             ],
             [
-                "domain" => "courrieltemporaire.com"
+                'domain' => 'courrieltemporaire.com',
             ],
             [
-                "domain" => "crapmail.org"
+                'domain' => 'crapmail.org',
             ],
             [
-                "domain" => "cust.in"
+                'domain' => 'cust.in',
             ],
             [
-                "domain" => "cuvox.de"
+                'domain' => 'cuvox.de',
             ],
             [
-                "domain" => "d3p.dk"
+                'domain' => 'd3p.dk',
             ],
             [
-                "domain" => "dacoolest.com"
+                'domain' => 'dacoolest.com',
             ],
             [
-                "domain" => "dandikmail.com"
+                'domain' => 'dandikmail.com',
             ],
             [
-                "domain" => "dayrep.com"
+                'domain' => 'dayrep.com',
             ],
             [
-                "domain" => "dcemail.com"
+                'domain' => 'dcemail.com',
             ],
             [
-                "domain" => "deadaddress.com"
+                'domain' => 'deadaddress.com',
             ],
             [
-                "domain" => "deadspam.com"
+                'domain' => 'deadspam.com',
             ],
             [
-                "domain" => "delikkt.de"
+                'domain' => 'delikkt.de',
             ],
             [
-                "domain" => "despam.it"
+                'domain' => 'despam.it',
             ],
             [
-                "domain" => "despammed.com"
+                'domain' => 'despammed.com',
             ],
             [
-                "domain" => "devnullmail.com"
+                'domain' => 'devnullmail.com',
             ],
             [
-                "domain" => "dfgh.net"
+                'domain' => 'dfgh.net',
             ],
             [
-                "domain" => "digitalsanctuary.com"
+                'domain' => 'digitalsanctuary.com',
             ],
             [
-                "domain" => "dingbone.com"
+                'domain' => 'dingbone.com',
             ],
             [
-                "domain" => "disposableaddress.com"
+                'domain' => 'disposableaddress.com',
             ],
             [
-                "domain" => "disposableemailaddresses.com"
+                'domain' => 'disposableemailaddresses.com',
             ],
             [
-                "domain" => "disposableinbox.com"
+                'domain' => 'disposableinbox.com',
             ],
             [
-                "domain" => "dispose.it"
+                'domain' => 'dispose.it',
             ],
             [
-                "domain" => "dispostable.com"
+                'domain' => 'dispostable.com',
             ],
             [
-                "domain" => "dodgeit.com"
+                'domain' => 'dodgeit.com',
             ],
             [
-                "domain" => "dodgit.com"
+                'domain' => 'dodgit.com',
             ],
             [
-                "domain" => "donemail.ru"
+                'domain' => 'donemail.ru',
             ],
             [
-                "domain" => "dontreg.com"
+                'domain' => 'dontreg.com',
             ],
             [
-                "domain" => "dontsendmespam.de"
+                'domain' => 'dontsendmespam.de',
             ],
             [
-                "domain" => "drdrb.net"
+                'domain' => 'drdrb.net',
             ],
             [
-                "domain" => "dump-email.info"
+                'domain' => 'dump-email.info',
             ],
             [
-                "domain" => "dumpandjunk.com"
+                'domain' => 'dumpandjunk.com',
             ],
             [
-                "domain" => "dumpyemail.com"
+                'domain' => 'dumpyemail.com',
             ],
             [
-                "domain" => "e-mail.com"
+                'domain' => 'e-mail.com',
             ],
             [
-                "domain" => "e-mail.org"
+                'domain' => 'e-mail.org',
             ],
             [
-                "domain" => "e4ward.com"
+                'domain' => 'e4ward.com',
             ],
             [
-                "domain" => "easytrashmail.com"
+                'domain' => 'easytrashmail.com',
             ],
             [
-                "domain" => "einmalmail.de"
+                'domain' => 'einmalmail.de',
             ],
             [
-                "domain" => "einrot.com"
+                'domain' => 'einrot.com',
             ],
             [
-                "domain" => "eintagsmail.de"
+                'domain' => 'eintagsmail.de',
             ],
             [
-                "domain" => "emailgo.de"
+                'domain' => 'emailgo.de',
             ],
             [
-                "domain" => "emailias.com"
+                'domain' => 'emailias.com',
             ],
             [
-                "domain" => "emaillime.com"
+                'domain' => 'emaillime.com',
             ],
             [
-                "domain" => "emailsensei.com"
+                'domain' => 'emailsensei.com',
             ],
             [
-                "domain" => "emailtemporanea.com"
+                'domain' => 'emailtemporanea.com',
             ],
             [
-                "domain" => "emailtemporanea.net"
+                'domain' => 'emailtemporanea.net',
             ],
             [
-                "domain" => "emailtemporar.ro"
+                'domain' => 'emailtemporar.ro',
             ],
             [
-                "domain" => "emailtemporario.com.br"
+                'domain' => 'emailtemporario.com.br',
             ],
             [
-                "domain" => "emailthe.net"
+                'domain' => 'emailthe.net',
             ],
             [
-                "domain" => "emailtmp.com"
+                'domain' => 'emailtmp.com',
             ],
             [
-                "domain" => "emailwarden.com"
+                'domain' => 'emailwarden.com',
             ],
             [
-                "domain" => "emailx.at.hm"
+                'domain' => 'emailx.at.hm',
             ],
             [
-                "domain" => "emailxfer.com"
+                'domain' => 'emailxfer.com',
             ],
             [
-                "domain" => "emeil.in"
+                'domain' => 'emeil.in',
             ],
             [
-                "domain" => "emeil.ir"
+                'domain' => 'emeil.ir',
             ],
             [
-                "domain" => "emz.net"
+                'domain' => 'emz.net',
             ],
             [
-                "domain" => "ero-tube.org"
+                'domain' => 'ero-tube.org',
             ],
             [
-                "domain" => "evopo.com"
+                'domain' => 'evopo.com',
             ],
             [
-                "domain" => "explodemail.com"
+                'domain' => 'explodemail.com',
             ],
             [
-                "domain" => "express.net.ua"
+                'domain' => 'express.net.ua',
             ],
             [
-                "domain" => "eyepaste.com"
+                'domain' => 'eyepaste.com',
             ],
             [
-                "domain" => "fakeinbox.com"
+                'domain' => 'fakeinbox.com',
             ],
             [
-                "domain" => "fakeinformation.com"
+                'domain' => 'fakeinformation.com',
             ],
             [
-                "domain" => "fansworldwide.de"
+                'domain' => 'fansworldwide.de',
             ],
             [
-                "domain" => "fantasymail.de"
+                'domain' => 'fantasymail.de',
             ],
             [
-                "domain" => "fightallspam.com"
+                'domain' => 'fightallspam.com',
             ],
             [
-                "domain" => "filzmail.com"
+                'domain' => 'filzmail.com',
             ],
             [
-                "domain" => "fivemail.de"
+                'domain' => 'fivemail.de',
             ],
             [
-                "domain" => "fleckens.hu"
+                'domain' => 'fleckens.hu',
             ],
             [
-                "domain" => "frapmail.com"
+                'domain' => 'frapmail.com',
             ],
             [
-                "domain" => "friendlymail.co.uk"
+                'domain' => 'friendlymail.co.uk',
             ],
             [
-                "domain" => "fuckingduh.com"
+                'domain' => 'fuckingduh.com',
             ],
             [
-                "domain" => "fudgerub.com"
+                'domain' => 'fudgerub.com',
             ],
             [
-                "domain" => "fyii.de"
+                'domain' => 'fyii.de',
             ],
             [
-                "domain" => "garliclife.com"
+                'domain' => 'garliclife.com',
             ],
             [
-                "domain" => "gehensiemirnichtaufdensack.de"
+                'domain' => 'gehensiemirnichtaufdensack.de',
             ],
             [
-                "domain" => "get2mail.fr"
+                'domain' => 'get2mail.fr',
             ],
             [
-                "domain" => "getairmail.com"
+                'domain' => 'getairmail.com',
             ],
             [
-                "domain" => "getmails.eu"
+                'domain' => 'getmails.eu',
             ],
             [
-                "domain" => "getonemail.com"
+                'domain' => 'getonemail.com',
             ],
             [
-                "domain" => "giantmail.de"
+                'domain' => 'giantmail.de',
             ],
             [
-                "domain" => "girlsundertheinfluence.com"
+                'domain' => 'girlsundertheinfluence.com',
             ],
             [
-                "domain" => "gishpuppy.com"
+                'domain' => 'gishpuppy.com',
             ],
             [
-                "domain" => "gmial.com"
+                'domain' => 'gmial.com',
             ],
             [
-                "domain" => "goemailgo.com"
+                'domain' => 'goemailgo.com',
             ],
             [
-                "domain" => "gotmail.net"
+                'domain' => 'gotmail.net',
             ],
             [
-                "domain" => "gotmail.org"
+                'domain' => 'gotmail.org',
             ],
             [
-                "domain" => "gotti.otherinbox.com"
+                'domain' => 'gotti.otherinbox.com',
             ],
             [
-                "domain" => "great-host.in"
+                'domain' => 'great-host.in',
             ],
             [
-                "domain" => "greensloth.com"
+                'domain' => 'greensloth.com',
             ],
             [
-                "domain" => "grr.la"
+                'domain' => 'grr.la',
             ],
             [
-                "domain" => "gsrv.co.uk"
+                'domain' => 'gsrv.co.uk',
             ],
             [
-                "domain" => "guerillamail.biz"
+                'domain' => 'guerillamail.biz',
             ],
             [
-                "domain" => "guerillamail.com"
+                'domain' => 'guerillamail.com',
             ],
             [
-                "domain" => "guerrillamail.biz"
+                'domain' => 'guerrillamail.biz',
             ],
             [
-                "domain" => "guerrillamail.com"
+                'domain' => 'guerrillamail.com',
             ],
             [
-                "domain" => "guerrillamail.de"
+                'domain' => 'guerrillamail.de',
             ],
             [
-                "domain" => "guerrillamail.info"
+                'domain' => 'guerrillamail.info',
             ],
             [
-                "domain" => "guerrillamail.net"
+                'domain' => 'guerrillamail.net',
             ],
             [
-                "domain" => "guerrillamail.org"
+                'domain' => 'guerrillamail.org',
             ],
             [
-                "domain" => "guerrillamailblock.com"
+                'domain' => 'guerrillamailblock.com',
             ],
             [
-                "domain" => "gustr.com"
+                'domain' => 'gustr.com',
             ],
             [
-                "domain" => "harakirimail.com"
+                'domain' => 'harakirimail.com',
             ],
             [
-                "domain" => "hat-geld.de"
+                'domain' => 'hat-geld.de',
             ],
             [
-                "domain" => "hatespam.org"
+                'domain' => 'hatespam.org',
             ],
             [
-                "domain" => "herp.in"
+                'domain' => 'herp.in',
             ],
             [
-                "domain" => "hidemail.de"
+                'domain' => 'hidemail.de',
             ],
             [
-                "domain" => "hidzz.com"
+                'domain' => 'hidzz.com',
             ],
             [
-                "domain" => "hmamail.com"
+                'domain' => 'hmamail.com',
             ],
             [
-                "domain" => "hopemail.biz"
+                'domain' => 'hopemail.biz',
             ],
             [
-                "domain" => "ieh-mail.de"
+                'domain' => 'ieh-mail.de',
             ],
             [
-                "domain" => "ikbenspamvrij.nl"
+                'domain' => 'ikbenspamvrij.nl',
             ],
             [
-                "domain" => "imails.info"
+                'domain' => 'imails.info',
             ],
             [
-                "domain" => "inbax.tk"
+                'domain' => 'inbax.tk',
             ],
             [
-                "domain" => "inbox.si"
+                'domain' => 'inbox.si',
             ],
             [
-                "domain" => "inboxalias.com"
+                'domain' => 'inboxalias.com',
             ],
             [
-                "domain" => "inboxclean.com"
+                'domain' => 'inboxclean.com',
             ],
             [
-                "domain" => "inboxclean.org"
+                'domain' => 'inboxclean.org',
             ],
             [
-                "domain" => "infocom.zp.ua"
+                'domain' => 'infocom.zp.ua',
             ],
             [
-                "domain" => "instant-mail.de"
+                'domain' => 'instant-mail.de',
             ],
             [
-                "domain" => "ip6.li"
+                'domain' => 'ip6.li',
             ],
             [
-                "domain" => "irish2me.com"
+                'domain' => 'irish2me.com',
             ],
             [
-                "domain" => "iwi.net"
+                'domain' => 'iwi.net',
             ],
             [
-                "domain" => "jetable.com"
+                'domain' => 'jetable.com',
             ],
             [
-                "domain" => "jetable.fr.nf"
+                'domain' => 'jetable.fr.nf',
             ],
             [
-                "domain" => "jetable.net"
+                'domain' => 'jetable.net',
             ],
             [
-                "domain" => "jetable.org"
+                'domain' => 'jetable.org',
             ],
             [
-                "domain" => "jnxjn.com"
+                'domain' => 'jnxjn.com',
             ],
             [
-                "domain" => "jourrapide.com"
+                'domain' => 'jourrapide.com',
             ],
             [
-                "domain" => "jsrsolutions.com"
+                'domain' => 'jsrsolutions.com',
             ],
             [
-                "domain" => "kasmail.com"
+                'domain' => 'kasmail.com',
             ],
             [
-                "domain" => "kaspop.com"
+                'domain' => 'kaspop.com',
             ],
             [
-                "domain" => "killmail.com"
+                'domain' => 'killmail.com',
             ],
             [
-                "domain" => "killmail.net"
+                'domain' => 'killmail.net',
             ],
             [
-                "domain" => "klassmaster.com"
+                'domain' => 'klassmaster.com',
             ],
             [
-                "domain" => "klzlk.com"
+                'domain' => 'klzlk.com',
             ],
             [
-                "domain" => "koszmail.pl"
+                'domain' => 'koszmail.pl',
             ],
             [
-                "domain" => "kurzepost.de"
+                'domain' => 'kurzepost.de',
             ],
             [
-                "domain" => "lawlita.com"
+                'domain' => 'lawlita.com',
             ],
             [
-                "domain" => "letthemeatspam.com"
+                'domain' => 'letthemeatspam.com',
             ],
             [
-                "domain" => "lhsdv.com"
+                'domain' => 'lhsdv.com',
             ],
             [
-                "domain" => "lifebyfood.com"
+                'domain' => 'lifebyfood.com',
             ],
             [
-                "domain" => "link2mail.net"
+                'domain' => 'link2mail.net',
             ],
             [
-                "domain" => "litedrop.com"
+                'domain' => 'litedrop.com',
             ],
             [
-                "domain" => "lol.ovpn.to"
+                'domain' => 'lol.ovpn.to',
             ],
             [
-                "domain" => "lolfreak.net"
+                'domain' => 'lolfreak.net',
             ],
             [
-                "domain" => "lookugly.com"
+                'domain' => 'lookugly.com',
             ],
             [
-                "domain" => "lortemail.dk"
+                'domain' => 'lortemail.dk',
             ],
             [
-                "domain" => "lr78.com"
+                'domain' => 'lr78.com',
             ],
             [
-                "domain" => "lroid.com"
+                'domain' => 'lroid.com',
             ],
             [
-                "domain" => "lukop.dk"
+                'domain' => 'lukop.dk',
             ],
             [
-                "domain" => "m21.cc"
+                'domain' => 'm21.cc',
             ],
             [
-                "domain" => "mail-filter.com"
+                'domain' => 'mail-filter.com',
             ],
             [
-                "domain" => "mail-temporaire.fr"
+                'domain' => 'mail-temporaire.fr',
             ],
             [
-                "domain" => "mail.by"
+                'domain' => 'mail.by',
             ],
             [
-                "domain" => "mail.mezimages.net"
+                'domain' => 'mail.mezimages.net',
             ],
             [
-                "domain" => "mail.zp.ua"
+                'domain' => 'mail.zp.ua',
             ],
             [
-                "domain" => "mail1a.de"
+                'domain' => 'mail1a.de',
             ],
             [
-                "domain" => "mail21.cc"
+                'domain' => 'mail21.cc',
             ],
             [
-                "domain" => "mail2rss.org"
+                'domain' => 'mail2rss.org',
             ],
             [
-                "domain" => "mail333.com"
+                'domain' => 'mail333.com',
             ],
             [
-                "domain" => "mailbidon.com"
+                'domain' => 'mailbidon.com',
             ],
             [
-                "domain" => "mailbiz.biz"
+                'domain' => 'mailbiz.biz',
             ],
             [
-                "domain" => "mailblocks.com"
+                'domain' => 'mailblocks.com',
             ],
             [
-                "domain" => "mailbucket.org"
+                'domain' => 'mailbucket.org',
             ],
             [
-                "domain" => "mailcat.biz"
+                'domain' => 'mailcat.biz',
             ],
             [
-                "domain" => "mailcatch.com"
+                'domain' => 'mailcatch.com',
             ],
             [
-                "domain" => "mailde.de"
+                'domain' => 'mailde.de',
             ],
             [
-                "domain" => "mailde.info"
+                'domain' => 'mailde.info',
             ],
             [
-                "domain" => "maildrop.cc"
+                'domain' => 'maildrop.cc',
             ],
             [
-                "domain" => "maileimer.de"
+                'domain' => 'maileimer.de',
             ],
             [
-                "domain" => "mailexpire.com"
+                'domain' => 'mailexpire.com',
             ],
             [
-                "domain" => "mailfa.tk"
+                'domain' => 'mailfa.tk',
             ],
             [
-                "domain" => "mailforspam.com"
+                'domain' => 'mailforspam.com',
             ],
             [
-                "domain" => "mailfreeonline.com"
+                'domain' => 'mailfreeonline.com',
             ],
             [
-                "domain" => "mailguard.me"
+                'domain' => 'mailguard.me',
             ],
             [
-                "domain" => "mailin8r.com"
+                'domain' => 'mailin8r.com',
             ],
             [
-                "domain" => "mailinater.com"
+                'domain' => 'mailinater.com',
             ],
             [
-                "domain" => "mailinator.com"
+                'domain' => 'mailinator.com',
             ],
             [
-                "domain" => "mailinator.net"
+                'domain' => 'mailinator.net',
             ],
             [
-                "domain" => "mailinator.org"
+                'domain' => 'mailinator.org',
             ],
             [
-                "domain" => "mailinator2.com"
+                'domain' => 'mailinator2.com',
             ],
             [
-                "domain" => "mailincubator.com"
+                'domain' => 'mailincubator.com',
             ],
             [
-                "domain" => "mailismagic.com"
+                'domain' => 'mailismagic.com',
             ],
             [
-                "domain" => "mailme.lv"
+                'domain' => 'mailme.lv',
             ],
             [
-                "domain" => "mailme24.com"
+                'domain' => 'mailme24.com',
             ],
             [
-                "domain" => "mailmetrash.com"
+                'domain' => 'mailmetrash.com',
             ],
             [
-                "domain" => "mailmoat.com"
+                'domain' => 'mailmoat.com',
             ],
             [
-                "domain" => "mailms.com"
+                'domain' => 'mailms.com',
             ],
             [
-                "domain" => "mailnesia.com"
+                'domain' => 'mailnesia.com',
             ],
             [
-                "domain" => "mailnull.com"
+                'domain' => 'mailnull.com',
             ],
             [
-                "domain" => "mailorg.org"
+                'domain' => 'mailorg.org',
             ],
             [
-                "domain" => "mailpick.biz"
+                'domain' => 'mailpick.biz',
             ],
             [
-                "domain" => "mailrock.biz"
+                'domain' => 'mailrock.biz',
             ],
             [
-                "domain" => "mailscrap.com"
+                'domain' => 'mailscrap.com',
             ],
             [
-                "domain" => "mailshell.com"
+                'domain' => 'mailshell.com',
             ],
             [
-                "domain" => "mailsiphon.com"
+                'domain' => 'mailsiphon.com',
             ],
             [
-                "domain" => "mailtemp.info"
+                'domain' => 'mailtemp.info',
             ],
             [
-                "domain" => "mailtome.de"
+                'domain' => 'mailtome.de',
             ],
             [
-                "domain" => "mailtothis.com"
+                'domain' => 'mailtothis.com',
             ],
             [
-                "domain" => "mailtrash.net"
+                'domain' => 'mailtrash.net',
             ],
             [
-                "domain" => "mailtv.net"
+                'domain' => 'mailtv.net',
             ],
             [
-                "domain" => "mailtv.tv"
+                'domain' => 'mailtv.tv',
             ],
             [
-                "domain" => "mailzilla.com"
+                'domain' => 'mailzilla.com',
             ],
             [
-                "domain" => "makemetheking.com"
+                'domain' => 'makemetheking.com',
             ],
             [
-                "domain" => "manybrain.com"
+                'domain' => 'manybrain.com',
             ],
             [
-                "domain" => "mbx.cc"
+                'domain' => 'mbx.cc',
             ],
             [
-                "domain" => "mega.zik.dj"
+                'domain' => 'mega.zik.dj',
             ],
             [
-                "domain" => "meinspamschutz.de"
+                'domain' => 'meinspamschutz.de',
             ],
             [
-                "domain" => "meltmail.com"
+                'domain' => 'meltmail.com',
             ],
             [
-                "domain" => "messagebeamer.de"
+                'domain' => 'messagebeamer.de',
             ],
             [
-                "domain" => "mezimages.net"
+                'domain' => 'mezimages.net',
             ],
             [
-                "domain" => "ministry-of-silly-walks.de"
+                'domain' => 'ministry-of-silly-walks.de',
             ],
             [
-                "domain" => "mintemail.com"
+                'domain' => 'mintemail.com',
             ],
             [
-                "domain" => "misterpinball.de"
+                'domain' => 'misterpinball.de',
             ],
             [
-                "domain" => "moncourrier.fr.nf"
+                'domain' => 'moncourrier.fr.nf',
             ],
             [
-                "domain" => "monemail.fr.nf"
+                'domain' => 'monemail.fr.nf',
             ],
             [
-                "domain" => "monmail.fr.nf"
+                'domain' => 'monmail.fr.nf',
             ],
             [
-                "domain" => "monumentmail.com"
+                'domain' => 'monumentmail.com',
             ],
             [
-                "domain" => "mt2009.com"
+                'domain' => 'mt2009.com',
             ],
             [
-                "domain" => "mt2014.com"
+                'domain' => 'mt2014.com',
             ],
             [
-                "domain" => "mycard.net.ua"
+                'domain' => 'mycard.net.ua',
             ],
             [
-                "domain" => "mycleaninbox.net"
+                'domain' => 'mycleaninbox.net',
             ],
             [
-                "domain" => "mymail-in.net"
+                'domain' => 'mymail-in.net',
             ],
             [
-                "domain" => "mypacks.net"
+                'domain' => 'mypacks.net',
             ],
             [
-                "domain" => "mypartyclip.de"
+                'domain' => 'mypartyclip.de',
             ],
             [
-                "domain" => "myphantomemail.com"
+                'domain' => 'myphantomemail.com',
             ],
             [
-                "domain" => "mysamp.de"
+                'domain' => 'mysamp.de',
             ],
             [
-                "domain" => "mytempemail.com"
+                'domain' => 'mytempemail.com',
             ],
             [
-                "domain" => "mytempmail.com"
+                'domain' => 'mytempmail.com',
             ],
             [
-                "domain" => "mytrashmail.com"
+                'domain' => 'mytrashmail.com',
             ],
             [
-                "domain" => "nabuma.com"
+                'domain' => 'nabuma.com',
             ],
             [
-                "domain" => "neomailbox.com"
+                'domain' => 'neomailbox.com',
             ],
             [
-                "domain" => "nepwk.com"
+                'domain' => 'nepwk.com',
             ],
             [
-                "domain" => "nervmich.net"
+                'domain' => 'nervmich.net',
             ],
             [
-                "domain" => "nervtmich.net"
+                'domain' => 'nervtmich.net',
             ],
             [
-                "domain" => "netmails.com"
+                'domain' => 'netmails.com',
             ],
             [
-                "domain" => "netmails.net"
+                'domain' => 'netmails.net',
             ],
             [
-                "domain" => "neverbox.com"
+                'domain' => 'neverbox.com',
             ],
             [
-                "domain" => "nice-4u.com"
+                'domain' => 'nice-4u.com',
             ],
             [
-                "domain" => "nincsmail.hu"
+                'domain' => 'nincsmail.hu',
             ],
             [
-                "domain" => "nnh.com"
+                'domain' => 'nnh.com',
             ],
             [
-                "domain" => "no-spam.ws"
+                'domain' => 'no-spam.ws',
             ],
             [
-                "domain" => "noblepioneer.com"
+                'domain' => 'noblepioneer.com',
             ],
             [
-                "domain" => "nomail.pw"
+                'domain' => 'nomail.pw',
             ],
             [
-                "domain" => "nomail.xl.cx"
+                'domain' => 'nomail.xl.cx',
             ],
             [
-                "domain" => "nomail2me.com"
+                'domain' => 'nomail2me.com',
             ],
             [
-                "domain" => "nomorespamemails.com"
+                'domain' => 'nomorespamemails.com',
             ],
             [
-                "domain" => "nospam.ze.tc"
+                'domain' => 'nospam.ze.tc',
             ],
             [
-                "domain" => "nospam4.us"
+                'domain' => 'nospam4.us',
             ],
             [
-                "domain" => "nospamfor.us"
+                'domain' => 'nospamfor.us',
             ],
             [
-                "domain" => "nospammail.net"
+                'domain' => 'nospammail.net',
             ],
             [
-                "domain" => "notmailinator.com"
+                'domain' => 'notmailinator.com',
             ],
             [
-                "domain" => "nowhere.org"
+                'domain' => 'nowhere.org',
             ],
             [
-                "domain" => "nowmymail.com"
+                'domain' => 'nowmymail.com',
             ],
             [
-                "domain" => "nurfuerspam.de"
+                'domain' => 'nurfuerspam.de',
             ],
             [
-                "domain" => "nus.edu.sg"
+                'domain' => 'nus.edu.sg',
             ],
             [
-                "domain" => "objectmail.com"
+                'domain' => 'objectmail.com',
             ],
             [
-                "domain" => "obobbo.com"
+                'domain' => 'obobbo.com',
             ],
             [
-                "domain" => "odnorazovoe.ru"
+                'domain' => 'odnorazovoe.ru',
             ],
             [
-                "domain" => "oneoffemail.com"
+                'domain' => 'oneoffemail.com',
             ],
             [
-                "domain" => "onewaymail.com"
+                'domain' => 'onewaymail.com',
             ],
             [
-                "domain" => "onlatedotcom.info"
+                'domain' => 'onlatedotcom.info',
             ],
             [
-                "domain" => "online.ms"
+                'domain' => 'online.ms',
             ],
             [
-                "domain" => "opayq.com"
+                'domain' => 'opayq.com',
             ],
             [
-                "domain" => "ordinaryamerican.net"
+                'domain' => 'ordinaryamerican.net',
             ],
             [
-                "domain" => "otherinbox.com"
+                'domain' => 'otherinbox.com',
             ],
             [
-                "domain" => "ovpn.to"
+                'domain' => 'ovpn.to',
             ],
             [
-                "domain" => "owlpic.com"
+                'domain' => 'owlpic.com',
             ],
             [
-                "domain" => "pancakemail.com"
+                'domain' => 'pancakemail.com',
             ],
             [
-                "domain" => "pcusers.otherinbox.com"
+                'domain' => 'pcusers.otherinbox.com',
             ],
             [
-                "domain" => "pjjkp.com"
+                'domain' => 'pjjkp.com',
             ],
             [
-                "domain" => "plexolan.de"
+                'domain' => 'plexolan.de',
             ],
             [
-                "domain" => "poczta.onet.pl"
+                'domain' => 'poczta.onet.pl',
             ],
             [
-                "domain" => "politikerclub.de"
+                'domain' => 'politikerclub.de',
             ],
             [
-                "domain" => "poofy.org"
+                'domain' => 'poofy.org',
             ],
             [
-                "domain" => "pookmail.com"
+                'domain' => 'pookmail.com',
             ],
             [
-                "domain" => "privacy.net"
+                'domain' => 'privacy.net',
             ],
             [
-                "domain" => "privatdemail.net"
+                'domain' => 'privatdemail.net',
             ],
             [
-                "domain" => "proxymail.eu"
+                'domain' => 'proxymail.eu',
             ],
             [
-                "domain" => "prtnx.com"
+                'domain' => 'prtnx.com',
             ],
             [
-                "domain" => "putthisinyourspamdatabase.com"
+                'domain' => 'putthisinyourspamdatabase.com',
             ],
             [
-                "domain" => "putthisinyourspamdatabase.com"
+                'domain' => 'putthisinyourspamdatabase.com',
             ],
             [
-                "domain" => "qq.com"
+                'domain' => 'qq.com',
             ],
             [
-                "domain" => "quickinbox.com"
+                'domain' => 'quickinbox.com',
             ],
             [
-                "domain" => "rcpt.at"
+                'domain' => 'rcpt.at',
             ],
             [
-                "domain" => "reallymymail.com"
+                'domain' => 'reallymymail.com',
             ],
             [
-                "domain" => "realtyalerts.ca"
+                'domain' => 'realtyalerts.ca',
             ],
             [
-                "domain" => "recode.me"
+                'domain' => 'recode.me',
             ],
             [
-                "domain" => "recursor.net"
+                'domain' => 'recursor.net',
             ],
             [
-                "domain" => "reliable-mail.com"
+                'domain' => 'reliable-mail.com',
             ],
             [
-                "domain" => "rhyta.com"
+                'domain' => 'rhyta.com',
             ],
             [
-                "domain" => "rmqkr.net"
+                'domain' => 'rmqkr.net',
             ],
             [
-                "domain" => "royal.net"
+                'domain' => 'royal.net',
             ],
             [
-                "domain" => "rtrtr.com"
+                'domain' => 'rtrtr.com',
             ],
             [
-                "domain" => "s0ny.net"
+                'domain' => 's0ny.net',
             ],
             [
-                "domain" => "safe-mail.net"
+                'domain' => 'safe-mail.net',
             ],
             [
-                "domain" => "safersignup.de"
+                'domain' => 'safersignup.de',
             ],
             [
-                "domain" => "safetymail.info"
+                'domain' => 'safetymail.info',
             ],
             [
-                "domain" => "safetypost.de"
+                'domain' => 'safetypost.de',
             ],
             [
-                "domain" => "saynotospams.com"
+                'domain' => 'saynotospams.com',
             ],
             [
-                "domain" => "schafmail.de"
+                'domain' => 'schafmail.de',
             ],
             [
-                "domain" => "schrott-email.de"
+                'domain' => 'schrott-email.de',
             ],
             [
-                "domain" => "secretemail.de"
+                'domain' => 'secretemail.de',
             ],
             [
-                "domain" => "secure-mail.biz"
+                'domain' => 'secure-mail.biz',
             ],
             [
-                "domain" => "senseless-entertainment.com"
+                'domain' => 'senseless-entertainment.com',
             ],
             [
-                "domain" => "services391.com"
+                'domain' => 'services391.com',
             ],
             [
-                "domain" => "sharklasers.com"
+                'domain' => 'sharklasers.com',
             ],
             [
-                "domain" => "shieldemail.com"
+                'domain' => 'shieldemail.com',
             ],
             [
-                "domain" => "shiftmail.com"
+                'domain' => 'shiftmail.com',
             ],
             [
-                "domain" => "shitmail.me"
+                'domain' => 'shitmail.me',
             ],
             [
-                "domain" => "shitware.nl"
+                'domain' => 'shitware.nl',
             ],
             [
-                "domain" => "shmeriously.com"
+                'domain' => 'shmeriously.com',
             ],
             [
-                "domain" => "shortmail.net"
+                'domain' => 'shortmail.net',
             ],
             [
-                "domain" => "sibmail.com"
+                'domain' => 'sibmail.com',
             ],
             [
-                "domain" => "sinnlos-mail.de"
+                'domain' => 'sinnlos-mail.de',
             ],
             [
-                "domain" => "slapsfromlastnight.com"
+                'domain' => 'slapsfromlastnight.com',
             ],
             [
-                "domain" => "slaskpost.se"
+                'domain' => 'slaskpost.se',
             ],
             [
-                "domain" => "smashmail.de"
+                'domain' => 'smashmail.de',
             ],
             [
-                "domain" => "smellfear.com"
+                'domain' => 'smellfear.com',
             ],
             [
-                "domain" => "snakemail.com"
+                'domain' => 'snakemail.com',
             ],
             [
-                "domain" => "sneakemail.com"
+                'domain' => 'sneakemail.com',
             ],
             [
-                "domain" => "sneakmail.de"
+                'domain' => 'sneakmail.de',
             ],
             [
-                "domain" => "snkmail.com"
+                'domain' => 'snkmail.com',
             ],
             [
-                "domain" => "sofimail.com"
+                'domain' => 'sofimail.com',
             ],
             [
-                "domain" => "solvemail.info"
+                'domain' => 'solvemail.info',
             ],
             [
-                "domain" => "sogetthis.com"
+                'domain' => 'sogetthis.com',
             ],
             [
-                "domain" => "soodonims.com"
+                'domain' => 'soodonims.com',
             ],
             [
-                "domain" => "spam4.me"
+                'domain' => 'spam4.me',
             ],
             [
-                "domain" => "spamail.de"
+                'domain' => 'spamail.de',
             ],
             [
-                "domain" => "spamarrest.com"
+                'domain' => 'spamarrest.com',
             ],
             [
-                "domain" => "spambob.net"
+                'domain' => 'spambob.net',
             ],
             [
-                "domain" => "spambog.ru"
+                'domain' => 'spambog.ru',
             ],
             [
-                "domain" => "spambox.us"
+                'domain' => 'spambox.us',
             ],
             [
-                "domain" => "spamcannon.com"
+                'domain' => 'spamcannon.com',
             ],
             [
-                "domain" => "spamcannon.net"
+                'domain' => 'spamcannon.net',
             ],
             [
-                "domain" => "spamcon.org"
+                'domain' => 'spamcon.org',
             ],
             [
-                "domain" => "spamcorptastic.com"
+                'domain' => 'spamcorptastic.com',
             ],
             [
-                "domain" => "spamcowboy.com"
+                'domain' => 'spamcowboy.com',
             ],
             [
-                "domain" => "spamcowboy.net"
+                'domain' => 'spamcowboy.net',
             ],
             [
-                "domain" => "spamcowboy.org"
+                'domain' => 'spamcowboy.org',
             ],
             [
-                "domain" => "spamday.com"
+                'domain' => 'spamday.com',
             ],
             [
-                "domain" => "spamex.com"
+                'domain' => 'spamex.com',
             ],
             [
-                "domain" => "spamfree.eu"
+                'domain' => 'spamfree.eu',
             ],
             [
-                "domain" => "spamfree24.com"
+                'domain' => 'spamfree24.com',
             ],
             [
-                "domain" => "spamfree24.de"
+                'domain' => 'spamfree24.de',
             ],
             [
-                "domain" => "spamfree24.org"
+                'domain' => 'spamfree24.org',
             ],
             [
-                "domain" => "spamgoes.in"
+                'domain' => 'spamgoes.in',
             ],
             [
-                "domain" => "spamgourmet.com"
+                'domain' => 'spamgourmet.com',
             ],
             [
-                "domain" => "spamgourmet.net"
+                'domain' => 'spamgourmet.net',
             ],
             [
-                "domain" => "spamgourmet.org"
+                'domain' => 'spamgourmet.org',
             ],
             [
-                "domain" => "spamherelots.com"
+                'domain' => 'spamherelots.com',
             ],
             [
-                "domain" => "spamherelots.com"
+                'domain' => 'spamherelots.com',
             ],
             [
-                "domain" => "spamhereplease.com"
+                'domain' => 'spamhereplease.com',
             ],
             [
-                "domain" => "spamhereplease.com"
+                'domain' => 'spamhereplease.com',
             ],
             [
-                "domain" => "spamhole.com"
+                'domain' => 'spamhole.com',
             ],
             [
-                "domain" => "spamify.com"
+                'domain' => 'spamify.com',
             ],
             [
-                "domain" => "spaml.de"
+                'domain' => 'spaml.de',
             ],
             [
-                "domain" => "spammotel.com"
+                'domain' => 'spammotel.com',
             ],
             [
-                "domain" => "spamobox.com"
+                'domain' => 'spamobox.com',
             ],
             [
-                "domain" => "spamslicer.com"
+                'domain' => 'spamslicer.com',
             ],
             [
-                "domain" => "spamspot.com"
+                'domain' => 'spamspot.com',
             ],
             [
-                "domain" => "spamthis.co.uk"
+                'domain' => 'spamthis.co.uk',
             ],
             [
-                "domain" => "spamtroll.net"
+                'domain' => 'spamtroll.net',
             ],
             [
-                "domain" => "speed.1s.fr"
+                'domain' => 'speed.1s.fr',
             ],
             [
-                "domain" => "spoofmail.de"
+                'domain' => 'spoofmail.de',
             ],
             [
-                "domain" => "stuffmail.de"
+                'domain' => 'stuffmail.de',
             ],
             [
-                "domain" => "super-auswahl.de"
+                'domain' => 'super-auswahl.de',
             ],
             [
-                "domain" => "supergreatmail.com"
+                'domain' => 'supergreatmail.com',
             ],
             [
-                "domain" => "supermailer.jp"
+                'domain' => 'supermailer.jp',
             ],
             [
-                "domain" => "superrito.com"
+                'domain' => 'superrito.com',
             ],
             [
-                "domain" => "superstachel.de"
+                'domain' => 'superstachel.de',
             ],
             [
-                "domain" => "suremail.info"
+                'domain' => 'suremail.info',
             ],
             [
-                "domain" => "talkinator.com"
+                'domain' => 'talkinator.com',
             ],
             [
-                "domain" => "teewars.org"
+                'domain' => 'teewars.org',
             ],
             [
-                "domain" => "teleworm.com"
+                'domain' => 'teleworm.com',
             ],
             [
-                "domain" => "teleworm.us"
+                'domain' => 'teleworm.us',
             ],
             [
-                "domain" => "temp-mail.org"
+                'domain' => 'temp-mail.org',
             ],
             [
-                "domain" => "temp-mail.ru"
+                'domain' => 'temp-mail.ru',
             ],
             [
-                "domain" => "tempe-mail.com"
+                'domain' => 'tempe-mail.com',
             ],
             [
-                "domain" => "tempemail.co.za"
+                'domain' => 'tempemail.co.za',
             ],
             [
-                "domain" => "tempemail.com"
+                'domain' => 'tempemail.com',
             ],
             [
-                "domain" => "tempemail.net"
+                'domain' => 'tempemail.net',
             ],
             [
-                "domain" => "tempemail.net"
+                'domain' => 'tempemail.net',
             ],
             [
-                "domain" => "tempinbox.co.uk"
+                'domain' => 'tempinbox.co.uk',
             ],
             [
-                "domain" => "tempinbox.com"
+                'domain' => 'tempinbox.com',
             ],
             [
-                "domain" => "tempmail.eu"
+                'domain' => 'tempmail.eu',
             ],
             [
-                "domain" => "tempmaildemo.com"
+                'domain' => 'tempmaildemo.com',
             ],
             [
-                "domain" => "tempmailer.com"
+                'domain' => 'tempmailer.com',
             ],
             [
-                "domain" => "tempmailer.de"
+                'domain' => 'tempmailer.de',
             ],
             [
-                "domain" => "tempomail.fr"
+                'domain' => 'tempomail.fr',
             ],
             [
-                "domain" => "temporaryemail.net"
+                'domain' => 'temporaryemail.net',
             ],
             [
-                "domain" => "temporaryforwarding.com"
+                'domain' => 'temporaryforwarding.com',
             ],
             [
-                "domain" => "temporaryinbox.com"
+                'domain' => 'temporaryinbox.com',
             ],
             [
-                "domain" => "temporarymailaddress.com"
+                'domain' => 'temporarymailaddress.com',
             ],
             [
-                "domain" => "tempthe.net"
+                'domain' => 'tempthe.net',
             ],
             [
-                "domain" => "thankyou2010.com"
+                'domain' => 'thankyou2010.com',
             ],
             [
-                "domain" => "thc.st"
+                'domain' => 'thc.st',
             ],
             [
-                "domain" => "thelimestones.com"
+                'domain' => 'thelimestones.com',
             ],
             [
-                "domain" => "thisisnotmyrealemail.com"
+                'domain' => 'thisisnotmyrealemail.com',
             ],
             [
-                "domain" => "thismail.net"
+                'domain' => 'thismail.net',
             ],
             [
-                "domain" => "throwawayemailaddress.com"
+                'domain' => 'throwawayemailaddress.com',
             ],
             [
-                "domain" => "tilien.com"
+                'domain' => 'tilien.com',
             ],
             [
-                "domain" => "tittbit.in"
+                'domain' => 'tittbit.in',
             ],
             [
-                "domain" => "tizi.com"
+                'domain' => 'tizi.com',
             ],
             [
-                "domain" => "tmailinator.com"
+                'domain' => 'tmailinator.com',
             ],
             [
-                "domain" => "toomail.biz"
+                'domain' => 'toomail.biz',
             ],
             [
-                "domain" => "topranklist.de"
+                'domain' => 'topranklist.de',
             ],
             [
-                "domain" => "tradermail.info"
+                'domain' => 'tradermail.info',
             ],
             [
-                "domain" => "trash-mail.at"
+                'domain' => 'trash-mail.at',
             ],
             [
-                "domain" => "trash-mail.com"
+                'domain' => 'trash-mail.com',
             ],
             [
-                "domain" => "trash-mail.de"
+                'domain' => 'trash-mail.de',
             ],
             [
-                "domain" => "trash2009.com"
+                'domain' => 'trash2009.com',
             ],
             [
-                "domain" => "trashdevil.com"
+                'domain' => 'trashdevil.com',
             ],
             [
-                "domain" => "trashemail.de"
+                'domain' => 'trashemail.de',
             ],
             [
-                "domain" => "trashmail.at"
+                'domain' => 'trashmail.at',
             ],
             [
-                "domain" => "trashmail.com"
+                'domain' => 'trashmail.com',
             ],
             [
-                "domain" => "trashmail.de"
+                'domain' => 'trashmail.de',
             ],
             [
-                "domain" => "trashmail.me"
+                'domain' => 'trashmail.me',
             ],
             [
-                "domain" => "trashmail.net"
+                'domain' => 'trashmail.net',
             ],
             [
-                "domain" => "trashmail.org"
+                'domain' => 'trashmail.org',
             ],
             [
-                "domain" => "trashymail.com"
+                'domain' => 'trashymail.com',
             ],
             [
-                "domain" => "trialmail.de"
+                'domain' => 'trialmail.de',
             ],
             [
-                "domain" => "trillianpro.com"
+                'domain' => 'trillianpro.com',
             ],
             [
-                "domain" => "twinmail.de"
+                'domain' => 'twinmail.de',
             ],
             [
-                "domain" => "tyldd.com"
+                'domain' => 'tyldd.com',
             ],
             [
-                "domain" => "uggsrock.com"
+                'domain' => 'uggsrock.com',
             ],
             [
-                "domain" => "umail.net"
+                'domain' => 'umail.net',
             ],
             [
-                "domain" => "uroid.com"
+                'domain' => 'uroid.com',
             ],
             [
-                "domain" => "us.af"
+                'domain' => 'us.af',
             ],
             [
-                "domain" => "venompen.com"
+                'domain' => 'venompen.com',
             ],
             [
-                "domain" => "veryrealemail.com"
+                'domain' => 'veryrealemail.com',
             ],
             [
-                "domain" => "viditag.com"
+                'domain' => 'viditag.com',
             ],
             [
-                "domain" => "viralplays.com"
+                'domain' => 'viralplays.com',
             ],
             [
-                "domain" => "vpn.st"
+                'domain' => 'vpn.st',
             ],
             [
-                "domain" => "vsimcard.com"
+                'domain' => 'vsimcard.com',
             ],
             [
-                "domain" => "vubby.com"
+                'domain' => 'vubby.com',
             ],
             [
-                "domain" => "wasteland.rfc822.org"
+                'domain' => 'wasteland.rfc822.org',
             ],
             [
-                "domain" => "webemail.me"
+                'domain' => 'webemail.me',
             ],
             [
-                "domain" => "weg-werf-email.de"
+                'domain' => 'weg-werf-email.de',
             ],
             [
-                "domain" => "wegwerf-emails.de"
+                'domain' => 'wegwerf-emails.de',
             ],
             [
-                "domain" => "wegwerfadresse.de"
+                'domain' => 'wegwerfadresse.de',
             ],
             [
-                "domain" => "wegwerfemail.com"
+                'domain' => 'wegwerfemail.com',
             ],
             [
-                "domain" => "wegwerfemail.de"
+                'domain' => 'wegwerfemail.de',
             ],
             [
-                "domain" => "wegwerfmail.de"
+                'domain' => 'wegwerfmail.de',
             ],
             [
-                "domain" => "wegwerfmail.info"
+                'domain' => 'wegwerfmail.info',
             ],
             [
-                "domain" => "wegwerfmail.net"
+                'domain' => 'wegwerfmail.net',
             ],
             [
-                "domain" => "wegwerfmail.org"
+                'domain' => 'wegwerfmail.org',
             ],
             [
-                "domain" => "wh4f.org"
+                'domain' => 'wh4f.org',
             ],
             [
-                "domain" => "whyspam.me"
+                'domain' => 'whyspam.me',
             ],
             [
-                "domain" => "willhackforfood.biz"
+                'domain' => 'willhackforfood.biz',
             ],
             [
-                "domain" => "willselfdestruct.com"
+                'domain' => 'willselfdestruct.com',
             ],
             [
-                "domain" => "winemaven.info"
+                'domain' => 'winemaven.info',
             ],
             [
-                "domain" => "wronghead.com"
+                'domain' => 'wronghead.com',
             ],
             [
-                "domain" => "www.e4ward.com"
+                'domain' => 'www.e4ward.com',
             ],
             [
-                "domain" => "www.mailinator.com"
+                'domain' => 'www.mailinator.com',
             ],
             [
-                "domain" => "wwwnew.eu"
+                'domain' => 'wwwnew.eu',
             ],
             [
-                "domain" => "x.ip6.li"
+                'domain' => 'x.ip6.li',
             ],
             [
-                "domain" => "xagloo.com"
+                'domain' => 'xagloo.com',
             ],
             [
-                "domain" => "xemaps.com"
+                'domain' => 'xemaps.com',
             ],
             [
-                "domain" => "xents.com"
+                'domain' => 'xents.com',
             ],
             [
-                "domain" => "xmaily.com"
+                'domain' => 'xmaily.com',
             ],
             [
-                "domain" => "xoxy.net"
+                'domain' => 'xoxy.net',
             ],
             [
-                "domain" => "yep.it"
+                'domain' => 'yep.it',
             ],
             [
-                "domain" => "yogamaven.com"
+                'domain' => 'yogamaven.com',
             ],
             [
-                "domain" => "yopmail.com"
+                'domain' => 'yopmail.com',
             ],
             [
-                "domain" => "yopmail.fr"
+                'domain' => 'yopmail.fr',
             ],
             [
-                "domain" => "yopmail.net"
+                'domain' => 'yopmail.net',
             ],
             [
-                "domain" => "yourdomain.com"
+                'domain' => 'yourdomain.com',
             ],
             [
-                "domain" => "yuurok.com"
+                'domain' => 'yuurok.com',
             ],
             [
-                "domain" => "z1p.biz"
+                'domain' => 'z1p.biz',
             ],
             [
-                "domain" => "za.com"
+                'domain' => 'za.com',
             ],
             [
-                "domain" => "zehnminuten.de"
+                'domain' => 'zehnminuten.de',
             ],
             [
-                "domain" => "zehnminutenmail.de"
+                'domain' => 'zehnminutenmail.de',
             ],
             [
-                "domain" => "zippymail.info"
+                'domain' => 'zippymail.info',
             ],
             [
-                "domain" => "zoemail.net"
+                'domain' => 'zoemail.net',
             ],
             [
-                "domain" => "zomg.info"
-            ]
+                'domain' => 'zomg.info',
+            ],
         ];
 
         DisposalDomain::insert($disposalDomains);

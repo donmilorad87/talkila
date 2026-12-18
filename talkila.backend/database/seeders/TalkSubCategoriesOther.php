@@ -16,8 +16,8 @@ class TalkSubCategoriesOther extends Seeder
     {
         $subcategories = [
 
-            [	"talk_categories_id"=>"13",	"german"=>"Andere",	"english"=>"Other",	"croatian"=>"Ostalo",	],
-            [	"talk_categories_id"=>"14",	"german"=>"Andere",	"english"=>"Other",	"croatian"=>"Ostalo",	],
+            ['talk_categories_id' => '13',	'german' => 'Andere',	'english' => 'Other',	'croatian' => 'Ostalo'],
+            ['talk_categories_id' => '14',	'german' => 'Andere',	'english' => 'Other',	'croatian' => 'Ostalo'],
         ];
 
         TalkSubcategories::insert($subcategories);

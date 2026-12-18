@@ -6,6 +6,7 @@ namespace App\Virtual\Models;
  * @OA\Schema(
  *     title="BillingAddress",
  *     description="BillingAddress model",
+ *
  *     @OA\Xml(
  *         name="BillingAddress"
  *     )
@@ -21,7 +22,7 @@ class BillingAddress
      *     example=1
      * )
      *
-     * @var integer
+     * @var int
      */
     private $id;
 
@@ -36,7 +37,6 @@ class BillingAddress
      */
     public $street;
 
-
     /**
      * @OA\Property(
      *      title="Zip code",
@@ -47,7 +47,6 @@ class BillingAddress
      * @var string
      */
     public $zipcode;
-
 
     /**
      * @OA\Property(
@@ -60,7 +59,6 @@ class BillingAddress
      */
     public $city;
 
-
     /**
      * @OA\Property(
      *      title="Company name",
@@ -71,7 +69,6 @@ class BillingAddress
      * @var string
      */
     public $company_name;
-
 
     /**
      * @OA\Property(
@@ -84,7 +81,6 @@ class BillingAddress
      */
     public $tax_number;
 
-
     /**
      * @OA\Property(
      *      title="Email",
@@ -95,7 +91,6 @@ class BillingAddress
      * @var string
      */
     public $email;
-
 
     /**
      * @OA\Property(
@@ -108,7 +103,6 @@ class BillingAddress
      */
     public $tel_number;
 
-
     /**
      * @OA\Property(
      *      title="Vat Number",
@@ -120,7 +114,6 @@ class BillingAddress
      */
     public $vat;
 
-
     /**
      * @OA\Property(
      *      title="Country ID",
@@ -129,11 +122,9 @@ class BillingAddress
      *      example=1,
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $countries_id;
-
 
     /**
      * @OA\Property(
@@ -141,10 +132,9 @@ class BillingAddress
      *     description="Country model"
      * )
      *
-     * @var \App\Virtual\Models\Country
+     * @var Country
      */
     public $countries;
-
 
     /**
      * @OA\Property(
@@ -184,5 +174,4 @@ class BillingAddress
      * @var \DateTime
      */
     private $deleted_at;
-
 }

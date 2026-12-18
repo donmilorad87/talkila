@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreStaticProfessionRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $croatian;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $german;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $english;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $spanish;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $french;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreStaticProfessionRequest
      *
      * @var string
      */
-
     public $italien;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreStaticProfessionRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StoreStaticProfessionRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -150,10 +131,5 @@ class StoreStaticProfessionRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
 }

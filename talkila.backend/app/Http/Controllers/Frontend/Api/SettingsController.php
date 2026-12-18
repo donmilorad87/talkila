@@ -13,26 +13,24 @@ class SettingsController extends Controller
     public function editProfileName(Request $request)
     {
 
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileNameObject = new UserApiController();
+        $editProfileNameObject = new UserApiController;
         $editProfileName = $editProfileNameObject->editProfileName($request)->getData(true);
 
         return $editProfileName;
     }
 
-
-
     public function editProfileBiography(Request $request)
     {
 
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileBiographyObject = new UserApiController();
+        $editProfileBiographyObject = new UserApiController;
         $editProfileBiography = $editProfileBiographyObject->editProfileBiography($request)->getData(true);
 
         return $editProfileBiography;
@@ -40,11 +38,11 @@ class SettingsController extends Controller
 
     public function editProfileEmail(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileEmailObject = new UserApiController();
+        $editProfileEmailObject = new UserApiController;
         $editProfileEmail = $editProfileEmailObject->editProfileEmail($request)->getData(true);
 
         return $editProfileEmail;
@@ -52,11 +50,11 @@ class SettingsController extends Controller
 
     public function editProfilePassword(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfilePasswordObject = new UserApiController();
+        $editProfilePasswordObject = new UserApiController;
         $editProfilePassword = $editProfilePasswordObject->editProfilePassword($request)->getData(true);
 
         return $editProfilePassword;
@@ -64,11 +62,11 @@ class SettingsController extends Controller
 
     public function editProfileVideo(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileVideoObject = new UserApiController();
+        $editProfileVideoObject = new UserApiController;
         $editProfileVideo = $editProfileVideoObject->editProfileVideo($request)->getData(true);
 
         return $editProfileVideo;
@@ -76,11 +74,11 @@ class SettingsController extends Controller
 
     public function editProfilePrivateStatus(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfilePrivateStatusObject = new UserApiController();
+        $editProfilePrivateStatusObject = new UserApiController;
         $editProfilePrivateStatus = $editProfilePrivateStatusObject->editProfilePrivateStatus($request)->getData(true);
 
         return $editProfilePrivateStatus;
@@ -88,11 +86,11 @@ class SettingsController extends Controller
 
     public function getProfession(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $getProfessionObject = new StaticProfessionsApiController();
+        $getProfessionObject = new StaticProfessionsApiController;
         $getProfession = $getProfessionObject->getProfession($request)->getData(true);
 
         return $getProfession;
@@ -100,11 +98,11 @@ class SettingsController extends Controller
 
     public function userUpdateProfession(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileProfessionObject = new UserApiController();
+        $editProfileProfessionObject = new UserApiController;
         $editProfileProfession = $editProfileProfessionObject->editProfileProfession($request)->getData(true);
 
         return $editProfileProfession;
@@ -112,18 +110,17 @@ class SettingsController extends Controller
 
     public function profilCvs(Request $request)
     {
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        if(!$request->user()) {
+        if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $editProfileProfessionObject = new ProfilCvApiController();
+        $editProfileProfessionObject = new ProfilCvApiController;
         $editProfileProfession = $editProfileProfessionObject->editProfileCsvCompany($request)->getData(true);
 
         return $editProfileProfession;
     }
-
 }

@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateLanguagesProfilRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateLanguagesProfilRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateLanguagesProfilRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $level;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateLanguagesProfilRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateLanguagesProfilRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateLanguagesProfilRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -98,11 +88,9 @@ class UpdateLanguagesProfilRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -113,12 +101,7 @@ class UpdateLanguagesProfilRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $language_id;
-
-
-
-
 }

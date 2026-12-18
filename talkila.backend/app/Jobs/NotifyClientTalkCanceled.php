@@ -46,22 +46,15 @@ class NotifyClientTalkCanceled implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $clientId
-     * @param $bookingId
-     * @param $talkSupplier
-     * @param $talkName
-     * @param $talkDate
-     * @param $talkTime
      */
     public function __construct($clientId, $bookingId, $talkSupplier, $talkName, $talkDate, $talkTime)
     {
-        $this->clientId     = $clientId;
-        $this->bookingId    = $bookingId;
+        $this->clientId = $clientId;
+        $this->bookingId = $bookingId;
         $this->talkSupplier = $talkSupplier;
-        $this->talkName     = $talkName;
-        $this->talkDate     = $talkDate;
-        $this->talkTime     = $talkTime;
+        $this->talkName = $talkName;
+        $this->talkDate = $talkDate;
+        $this->talkTime = $talkTime;
     }
 
     /**
@@ -69,8 +62,7 @@ class NotifyClientTalkCanceled implements ShouldQueue
      *
      * @return void
      */
-    public
-    function handle()
+    public function handle()
     {
         // Query the User.
         $user = User::find($this->clientId);
@@ -81,19 +73,19 @@ class NotifyClientTalkCanceled implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->clientId,
+            'user_id' => $this->clientId,
             'notification_value' => $this->bookingId,
-            'type'               => __('NOTIFICATION_TALK_CANCELED_BY_SUPPLIER', [
+            'type' => __('NOTIFICATION_TALK_CANCELED_BY_SUPPLIER', [
                 'talkName' => $this->talkName,
             ]),
             'notification_title' => __('NOTIFICATION_TALK_CANCELED_BY_SUPPLIER_TITLE', [
                 'talkName' => $this->talkName,
             ]),
-            'notification_body'  => __('NOTIFICATION_TALK_CANCELED_BY_SUPPLIER_BODY', [
+            'notification_body' => __('NOTIFICATION_TALK_CANCELED_BY_SUPPLIER_BODY', [
                 'talkSupplier' => $this->talkSupplier,
-                'talkName'     => $this->talkName,
-                'talkDate'     => $this->talkDate,
-                'talkTime'     => $this->talkTime,
+                'talkName' => $this->talkName,
+                'talkDate' => $this->talkDate,
+                'talkTime' => $this->talkTime,
             ]),
         ];
 

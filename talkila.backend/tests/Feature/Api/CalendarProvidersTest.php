@@ -105,7 +105,7 @@ class CalendarProvidersTest extends TestCase
         $this->connect(['code' => 'ms-code', 'provider' => 'outlook'])->assertOk();
         $calendar = Calendar::where('calendar_id', 'cal-default')->firstOrFail();
 
-        (new CalendarController())->events(request(), $this->user->fresh(), $calendar);
+        (new CalendarController)->events(request(), $this->user->fresh(), $calendar);
 
         $events = Event::orderBy('event_id')->get()->keyBy('event_id');
         $this->assertSame(['Dentist', '2026-12-14 09:00:00', '2026-12-14 10:00:00', 0, 'confirmed'], [
@@ -123,7 +123,7 @@ class CalendarProvidersTest extends TestCase
         $this->connect(['code' => 'ms-code', 'provider' => 'outlook'])->assertOk();
         CalendarAccount::query()->update(['expires_at' => now()->subHour()]);
 
-        (new CalendarController())->events(request(), $this->user->fresh(), Calendar::where('calendar_id', 'cal-default')->firstOrFail());
+        (new CalendarController)->events(request(), $this->user->fresh(), Calendar::where('calendar_id', 'cal-default')->firstOrFail());
 
         Http::assertSent(fn ($request) => str_contains($request->url(), 'login.microsoftonline.com') && $request['grant_type'] === 'refresh_token');
         $this->assertTrue(CalendarAccount::firstOrFail()->expires_at > now());
@@ -141,18 +141,18 @@ class CalendarProvidersTest extends TestCase
         $this->assertSame(['/dav/pat%40yahoo.com/Calendar/Pat/' => 'Pat'], Calendar::pluck('name', 'calendar_id')->all()); // tasks list and the home collection are not calendars
         Http::assertSent(fn ($request) => $request->method() === 'PROPFIND'
             && $request->url() === 'https://caldav.calendar.yahoo.com/dav/pat%40yahoo.com/Calendar/'
-            && $request->hasHeader('Authorization', 'Basic ' . base64_encode('pat@yahoo.com:' . self::APP_PASSWORD)));
+            && $request->hasHeader('Authorization', 'Basic '.base64_encode('pat@yahoo.com:'.self::APP_PASSWORD)));
     }
 
     public function test_yahoo_calendar_folder_is_asked_from_the_server_for_accounts_with_a_non_yahoo_address(): void
     {
         $href = fn (string $property, string $path) => Http::response('<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><D:response><D:href>/x/</D:href>'
-            . "<D:propstat><D:prop><{$property}><D:href>{$path}</D:href></{$property}></D:prop></D:propstat></D:response></D:multistatus>", 207);
+            ."<D:propstat><D:prop><{$property}><D:href>{$path}</D:href></{$property}></D:prop></D:propstat></D:response></D:multistatus>", 207);
         Http::fake([
-            'caldav.calendar.yahoo.com/principals/'          => $href('D:current-user-principal', '/principals/users/pat99/'),
-            'caldav.calendar.yahoo.com/principals/users/*'   => $href('C:calendar-home-set', 'https://caldav.calendar.yahoo.com/dav/pat99/Calendar/'),
-            'caldav.calendar.yahoo.com/dav/pat99/Calendar/'  => Http::response('<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><D:response><D:href>/dav/pat99/Calendar/Main/</D:href>'
-                . '<D:propstat><D:prop><D:displayname>Main</D:displayname><D:resourcetype><D:collection/><C:calendar/></D:resourcetype></D:prop></D:propstat></D:response></D:multistatus>', 207),
+            'caldav.calendar.yahoo.com/principals/' => $href('D:current-user-principal', '/principals/users/pat99/'),
+            'caldav.calendar.yahoo.com/principals/users/*' => $href('C:calendar-home-set', 'https://caldav.calendar.yahoo.com/dav/pat99/Calendar/'),
+            'caldav.calendar.yahoo.com/dav/pat99/Calendar/' => Http::response('<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><D:response><D:href>/dav/pat99/Calendar/Main/</D:href>'
+                .'<D:propstat><D:prop><D:displayname>Main</D:displayname><D:resourcetype><D:collection/><C:calendar/></D:resourcetype></D:prop></D:propstat></D:response></D:multistatus>', 207),
             '*' => Http::response('', 404),
         ]);
 
@@ -181,13 +181,13 @@ class CalendarProvidersTest extends TestCase
 
     public function test_yahoo_events_are_read_over_caldav(): void
     {
-        $ics  = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:yh-1\r\nSUMMARY:Lunch\\, with Sam\r\nDTSTART;TZID=Europe/Belgrade:20261214T120000\r\nDTEND;TZID=Europe/Belgrade:20261214T130000\r\n"
-            . "BEGIN:VALARM\r\nUID:alarm\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR";
+        $ics = "BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:yh-1\r\nSUMMARY:Lunch\\, with Sam\r\nDTSTART;TZID=Europe/Belgrade:20261214T120000\r\nDTEND;TZID=Europe/Belgrade:20261214T130000\r\n"
+            ."BEGIN:VALARM\r\nUID:alarm\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR";
         $this->fakeYahoo(207, '<D:multistatus xmlns:D="DAV:" xmlns:C="urn:ietf:params:xml:ns:caldav"><D:response><D:href>/x.ics</D:href><D:propstat><D:prop>'
-            . '<C:calendar-data>' . htmlspecialchars($ics, ENT_XML1) . '</C:calendar-data></D:prop></D:propstat></D:response></D:multistatus>');
+            .'<C:calendar-data>'.htmlspecialchars($ics, ENT_XML1).'</C:calendar-data></D:prop></D:propstat></D:response></D:multistatus>');
         $this->connect(['provider' => 'yahoo', 'email' => 'pat@yahoo.com', 'app_password' => self::APP_PASSWORD])->assertOk();
 
-        (new CalendarController())->events(request(), $this->user->fresh(), Calendar::firstOrFail());
+        (new CalendarController)->events(request(), $this->user->fresh(), Calendar::firstOrFail());
 
         $event = Event::firstOrFail();
         $this->assertSame(['yh-1', 'Lunch, with Sam', '2026-12-14 11:00:00', '2026-12-14 12:00:00'], [$event->event_id, $event->name, (string) $event->start_time, (string) $event->end_time]);
@@ -197,10 +197,10 @@ class CalendarProvidersTest extends TestCase
     public function test_ics_parser_handles_utc_all_day_cancelled_recurring_and_folded_lines(): void
     {
         $ics = "BEGIN:VCALENDAR\r\n"
-            . "BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:Very long\r\n  title\r\nDTSTART:20261214T090000Z\r\nDTEND:20261214T100000Z\r\nEND:VEVENT\r\n"
-            . "BEGIN:VEVENT\r\nUID:b\r\nDTSTART;VALUE=DATE:20261215\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\n"
-            . "BEGIN:VEVENT\r\nUID:c\r\nRECURRENCE-ID:20261216T090000Z\r\nDTSTART:20261216T090000Z\r\nDTEND:20261216T093000Z\r\nEND:VEVENT\r\n"
-            . "END:VCALENDAR";
+            ."BEGIN:VEVENT\r\nUID:a\r\nSUMMARY:Very long\r\n  title\r\nDTSTART:20261214T090000Z\r\nDTEND:20261214T100000Z\r\nEND:VEVENT\r\n"
+            ."BEGIN:VEVENT\r\nUID:b\r\nDTSTART;VALUE=DATE:20261215\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\n"
+            ."BEGIN:VEVENT\r\nUID:c\r\nRECURRENCE-ID:20261216T090000Z\r\nDTSTART:20261216T090000Z\r\nDTEND:20261216T093000Z\r\nEND:VEVENT\r\n"
+            .'END:VCALENDAR';
 
         $events = YahooCalendar::parseEvents($ics);
 
@@ -284,7 +284,7 @@ class CalendarProvidersTest extends TestCase
 
         $outlook = $this->actingAs($this->user)->get('/jtc/add/calendar/addCalendarFromHome?provider=outlook');
         $this->assertStringStartsWith('https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?', $outlook->headers->get('Location'));
-        $this->assertStringContainsString('state=' . session('calendar_oauth_state'), $outlook->headers->get('Location'));
+        $this->assertStringContainsString('state='.session('calendar_oauth_state'), $outlook->headers->get('Location'));
         $this->assertStringContainsString('Calendars.ReadWrite', urldecode($outlook->headers->get('Location')));
     }
 

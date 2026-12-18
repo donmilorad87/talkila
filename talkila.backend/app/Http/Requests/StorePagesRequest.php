@@ -3,15 +3,12 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Models\Pages;
 
 /**
  * Class StorePagesRequest
- * @package App\Http\Requests
  */
 class StorePagesRequest extends FormRequest
 {
-
     /**
      * Determine if the user is authorized to make this request.
      *
@@ -30,10 +27,10 @@ class StorePagesRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'  => [
-                'nullable'
+            'title' => [
+                'nullable',
             ],
-            'slug'  => [
+            'slug' => [
                 'nullable',
             ],
         ];

@@ -11,24 +11,29 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Class BookingCancellationClient
- * @package App\Mail
  */
 class NewTalkCreated extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * @var
-     */
     public $language;
+
     public $email_mentor;
+
     public $talk_id;
+
     public $course_name;
+
     public $talk_description;
+
     public $talk_price;
+
     public $talk_duration;
+
     public $talk_type;
+
     public $talk_anonymous;
+
     public $talk_language;
 
     /**
@@ -38,16 +43,16 @@ class NewTalkCreated extends Mailable
      */
     public function __construct($language, $email_mentor, $talk_id, $course_name, $talk_description, $talk_price, $talk_duration, $talk_type, $talk_anonymous, $talk_language)
     {
-        $this->language         = $language;
-        $this->email_mentor     = $email_mentor;
-        $this->talk_id          = $talk_id;
-        $this->course_name      = $course_name;
+        $this->language = $language;
+        $this->email_mentor = $email_mentor;
+        $this->talk_id = $talk_id;
+        $this->course_name = $course_name;
         $this->talk_description = $talk_description;
-        $this->talk_price       = $talk_price;
-        $this->talk_duration    = $talk_duration;
-        $this->talk_type        = $talk_type;
-        $this->talk_anonymous   = $talk_anonymous;
-        $this->talk_language    = $talk_language;
+        $this->talk_price = $talk_price;
+        $this->talk_duration = $talk_duration;
+        $this->talk_type = $talk_type;
+        $this->talk_anonymous = $talk_anonymous;
+        $this->talk_language = $talk_language;
     }
 
     /**
@@ -62,7 +67,7 @@ class NewTalkCreated extends Mailable
 
         $name = 'Talkila';
 
-        $talkUrl = config('app.frontend_url') . '/?talk_created=' . $this->talk_id;
+        $talkUrl = config('app.frontend_url').'/?talk_created='.$this->talk_id;
 
         $message = $this->getMessage($talkUrl);
 
@@ -72,29 +77,29 @@ class NewTalkCreated extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'course_name'      => $this->course_name,
+                'course_name' => $this->course_name,
                 'talk_description' => $this->talk_description,
-                'talk_price'       => $this->talk_price,
-                'talk_duration'    => $this->talk_duration,
-                'talk_type'        => $this->talk_type,
-                'talk_anonymous'   => $this->talk_anonymous,
-                'talk_language'    => $this->talk_language,
-                'talkUrl'          => $talkUrl,
+                'talk_price' => $this->talk_price,
+                'talk_duration' => $this->talk_duration,
+                'talk_type' => $this->talk_type,
+                'talk_anonymous' => $this->talk_anonymous,
+                'talk_language' => $this->talk_language,
+                'talkUrl' => $talkUrl,
             ]);
     }
 
     public function getMessage($talkUrl = null)
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.new_talk_created', [
-            'course_name'      => $this->course_name,
+        $html = $markdown->render('emails.new_talk_created', [
+            'course_name' => $this->course_name,
             'talk_description' => $this->talk_description,
-            'talk_price'       => $this->talk_price,
-            'talk_duration'    => $this->talk_duration,
-            'talk_type'        => $this->talk_type,
-            'talk_anonymous'   => $this->talk_anonymous,
-            'talk_language'    => $this->talk_language,
-            'talkUrl'          => $talkUrl,
+            'talk_price' => $this->talk_price,
+            'talk_duration' => $this->talk_duration,
+            'talk_type' => $this->talk_type,
+            'talk_anonymous' => $this->talk_anonymous,
+            'talk_language' => $this->talk_language,
+            'talkUrl' => $talkUrl,
         ]);
 
         return $html;

@@ -3,19 +3,22 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use App\Models\User;
 use App\Scopes\UserApiScope;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\UserDontShowAgain
  *
  * @property int $id
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
  * @property int $dont_show_again_user_id
- * @property-read \App\Models\User $dont_show_again_user
- * @property-read \App\Models\User $user
+ * @property-read User $dont_show_again_user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain query()
@@ -25,6 +28,7 @@ use App\Scopes\UserApiScope;
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain whereUpdatedAt($value)
  * @method static \Illuminate\Database\Eloquent\Builder|UserDontShowAgain whereUserId($value)
+ *
  * @mixin \Eloquent
  */
 class UserDontShowAgain extends Models\UserDontShowAgain
@@ -34,7 +38,7 @@ class UserDontShowAgain extends Models\UserDontShowAgain
         parent::boot();
         $user = auth()->user();
 
-        if(!empty($user)) {
+        if (! empty($user)) {
             static::addGlobalScope(new UserApiScope);
 
             self::creating(function ($model) {

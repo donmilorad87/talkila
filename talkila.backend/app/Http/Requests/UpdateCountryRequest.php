@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Country;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateCountryRequest
- * @package App\Http\Requests
  */
 class UpdateCountryRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateCountryRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

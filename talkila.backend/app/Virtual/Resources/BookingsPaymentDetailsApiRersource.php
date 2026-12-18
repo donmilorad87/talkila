@@ -2,11 +2,14 @@
 
 namespace App\Virtual\Resources;
 
+use App\Virtual\Models\BookingsPaymentDetailsApi;
+
 /**
-* @OA\Schema(
-*     type="object",
-*     title="BookingsPaymentDetailsApiResource",
+ * @OA\Schema(
+ *     type="object",
+ *     title="BookingsPaymentDetailsApiResource",
  *     description="BookingsPaymentDetailsApi resource",
+ *
  *     @OA\Xml(
  *         name="BookingsPaymentDetailsApiResource"
  *     )
@@ -20,7 +23,7 @@ class BookingsPaymentDetailsApiResource
      *     description="Data wrapper"
      * )
      *
-     * @var \App\Virtual\Models\BookingsPaymentDetailsApi[]
+     * @var BookingsPaymentDetailsApi[]
      */
     private $data;
 }

@@ -23,15 +23,15 @@ class CountriesController extends Controller
 
         if ($request->ajax()) {
             $query = Country::query()->select(sprintf('%s.*', (new Country)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'country_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'country_delete';
                 $crudRoutePart = 'countries';
 
                 return view('partials.datatablesActions', compact(
@@ -44,25 +44,25 @@ class CountriesController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ?: "";
+                return $row->id ?: '';
             });
             $table->editColumn('name', function ($row) {
-                return $row->name ?: "";
+                return $row->name ?: '';
             });
             $table->editColumn('english', function ($row) {
-                return $row->english ?: "";
+                return $row->english ?: '';
             });
             $table->editColumn('short_code', function ($row) {
-                return $row->short_code ?: "";
+                return $row->short_code ?: '';
             });
             $table->editColumn('german', function ($row) {
-                return $row->german ?: "";
+                return $row->german ?: '';
             });
             $table->editColumn('croatian', function ($row) {
-                return $row->croatian ?: "";
+                return $row->croatian ?: '';
             });
             $table->editColumn('polish', function ($row) {
-                return $row->polish ?: "";
+                return $row->polish ?: '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);
@@ -72,7 +72,6 @@ class CountriesController extends Controller
 
         return view('admin.countries.index');
     }
-
 
     // TODO
     public function create()

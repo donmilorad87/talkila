@@ -3,7 +3,7 @@
 export function mobileMenu() {
 
     if (document.getElementsByClassName('mobileNav')[0]) {
-        var mobileNavElement = document.getElementsByClassName('mobileNav')[0]
+        const mobileNavElement = document.getElementsByClassName('mobileNav')[0]
         if (document.getElementsByClassName('ptbo')[0] && window.scrollY > 150) {
             mobileNavElement.style.cssText = 'height:calc(100% - 84px);top:84px;'
         } else {
@@ -23,14 +23,14 @@ export function mobileMenu() {
                         document.getElementsByClassName('langCont')[0].style.right = '36px'
                     }
 
-                    let appendStyle = document.createElement('div')
+                    const appendStyle = document.createElement('div')
                     appendStyle.id = 'appendStyle'
                     appendStyle.innerHTML = '<style>.menuIcon:before{transform: translateY(6px) rotate(135deg)!important;}.menuIcon:after{transform: translateY(-6px) rotate(-135deg)!important;}.menuIcon div{transform: scale(0)!important;}</style>'
 
                     document.body.insertBefore(appendStyle, document.body.firstChild)
 
                     if (!document.getElementsByClassName('menuBackgroundMobile')[0]) {
-                        let menuBackground = document.createElement('div')
+                        const menuBackground = document.createElement('div')
                         menuBackground.setAttribute('class', 'menuBackgroundMobile')
 
                         document.getElementsByClassName('mHeader')[0].append(menuBackground)

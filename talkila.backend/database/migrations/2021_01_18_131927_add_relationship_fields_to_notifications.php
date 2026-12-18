@@ -17,5 +17,4 @@ class AddRelationshipFieldsToNotifications extends Migration
             $table->foreign('users_id', 'user_fk_1883283')->references('id')->on('users');
         });
     }
-
 }

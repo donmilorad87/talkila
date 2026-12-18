@@ -18,7 +18,6 @@ use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\LanguagesController;
 use App\Http\Controllers\Admin\LanguagesProfilController;
 use App\Http\Controllers\Admin\PageController;
-use App\Http\Controllers\Admin\PayoutController;
 use App\Http\Controllers\Admin\PayoutsController;
 use App\Http\Controllers\Admin\PayoutsMethodsController;
 use App\Http\Controllers\Admin\PermissionsController;
@@ -136,8 +135,8 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::resource('static-professions', StaticProfessionsController::class);
 
     // Static Reviews
-//    Route::delete('static-reviews/destroy', 'StaticReviewsController@massDestroy')->name('static-reviews.massDestroy');
-//    Route::resource('static-reviews', 'StaticReviewsController');
+    //    Route::delete('static-reviews/destroy', 'StaticReviewsController@massDestroy')->name('static-reviews.massDestroy');
+    //    Route::resource('static-reviews', 'StaticReviewsController');
 
     // Static Forbidden Names
     Route::delete('static-forbidden-names/destroy', [StaticForbiddenNamesController::class, 'massDestroy'])->name('static-forbidden-names.massDestroy');
@@ -333,7 +332,7 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::resource('user-bookmarked-talks', UserBookmarkedTalksController::class);
     Route::get('user-booked-talks/{id}', [UserBookmarkedTalksController::class, 'userBookmarkedTalks'])->name('user-booked-talks.userBookmarkedTalks');
 
-    //User Verification
+    // User Verification
     Route::get('profile-verifications', [ProfileVerificationController::class, 'index'])->name('profile-verifications.index');
     Route::get('profile-verifications/{id}', [ProfileVerificationController::class, 'show'])->name('profile-verifications.show');
     Route::post('profile-verifications/approve', [ProfileVerificationController::class, 'approveProfile'])->name('profile-verifications.approve');

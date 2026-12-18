@@ -12,12 +12,10 @@ class CompleteJTCStepRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
-        Log::notice("\n\n" . '::JoinTheClubApiController::joinTheClubComplete::$request');
+        Log::notice("\n\n".'::JoinTheClubApiController::joinTheClubComplete::$request');
         Log::notice(json_encode($this->all()));
 
         return auth()->check();
@@ -25,8 +23,6 @@ class CompleteJTCStepRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
@@ -52,7 +48,6 @@ class CompleteJTCStepRequest extends FormRequest
     /**
      * Handle a failed validation attempt.
      *
-     * @param  Validator  $validator
      *
      * @return void
      *
@@ -64,7 +59,7 @@ class CompleteJTCStepRequest extends FormRequest
             response()->json([
                 'success' => false,
                 'message' => __('REQUEST_FAILED'),
-                'errors'  => $validator->errors(),
+                'errors' => $validator->errors(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY)
         );
     }

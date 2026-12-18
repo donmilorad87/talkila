@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="TalkSubcategories",
  *     description="TalkSubcategories - model",
+ *
  *     @OA\Xml(
  *         name="TalkSubcategories"
  *     )
  * )
  */
-
 class TalkSubcategories
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - bigint",
@@ -26,11 +27,9 @@ class TalkSubcategories
      *
      * @var bigint
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="croatian",
      *      description="croatian - string",
@@ -40,11 +39,9 @@ class TalkSubcategories
      *
      * @var string
      */
-
     public $croatian;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="german",
      *      description="german - string",
@@ -54,11 +51,9 @@ class TalkSubcategories
      *
      * @var string
      */
-
     public $german;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="english",
      *      description="english - string",
@@ -68,11 +63,9 @@ class TalkSubcategories
      *
      * @var string
      */
-
     public $english;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -83,11 +76,9 @@ class TalkSubcategories
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -98,11 +89,9 @@ class TalkSubcategories
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -113,11 +102,9 @@ class TalkSubcategories
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="Talk_categories_id",
      *      description="Talk_categories_id - int",
@@ -126,10 +113,7 @@ class TalkSubcategories
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $Talk_categories_id;
-
-
 }

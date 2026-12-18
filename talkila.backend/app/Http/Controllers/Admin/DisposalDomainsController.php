@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\DisposalDomain;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\MassDestroyDisposalDomainRequest;
 use App\Http\Requests\StoreDisposalDomainRequest;
 use App\Http\Requests\UpdateDisposalDomainRequest;
+use App\Models\DisposalDomain;
 use Gate;
-use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class DisposalDomainsController extends Controller

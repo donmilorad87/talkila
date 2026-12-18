@@ -36,11 +36,6 @@ class NotifyClientHardRefund implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $clientId
-     * @param $talkName
-     * @param $talkDate
-     * @param $talkTime
      */
     public function __construct($clientId, $talkName, $talkDate, $talkTime)
     {
@@ -66,11 +61,11 @@ class NotifyClientHardRefund implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->clientId,
+            'user_id' => $this->clientId,
             'notification_value' => $this->clientId,
-            'type'               => 'NOTIFICATION_CLIENT_HARD_REFUND',
+            'type' => 'NOTIFICATION_CLIENT_HARD_REFUND',
             'notification_title' => __('NOTIFICATION_CLIENT_HARD_REFUND_TITLE'),
-            'notification_body'  => __('NOTIFICATION_CLIENT_HARD_REFUND_BODY', [
+            'notification_body' => __('NOTIFICATION_CLIENT_HARD_REFUND_BODY', [
                 'talkName' => $this->talkName,
                 'talkDate' => $this->talkDate,
                 'talkTime' => $this->talkTime,

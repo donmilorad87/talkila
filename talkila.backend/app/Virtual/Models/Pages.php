@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Pages",
  *     description="Pages - model",
+ *
  *     @OA\Xml(
  *         name="Pages"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Pages
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Pages
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class Pages
      *
      * @var string
      */
-
     public $title;
-
 
     /**
      * @OA\Property(
@@ -56,9 +53,7 @@ class Pages
      *
      * @var string
      */
-
     public $slug;
-
 
     /**
      * @OA\Property(
@@ -69,11 +64,9 @@ class Pages
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $bg_img;
-
 
     /**
      * @OA\Property(
@@ -84,11 +77,9 @@ class Pages
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $show_contact;
-
 
     /**
      * @OA\Property(
@@ -100,9 +91,7 @@ class Pages
      *
      * @var string
      */
-
     public $body;
-
 
     /**
      * @OA\Property(
@@ -114,9 +103,7 @@ class Pages
      *
      * @var string
      */
-
     public $meta_data;
-
 
     /**
      * @OA\Property(
@@ -128,9 +115,7 @@ class Pages
      *
      * @var string
      */
-
     public $template;
-
 
     /**
      * @OA\Property(
@@ -141,11 +126,9 @@ class Pages
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -156,11 +139,9 @@ class Pages
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -171,10 +152,7 @@ class Pages
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
-
 }

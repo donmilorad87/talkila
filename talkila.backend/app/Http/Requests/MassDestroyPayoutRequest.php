@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Payout;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyPayoutRequest
- * @package App\Http\Requests
  */
 class MassDestroyPayoutRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyPayoutRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:payouts,id',
         ];
     }

@@ -1,22 +1,20 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="BookingsPaymentDetailsApi",
  *     description="BookingsPaymentDetailsApi - model",
+ *
  *     @OA\Xml(
  *         name="BookingsPaymentDetailsApi"
  *     )
  * )
  */
-
 class BookingsPaymentDetailsApi
 {
-// Swagger Deffinition
-
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -27,11 +25,9 @@ class BookingsPaymentDetailsApi
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $booking_id;
-
 
     /**
      * @OA\Property(
@@ -42,7 +38,6 @@ class BookingsPaymentDetailsApi
      *
      * @var App\Models\Booking
      */
-
     public $booking;
 
     /**
@@ -54,11 +49,9 @@ class BookingsPaymentDetailsApi
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $status;
-
 
     /**
      * @OA\Property(
@@ -70,9 +63,7 @@ class BookingsPaymentDetailsApi
      *
      * @var string
      */
-
     public $payment_reference;
-
 
     /**
      * @OA\Property(
@@ -85,9 +76,7 @@ class BookingsPaymentDetailsApi
      *
      * @var number
      */
-
     public $amount_value;
-
 
     /**
      * @OA\Property(
@@ -99,10 +88,7 @@ class BookingsPaymentDetailsApi
      *
      * @var string
      */
-
     public $amount_currency;
-
-
 
     /**
      * @OA\Property(
@@ -115,7 +101,6 @@ class BookingsPaymentDetailsApi
      *
      * @var \DateTime
      */
-
     public $creation_date;
 
     /**
@@ -129,9 +114,7 @@ class BookingsPaymentDetailsApi
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -144,9 +127,7 @@ class BookingsPaymentDetailsApi
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -159,8 +140,5 @@ class BookingsPaymentDetailsApi
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

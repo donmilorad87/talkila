@@ -9,6 +9,7 @@ use App\Virtual\Models\DisposalEmail;
  *     type="object",
  *     title="DisposalEmailResource",
  *     description="DisposalEmail resource",
+ *
  *     @OA\Xml(
  *         name="DisposalEmailResource"
  *     )

@@ -11,17 +11,18 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * App\Models\EmailHistoriesLog
  *
- * @property int                    $id
- * @property int                    $from_user
- * @property int                    $to_user
- * @property string                 $subject
- * @property string                 $message
- * @property string                 $template_id
- * @property string                 $created_at
- * @property string                 $updated_at
- * @property string                 $deleted_at
+ * @property int $id
+ * @property int $from_user
+ * @property int $to_user
+ * @property string $subject
+ * @property string $message
+ * @property string $template_id
+ * @property string $created_at
+ * @property string $updated_at
+ * @property string $deleted_at
  * @property \App\EmailHistoriesLog $emailHistoriesLog
- * @property-read \App\Models\User  $user
+ * @property-read User  $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog newQuery()
  * @method static \Illuminate\Database\Query\Builder|EmailHistoriesLog onlyTrashed()
@@ -37,11 +38,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|EmailHistoriesLog whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|EmailHistoriesLog withTrashed()
  * @method static \Illuminate\Database\Query\Builder|EmailHistoriesLog withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class EmailHistoriesLog extends Model
 {
-    use SoftDeletes, Auditable, Serializable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'email_histories_log';
 
@@ -68,8 +70,6 @@ class EmailHistoriesLog extends Model
 
     /**
      * User that sent the email.
-     *
-     * @return BelongsTo
      */
     public function sender(): BelongsTo
     {
@@ -78,12 +78,10 @@ class EmailHistoriesLog extends Model
 
     /**
      * User that sent email is sent to.
-     *
-     * @return BelongsTo
      */
     public function receiver(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'to_user','email');
+        return $this->belongsTo(User::class, 'to_user', 'email');
     }
 
     /* Accessors/Mutators
@@ -91,8 +89,6 @@ class EmailHistoriesLog extends Model
 
     /**
      * Determine whether a string is an HTML.
-     *
-     * @return bool
      */
     public function getIsHTMLAttribute(): bool
     {

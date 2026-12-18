@@ -52,20 +52,12 @@ class NotifyTeacherTalkPostpond implements ShouldQueue
 
     /**
      * Create a new job instance.
-     *
-     * @param $supplierId
-     * @param $bookingId
-     * @param $talkName
-     * @param $talkDateOld
-     * @param $talkTimeOld
-     * @param $talkDateNew
-     * @param $talkTimeNew
      */
     public function __construct($supplierId, $bookingId, $talkName, $talkDateOld, $talkTimeOld, $talkDateNew, $talkTimeNew)
     {
-        $this->supplierId  = $supplierId;
-        $this->bookingId   = $bookingId;
-        $this->talkName    = $talkName;
+        $this->supplierId = $supplierId;
+        $this->bookingId = $bookingId;
+        $this->talkName = $talkName;
         $this->talkDateOld = $talkDateOld;
         $this->talkTimeOld = $talkTimeOld;
         $this->talkDateNew = $talkDateNew;
@@ -88,16 +80,16 @@ class NotifyTeacherTalkPostpond implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->supplierId,
+            'user_id' => $this->supplierId,
             'notification_value' => $this->bookingId,
-            'action'             => Notifications::VALUE['booking_postponed'],
-            'type'               => __('NOTIFICATION_TALK_POSTPONED_BY_CLIENT', [
+            'action' => Notifications::VALUE['booking_postponed'],
+            'type' => __('NOTIFICATION_TALK_POSTPONED_BY_CLIENT', [
                 'talkName' => $this->talkName,
             ]),
             'notification_title' => __('NOTIFICATION_TALK_POSTPONED_BY_CLIENT_TITLE', [
                 'talkName' => $this->talkName,
             ]),
-            'notification_body'  => __('NOTIFICATION_TALK_POSTPONED_BY_CLIENT_BODY', [
+            'notification_body' => __('NOTIFICATION_TALK_POSTPONED_BY_CLIENT_BODY', [
                 'talkDateOld' => $this->talkDateOld,
                 'talkTimeOld' => $this->talkTimeOld,
                 'talkDateNew' => $this->talkDateNew,

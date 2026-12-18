@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreUserVerificationRequestsRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -28,11 +25,9 @@ class StoreUserVerificationRequestsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var string
      */
-
     public $name;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var string
      */
-
     public $image;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $request_date;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $approve_date;
-
 
     /**
      * @OA\Property(
@@ -103,11 +90,9 @@ class StoreUserVerificationRequestsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $status;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,7 @@ class StoreUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -150,10 +131,5 @@ class StoreUserVerificationRequestsRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
-
 }

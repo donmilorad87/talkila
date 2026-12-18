@@ -12,8 +12,6 @@ class PayoutPaymentRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
     public function authorize(): bool
     {
@@ -24,13 +22,11 @@ class PayoutPaymentRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
     public function rules(): array
     {
         return [
-            'paid_with'        => ['required', Rule::in(Payout::PAID_WITH['sepa'], Payout::PAID_WITH['paypal'])],
+            'paid_with' => ['required', Rule::in(Payout::PAID_WITH['sepa'], Payout::PAID_WITH['paypal'])],
             'transferred_date' => ['required', 'date'],
         ];
     }

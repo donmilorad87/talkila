@@ -1,10 +1,11 @@
 <?php
 
-/** @var \Illuminate\Database\Eloquent\Factory $factory */
+/** @var Factory $factory */
 
-use App\Models\UserFollowed;
 use App\Models\User;
+use App\Models\UserFollowed;
 use Faker\Generator as Faker;
+use Illuminate\Database\Eloquent\Factory;
 
 $factory->define(UserFollowed::class, function (Faker $faker) use ($factory) {
     return [

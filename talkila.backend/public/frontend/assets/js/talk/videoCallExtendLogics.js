@@ -1,5 +1,5 @@
-let extendThisCallLi = document.getElementById("extendThisCallLi")
-let videoCta = document.getElementsByClassName('video-cta')[0]
+const extendThisCallLi = document.getElementById("extendThisCallLi")
+const videoCta = document.getElementsByClassName('video-cta')[0]
 
 function startTimer2(){
 
@@ -52,19 +52,19 @@ function startTimer2(){
 
 function startTimer(){
 
-    let d = new Date()
+    const d = new Date()
 
     function addMinutes(date, minutes) {
         return new Date(date.getTime() + minutes*60000);
     }
 
-    let dd = addMinutes(d,3)
+    const dd = addMinutes(d,3)
 
     const finaleDate = dd.getTime();
 
     const timer = () =>{
         const now = new Date().getTime()
-        let diff = finaleDate - now;
+        const diff = finaleDate - now;
         // Showing the alert when the counter time finishes.
         if(diff < 0){
             document.querySelector('.alert').style.display = 'block'

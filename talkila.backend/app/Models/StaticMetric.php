@@ -3,9 +3,10 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\StaticMetric
@@ -21,11 +22,12 @@ use \DateTimeInterface;
  * @property int|null $visited_user_profils_per_day
  * @property int|null $dont_show_again
  * @property int|null $visited
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $user
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric newQuery()
  * @method static \Illuminate\Database\Query\Builder|StaticMetric onlyTrashed()
@@ -47,11 +49,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticMetric whereVisitedUserProfilsPerDay($value)
  * @method static \Illuminate\Database\Query\Builder|StaticMetric withTrashed()
  * @method static \Illuminate\Database\Query\Builder|StaticMetric withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class StaticMetric extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'static_metrics';
 

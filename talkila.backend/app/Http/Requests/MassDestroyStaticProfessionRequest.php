@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticProfession;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyStaticProfessionRequest
- * @package App\Http\Requests
  */
 class MassDestroyStaticProfessionRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyStaticProfessionRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:static_professions,id',
         ];
     }

@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\StaticProfession
@@ -17,11 +19,12 @@ use \DateTimeInterface;
  * @property string|null $spanish
  * @property string|null $french
  * @property string|null $italien
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\ProfilCv[] $professionProfilCvs
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|ProfilCv[] $professionProfilCvs
  * @property-read int|null $profession_profil_cvs_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession newQuery()
  * @method static \Illuminate\Database\Query\Builder|StaticProfession onlyTrashed()
@@ -38,11 +41,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticProfession whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|StaticProfession withTrashed()
  * @method static \Illuminate\Database\Query\Builder|StaticProfession withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class StaticProfession extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'static_professions';
 
@@ -64,12 +68,12 @@ class StaticProfession extends Model
         'deleted_at',
     ];
 
-     public const DATABASE_LANGUAGE = [
+    public const DATABASE_LANGUAGE = [
         'de' => 'german',
         'en' => 'english',
         'hr' => 'croatian',
-        'pl' => 'polish'
-     ];
+        'pl' => 'polish',
+    ];
 
     protected function serializeDate(DateTimeInterface $date)
     {

@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserDontShowAgain;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyUserDontShowAgainRequest
- * @package App\Http\Requests
  */
 class MassDestroyUserDontShowAgainRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyUserDontShowAgainRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:user_dont_show_agains,id',
         ];
     }

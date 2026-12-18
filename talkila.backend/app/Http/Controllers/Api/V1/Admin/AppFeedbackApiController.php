@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
 use App\ModelsApi\AppFeedback;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -12,7 +13,6 @@ use Illuminate\Support\Facades\Mail;
 
 /**
  * Class FeedbackApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 
 /**
@@ -71,84 +71,83 @@ use Illuminate\Support\Facades\Mail;
 class AppFeedbackApiController extends Controller
 {
     /**
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function appFeedback(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::AppFeedbackApiControllerA::appFeedback::$request');
+            Log::notice("\n\n".'::AppFeedbackApiControllerA::appFeedback::$request');
             Log::notice($request->all());
 
             $appFeedback = AppFeedback::query()->select('rating', 'comment')
-                                               ->where('state', AppFeedback::STATE['active'])
-                                               ->first();
+                ->where('state', AppFeedback::STATE['active'])
+                ->first();
 
             if (empty($appFeedback)) {
                 $response = response()->json([
-                    'message'   => 'There is no feedback for application',
-                    'success'   => true
+                    'message' => 'There is no feedback for application',
+                    'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::AppFeedbackApiControllerA::appFeedback::$response');
+                Log::notice("\n\n".'::AppFeedbackApiControllerA::appFeedback::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => $appFeedback->toArray(),
+                'data' => $appFeedback->toArray(),
                 'message' => 'Application feedback.',
-                'success' => true
+                'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::AppFeedbackApiControllerA::appFeedback::$response');
+            Log::notice("\n\n".'::AppFeedbackApiControllerA::appFeedback::$response');
             Log::notice($response);
 
             return $response;
 
         } catch (\Exception $exception) {
-            Log::notice(self::class.'::'. __FUNCTION__ .' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2000, self::class, __FUNCTION__);
 
             return response()->json([
                 'message' => 'Error: '.Handler::TYPE_EXCEPTION_2000,
-                'success' => false
+                'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
+     *
      * @throws \Throwable
      */
     public function sendFeedback(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::AppFeedbackApiControllerA::sendFeedback::$request');
+            Log::notice("\n\n".'::AppFeedbackApiControllerA::sendFeedback::$request');
             Log::notice($request->all());
 
-            $user       = $request->user();
-            $rating     = $request->input('rating');
-            $comment    = $request->input('comment');
+            $user = $request->user();
+            $rating = $request->input('rating');
+            $comment = $request->input('comment');
             $dataErrors = [];
 
-            if(!isset($rating) || (!is_numeric($rating) && isset($rating))) {
+            if (! isset($rating) || (! is_numeric($rating) && isset($rating))) {
                 $dataErrors['rating'] = [
-                    __('ATTRIBUTE_REQUIRED', ['attribute' => 'rating'])
+                    __('ATTRIBUTE_REQUIRED', ['attribute' => 'rating']),
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
-                    'errors'    => $dataErrors,
-                    'message'   => __('REQUIRED_FIELDS'),
-                    'success'   => false
+                    'errors' => $dataErrors,
+                    'message' => __('REQUIRED_FIELDS'),
+                    'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::AppFeedbackApiControllerA::sendFeedback::$response');
+                Log::notice("\n\n".'::AppFeedbackApiControllerA::sendFeedback::$response');
                 Log::notice($response);
 
                 return $response;
@@ -157,8 +156,8 @@ class AppFeedbackApiController extends Controller
 
             $appFeedback = AppFeedback::query()->where('state', AppFeedback::STATE['active'])->first();
 
-            if (!empty($appFeedback)) {
-                $appFeedback->update(['state' =>  AppFeedback::STATE['inactive']]);
+            if (! empty($appFeedback)) {
+                $appFeedback->update(['state' => AppFeedback::STATE['inactive']]);
             }
 
             AppFeedback::query()->create($request->all());
@@ -167,10 +166,10 @@ class AppFeedbackApiController extends Controller
 
             $response = response()->json([
                 'message' => 'Successfully sent feedback of application.',
-                'success' => true
+                'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::AppFeedbackApiControllerA::sendFeedback::$response');
+            Log::notice("\n\n".'::AppFeedbackApiControllerA::sendFeedback::$response');
             Log::notice($response);
 
             DB::commit();
@@ -179,13 +178,13 @@ class AppFeedbackApiController extends Controller
 
         } catch (\Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class.'::'. __FUNCTION__ .' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2001, self::class, __FUNCTION__);
 
             return response()->json([
                 'message' => 'Error: '.Handler::TYPE_EXCEPTION_2001,
-                'success' => false
+                'success' => false,
             ], 500);
         }
     }

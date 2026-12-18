@@ -14,10 +14,15 @@ class EmailVerification extends Mailable
     use Queueable, SerializesModels;
 
     public $language;
+
     public $requested_email;
+
     public $name;
+
     public $my_url;
+
     public $verificationMessage;
+
     public $created_request_at;
 
     /**
@@ -27,12 +32,12 @@ class EmailVerification extends Mailable
      */
     public function __construct($language, $requested_email, $name, $my_url, $verificationMessage, $created_request_at)
     {
-        $this->language            = $language;
-        $this->requested_email     = $requested_email;
-        $this->name                = $name;
-        $this->my_url              = $my_url;
+        $this->language = $language;
+        $this->requested_email = $requested_email;
+        $this->name = $name;
+        $this->my_url = $my_url;
         $this->verificationMessage = $verificationMessage;
-        $this->created_request_at  = $created_request_at;
+        $this->created_request_at = $created_request_at;
     }
 
     /**
@@ -44,7 +49,7 @@ class EmailVerification extends Mailable
     {
         $address = 'mail@talkila.com';
         $subject = __('NEW_EMAIL_VERIFICATION_SUBJECT');
-        $name    = 'Talkila';
+        $name = 'Talkila';
         $message = $this->getMessage();
 
         EmailHistoriesLogController::createHistoryEmailLog($this->requested_email, $subject, $message);
@@ -53,25 +58,25 @@ class EmailVerification extends Mailable
             ->from($address, $name)
             ->subject($subject)
             ->with([
-                'language'            => $this->language,
-                'requested_email'     => $this->requested_email,
-                'name'                => $this->name,
-                'my_url'              => $this->my_url,
+                'language' => $this->language,
+                'requested_email' => $this->requested_email,
+                'name' => $this->name,
+                'my_url' => $this->my_url,
                 'verificationMessage' => $this->verificationMessage,
-                'created_request_at'  => $this->created_request_at,
+                'created_request_at' => $this->created_request_at,
             ]);
     }
 
     public function getMessage()
     {
         $markdown = Container::getInstance()->make(Markdown::class);
-        $html     = $markdown->render('emails.new_email_verification', [
-            'language'            => $this->language,
-            'requested_email'     => $this->requested_email,
-            'name'                => $this->name,
-            'my_url'              => $this->my_url,
+        $html = $markdown->render('emails.new_email_verification', [
+            'language' => $this->language,
+            'requested_email' => $this->requested_email,
+            'name' => $this->name,
+            'my_url' => $this->my_url,
             'verificationMessage' => $this->verificationMessage,
-            'created_request_at'  => $this->created_request_at,
+            'created_request_at' => $this->created_request_at,
         ]);
 
         return $html;

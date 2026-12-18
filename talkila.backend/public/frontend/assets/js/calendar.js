@@ -1,25 +1,25 @@
-let today = new Date();
+const today = new Date();
 let currentMonth = today.getMonth();
 let currentYear = today.getFullYear();
-let selectYear = document.getElementById("year");
-let selectMonth = document.getElementById("month");
-let monthHeader = document.getElementById("monthHeader");
-let yearHeader = document.getElementById("yearHeader");
-let nextBtn = document.getElementById("next");
-let previousBtn = document.getElementById("previous");
-let datePicked = document.getElementById("date-picked");
-let todayReset = document.getElementById('todays')
+const selectYear = document.getElementById("year");
+const selectMonth = document.getElementById("month");
+const monthHeader = document.getElementById("monthHeader");
+const yearHeader = document.getElementById("yearHeader");
+const nextBtn = document.getElementById("next");
+const previousBtn = document.getElementById("previous");
+const datePicked = document.getElementById("date-picked");
+const todayReset = document.getElementById('todays')
 let months = "";
 let days = "";
 var monthsArr = localizationJson.monthNames
-let daysArr = localizationJson.weekDays
+const daysArr = localizationJson.weekDays
 let sevenDayHelper = 0;
-let bookingsList = document.getElementById("userBookingsList") ? JSON.parse(document.getElementById("userBookingsList").value) : false
-let bookingArray = bookingsList.bookings;
+const bookingsList = document.getElementById("userBookingsList") ? JSON.parse(document.getElementById("userBookingsList").value) : false
+const bookingArray = bookingsList.bookings;
 months = monthsArr;
 days = daysArr;
 
-let tableHeaderMonth = document.getElementById("thead-month");
+const tableHeaderMonth = document.getElementById("thead-month");
 let dataHead = "<tr>";
 let startDay = "";
 let newTeacherAvailabilityDatesTime
@@ -40,11 +40,11 @@ tableHeaderMonth.innerHTML = dataHead
 if (document.body.className !== "booking") {
 
 
-    let splitter2 = newTeacherAvailabilityDatesTime.availabilities[0].date.split('-')
+    const splitter2 = newTeacherAvailabilityDatesTime.availabilities[0].date.split('-')
 
     showCalendar((parseInt(splitter2[1]) - 1), splitter2[0])
 
-    let dates = document.getElementById('calendar-body').getElementsByTagName('td')
+    const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
     for (let i = 0; i < dates.length; i++) {
         if (dates[i].dataset.date == splitter2[2]) {
@@ -53,14 +53,14 @@ if (document.body.className !== "booking") {
     }
 
 } else {
-    let obj2 = JSON.parse(document.getElementById('userBookingsList').value.trim())
+    const obj2 = JSON.parse(document.getElementById('userBookingsList').value.trim())
 
     if (obj2 && obj2.first_upcoming_booking && Object.keys(obj2.first_upcoming_booking).length > 0) {
-        let daterr = Object.keys(obj2.first_upcoming_booking)[0]
-        let deter = daterr.split('-')
+        const daterr = Object.keys(obj2.first_upcoming_booking)[0]
+        const deter = daterr.split('-')
 
         showCalendar((parseInt(deter[1]) - 1), deter[0])
-        let dates = document.getElementById('calendar-body').getElementsByTagName('td')
+        const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
         for (let i = 0; i < dates.length; i++) {
             if (dates[i].dataset.date == deter[2]) {
@@ -68,7 +68,7 @@ if (document.body.className !== "booking") {
             }
         }
     } else {
-        let now = new Date()
+        const now = new Date()
         showCalendar(now.getMonth(), now.getFullYear())
     }
 }
@@ -81,7 +81,7 @@ if (document.getElementById('todays')) {
     todayReset.addEventListener("click", resetToday, false);
 }
 
-let createYear = yearRange(1970, 2050)
+const createYear = yearRange(1970, 2050)
 selectYear.innerHTML = createYear
 
 window.overlapingSlots = {}
@@ -113,15 +113,15 @@ window.createOverlapingSlotsObject = function (newTeacherAvailabilityDatesTime, 
 
                 newTeacherAvailabilityDatesTime.availabilities[i].overlapping_events.forEach(function (overlapping_event) {
 
-                    let slotObjetct = {}
+                    const slotObjetct = {}
 
-                    let slotArray = []
+                    const slotArray = []
 
                     for (let j = 0; j < newTeacherAvailabilityDatesTime.availabilities[i].time_slots.length; j++) {
-                        let id = overlapping_event.id
+                        const id = overlapping_event.id
                         if (newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].hasOwnProperty('event_id')) {
 
-                            let time = new Date(newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].time)
+                            const time = new Date(newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].time)
                             if (id === newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id) {
                                 slotArray.push(addZero(time.getHours()) + ':' + addZero(time.getMinutes()))
                             }
@@ -135,11 +135,11 @@ window.createOverlapingSlotsObject = function (newTeacherAvailabilityDatesTime, 
 
 
 
-                    let overlapping_ev = document.createElement('div')
+                    const overlapping_ev = document.createElement('div')
 
                     overlapping_event.items.forEach(function (item) {
 
-                        let overlapping_ev_inner = document.createElement('div')
+                        const overlapping_ev_inner = document.createElement('div')
                         overlapping_ev_inner.innerHTML = `
                                                             <div class="df aic w-100">
                                                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.00002 4.99935H6.66669V4.16602H13.3334V4.99935H15V4.16602H16.6667V6.66602H3.33335V4.16602H5.00002V4.99935ZM3.33335 8.33268V16.666H16.6667V8.33268H3.33335ZM6.66669 2.49935H13.3334V1.66602H15V2.49935H16.6667C17.5872 2.49935 18.3334 3.24554 18.3334 4.16602V16.666C18.3334 17.5865 17.5872 18.3327 16.6667 18.3327H3.33335C2.41288 18.3327 1.66669 17.5865 1.66669 16.666V4.16602C1.66669 3.24554 2.41288 2.49935 3.33335 2.49935H5.00002V1.66602H6.66669V2.49935Z" fill="#172B4D"/></svg>
@@ -154,7 +154,7 @@ window.createOverlapingSlotsObject = function (newTeacherAvailabilityDatesTime, 
 
                         item.events.forEach(function (event) {
 
-                            let li = document.createElement('li')
+                            const li = document.createElement('li')
                             li.className = 'aic'
                             li.innerHTML = `
                                                 <div class="df aic">
@@ -198,27 +198,27 @@ function getBookingTalkAvailability2(date) {
 
     if (document.body.className === 'book_slot') {
 
-        let bookingPayment = document.getElementById('booking-payment')
+        const bookingPayment = document.getElementById('booking-payment')
 
         document.getElementsByClassName('tl-pt-wrap2')[0].append(bookingPayment)
 
         if (document.getElementById('bookingAnonCont')) {
-            let bookingAnonCont = document.getElementById('bookingAnonCont')
+            const bookingAnonCont = document.getElementById('bookingAnonCont')
             bookingAnonCont.classList.add('dn')
             document.getElementsByClassName('weekly-time')[0].parentElement.append(bookingAnonCont)
         }
 
         document.getElementsByClassName('weekly-time')[0].innerHTML = ''
-        let obi = {}
+        const obi = {}
         for (let i = 0; i < newTeacherAvailabilityDatesTime.availabilities.length; i++) {
             if (date === newTeacherAvailabilityDatesTime.availabilities[i].date) {
 
                 for (let j = 0; j < newTeacherAvailabilityDatesTime.availabilities[i].time_slots.length; j++) {
 
 
-                    let timez = newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j]?.time
+                    const timez = newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j]?.time
 
-                    let button = document.createElement("button")
+                    const button = document.createElement("button")
 
                     button.className = 'hollow btn'
                     button.textContent = timez.split(' ')[1].slice(0, -3)
@@ -230,21 +230,21 @@ function getBookingTalkAvailability2(date) {
 
                         button.dataset.event = newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id
 
-                        let eventDetails = findEvent(newTeacherAvailabilityDatesTime, newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id, newTeacherAvailabilityDatesTime.availabilities[i].date)
+                        const eventDetails = findEvent(newTeacherAvailabilityDatesTime, newTeacherAvailabilityDatesTime.availabilities[i].time_slots[j].event_id, newTeacherAvailabilityDatesTime.availabilities[i].date)
 
 
 
                     }
 
-                    let bookingPaymentButton = document.getElementById('booking-payment')
+                    const bookingPaymentButton = document.getElementById('booking-payment')
 
                     button.addEventListener('click', function (e) {
                         e.stopPropagation()
 
-                        let overlapingSlotsFrame = e.currentTarget.parentElement.parentElement
+                        const overlapingSlotsFrame = e.currentTarget.parentElement.parentElement
 
                         let openedHeight
-                        let infoDivCalendarEvents = document.getElementsByClassName('infoDivCalendarEvents')[0]
+                        const infoDivCalendarEvents = document.getElementsByClassName('infoDivCalendarEvents')[0]
 
 
 
@@ -266,18 +266,18 @@ function getBookingTalkAvailability2(date) {
 
                         this.dataset.time = this.textContent
 
-                        let isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
+                        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent)
 
                         let dateHelper
 
                         isSafari ? dateHelper = new Date('2021/04/01 ' + this.textContent + ':00') : dateHelper = new Date('2021/04/01 ' + this.textContent + ':00')
 
-                        let dateHelperToTime = addMinutes(dateHelper, document.getElementById('talkMinutes').textContent.match(/\d+/g).join(''))
+                        const dateHelperToTime = addMinutes(dateHelper, document.getElementById('talkMinutes').textContent.match(/\d+/g).join(''))
 
                         this.textContent += ' - ' + addZero(dateHelperToTime.getHours()) + ':' + addZero(dateHelperToTime.getMinutes())
                         this.dataset.endTime = addZero(dateHelperToTime.getHours()) + ':' + addZero(dateHelperToTime.getMinutes())
                         this.innerHTML = '<span class="hideForSmalls mr8">' + document.getElementById('talkMinutes').textContent + ' |</span>' + this.textContent
-                        let timeSlots = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
+                        const timeSlots = document.getElementsByClassName('weekly-time')[0].getElementsByTagName('button')
 
                         for (let i = 0; i < timeSlots.length; i++) {
                             timeSlots[i].style.width = "100%"
@@ -298,7 +298,7 @@ function getBookingTalkAvailability2(date) {
                             this.parentElement.style.height = 'auto'
                         }
 
-                        let that = this
+                        const that = this
 
                         setTimeout(function () {
 
@@ -328,7 +328,7 @@ function getBookingTalkAvailability2(date) {
 
                     })
 
-                    let diver = document.createElement('div')
+                    const diver = document.createElement('div')
                     diver.className = "divItemTransition"
                     diver.append(button)
 
@@ -374,8 +374,8 @@ function yearRange(start, end) {
 
 function next() {
 
-    let d = new Date()
-    let thisMont = d.getMonth()
+    const d = new Date()
+    const thisMont = d.getMonth()
 
     currentYear = currentMonth === 11 ? currentYear + 1 : currentYear;
     currentMonth = (currentMonth + 1) % 12;
@@ -390,8 +390,8 @@ function next() {
 
 function previous() {
 
-    let d = new Date()
-    let thisMont = d.getMonth()
+    const d = new Date()
+    const thisMont = d.getMonth()
     currentYear = currentMonth === 0 ? currentYear - 1 : currentYear;
     currentMonth = currentMonth === 0 ? 11 : currentMonth - 1;
 
@@ -413,8 +413,8 @@ function calendarJump(x, y) {
 
 function resetToday() {
 
-    let t = new Date();
-    let da = t.getDate();
+    const t = new Date();
+    const da = t.getDate();
     currentYear = t.getFullYear();
     currentMonth = t.getMonth();
 
@@ -430,11 +430,11 @@ function daysInMonth(month, year) {
 
 function showCalendar(month, year) {
 
-    let firstDay = new Date(year, month).getDay();
+    const firstDay = new Date(year, month).getDay();
 
-    let monthString = monthsArr[month];
+    const monthString = monthsArr[month];
 
-    let table = document.getElementById("calendar-body");
+    const table = document.getElementById("calendar-body");
     table.innerHTML = "";
     monthHeader.innerHTML = monthString;
     document.getElementsByClassName('date-dd')[0].getElementsByTagName('span')[0].innerHTML = monthString + ' ' + year;
@@ -445,7 +445,7 @@ function showCalendar(month, year) {
     let date = 1;
 
     for (let i = 0; i < 6; i++) {
-        let row = document.createElement("tr");
+        const row = document.createElement("tr");
 
         for (let j = 1; j < 8; j++) {
 
@@ -457,8 +457,8 @@ function showCalendar(month, year) {
 
 
             if (i === 0 && j < firstDayHelper) {
-                let cell = document.createElement("td")
-                let cellText = document.createTextNode("")
+                const cell = document.createElement("td")
+                const cellText = document.createTextNode("")
                 cell.appendChild(cellText);
                 row.appendChild(cell);
             } else if (date > daysInMonth(month, year)) {
@@ -466,16 +466,16 @@ function showCalendar(month, year) {
                 break
             } else {
 
-                let cell = document.createElement("td");
+                const cell = document.createElement("td");
                 cell.setAttribute("data-date", date)
                 cell.setAttribute("data-month", month + 1)
                 cell.setAttribute("data-year", year)
                 cell.setAttribute("data-month-name", months[month])
                 cell.dataset.fullDate = year + '-' + addZero(month + 1) + '-' + addZero(date)
 
-                let monthFormatted = addZero(month + 1)
-                let dateFormatted = addZero(date);
-                let fullDate = year + '-' + monthFormatted + '-' + dateFormatted
+                const monthFormatted = addZero(month + 1)
+                const dateFormatted = addZero(date);
+                const fullDate = year + '-' + monthFormatted + '-' + dateFormatted
 
                 let bookingsCount
 
@@ -487,12 +487,12 @@ function showCalendar(month, year) {
                 }
 
 
-                let d = new Date()
-                let dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
-                let dateText = year + '-' + addZero(month + 1) + '-' + addZero(date)
+                const d = new Date()
+                const dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
+                const dateText = year + '-' + addZero(month + 1) + '-' + addZero(date)
 
-                let dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-                let dtext2 = new Date(year, month, date);
+                const dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+                const dtext2 = new Date(year, month, date);
 
 
 
@@ -504,11 +504,11 @@ function showCalendar(month, year) {
                         cell.className = "date-picker smallerDate"
                     }
 
-                    let d2 = new Date(newTeacherAvailabilityDatesTime.availabilities[0].date)
+                    const d2 = new Date(newTeacherAvailabilityDatesTime.availabilities[0].date)
 
                     if (getCookie('bookingObjHelp') !== '') {
-                        let obj = JSON.parse(getCookie('bookingObjHelp'))
-                        let d3 = new Date(obj.bookingDate)
+                        const obj = JSON.parse(getCookie('bookingObjHelp'))
+                        const d3 = new Date(obj.bookingDate)
                         if (date === d3.getDate() && year === d3.getFullYear() && month === d3.getMonth()) {
                             cell.className = "date-picker selected";
 
@@ -546,17 +546,17 @@ function showCalendar(month, year) {
                         document.getElementById('exampleSwitch1').checked = false
                     }
 
-                    let clickedDate = this.dataset.fullDate
+                    const clickedDate = this.dataset.fullDate
 
-                    let dates = document.querySelectorAll(".date-picker")
-                    let currentTarget = event.currentTarget
-                    let date = currentTarget.dataset.date
-                    let month = currentTarget.dataset.month - 1
-                    let year = currentTarget.dataset.year
+                    const dates = document.querySelectorAll(".date-picker")
+                    const currentTarget = event.currentTarget
+                    const date = currentTarget.dataset.date
+                    const month = currentTarget.dataset.month - 1
+                    const year = currentTarget.dataset.year
 
-                    let monthFormatted = addZero(currentTarget.dataset.month)
-                    let dateFormatted = addZero(date)
-                    let fullDate = year + '-' + monthFormatted + '-' + dateFormatted
+                    const monthFormatted = addZero(currentTarget.dataset.month)
+                    const dateFormatted = addZero(date)
+                    const fullDate = year + '-' + monthFormatted + '-' + dateFormatted
 
                     if (document.getElementsByClassName('bookingDateToShow')[0]) {
                         document.getElementsByClassName('bookingDateToShow')[0].textContent = getDateWithMonthName(fullDate)
@@ -633,13 +633,13 @@ function showCalendar(month, year) {
 }
 
 function cancelationReasonsAjax() {
-    let preCancelAjaxButton = document.getElementsByClassName('preCancelAjaxButton')
+    const preCancelAjaxButton = document.getElementsByClassName('preCancelAjaxButton')
 
     for (let i = 0; i < preCancelAjaxButton.length; i++) {
         preCancelAjaxButton[i].addEventListener('click', function () {
-            let bookingId = this.dataset.courseId
+            const bookingId = this.dataset.courseId
             showLoading()
-            let openPopupin = this.dataset.popup
+            const openPopupin = this.dataset.popup
             closePopup(this.dataset.closePopup)
 
             getCancelationReasons(bookingId, openPopupin)
@@ -664,22 +664,22 @@ function cancelationReasonsAjax() {
 
                     if (response.success) {
 
-                        let cancelationReasons = document.getElementById('cancelAppointment-' + bookingId).getElementsByClassName('cancelationReasons')[0]
-                        let items = response.data
+                        const cancelationReasons = document.getElementById('cancelAppointment-' + bookingId).getElementsByClassName('cancelationReasons')[0]
+                        const items = response.data
                         document.getElementById('cancelAppointment-' + bookingId).getElementsByClassName('cancelationReasons')[0].innerHTML = ''
                         for (let i = 0; i < items.length; i++) {
 
-                            let mainDivCancel = document.createElement('div')
+                            const mainDivCancel = document.createElement('div')
                             mainDivCancel.className = 'radio-option-inner'
 
-                            let mainInputCancel = document.createElement('input')
+                            const mainInputCancel = document.createElement('input')
                             mainInputCancel.type = "radio"
                             mainInputCancel.className = "reason"
                             mainInputCancel.name = "pockets"
                             mainInputCancel.value = items[i].id
                             mainInputCancel.id = "pocketsRed-" + items[i].id
 
-                            let mainLabelCancel = document.createElement('label')
+                            const mainLabelCancel = document.createElement('label')
                             mainLabelCancel.htmlFor = "pocketsRed-" + items[i].id
                             mainLabelCancel.textContent = items[i].value
 
@@ -701,11 +701,11 @@ function cancelationReasonsAjax() {
                         })
                         toastify(response.message)
 
-                        let cancelBooking = document.getElementsByClassName('cancelBooking')
+                        const cancelBooking = document.getElementsByClassName('cancelBooking')
                         for (let i = 0; i < cancelBooking.length; i++) {
                             cancelBooking[i].addEventListener('click', function (e) {
 
-                                let reasons = document.getElementsByClassName('reason')
+                                const reasons = document.getElementsByClassName('reason')
                                 let checkedReason = 0
                                 Array.prototype.forEach.call(reasons, function (element) {
                                     if (element.checked) {
@@ -713,9 +713,9 @@ function cancelationReasonsAjax() {
                                     }
                                 });
 
-                                let bookingId = this.getAttribute('data-booking-id');
-                                let xhttp = new XMLHttpRequest();
-                                let url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason;
+                                const bookingId = this.getAttribute('data-booking-id');
+                                const xhttp = new XMLHttpRequest();
+                                const url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason;
 
                                 showLoading()
                                 xhttp.onreadystatechange = function () {
@@ -725,10 +725,10 @@ function cancelationReasonsAjax() {
                                     if (this.readyState == 4 && this.status == 200) {
                                         document.getElementsByTagName('html')[0].style.cursor = 'default';
 
-                                        let response = JSON.parse(xhttp.responseText)
+                                        const response = JSON.parse(xhttp.responseText)
 
                                         if (response.success) {
-                                            let closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
+                                            const closeSpanPopus = document.getElementsByClassName('closeSpanPopup')
                                             for (let i = 0; i < closeSpanPopus.length; i++) {
                                                 closePopup(closeSpanPopus[i].parentNode.parentNode.id)
 
@@ -771,7 +771,7 @@ function cancelationReasonsAjax() {
 function showAndCalculateHeight(x, y) {
     if (y === 1) {
         x.style.opacity = '1'
-        let counterHeight = document.getElementById('bookingContent').getElementsByClassName('bookings-inner')
+        const counterHeight = document.getElementById('bookingContent').getElementsByClassName('bookings-inner')
         if (counterHeight.length > 0) {
             let h = 0
             for (let i = 0; i < counterHeight.length; i++) {
@@ -784,24 +784,24 @@ function showAndCalculateHeight(x, y) {
         } else {
             if (window.innerWidth > 767) {
                 setTimeout(function () {
-                    let height = document.getElementById('bookingContent').getElementsByClassName('show-for-medium2')[0].getElementsByClassName('no-found-heading')[0].offsetHeight
-                    let marginH = document.getElementById('bookingContent').getElementsByClassName('show-for-medium2')[0].getElementsByClassName('no-found-heading')[0]
+                    const height = document.getElementById('bookingContent').getElementsByClassName('show-for-medium2')[0].getElementsByClassName('no-found-heading')[0].offsetHeight
+                    const marginH = document.getElementById('bookingContent').getElementsByClassName('show-for-medium2')[0].getElementsByClassName('no-found-heading')[0]
 
 
-                    var p = marginH
-                    var style = p.currentStyle || window.getComputedStyle(p);
+                    const p = marginH
+                    const style = p.currentStyle || window.getComputedStyle(p);
                     x.style.height = height + parseInt(style.marginTop.replace(/\D/g, '')) + 'px'
                 })
 
             } else {
 
 
-                let height = document.getElementById('bookingContent').getElementsByClassName('hide-for-medium2')[0].getElementsByClassName('no-found-heading')[0].offsetHeight
-                let marginH = document.getElementById('bookingContent').getElementsByClassName('hide-for-medium2')[0].getElementsByClassName('no-found-heading')[0]
+                const height = document.getElementById('bookingContent').getElementsByClassName('hide-for-medium2')[0].getElementsByClassName('no-found-heading')[0].offsetHeight
+                const marginH = document.getElementById('bookingContent').getElementsByClassName('hide-for-medium2')[0].getElementsByClassName('no-found-heading')[0]
 
 
-                var p = marginH
-                var style = p.currentStyle || window.getComputedStyle(p);
+                const p = marginH
+                const style = p.currentStyle || window.getComputedStyle(p);
 
                 x.style.height = height + style.marginTop + 'px'
             }
@@ -817,8 +817,8 @@ function showAndCalculateHeight(x, y) {
 
 function getBookingByDate(date) {
     showLoading()
-    var xhttp = new XMLHttpRequest();
-    let url = '/get-booking/' + date;
+    const xhttp = new XMLHttpRequest();
+    const url = '/get-booking/' + date;
 
     xhttp.onreadystatechange = function () {
         if (this.readyState == 1) {
@@ -838,7 +838,7 @@ function getBookingByDate(date) {
                 showAndCalculateHeight(document.getElementById('bookingContent'), 1)
             }
 
-            let bookingItems = document.getElementById('bookingContent').getElementsByClassName('cp')
+            const bookingItems = document.getElementById('bookingContent').getElementsByClassName('cp')
             for (let i = 0; i < bookingItems.length; i++) {
                 bookingItems[i].addEventListener('click', function () {
 
@@ -855,7 +855,7 @@ function getBookingByDate(date) {
 
             }
 
-            let createPostponeCookies = document.getElementsByClassName('createPostponeCookie')
+            const createPostponeCookies = document.getElementsByClassName('createPostponeCookie')
             for (let i = 0; i < createPostponeCookies.length; i++) {
                 createPostponeCookies[i].addEventListener('click', function () {
                     setCookie("postponeDateTime", this.dataset.postponeTime, 300, "/booking-summary")
@@ -876,7 +876,7 @@ function getBookingByDate(date) {
                 const selectId = urlParams.get('select')
                 if(selectId){
                     if (window.innerWidth > 767) {
-                        let bookingItems = document.getElementById('deskBookings').getElementsByClassName('selectBooking')
+                        const bookingItems = document.getElementById('deskBookings').getElementsByClassName('selectBooking')
                         for (let i = 0; i < bookingItems.length; i++) {
                             if (bookingItems[i].dataset.bookingId == selectId) {
                                 bookingItems[i].style.border = '1px solid rgba(6,4,3,.6)'
@@ -898,7 +898,7 @@ function getBookingByDate(date) {
                         }
                     } else if (window.innerWidth < 768) {
 
-                        let bookingItems = document.getElementById('mobileBookings')?.getElementsByClassName('selectBooking')
+                        const bookingItems = document.getElementById('mobileBookings')?.getElementsByClassName('selectBooking')
                         if(bookingItems){
                             for (let i = 0; i < bookingItems.length; i++) {
                                 if (bookingItems[i].dataset.bookingId == selectId) {
@@ -946,31 +946,31 @@ function getBookingByDate(date) {
 }
 
 function getSevenDays(x, a, b) {
-    let mainFrame = document.createElement('div')
+    const mainFrame = document.createElement('div')
     mainFrame.className = 'date-scheduler-wrap'
-    let daysArr = localizationJson.weekDays
+    const daysArr = localizationJson.weekDays
 
 
     for (let i = -1; i < x; i++) {
-        let de = new Date(a)
-        let realFDR = de.setDate(de.getDate() + i)
-        let realFD = a.getDate() + i
+        const de = new Date(a)
+        const realFDR = de.setDate(de.getDate() + i)
+        const realFD = a.getDate() + i
 
-        let dayFrame = document.createElement('div')
+        const dayFrame = document.createElement('div')
         dayFrame.style.width = 'calc((100% / ' + x + ') - (24px / 7))'
 
-        let dayStringFrame = document.createElement('span')
+        const dayStringFrame = document.createElement('span')
         dayStringFrame.textContent = daysArr[i]
 
-        let dayNumberFrame = document.createElement('span')
-        let realFDRHelper = new Date(realFDR)
+        const dayNumberFrame = document.createElement('span')
+        const realFDRHelper = new Date(realFDR)
         dayNumberFrame.textContent = realFDRHelper.getDate()
-        let d = new Date()
-        let dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
-        let dateText = realFDRHelper.getFullYear() + '-' + addZero(realFDRHelper.getMonth() + 1) + '-' + addZero(realFDRHelper.getDate())
+        const d = new Date()
+        const dateToday = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
+        const dateText = realFDRHelper.getFullYear() + '-' + addZero(realFDRHelper.getMonth() + 1) + '-' + addZero(realFDRHelper.getDate())
 
-        let dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        let dtext2 = new Date(realFDRHelper.getFullYear(), realFDRHelper.getMonth(), realFDRHelper.getDate());
+        const dt2 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const dtext2 = new Date(realFDRHelper.getFullYear(), realFDRHelper.getMonth(), realFDRHelper.getDate());
 
         if (document.body.className === "book_slot") {
 
@@ -1013,9 +1013,9 @@ function getSevenDays(x, a, b) {
 
         dayFrame.dataset.date = realFDRHelper.getFullYear() + '-' + addZero(realFDRHelper.getMonth() + 1) + '-' + addZero(realFDRHelper.getDate())
 
-        var bookingsList = document.getElementById("userBookingsList") ? JSON.parse(document.getElementById("userBookingsList").value) : false;
+        const bookingsList = document.getElementById("userBookingsList") ? JSON.parse(document.getElementById("userBookingsList").value) : false;
 
-        var bookingArray = bookingsList.bookings;
+        const bookingArray = bookingsList.bookings;
 
         var bookingsCount
 
@@ -1025,7 +1025,7 @@ function getSevenDays(x, a, b) {
             bookingsCount = ''
         }
 
-        let innerDate = document.createElement('span')
+        const innerDate = document.createElement('span')
 
         if (bookingsCount.length > 0) {
             innerDate.textContent = bookingsCount
@@ -1047,9 +1047,9 @@ function getSevenDays(x, a, b) {
 
         dayFrame.addEventListener('click', function () {
 
-            let dayframeSDays = document.getElementsByClassName('dayframeSDays')
+            const dayframeSDays = document.getElementsByClassName('dayframeSDays')
 
-            let clickedDate = this.dataset.date
+            const clickedDate = this.dataset.date
             /*  if (document.body.className !== 'booking') {
                  document.getElementsByClassName('bookingDateToShow')[0].textContent = getDateWithMonthName(this.dataset.date)
              } */
@@ -1123,27 +1123,27 @@ window.calculateUserAvailabilites = function () {
 
     for (let i = 0; i < Object.keys(overlapingSlots).length; i++) {
 
-        let groupFrame = document.createElement('div')
+        const groupFrame = document.createElement('div')
         groupFrame.className = 'redFramebord'
 
-        let infoDiv = document.createElement('div')
+        const infoDiv = document.createElement('div')
         infoDiv.className = 'df aic jcc headerDivToper'
         infoDiv.id = 'headerDivToper'
 
 
-        let infoP = document.createElement('p')
+        const infoP = document.createElement('p')
         infoP.className = 'tac'
         infoP.innerHTML = overlapingSlots[Object.keys(overlapingSlots)[i]].timeslots[0] + ' ─ ' + overlapingSlots[Object.keys(overlapingSlots)[i]].timeslots[overlapingSlots[Object.keys(overlapingSlots)[i]].timeslots.length - 1]
 
 
         infoDiv.append(infoP)
 
-        let infoArrow = document.createElement('p')
+        const infoArrow = document.createElement('p')
         infoArrow.className = 'infoArrow'
         infoArrow.innerHTML = '›'
         infoArrow.style.transform = 'rotate(90deg) scale(1, 1)'
 
-        let infoDivCalendarEvents = document.createElement('div')
+        const infoDivCalendarEvents = document.createElement('div')
         infoDivCalendarEvents.className = 'infoDivCalendarEvents'
         infoDivCalendarEvents.innerHTML = overlapingSlots[Object.keys(overlapingSlots)[i]].info.outerHTML
 
@@ -1175,8 +1175,8 @@ window.calculateUserAvailabilites = function () {
 
 
 
-        let buttons = document.getElementsByClassName('divItemTransition')
-        let array = overlapingSlots[Object.keys(overlapingSlots)[i]].timeslots
+        const buttons = document.getElementsByClassName('divItemTransition')
+        const array = overlapingSlots[Object.keys(overlapingSlots)[i]].timeslots
 
         for (let j = 0; j < buttons.length; j++) {
 
@@ -1209,13 +1209,13 @@ window.calculateUserAvailabilites = function () {
 }
 
 function selectDateBig(date) {
-    let calendarBody = document.getElementById('calendar-body')
+    const calendarBody = document.getElementById('calendar-body')
 
     if (calendarBody.getElementsByClassName('selected')[0]) {
         calendarBody.getElementsByClassName('selected')[0].classList.remove('selected')
     }
 
-    let datePicker = calendarBody.getElementsByClassName('date-picker')
+    const datePicker = calendarBody.getElementsByClassName('date-picker')
     for (let i = 0; i < datePicker.length; i++) {
 
         if (datePicker[i].dataset.fullDate === date) {
@@ -1226,12 +1226,12 @@ function selectDateBig(date) {
 }
 
 function makeMainFrame(x, y) {
-    let curr2 = new Date()
+    const curr2 = new Date()
     return getSevenDays(x, y, curr2)
 }
 
 function getPreviousMonday(x) {
-    let beforeOneWeek = new Date(new Date(x).getTime() - 60 * 60 * 24 * 7 * 1000),
+    const beforeOneWeek = new Date(new Date(x).getTime() - 60 * 60 * 24 * 7 * 1000),
         day = beforeOneWeek.getDay(),
         diffToMonday = beforeOneWeek.getDate() - day + (day === 0 ? -6 : 1),
         lastMonday = new Date(beforeOneWeek.setDate(diffToMonday))
@@ -1240,7 +1240,7 @@ function getPreviousMonday(x) {
 }
 
 function getNextMonday(x) {
-    let beforeOneWeek = new Date(new Date(x).getTime() + 60 * 60 * 24 * 7 * 1000),
+    const beforeOneWeek = new Date(new Date(x).getTime() + 60 * 60 * 24 * 7 * 1000),
         day = beforeOneWeek.getDay(),
         diffToMonday = beforeOneWeek.getDate() - day + (day === 0 ? -6 : 1),
         nextMonday = new Date(beforeOneWeek.setDate(diffToMonday))
@@ -1250,19 +1250,19 @@ function getNextMonday(x) {
 
 function renderSevenDaysCalendarHelper(x) {
 
-    let presentMonday = new Date(getPreviousMonday(x))
+    const presentMonday = new Date(getPreviousMonday(x))
 
-    let presentDate = new Date(presentMonday.setDate(presentMonday.getDate() + 7))
-    let pastDate = new Date(getPreviousMonday(x))
-    let futureDate = new Date(getNextMonday(x))
+    const presentDate = new Date(presentMonday.setDate(presentMonday.getDate() + 7))
+    const pastDate = new Date(getPreviousMonday(x))
+    const futureDate = new Date(getNextMonday(x))
 
-    let curr1A = presentDate
-    let curr1B = pastDate
-    let curr1C = futureDate
+    const curr1A = presentDate
+    const curr1B = pastDate
+    const curr1C = futureDate
 
-    let pastFrame = makeMainFrame(7, curr1B)
-    let mainFrame = makeMainFrame(7, curr1A)
-    let futureFrame = makeMainFrame(7, curr1C)
+    const pastFrame = makeMainFrame(7, curr1B)
+    const mainFrame = makeMainFrame(7, curr1A)
+    const futureFrame = makeMainFrame(7, curr1C)
 
     return [pastFrame, mainFrame, futureFrame]
 
@@ -1278,7 +1278,7 @@ function renderSevenDaysCalendar(x) {
         document.getElementById('sevenDaysCalendarCont').dataset.startDate = curr.toISOString()
     }
 
-    let calendars = renderSevenDaysCalendarHelper(curr)
+    const calendars = renderSevenDaysCalendarHelper(curr)
     document.getElementById('sevenDaysCalendar').insertBefore(calendars[2], document.getElementById('sevenDaysCalendar').lastChild)
     document.getElementById('sevenDaysCalendar').insertBefore(calendars[1], document.getElementById('sevenDaysCalendar').firstChild)
     document.getElementById('sevenDaysCalendar').insertBefore(calendars[0], document.getElementById('sevenDaysCalendar').firstChild)
@@ -1287,7 +1287,7 @@ function renderSevenDaysCalendar(x) {
 
 function reInitSevenDaysCalendar() {
 
-    let dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate.split(" ")[0])
+    const dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate.split(" ")[0])
 
     Carousel.get('#sevenDaysCalendar')?.destroy()
     document.getElementById('sevenDaysCalendar').innerHTML = ''
@@ -1310,8 +1310,8 @@ function reInitSevenDaysCalendar() {
 
 function setBookingStateToDefault(obj) {
 
-    let d = new Date()
-    let todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
+    const d = new Date()
+    const todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
 
     if (document.body.className === "book_slot") {
 
@@ -1340,17 +1340,17 @@ function setBookingStateToDefault(obj) {
 
 function setBookingDateToLocalStoradge(date) {
 
-    let d = new Date()
-    let todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
+    const d = new Date()
+    const todayDate = d.getFullYear() + '-' + addZero(d.getMonth() + 1) + '-' + addZero(d.getDate())
 
-    let obj = {}
+    const obj = {}
 
 
 
     obj.bookingDate = date
     obj.bookingTime = [addZero(d.getHours()) + ':' + addZero(d.getSeconds()), addZero(d.getHours() + 1) + ':' + addZero(d.getSeconds())]
 
-    let url = window.location.pathname.split('/')
+    const url = window.location.pathname.split('/')
 
     if (url[1] === "booking-summary") {
         obj.id = url[2]
@@ -1370,7 +1370,7 @@ function setBookingDateToLocalStoradge(date) {
 
 function prepareBookingObj(anonymousMeeting, bookingPrice) {
 
-    let obj = {}
+    const obj = {}
 
 
     obj.anonymousMeeting = anonymousMeeting
@@ -1384,7 +1384,7 @@ function prepareBookingObj(anonymousMeeting, bookingPrice) {
         }
     }
 
-    let url = window.location.pathname.split('/')
+    const url = window.location.pathname.split('/')
 
     if (url[1] === "booking-summary") {
         obj.id = url[2]
@@ -1430,7 +1430,7 @@ function gotToBookings(button) {
 
 (function () {
 
-    let sevenDaysCalendar = new Carousel("#sevenDaysCalendar", {
+    const sevenDaysCalendar = new Carousel("#sevenDaysCalendar", {
         margin: 38,
         startPosition: 1,
         loop: false,
@@ -1459,28 +1459,28 @@ function gotToBookings(button) {
 
                 window.rightDrager = 0
 
-                let dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
+                const dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
 
-                let newDd = dd.setDate(dd.getDate() + 7)
+                const newDd = dd.setDate(dd.getDate() + 7)
 
                 document.getElementById('sevenDaysCalendarCont').dataset.startDate = dd.toISOString()
 
-                let newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
+                const newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
 
                 calendarJump(dd.getFullYear(), dd.getMonth())
 
             } else if (event.direction === 'right') {
 
                 window.rightDrager = 0
-                let dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
+                const dd = new Date(document.getElementById('sevenDaysCalendarCont').dataset.startDate)
 
 
-                let newDd = dd.setDate(dd.getDate() - 7)
+                const newDd = dd.setDate(dd.getDate() - 7)
 
 
                 document.getElementById('sevenDaysCalendarCont').dataset.startDate = dd.toISOString()
 
-                let newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
+                const newDates = renderSevenDaysCalendarHelper(new Date(dd.toISOString()))
 
                 calendarJump(dd.getFullYear(), dd.getMonth())
 
@@ -1497,7 +1497,7 @@ function gotToBookings(button) {
 
     //dodaje se event na dugme za nastavljanej funnel procesa
     if (document.getElementById('booking-payment')) {
-        let bkpm = document.getElementsByClassName('bkpm')
+        const bkpm = document.getElementsByClassName('bkpm')
 
         for (let i = 0; i < bkpm.length; i++) {
             bkpm[i].addEventListener('click', function (e) {
@@ -1533,7 +1533,7 @@ function gotToBookings(button) {
 
     if (document.body.className === "book_slot") {
         //glavni objekat se ovde pravi
-        let obj = JSON.parse(document.getElementById('newTeacherAvailabilityDatesTime').value)
+        const obj = JSON.parse(document.getElementById('newTeacherAvailabilityDatesTime').value)
         //document.getElementsByClassName('bookingDateToShow')[0].textContent = getDateWithMonthName(Object.keys(obj)[0])
         //document.getElementsByClassName('dateHolderBookingToShow')[0].style.visibility = 'visible'
 
@@ -1557,10 +1557,10 @@ function gotToBookings(button) {
 
     } else {
 
-        let obj2 = JSON.parse(document.getElementById('userBookingsList').value.trim())
+        const obj2 = JSON.parse(document.getElementById('userBookingsList').value.trim())
 
         if (obj2 && obj2.first_upcoming_booking && Object.keys(obj2.first_upcoming_booking).length > 0) {
-            let firstUpcomingDate = Object.keys(obj2.first_upcoming_booking)[0]
+            const firstUpcomingDate = Object.keys(obj2.first_upcoming_booking)[0]
             setBookingStateToDefault(firstUpcomingDate)
             showAndCalculateHeight(document.getElementById('bookingContent'), 0)
             showLoading()
@@ -1568,7 +1568,7 @@ function gotToBookings(button) {
             eventFire(document.getElementById('sevenDaysCalendar').getElementsByClassName('active')[0].getElementsByClassName('active')[0], 'click')
         } else {
             // No upcoming booking: show the current week instead of an empty calendar.
-            let today = new Date()
+            const today = new Date()
             setBookingStateToDefault(today.getFullYear() + '-' + addZero(today.getMonth() + 1) + '-' + addZero(today.getDate()))
             hideLoading()
         }

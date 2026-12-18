@@ -11,18 +11,11 @@ class GroupTalksScope implements Scope
 {
     /**
      * All the extensions to be added to the builder.
-     *
-     * @var array
      */
     protected array $extensions = ['WithGroup'];
 
     /**
      * Apply the scope to a given Eloquent query builder.
-     *
-     * @param  Builder  $builder
-     * @param  Model    $model
-     *
-     * @return void
      */
     public function apply(Builder $builder, Model $model): void
     {
@@ -33,10 +26,6 @@ class GroupTalksScope implements Scope
 
     /**
      * Extend the query builder with the needed functions.
-     *
-     * @param  Builder  $builder
-     *
-     * @return void
      */
     public function extend(Builder $builder): void
     {
@@ -47,10 +36,6 @@ class GroupTalksScope implements Scope
 
     /**
      * Add the with-group extension to the builder.
-     *
-     * @param  Builder  $builder
-     *
-     * @return void
      */
     protected function addWithGroup(Builder $builder): void
     {

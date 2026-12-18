@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticBlockedUser;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateStaticBlockedUserRequest
- * @package App\Http\Requests
  */
 class UpdateStaticBlockedUserRequest extends FormRequest
 {
@@ -24,14 +22,14 @@ class UpdateStaticBlockedUserRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
             'email' => [
                 'required',
-                'unique:static_blocked_users,email,' . request()->route('static_blocked_user')->id,
+                'unique:static_blocked_users,email,'.request()->route('static_blocked_user')->id,
                 'max:45',
             ],
         ];

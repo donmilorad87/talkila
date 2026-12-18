@@ -24,15 +24,15 @@ class SearchesController extends Controller
 
         if ($request->ajax()) {
             $query = Search::with(['user'])->select(sprintf('%s.*', (new Search)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'search_show';
-                $editGate      = 'search_edit';
-                $deleteGate    = 'search_delete';
+                $viewGate = 'search_show';
+                $editGate = 'search_edit';
+                $deleteGate = 'search_delete';
                 $crudRoutePart = 'searches';
 
                 return view('partials.datatablesActions', compact(
@@ -45,14 +45,14 @@ class SearchesController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
             });
 
             $table->editColumn('term', function ($row) {
-                return $row->term ? $row->term : "";
+                return $row->term ? $row->term : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user']);
@@ -111,9 +111,9 @@ class SearchesController extends Controller
     public function userSearches(Request $request, $id)
     {
         if ($request->ajax()) {
-           $query = Search::with('user')->where('user_id', $id)->get();
+            $query = Search::with('user')->where('user_id', $id)->get();
 
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
 

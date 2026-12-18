@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserVisited;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyUserVisitedRequest
- * @package App\Http\Requests
  */
 class MassDestroyUserVisitedRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyUserVisitedRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:user_visiteds,id',
         ];
     }

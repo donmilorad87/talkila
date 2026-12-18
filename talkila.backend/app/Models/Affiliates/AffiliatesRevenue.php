@@ -2,15 +2,12 @@
 
 namespace App\Models\Affiliates;
 
-use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
 
 /**
  * Class UserCurrencyTypePricing
  *
- * @package App\Models
  * @property int $user_id
  * @property int $affiliates_sub_id
  * @property int $affiliates_sub_affiliate_id
@@ -18,7 +15,7 @@ use \DateTimeInterface;
  * @property string $created_at
  * @property string $updated_at
  * @property int $id
-
+ *
  * @mixin \Eloquent
  */
 class AffiliatesRevenue extends Model

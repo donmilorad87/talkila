@@ -1,9 +1,12 @@
 <?php
 
-
 namespace App\Http\Controllers\Admin;
 
-
+use Adyen\AdyenException;
+use Adyen\Client;
+use Adyen\Environment;
+use Adyen\Service\Checkout;
+use Adyen\Service\Modification;
 use App\Exceptions\Handler;
 use App\Models\Booking;
 use App\Models\BookingsPaymentDetails;
@@ -12,10 +15,11 @@ use Illuminate\Support\Facades\Log;
 
 class AdyenPaymentController
 {
-    private function initializeAdyen() {
+    private function initializeAdyen()
+    {
         // Set your X-API-KEY with the API key from the Customer Area.
-        $client = new \Adyen\Client();
-        $client->setEnvironment(\Adyen\Environment::TEST);
+        $client = new Client;
+        $client->setEnvironment(Environment::TEST);
         $client->setXApiKey(config('talkila.adyen.x_api_key'));
 
         return $client;
@@ -25,19 +29,19 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Checkout($client);
+            $service = new Checkout($client);
 
-            if($request == null) {
-                $params = array(
-                    "merchantAccount" => config('talkila.adyen.merchant_account'),
-                    "countryCode" => "DE",
-                    "shopperLocale" => "de-DE",
-                    "amount" => array(
-                        "currency" => "EUR",
-                        "value" => 1000
-                    ),
-                    "channel" => "Android"
-                );
+            if ($request == null) {
+                $params = [
+                    'merchantAccount' => config('talkila.adyen.merchant_account'),
+                    'countryCode' => 'DE',
+                    'shopperLocale' => 'de-DE',
+                    'amount' => [
+                        'currency' => 'EUR',
+                        'value' => 1000,
+                    ],
+                    'channel' => 'Android',
+                ];
             } else {
                 $params = $request->all();
             }
@@ -49,7 +53,7 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenPaymentMethods (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5000, self::class, __FUNCTION__);
         }
@@ -60,26 +64,26 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Checkout($client);
+            $service = new Checkout($client);
 
             // GET BOOKING ID
             $params = $request->all();
-            if(!isset($params["merchantAccount"])) {
-                $params["merchantAccount"] = "TALKILAECOM";
-                $params["additionalData"] = [
-                    "allow3DS2" => true
+            if (! isset($params['merchantAccount'])) {
+                $params['merchantAccount'] = 'TALKILAECOM';
+                $params['additionalData'] = [
+                    'allow3DS2' => true,
                 ];
-                $params["channel"] = 'Web';
-                $params["amount"] = array(
-                    "currency" => "EUR",
-                    "value" => 1000
-                );
-                $params["reference"] = "2";//"YOUR_ORDER_NUMBER",
-                $params["origin"] = url('/');
-                $params["returnUrl"] = url('/admin/profile-payout-methods');
+                $params['channel'] = 'Web';
+                $params['amount'] = [
+                    'currency' => 'EUR',
+                    'value' => 1000,
+                ];
+                $params['reference'] = '2'; // "YOUR_ORDER_NUMBER",
+                $params['origin'] = url('/');
+                $params['returnUrl'] = url('/admin/profile-payout-methods');
             }
 
-            if(isset($params['shopperReference'])) {
+            if (isset($params['shopperReference'])) {
                 $params['reference'] = $params['shopperReference'];
             }
             Log::notice('::adyenMakePayment::');
@@ -92,17 +96,16 @@ class AdyenPaymentController
             // Check if further action is needed
             $resultReturn = [];
 
-            if (array_key_exists("action", $result)){
+            if (array_key_exists('action', $result)) {
                 // Pass the action object to your front end
-                $resultReturn["action"] = $result["action"];
-            }
-            else {
+                $resultReturn['action'] = $result['action'];
+            } else {
                 // No further action needed, pass the resultCode to your front end
-                $resultReturn["resultCode"] = $result["resultCode"];
+                $resultReturn['resultCode'] = $result['resultCode'];
             }
 
             return $resultReturn;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenMakePayment (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5001, self::class, __FUNCTION__);
         }
@@ -112,7 +115,7 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Checkout($client);
+            $service = new Checkout($client);
 
             // STATE_DATA is an object passed from the front end or client app, deserialized from JSON to a data structure.
             $params = $request->all();
@@ -124,12 +127,12 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenAdditionalDetails (ERROR)::');
             Log::error($exception);
 
             return [
-                'resultCode' => 'Error'
+                'resultCode' => 'Error',
             ];
         }
     }
@@ -138,18 +141,18 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Modification($client);
+            $service = new Modification($client);
 
             $bookingPaymentDetailsData = $this->getBookingPaymentDetailsDataForAdyen($bookingId);
 
-            $params = array(
-                "merchantAccount"    => config('talkila.adyen.merchant_account'),
-                "modificationAmount" => [
-                    "value" => doubleval($bookingPaymentDetailsData->amount_value),
-                    "currency" => 'EUR'
+            $params = [
+                'merchantAccount' => config('talkila.adyen.merchant_account'),
+                'modificationAmount' => [
+                    'value' => floatval($bookingPaymentDetailsData->amount_value),
+                    'currency' => 'EUR',
                 ],
-                "originalReference"  => $bookingPaymentDetailsData->payment_reference,
-            );
+                'originalReference' => $bookingPaymentDetailsData->payment_reference,
+            ];
             Log::notice('::adyenCapturePayment::');
             Log::notice($params);
 
@@ -157,7 +160,7 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenCapturePayment (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5002, self::class, __FUNCTION__, [$bookingId]);
         }
@@ -166,15 +169,15 @@ class AdyenPaymentController
     public function adyenCancelPayment($bookingId)
     {
         try {
-            $client  = $this->initializeAdyen();
-            $service = new \Adyen\Service\Modification($client);
+            $client = $this->initializeAdyen();
+            $service = new Modification($client);
 
             $bookingPaymentDetailsData = $this->getBookingPaymentDetailsDataForAdyen($bookingId);
 
-            $params = array(
-                "merchantAccount"   => config('talkila.adyen.merchant_account'),
-                "originalReference" => $bookingPaymentDetailsData->payment_reference
-            );
+            $params = [
+                'merchantAccount' => config('talkila.adyen.merchant_account'),
+                'originalReference' => $bookingPaymentDetailsData->payment_reference,
+            ];
             Log::notice('::adyenCancelPayment::');
             Log::notice($params);
 
@@ -183,7 +186,7 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenCancelPayment (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5003, self::class, __FUNCTION__, [$bookingId]);
         }
@@ -193,14 +196,14 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Modification($client);
+            $service = new Modification($client);
 
             $bookingPaymentDetailsData = $this->getBookingPaymentDetailsDataForAdyen($bookingId);
 
-            $params = array(
-                "merchantAccount"   => config('talkila.adyen.merchant_account'),
-                "originalReference" => $bookingPaymentDetailsData->payment_reference
-            );
+            $params = [
+                'merchantAccount' => config('talkila.adyen.merchant_account'),
+                'originalReference' => $bookingPaymentDetailsData->payment_reference,
+            ];
             Log::notice('::adyenCancelOrRefundPayment::');
             Log::notice($params);
 
@@ -209,7 +212,7 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenCancelOrRefundPayment (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5004, self::class, __FUNCTION__, [$bookingId]);
         }
@@ -219,18 +222,18 @@ class AdyenPaymentController
     {
         try {
             $client = $this->initializeAdyen();
-            $service = new \Adyen\Service\Modification($client);
+            $service = new Modification($client);
 
             $bookingPaymentDetailsData = $this->getBookingPaymentDetailsDataForAdyen($bookingId);
 
-            $params = array(
-                "merchantAccount"       => config('talkila.adyen.merchant_account'),
-                "modificationAmount" => [
-                    "value" => doubleval($bookingPaymentDetailsData->amount_value),
-                    "currency" => 'EUR'
+            $params = [
+                'merchantAccount' => config('talkila.adyen.merchant_account'),
+                'modificationAmount' => [
+                    'value' => floatval($bookingPaymentDetailsData->amount_value),
+                    'currency' => 'EUR',
                 ],
-                "originalReference"     => $bookingPaymentDetailsData->payment_reference
-            );
+                'originalReference' => $bookingPaymentDetailsData->payment_reference,
+            ];
             Log::notice('::adyenRefundPayment::');
             Log::notice($params);
 
@@ -239,17 +242,18 @@ class AdyenPaymentController
             Log::notice($result);
 
             return $result;
-        } catch (\Adyen\AdyenException $exception) {
+        } catch (AdyenException $exception) {
             Log::notice('::adyenRefundPayment (ERROR)::');
             app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_5005, self::class, __FUNCTION__, [$bookingId]);
         }
     }
 
-    public function getBookingPaymentDetailsDataForAdyen($bookingId) {
-        $oBookings      = Booking::query()->select('parent_id')
+    public function getBookingPaymentDetailsDataForAdyen($bookingId)
+    {
+        $oBookings = Booking::query()->select('parent_id')
             ->find($bookingId);
 
-        if(isset($oBookings->parent_id)) {
+        if (isset($oBookings->parent_id)) {
             $bookingId = $oBookings->parent_id;
         }
 

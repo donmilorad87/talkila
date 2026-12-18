@@ -9,6 +9,7 @@ use App\Virtual\Models\AuditLog;
  *     type="object",
  *     title="AuditLogResource",
  *     description="AuditLog resource",
+ *
  *     @OA\Xml(
  *         name="AuditLogResource"
  *     )

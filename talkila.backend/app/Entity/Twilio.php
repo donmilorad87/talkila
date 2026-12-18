@@ -2,14 +2,13 @@
 
 namespace App\Entity;
 
-use Twilio\Exceptions\ConfigurationException;
-use Twilio\Exceptions\TwilioException;
-use Twilio\Rest\Client;
-use Twilio\Jwt\AccessToken;
-use Twilio\Jwt\Grants\VideoGrant;
-use App\Events\KickedParticipant;
 use App\Models\SocketRoomError;
 use DateTime;
+use Twilio\Exceptions\ConfigurationException;
+use Twilio\Exceptions\TwilioException;
+use Twilio\Jwt\AccessToken;
+use Twilio\Jwt\Grants\VideoGrant;
+use Twilio\Rest\Client;
 
 /**
  * Class for handling TWILIO SDK methods.
@@ -18,24 +17,28 @@ class Twilio
 {
     /**
      * Twilio sid
+     *
      * @var string
      */
     protected $sid;
 
     /**
      * Twilio token
+     *
      * @var string
      */
     protected $token;
 
     /**
      * Twilio apiSID
+     *
      * @var string
      */
     protected $apiSid;
 
     /**
      * Twilio API Secret
+     *
      * @var string
      */
     protected $apiSecret;
@@ -58,8 +61,6 @@ class Twilio
 
     /**
      * @throws ConfigurationException
-     *
-     * @return Client
      */
     public function getTwilio(): Client
     {
@@ -86,7 +87,7 @@ class Twilio
 
         $token = new AccessToken($this->sid, $this->apiSid, $this->apiSecret, 3600, $identity);
 
-        $videoGrant = new VideoGrant();
+        $videoGrant = new VideoGrant;
         $videoGrant->setRoom($roomName);
         $token->addGrant($videoGrant);
 
@@ -102,25 +103,26 @@ class Twilio
         // kick is still saved and the call still ends instead of the whole kick failing.
         try {
             $room = $client->video->v1->rooms($roomName)->fetch();
-            if ($room->status == "in-progress") {
+            if ($room->status == 'in-progress') {
 
                 $participant = $client->video->rooms($roomName)
                     ->participants($participantIdentity)
                     ->fetch();
                 if ($participant) {
-                    if ($participant->status == "connected") {
+                    if ($participant->status == 'connected') {
                         $participant = $client->video->rooms($roomName)
                             ->participants($participantIdentity)
-                            ->update(array("status" => "disconnected"));
+                            ->update(['status' => 'disconnected']);
+
                         return $participant->status;
                     }
                 }
             }
         } catch (TwilioException $e) {
-            $socket_room_error = new SocketRoomError();
+            $socket_room_error = new SocketRoomError;
             $socket_room_error->socket_room_id = $roomName;
             $socket_room_error->error = $e->getMessage();
-            $socket_room_error->created_at = new DateTime();
+            $socket_room_error->created_at = new DateTime;
             $socket_room_error->save();
         }
 
@@ -132,14 +134,14 @@ class Twilio
         $client = $this->getTwilio();
         try {
             $room = $client->video->v1->rooms($roomId)->fetch();
-            if ($room->status == "in-progress") {
-                $client->video->v1->rooms($roomId)->update("completed");
+            if ($room->status == 'in-progress') {
+                $client->video->v1->rooms($roomId)->update('completed');
             }
         } catch (TwilioException $e) {
-            $socket_room_error = new SocketRoomError();
+            $socket_room_error = new SocketRoomError;
             $socket_room_error->socket_room_id = $roomId;
             $socket_room_error->error = $e->getMessage();
-            $socket_room_error->created_at = new DateTime();
+            $socket_room_error->created_at = new DateTime;
             $socket_room_error->save();
         }
     }
@@ -149,10 +151,10 @@ class Twilio
         $client = $this->getTwilio();
         $client->messages->create(
             $to_number,
-            array(
-                'from' => "+12513192769",
-                'body' => 'Your talk has started at Talkila.com'
-            )
+            [
+                'from' => '+12513192769',
+                'body' => 'Your talk has started at Talkila.com',
+            ]
         );
     }
 }

@@ -12,7 +12,7 @@ namespace App\Virtual\Requests;
  */
 class UpdateUserBlockedRequest
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -23,11 +23,9 @@ class UpdateUserBlockedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -38,11 +36,9 @@ class UpdateUserBlockedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -55,9 +51,7 @@ class UpdateUserBlockedRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,9 +64,7 @@ class UpdateUserBlockedRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,9 +77,7 @@ class UpdateUserBlockedRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -98,11 +88,9 @@ class UpdateUserBlockedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -113,10 +101,7 @@ class UpdateUserBlockedRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $blocked_user_id;
-
-
 }

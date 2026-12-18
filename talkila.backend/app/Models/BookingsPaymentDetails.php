@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\BookingsPaymentDetails
@@ -17,9 +17,10 @@ use \DateTimeInterface;
  * @property float|null $amount_value
  * @property string|null $amount_currency
  * @property string|null $creation_date
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \App\Models\Booking|null $booking
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Booking|null $booking
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails query()
@@ -32,6 +33,7 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails wherePaymentReference($value)
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|BookingsPaymentDetails whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class BookingsPaymentDetails extends Model
@@ -39,9 +41,9 @@ class BookingsPaymentDetails extends Model
     use Auditable;
 
     const STATUS = [
-        'pending'   => 0,
-        'success'   => 1,
-        'refunded'  => 2,
+        'pending' => 0,
+        'success' => 1,
+        'refunded' => 2,
     ];
 
     public $table = 'bookings_payment_details';

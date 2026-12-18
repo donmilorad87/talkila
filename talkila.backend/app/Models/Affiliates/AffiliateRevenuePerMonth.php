@@ -2,13 +2,12 @@
 
 namespace App\Models\Affiliates;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use \DateTimeInterface;
 
 /**
  * Class UserCurrencyTypePricing
  *
- * @package App\Models
  * @property int $affiliate_id
  * @property int $affiliates_sub_id
  * @property string $date
@@ -22,7 +21,7 @@ use \DateTimeInterface;
  * @property string $created_at
  * @property string $updated_at
  * @property int $id
-
+ *
  * @mixin \Eloquent
  */
 class AffiliateRevenuePerMonth extends Model

@@ -10,18 +10,18 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class UserVerificationRequests
  *
- * @package App\Models
- * @property int                   $user_id
- * @property string                $name
- * @property string                $image
- * @property string                $request_date
- * @property string                $approve_date
- * @property int                   $status
- * @property string                $created_at
- * @property string                $updated_at
- * @property string                $deleted_at
- * @property int                   $id
- * @property-read \App\Models\User $user
+ * @property int $user_id
+ * @property string $name
+ * @property string $image
+ * @property string $request_date
+ * @property string $approve_date
+ * @property int $status
+ * @property string $created_at
+ * @property string $updated_at
+ * @property string $deleted_at
+ * @property int $id
+ * @property-read User $user
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests newQuery()
  * @method static \Illuminate\Database\Query\Builder|UserVerificationRequests onlyTrashed()
@@ -38,11 +38,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|UserVerificationRequests whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|UserVerificationRequests withTrashed()
  * @method static \Illuminate\Database\Query\Builder|UserVerificationRequests withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class UserVerificationRequests extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     const STATUS = [
         '0' => 'Pending',
@@ -51,7 +52,7 @@ class UserVerificationRequests extends Model
     ];
 
     const STATE = [
-        'pending'  => '0',
+        'pending' => '0',
         'approved' => '1',
         'declined' => '2',
     ];

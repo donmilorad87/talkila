@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticForbiddenName;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class MassDestroyStaticForbiddenNameRequest
- * @package App\Http\Requests
  */
 class MassDestroyStaticForbiddenNameRequest extends FormRequest
 {
@@ -29,7 +27,7 @@ class MassDestroyStaticForbiddenNameRequest extends FormRequest
     public function rules()
     {
         return [
-            'ids'   => 'required|array',
+            'ids' => 'required|array',
             'ids.*' => 'exists:static_forbidden_names,id',
         ];
     }

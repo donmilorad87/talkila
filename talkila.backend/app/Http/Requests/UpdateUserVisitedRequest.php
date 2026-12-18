@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\UserVisited;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class UpdateUserVisitedRequest
- * @package App\Http\Requests
  */
 class UpdateUserVisitedRequest extends FormRequest
 {
@@ -24,7 +22,7 @@ class UpdateUserVisitedRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {

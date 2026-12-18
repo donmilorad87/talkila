@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class SocketRoomRequest
- * @package App\Http\Requests
  */
 class SocketRoomRequest extends FormRequest
 {

@@ -24,15 +24,15 @@ class SystemLoginController extends Controller
 
         if ($request->ajax()) {
             $query = SystemLogin::with(['user'])->select(sprintf('%s.*', (new SystemLogin)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'system_login_show';
-                $editGate      = 'system_login_edit';
-                $deleteGate    = 'system_login_delete';
+                $viewGate = 'system_login_show';
+                $editGate = 'system_login_edit';
+                $deleteGate = 'system_login_delete';
                 $crudRoutePart = 'system-logins';
 
                 return view('partials.datatablesActions', compact(
@@ -45,17 +45,17 @@ class SystemLoginController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('user_email', function ($row) {
                 return $row->user ? $row->user->email : '';
             });
 
             $table->editColumn('login_type', function ($row) {
-                return $row->login_type ? $row->login_type : "";
+                return $row->login_type ? $row->login_type : '';
             });
             $table->editColumn('type', function ($row) {
-                return $row->type ? $row->type : "";
+                return $row->type ? $row->type : '';
             });
 
             $table->rawColumns(['actions', 'placeholder', 'user']);

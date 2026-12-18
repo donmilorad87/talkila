@@ -9,6 +9,7 @@ use App\Virtual\Models\LanguagesProfil;
  *     type="object",
  *     title="LanguagesProfilResource",
  *     description="LanguagesProfil resource",
+ *
  *     @OA\Xml(
  *         name="LanguagesProfilResource"
  *     )

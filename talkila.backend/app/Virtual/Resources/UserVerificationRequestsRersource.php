@@ -9,6 +9,7 @@ use App\Virtual\Models\UserVerificationRequests;
  *     type="object",
  *     title="UserVerificationRequestsResource",
  *     description="UserVerificationRequests resource",
+ *
  *     @OA\Xml(
  *         name="UserVerificationRequestsResource"
  *     )

@@ -16,7 +16,9 @@ class KickedParticipant implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $message;
+
     public $userIdentity;
+
     /**
      * Create a new event instance.
      *
@@ -31,10 +33,10 @@ class KickedParticipant implements ShouldBroadcast
     /**
      * Get the channels the event should broadcast on.
      *
-     * @return \Illuminate\Broadcasting\Channel|array
+     * @return Channel|array
      */
     public function broadcastOn()
     {
-        return new Channel('user.' . $this->userIdentity);
+        return new Channel('user.'.$this->userIdentity);
     }
 }

@@ -44,8 +44,6 @@ class ValidateFirebaseId extends Command
 
     /**
      * Execute the console command.
-     *
-     * @return bool
      */
     public function handle(): bool
     {
@@ -63,13 +61,12 @@ class ValidateFirebaseId extends Command
             ->get();
 
         foreach ($participants as $participant) {
-            if ($participant->loggedInViaApp() && !$participant->hasValidFirebaseId()) {
+            if ($participant->loggedInViaApp() && ! $participant->hasValidFirebaseId()) {
                 $this->invalidRecords->push($participant->id);
             }
         }
 
         Log::error("Participants without valid Firebase ID: {$this->invalidRecords->implode(', ')}");
-
 
         return true;
     }

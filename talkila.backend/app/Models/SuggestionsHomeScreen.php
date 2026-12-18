@@ -3,23 +3,22 @@
 namespace App\Models;
 
 use App\Traits\Auditable;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\SuggestionsHomeScreen
  *
  * @property int $id
  * @property int $state
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property int $user_id
- * @property-read \App\Models\User $users
+ * @property-read User $users
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|SuggestionsHomeScreen newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|SuggestionsHomeScreen newQuery()
  * @method static \Illuminate\Database\Query\Builder|SuggestionsHomeScreen onlyTrashed()
@@ -32,11 +31,12 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|SuggestionsHomeScreen whereUserId($value)
  * @method static \Illuminate\Database\Query\Builder|SuggestionsHomeScreen withTrashed()
  * @method static \Illuminate\Database\Query\Builder|SuggestionsHomeScreen withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class SuggestionsHomeScreen extends Model
 {
-    use SoftDeletes, Auditable;
+    use Auditable, SoftDeletes;
 
     public $table = 'suggestions_home_screen';
 
@@ -55,8 +55,8 @@ class SuggestionsHomeScreen extends Model
     ];
 
     const STATE = [
-        'not_valid'   => '0',
-        'valid'       => '1'
+        'not_valid' => '0',
+        'valid' => '1',
     ];
 
     protected function serializeDate(DateTimeInterface $date)
@@ -68,5 +68,4 @@ class SuggestionsHomeScreen extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
-
 }

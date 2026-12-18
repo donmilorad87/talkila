@@ -8,7 +8,6 @@ use App\Http\Requests\StoreUserReportTypeRequest;
 use App\Http\Requests\UpdateUserReportTypeRequest;
 use App\Models\UserReportType;
 use Gate;
-use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class UserReportTypesController extends Controller

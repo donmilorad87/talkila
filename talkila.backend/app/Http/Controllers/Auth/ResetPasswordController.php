@@ -11,7 +11,6 @@ use Illuminate\Foundation\Auth\ResetsPasswords;
 
 /**
  * Class ResetPasswordController
- * @package App\Http\Controllers\Auth
  */
 class ResetPasswordController extends Controller
 {
@@ -37,15 +36,13 @@ class ResetPasswordController extends Controller
 
     /**
      * Get the password reset validation rules.
-     *
-     * @return array
      */
     protected function rules(): array
     {
         return [
-            'token'    => 'required',
-            'email'    => 'required|email',
-            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase(), new Lowercase(), new Number(), new SpecialCharacter()],
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => ['required', 'confirmed', 'string', 'min:8', 'max:50', new Uppercase, new Lowercase, new Number, new SpecialCharacter],
         ];
     }
 }

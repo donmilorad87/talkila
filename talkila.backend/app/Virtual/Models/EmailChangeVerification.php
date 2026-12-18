@@ -6,13 +6,14 @@ namespace App\Virtual\Models;
  * @OA\Schema(
  *     title="EmailChangeVerification",
  *     description="EmailChangeVerification model",
+ *
  *     @OA\Xml(
  *         name="EmailChangeVerification"
  *     )
  * )
  */
-
-class EmailChangeVerification {
+class EmailChangeVerification
+{
     /**
      * @OA\Property(
      *     title="ID",
@@ -21,7 +22,7 @@ class EmailChangeVerification {
      *     example=1
      * )
      *
-     * @var integer
+     * @var int
      */
     private $id;
 }

@@ -7,6 +7,7 @@ use App\Traits\Serializable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -17,9 +18,9 @@ use Illuminate\Support\Str;
  * @property string|null $english
  * @property string|null $german
  * @property string|null $croatian
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property string|null $shorter_code
  * @property string|null $spanish
  * @property string|null $french
@@ -35,6 +36,7 @@ use Illuminate\Support\Str;
  * @property string|null $romanian
  * @property string|null $slovak
  * @property string|null $czech
+ *
  * @method static Builder|Country newModelQuery()
  * @method static Builder|Country newQuery()
  * @method static \Illuminate\Database\Query\Builder|Country onlyTrashed()
@@ -64,13 +66,14 @@ use Illuminate\Support\Str;
  * @method static Builder|Country whereUpdatedAt($value)
  * @method static \Illuminate\Database\Query\Builder|Country withTrashed()
  * @method static \Illuminate\Database\Query\Builder|Country withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class Country extends Model
 {
     const GERMANY = 84;
 
-    use Serializable, SoftDeletes, Auditable;
+    use Auditable, Serializable, SoftDeletes;
 
     public $table = 'countries';
 
@@ -121,11 +124,12 @@ class Country extends Model
      *
      * @return mixed
      */
-    public function getNameAttribute() {
+    public function getNameAttribute()
+    {
         switch (Str::upper(session('language'))) {
-            case('DE'):
+            case 'DE':
                 return $this->german;
-            case('HR'):
+            case 'HR':
                 return $this->croatian;
             default:
                 return $this->english;

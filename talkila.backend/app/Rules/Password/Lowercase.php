@@ -26,19 +26,16 @@ class Lowercase implements Rule
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
      */
     public function passes($attribute, $value): bool
     {
         $this->attribute = $attribute;
 
-        return ((bool) preg_match('/[a-z]/', $value));
+        return (bool) preg_match('/[a-z]/', $value);
     }
 
     /**
      * Get the validation error message.
-     *
-     * @return string
      */
     public function message(): string
     {

@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use DateTimeInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use \DateTimeInterface;
+use Illuminate\Support\Carbon;
 
 /**
  * App\Models\FinanceCurrency
@@ -15,15 +17,16 @@ use \DateTimeInterface;
  * @property string|null $name
  * @property string|null $value
  * @property string|null $symbol
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Booking[] $financeCurrenciesBookings
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection|Booking[] $financeCurrenciesBookings
  * @property-read int|null $finance_currencies_bookings_count
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Payout[] $financeCurrenciesPayouts
+ * @property-read Collection|Payout[] $financeCurrenciesPayouts
  * @property-read int|null $finance_currencies_payouts_count
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Talk[] $financeCurrenciesTalks
+ * @property-read Collection|Talk[] $financeCurrenciesTalks
  * @property-read int|null $finance_currencies_talks_count
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|FinanceCurrency newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|FinanceCurrency newQuery()
  * @method static \Illuminate\Database\Query\Builder|FinanceCurrency onlyTrashed()
@@ -39,6 +42,7 @@ use \DateTimeInterface;
  * @method static \Illuminate\Database\Eloquent\Builder|FinanceCurrency whereValue($value)
  * @method static \Illuminate\Database\Query\Builder|FinanceCurrency withTrashed()
  * @method static \Illuminate\Database\Query\Builder|FinanceCurrency withoutTrashed()
+ *
  * @mixin \Eloquent
  */
 class FinanceCurrency extends Model

@@ -1,21 +1,22 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
  * @OA\Schema(
  *     title="LanguagesProfil",
  *     description="LanguagesProfil - model",
+ *
  *     @OA\Xml(
  *         name="LanguagesProfil"
  *     )
  * )
  */
-
 class LanguagesProfil
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
-     /**
+    /**
      * @OA\Property(
      *      title="id",
      *      description="id - integer",
@@ -24,13 +25,11 @@ class LanguagesProfil
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="level",
      *      description="level - int",
@@ -39,13 +38,11 @@ class LanguagesProfil
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $level;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="created_at",
      *      description="created_at - datetime",
@@ -56,11 +53,9 @@ class LanguagesProfil
      *
      * @var \DateTime
      */
-
     public $created_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="updated_at",
      *      description="updated_at - datetime",
@@ -71,11 +66,9 @@ class LanguagesProfil
      *
      * @var \DateTime
      */
-
     public $updated_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="deleted_at",
      *      description="deleted_at - datetime",
@@ -86,11 +79,9 @@ class LanguagesProfil
      *
      * @var \DateTime
      */
-
     public $deleted_at;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user_id",
      *      description="user_id - integer",
@@ -99,13 +90,11 @@ class LanguagesProfil
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="language_id",
      *      description="language_id - int",
@@ -114,23 +103,18 @@ class LanguagesProfil
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $language_id;
 
-
-     /**
+    /**
      * @OA\Property(
      *      title="user",
      *      description="user - User",
      *      type="object"
      * )
      *
-     * @var \App\Virtual\Models\User
+     * @var User
      */
-
     public $user;
-
-
 }

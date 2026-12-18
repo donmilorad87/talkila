@@ -8,6 +8,7 @@ use DateTime;
  * @OA\Schema(
  *     title="Role",
  *     description="Role - model",
+ *
  *     @OA\Xml(
  *         name="Role"
  *     )
@@ -15,7 +16,7 @@ use DateTime;
  */
 class Role
 {
-// Swagger Deffinition
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +27,9 @@ class Role
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +41,7 @@ class Role
      *
      * @var string
      */
-
     public $title;
-
 
     /**
      * @OA\Property(
@@ -55,11 +52,9 @@ class Role
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -70,11 +65,9 @@ class Role
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -85,11 +78,9 @@ class Role
      *      type="string"
      * )
      *
-     * @var \DateTime
+     * @var DateTime
      */
-
     public $deleted_at;
-
 
     /**
      * @OA\Property(
@@ -102,8 +93,5 @@ class Role
      *
      * @var Permission
      */
-
     public $permissions;
-
-
 }

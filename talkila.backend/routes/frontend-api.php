@@ -48,12 +48,12 @@ Route::post('/frontend/api/pause-talk/{talkId}', [TalksController::class, 'pause
 Route::post('/frontend/api/unpause-talk/{talkId}', [TalksController::class, 'unPauseTalk'])->name('unpause-talk');
 Route::post('/frontend/api/add-talk', [TalksController::class, 'addTalk']);
 
-//Route::apiResource('/frontend/api/edit-talk', TalksApiController::class);
+// Route::apiResource('/frontend/api/edit-talk', TalksApiController::class);
 
-//add & edit talks
+// add & edit talks
 Route::put('/frontend/api/update-talk', [TalksController::class, 'updateTalk'])->name('update-talk');
 
-//bookings
+// bookings
 Route::get('/frontend/api/calls-cancellation-reasons', [BookingController::class, 'callsCancelationReasons'])->name('callsCancelationReasons');
 Route::post('/frontend/api/feedback', [TalksController::class, 'storeFeedback']);
 Route::post('/frontend/api/teacher-available-extensions', [BookingController::class, 'bookExtension']);

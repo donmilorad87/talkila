@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Virtual\Models;
 
 /**
@@ -9,13 +10,9 @@ namespace App\Virtual\Models;
  *     required={""}
  * )
  */
-
 class StoreNotificationsRequest
 {
-// Swagger Deffinition
-
-
-
+    // Swagger Deffinition
 
     /**
      * @OA\Property(
@@ -26,11 +23,9 @@ class StoreNotificationsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $user_id;
-
 
     /**
      * @OA\Property(
@@ -42,9 +37,7 @@ class StoreNotificationsRequest
      *
      * @var string
      */
-
     public $type;
-
 
     /**
      * @OA\Property(
@@ -56,9 +49,7 @@ class StoreNotificationsRequest
      *
      * @var string
      */
-
     public $values;
-
 
     /**
      * @OA\Property(
@@ -71,9 +62,7 @@ class StoreNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $pushed_at;
-
 
     /**
      * @OA\Property(
@@ -84,11 +73,9 @@ class StoreNotificationsRequest
      *      type="integer"
      * )
      *
-     * @var integer
+     * @var int
      */
-
     public $state;
-
 
     /**
      * @OA\Property(
@@ -101,9 +88,7 @@ class StoreNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -116,9 +101,7 @@ class StoreNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -131,8 +114,5 @@ class StoreNotificationsRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
 }

@@ -20,15 +20,15 @@ class StaticForbiddenNamesController extends Controller
 
         if ($request->ajax()) {
             $query = StaticForbiddenName::query()->select(sprintf('%s.*', (new StaticForbiddenName)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = '';
-                $editGate      = '';
-                $deleteGate    = 'static_forbidden_name_delete';
+                $viewGate = '';
+                $editGate = '';
+                $deleteGate = 'static_forbidden_name_delete';
                 $crudRoutePart = 'static-forbidden-names';
 
                 return view('partials.datatablesActions', compact(
@@ -41,15 +41,15 @@ class StaticForbiddenNamesController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
 
             $table->editColumn('name', function ($row) {
-                return $row->name ? $row->name : "";
+                return $row->name ? $row->name : '';
             });
 
             $table->editColumn('statistics', function ($row) {
-                return $row->statistics ? $row->statistics : "";
+                return $row->statistics ? $row->statistics : '';
             });
 
             $table->rawColumns(['actions', 'placeholder']);

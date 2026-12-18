@@ -6,7 +6,7 @@
             series = JSON.parse(seriesForChart);
         }
 
-        var options = {
+        const options = {
             chart: {
                 height: 320,
                 type: 'bar',
@@ -68,7 +68,7 @@
             }
         }
 
-        var chart = new ApexCharts(
+        const chart = new ApexCharts(
             document.querySelector("#month-sales-statistics"),
             options
         );

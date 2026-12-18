@@ -23,7 +23,6 @@ use Illuminate\Support\Facades\Log;
  * )
  */
 
-
 /**
  * @OA\Post (
  *      path="/api/v1/deposite-in-wallet",
@@ -31,6 +30,7 @@ use Illuminate\Support\Facades\Log;
  *      tags={"depositeWallet"},
  *      summary="Add money in wallet",
  *      description="Returns waallet balance",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -51,6 +51,7 @@ use Illuminate\Support\Facades\Log;
  *      tags={"getWalletBalance"},
  *      summary="Get wallet balance",
  *      description="Returns waallet balance",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -71,6 +72,7 @@ use Illuminate\Support\Facades\Log;
  *      tags={"addBookTransaction"},
  *      summary="Add booking data in transaction table",
  *      description="Returns transaction data",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -91,6 +93,7 @@ use Illuminate\Support\Facades\Log;
  *      tags={"ChargeFromWallet"},
  *      summary="Charge booking call from wallet",
  *      description="Returns Charge amount",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -111,6 +114,7 @@ use Illuminate\Support\Facades\Log;
  *      tags={"getTransactionHistory"},
  *      summary="Get transaction history by user id.",
  *      description="Returns Transaction List",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -160,12 +164,12 @@ class WalletController extends Controller
     public function createPaymentIntent($stripeCustomer, $amount, $currency)
     {
         $stripeUrl = $this->stripeUrl;
-        $url       = $stripeUrl . "payment_intents";
-        $headers   = [
-            "Authorization: Bearer " . $this->stripeKey,
+        $url = $stripeUrl.'payment_intents';
+        $headers = [
+            'Authorization: Bearer '.$this->stripeKey,
             'Content-Type: application/x-www-form-urlencoded',
         ];
-        $curl      = curl_init();
+        $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
@@ -173,7 +177,7 @@ class WalletController extends Controller
         curl_setopt(
             $curl,
             CURLOPT_POSTFIELDS,
-            "amount=" . $amount . "&currency=" . $currency . "&customer=card&customer=" . $stripeCustomer
+            'amount='.$amount.'&currency='.$currency.'&customer=card&customer='.$stripeCustomer
         );
         $response = curl_exec($curl);
         curl_close($curl);
@@ -181,29 +185,29 @@ class WalletController extends Controller
         return $response;
     }
 
-    public function paymentCharge($paymentIntentId, $defaultCardId, $userId, $webUrl = "")
+    public function paymentCharge($paymentIntentId, $defaultCardId, $userId, $webUrl = '')
     {
-        $baseUrl   = url('/');
+        $baseUrl = url('/');
         $stripeUrl = $this->stripeUrl;
-        $url       = $stripeUrl . "payment_intents/" . $paymentIntentId . "/confirm";
-        $headers   = [
-            "Authorization: Bearer " . $this->stripeKey,
+        $url = $stripeUrl.'payment_intents/'.$paymentIntentId.'/confirm';
+        $headers = [
+            'Authorization: Bearer '.$this->stripeKey,
             'Content-Type: application/x-www-form-urlencoded',
         ];
-        $curl      = curl_init();
+        $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_POST, true);
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        $return_url = $baseUrl . "/callback?user_id=" . $userId;
-        if ($webUrl != "") {
-            $return_url .= "&web_redirect=" . $webUrl;
+        $return_url = $baseUrl.'/callback?user_id='.$userId;
+        if ($webUrl != '') {
+            $return_url .= '&web_redirect='.$webUrl;
         }
         $return_url = urlencode($return_url);
         curl_setopt(
             $curl,
             CURLOPT_POSTFIELDS,
-            "payment_method_types[]=card&payment_method=" . $defaultCardId . "&return_url=" . $return_url
+            'payment_method_types[]=card&payment_method='.$defaultCardId.'&return_url='.$return_url
         );
         $response = curl_exec($curl);
         curl_close($curl);
@@ -211,17 +215,14 @@ class WalletController extends Controller
         return $response;
     }
 
-    /**
-     * @param  Request  $request
-     */
     public function depositeWallet(Request $request)
     {
         $user = $request->user();
 
         $message = false;
-        if (!isset($user->id)) {
+        if (! isset($user->id)) {
             $message = __('USER_ID_REQUIRED'); // "User is required.";
-        } elseif (!($request->amount > 0)) {
+        } elseif (! ($request->amount > 0)) {
             $message = __('AMOUNT_IS_REQUIRED'); // "Amount is required.";
         }/* elseif (empty(trim($request->currency))) {
             $message = __('CURRENCY_IS_REQUIRED'); //"Currency is required.";
@@ -234,23 +235,23 @@ class WalletController extends Controller
         }
 
         try {
-            Log::notice("\n\n" . '::WalletController::depositeWallet::$request');
+            Log::notice("\n\n".'::WalletController::depositeWallet::$request');
             Log::notice($request->all());
 
-            $payment = new PaymentController();
+            $payment = new PaymentController;
             DB::beginTransaction();
             $responseFromCharge = $payment->chargeCustomer($request, WalletHistory::SOURCE['WALLET'], $request->amount);
 
             Log::notice('$responseFromCharge');
             Log::notice($responseFromCharge);
 
-            if ($responseFromCharge['success'] == false && !empty($responseFromCharge['data']['redirect'])) {
+            if ($responseFromCharge['success'] == false && ! empty($responseFromCharge['data']['redirect'])) {
                 DB::commit();
 
                 return response()->json([
                     'success' => true,
                     'message' => $responseFromCharge['message'],
-                    'data'    => [
+                    'data' => [
                         'redirect' => $responseFromCharge['data']['redirect'],
                     ],
                 ]);
@@ -261,7 +262,7 @@ class WalletController extends Controller
             return response()->success(__('MONEY_ADDED_TO_WALLET_SUCCESSFULLY'));
         } catch (\Exception $exception) {
             DB::rollback();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -271,7 +272,7 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6001, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6001, 500);
         }
     }
 
@@ -285,12 +286,12 @@ class WalletController extends Controller
     public function paymentStatus($paymentIntentID)
     {
         $stripeUrl = $this->stripeUrl;
-        $url       = $stripeUrl . "payment_intents/" . $paymentIntentID;
-        $headers   = [
-            "Authorization: Bearer " . $this->stripeKey,
+        $url = $stripeUrl.'payment_intents/'.$paymentIntentID;
+        $headers = [
+            'Authorization: Bearer '.$this->stripeKey,
             'Content-Type: application/x-www-form-urlencoded',
         ];
-        $curl      = curl_init();
+        $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'GET');
         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
@@ -301,32 +302,29 @@ class WalletController extends Controller
         return $response;
     }
 
-    /**
-     * @param  Request  $request
-     */
     public function getWalletBalance(Request $request)
     {
         header('Content-Type: application/json');
         try {
-            Log::notice("\n\n" . '::WalletController::getWalletBalance::$request');
+            Log::notice("\n\n".'::WalletController::getWalletBalance::$request');
             Log::notice($request->all());
 
             $user = $request->user();
 
-            if (!$user) {
+            if (! $user) {
                 return response()->error(__('USER_NOT_FOUND'));
             }
 
             $response = response()->success([
-                'message' => __('BALANCE'), //'Balance',
-                'data'    => [
-                    'balance'           => number_format($user->wallet_balance, 2),
+                'message' => __('BALANCE'), // 'Balance',
+                'data' => [
+                    'balance' => number_format($user->wallet_balance, 2),
                     'available_balance' => number_format($user->wallet_balance, 2),
                     'available_balance_regular_format' => $user->wallet_balance,
                 ],
             ]);
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -336,42 +334,41 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6001, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6001, 500);
         }
 
         return $response;
     }
-
 
     public function addBookTransaction(Request $request)
     {
         header('Content-Type: application/json');
         DB::beginTransaction();
         try {
-            Log::notice("\n\n" . '::WalletController::addBookTransaction::$request');
+            Log::notice("\n\n".'::WalletController::addBookTransaction::$request');
             Log::notice($request->all());
 
-            $user          = new User();
-            $wallet        = new Wallet();
-            $wallethistory = new WalletHistory();
-            $booking       = new Booking();
+            $user = new User;
+            $wallet = new Wallet;
+            $wallethistory = new WalletHistory;
+            $booking = new Booking;
 
-            $userId        = $request->user_id;
-            $bookingId     = $request->booking_id;
-            $extend_amount = $request->amount;      //This amount is use only for extend call payment
-            $is_extend     = $request->is_extend;
-            $is_multiple   = $request->is_multiple;
+            $userId = $request->user_id;
+            $bookingId = $request->booking_id;
+            $extend_amount = $request->amount;      // This amount is use only for extend call payment
+            $is_extend = $request->is_extend;
+            $is_multiple = $request->is_multiple;
 
             if (empty(trim($userId))) {
                 $response['success'] = false;
                 $response['message'] = __('USER_ID_REQUIRED'); // "User is required.";
             }
 
-            if (!empty($response)) {
+            if (! empty($response)) {
                 $response['success'] = false;
             } else {
                 $user = $user->getUserDataById($userId);
-                if (!$user) {
+                if (! $user) {
                     return response()->error(__('USER_NOT_FOUND'));
                 }
 
@@ -379,13 +376,13 @@ class WalletController extends Controller
                 DB::commit();
 
                 $response = response()->success([
-                    'message' => __('DATA_ADD_SUCCESSFULLY'),  //"Data add successfully.",
-                    'data'    => $bookDataArr,
+                    'message' => __('DATA_ADD_SUCCESSFULLY'),  // "Data add successfully.",
+                    'data' => $bookDataArr,
                 ]);
             }
         } catch (\Exception $exception) {
             DB::rollback();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -395,7 +392,7 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6002, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6002, 500);
         }
 
         return $response;
@@ -406,48 +403,45 @@ class WalletController extends Controller
         return response()->error(__('INSUFFICIENT_BALANCE_IN_YOUR_WALLET'));
     }
 
-    /**
-     * @param  Request  $request
-     */
     public function ChargeFromWallet(Request $request)
     {
         header('Content-Type: application/json');
         DB::beginTransaction();
         try {
-            Log::notice("\n\n" . '::WalletController::ChargeFromWallet::$request');
+            Log::notice("\n\n".'::WalletController::ChargeFromWallet::$request');
             Log::notice($request->all());
 
-            $user          = new User();
-            $wallet        = new Wallet();
-            $wallethistory = new WalletHistory();
-            $booking       = new Booking();
+            $user = new User;
+            $wallet = new Wallet;
+            $wallethistory = new WalletHistory;
+            $booking = new Booking;
 
-            $userId        = $request->user_id;
-            $bookingId     = $request->booking_id;
+            $userId = $request->user_id;
+            $bookingId = $request->booking_id;
             $extended_time = $request->extended_time;
-            $actual_time   = $request->actual_time;
+            $actual_time = $request->actual_time;
 
             if (empty(trim($userId))) {
                 $response['success'] = false;
                 $response['message'] = __('USER_ID_REQUIRED'); // "User is required.";
             } elseif (empty(trim($bookingId))) {
                 $response['success'] = false;
-                $response['message'] = __('BOOKING_ID_REQUIRED'); //"Booking id is required.";
+                $response['message'] = __('BOOKING_ID_REQUIRED'); // "Booking id is required.";
             }
 
-            if (!empty($response)) {
+            if (! empty($response)) {
                 $response['success'] = false;
             } else {
                 $user = $user->getUserDataById($userId);
-                if (!$user) {
+                if (! $user) {
                     return response()->error(__('USER_NOT_FOUND'));
                 }
-                $bookingData        = $booking->getBookingDetailsById($bookingId);
-                $amount             = 0;
+                $bookingData = $booking->getBookingDetailsById($bookingId);
+                $amount = 0;
                 $extend_call_amount = 0;
                 if ($bookingData) {
                     $transactionData = $wallethistory->getTansactionByBookinId($userId, $bookingId);
-                    if (!empty($transactionData)) {
+                    if (! empty($transactionData)) {
                         foreach ($transactionData as $transaction) {
                             $tarnsactonId = $transaction->id;
                             if ($transaction->transaction_type == 'debit') {
@@ -463,18 +457,18 @@ class WalletController extends Controller
                             }
 
                             $transactionArr = [
-                                'id'     => $tarnsactonId,
+                                'id' => $tarnsactonId,
                                 'amount' => $transactionAmount,
                                 'status' => WalletHistory::STATUS['COMPLETED'],
                             ];
-                            $update         = $wallethistory->updateTransactionDetals($transactionArr);
+                            $update = $wallethistory->updateTransactionDetals($transactionArr);
                             if ($update) {
-                                $checkBalance      = $wallet->checkWalletExits($userId);
+                                $checkBalance = $wallet->checkWalletExits($userId);
                                 $userWalletBalance = $checkBalance->raw_balance;
-                                $balance           = ($userWalletBalance - $transactionAmount);
-                                $available_balance = "";
+                                $balance = ($userWalletBalance - $transactionAmount);
+                                $available_balance = '';
                                 if ($transaction->transaction_type == 'extend') {
-                                    //If call is disconnect before extend time then need to revert points into wallet. In wallet add remaining balance into wallet which was deduct while extend call(As a pending status)
+                                    // If call is disconnect before extend time then need to revert points into wallet. In wallet add remaining balance into wallet which was deduct while extend call(As a pending status)
                                     $available_balance = $checkBalance->available_balance + ($transaction->amount - $transactionAmount);
                                 }
                                 $wallet->updateWalletData($userId, $balance, $available_balance);
@@ -489,10 +483,10 @@ class WalletController extends Controller
                         DB::commit();
 
                         $response = response()->success([
-                            'message' => __('TRANSACTION_SUCCESSFULLY'), //"Transaction successfully.",
-                            'data'    => [
-                                'booking_id'    => $bookingId,
-                                'user_id'       => $userId,
+                            'message' => __('TRANSACTION_SUCCESSFULLY'), // "Transaction successfully.",
+                            'data' => [
+                                'booking_id' => $bookingId,
+                                'user_id' => $userId,
                                 'charge_amount' => $totalAmount,
                             ],
                         ], 200);
@@ -505,7 +499,7 @@ class WalletController extends Controller
             }
         } catch (\Exception $exception) {
             DB::rollback();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -515,41 +509,37 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6003, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6003, 500);
         }
 
         return $response;
     }
 
-    /**
-     * @param  Request  $request
-     */
-
     public function getTransactionHistory(Request $request)
     {
 
         try {
-            Log::notice("\n\n" . '::WalletController::getTransactionHistory::$request');
+            Log::notice("\n\n".'::WalletController::getTransactionHistory::$request');
             Log::notice($request->all());
 
-            $wallethistory = new WalletHistory();
+            $wallethistory = new WalletHistory;
 
-            if (!empty($response)) {
+            if (! empty($response)) {
                 $response['success'] = false;
             } else {
                 $user = $request->user();
-                if (!$user) {
+                if (! $user) {
                     return response()->error(__('USER_NOT_FOUND'));
                 }
                 $transactionHistory = $wallethistory->getTransactionDetailsByUserId($user->id);
-                $historyDetails     = [];
+                $historyDetails = [];
 
                 foreach ($transactionHistory as $key => $tHistory) {
-                    $cardNumber  = $cardType = $paymentType = $cardExpiry = $cardHolderName = $paypalAccount = null;
-                    $booking     = $tHistory->booking;
-                    $bookingId   = $tHistory->parent_id ?: $tHistory->booking_id;
-                    $bookings    = $transactionHistory->where('booking_id', $tHistory->booking_id)->where('source', '!=', WalletHistory::SOURCE['WALLET']);
-                    $talk        = $booking ? $booking->talk : null;
+                    $cardNumber = $cardType = $paymentType = $cardExpiry = $cardHolderName = $paypalAccount = null;
+                    $booking = $tHistory->booking;
+                    $bookingId = $tHistory->parent_id ?: $tHistory->booking_id;
+                    $bookings = $transactionHistory->where('booking_id', $tHistory->booking_id)->where('source', '!=', WalletHistory::SOURCE['WALLET']);
+                    $talk = $booking ? $booking->talk : null;
                     $addingFunds = [WalletHistory::PAYMENT['coins_bought_credit_card'], WalletHistory::PAYMENT['coins_bought_paypal'], WalletHistory::PAYMENT['refund_coins'], WalletHistory::PAYMENT['refund_money']];
 
                     // If Transaction has no card details, it was paid fully with Wallet.
@@ -559,15 +549,15 @@ class WalletController extends Controller
 
                     // If Transaction has card details, determine whether it was paid via PayPal or Stripe/Credit Card.
                     if ($tHistory->card_details == '"Paid By PayPal"') {
-                        $paymentType   = WalletHistory::PAYMENT['paid_with_paypal'];
+                        $paymentType = WalletHistory::PAYMENT['paid_with_paypal'];
                         $paypalAccount = $tHistory->paypalAccount;
                     } else {
                         $cardHistoryDetails = json_decode($tHistory->card_details, true);
-                        $cardData           = $cardHistoryDetails['payment_method_details']['card'] ?? null;
-                        $cardNumber         = $cardData['last4'] ?? null;
-                        $cardType           = $cardData['brand'] ?? null;
-                        $cardExpiry         = $cardData['exp_year'] ?? null;
-                        $cardHolderName     = $cardHistoryDetails['billing_details']['name'] ?? null;
+                        $cardData = $cardHistoryDetails['payment_method_details']['card'] ?? null;
+                        $cardNumber = $cardData['last4'] ?? null;
+                        $cardType = $cardData['brand'] ?? null;
+                        $cardExpiry = $cardData['exp_year'] ?? null;
+                        $cardHolderName = $cardHistoryDetails['billing_details']['name'] ?? null;
 
                         if (isset($cardHistoryDetails['payment_method_details']['card'])) {
                             $paymentType = WalletHistory::PAYMENT['paid_with_credit_card'];
@@ -586,7 +576,7 @@ class WalletController extends Controller
 
                     if ($bookings->count() === 2) {
                         $credit = $bookings->where('transaction_type', 'credit')->first();
-                        $debit  = $bookings->where('transaction_type', 'debit')->first();
+                        $debit = $bookings->where('transaction_type', 'debit')->first();
 
                         // If Booking has 2 lastTransaction entries, and both debit and credit Transaction have the same amount,
                         // user has no coins and the lastTransaction was paid fully via PayPal or Stripe/Credit Card.
@@ -608,15 +598,15 @@ class WalletController extends Controller
                             }
                         }
 
-                        if (!empty($historyDetails)) {
-                            $transactionKeys    = array_keys($historyDetails);
+                        if (! empty($historyDetails)) {
+                            $transactionKeys = array_keys($historyDetails);
                             $lastTransactionKey = end($transactionKeys);
-                            $lastTransaction    = $historyDetails[$lastTransactionKey];
+                            $lastTransaction = $historyDetails[$lastTransactionKey];
 
                             if ($lastTransaction['booking_id'] === $tHistory->booking_id) {
-                                $lastTransaction['amount']              = in_array($paymentType, $addingFunds) ? $debit->amount : $debit->amount * -1;
+                                $lastTransaction['amount'] = in_array($paymentType, $addingFunds) ? $debit->amount : $debit->amount * -1;
                                 $lastTransaction['payment_method_info'] = $cardNumber ?: $paypalAccount;
-                                $historyDetails[$lastTransactionKey]    = $lastTransaction;
+                                $historyDetails[$lastTransactionKey] = $lastTransaction;
 
                                 continue;
                             }
@@ -630,32 +620,32 @@ class WalletController extends Controller
 
                     if (isMobileApp()) {
                         $historyDetails[$key] = [
-                            'type'                => $paymentType,
+                            'type' => $paymentType,
                             'payment_method_info' => $cardNumber ?: $paypalAccount,
-                            'booking_id'          => $bookingId != 0 ? $bookingId : null,
-                            'amount'              => in_array($paymentType, $addingFunds) ? $tHistory->amount : $tHistory->amount * -1,
-                            'date'                => convertToUserTimezone($tHistory->created_at)->toDateTimeString(),
+                            'booking_id' => $bookingId != 0 ? $bookingId : null,
+                            'amount' => in_array($paymentType, $addingFunds) ? $tHistory->amount : $tHistory->amount * -1,
+                            'date' => convertToUserTimezone($tHistory->created_at)->toDateTimeString(),
                         ];
                         if ($talk) {
                             $historyDetails[$key]['talk_name'] = $talk->headline;
                         }
                     } else {
                         $historyDetails[] = [
-                            'id'               => $tHistory->id,
-                            'user_id'          => $tHistory->user_id,
-                            'wallet_id'        => $tHistory->wallet_id,
-                            'booking_id'       => $tHistory->parent_id ?: $tHistory->booking_id,
-                            'talk_id'          => $booking->talk_id ?? '',
-                            'source'           => $tHistory->source,
-                            'talk_name'        => $booking->talk->headline ?? '',
+                            'id' => $tHistory->id,
+                            'user_id' => $tHistory->user_id,
+                            'wallet_id' => $tHistory->wallet_id,
+                            'booking_id' => $tHistory->parent_id ?: $tHistory->booking_id,
+                            'talk_id' => $booking->talk_id ?? '',
+                            'source' => $tHistory->source,
+                            'talk_name' => $booking->talk->headline ?? '',
                             'transaction_type' => $tHistory->transaction_type,
-                            'transaction_id'   => $tHistory->transaction_id,
-                            'card_number'      => $cardNumber,
-                            'amount'           => $tHistory->amount,
-                            'date'             => convertToUserTimezone($tHistory->created_at)->toDateTimeString(),
-                            'payment_type'     => $paymentType,
-                            'card_type'        => $cardType,
-                            'card_expiry'      => $cardExpiry,
+                            'transaction_id' => $tHistory->transaction_id,
+                            'card_number' => $cardNumber,
+                            'amount' => $tHistory->amount,
+                            'date' => convertToUserTimezone($tHistory->created_at)->toDateTimeString(),
+                            'payment_type' => $paymentType,
+                            'card_type' => $cardType,
+                            'card_expiry' => $cardExpiry,
                             'card_holder_name' => $cardHolderName,
                         ];
                     }
@@ -666,14 +656,14 @@ class WalletController extends Controller
                 } else {
                     $response = response()->success([
                         'message' => __('ALL_TRANSACTION_HISTORY'),
-                        'data'    => [
+                        'data' => [
                             'transactions' => array_values($historyDetails),
                         ],
                     ]);
                 }
             }
         } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -683,7 +673,7 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6004, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6004, 500);
         }
 
         return $response;
@@ -694,15 +684,15 @@ class WalletController extends Controller
         header('Content-Type: application/json');
         DB::beginTransaction();
         try {
-            Log::notice("\n\n" . '::WalletController::cancelCall::$request');
+            Log::notice("\n\n".'::WalletController::cancelCall::$request');
             Log::notice($request->all());
 
-            $user          = new User();
-            $wallet        = new Wallet();
-            $wallethistory = new WalletHistory();
+            $user = new User;
+            $wallet = new Wallet;
+            $wallethistory = new WalletHistory;
 
-            $userId     = $request->user_id;
-            $bookingId  = $request->booking_id;
+            $userId = $request->user_id;
+            $bookingId = $request->booking_id;
             $is_teacher = $request->is_teacher;
 
             if (empty(trim($userId))) {
@@ -710,20 +700,20 @@ class WalletController extends Controller
                 $response['message'] = __('USER_ID_REQUIRED'); // "User is required.";
             } elseif (empty(trim($bookingId))) {
                 $response['success'] = false;
-                $response['message'] = __('BOOKING_ID_REQUIRED'); //"Booking id is required.";
+                $response['message'] = __('BOOKING_ID_REQUIRED'); // "Booking id is required.";
             }
 
-            if (!empty($response)) {
+            if (! empty($response)) {
                 $response['success'] = false;
             } else {
                 $user = $user->getUserDataById($userId);
-                if (!$user) {
+                if (! $user) {
                     return response()->error(__('USER_NOT_FOUND'));
                 }
 
                 if ($is_teacher == 1) {
                     $transactionData = $wallethistory->getCancelTransactionByBookingId($bookingId);
-                    if (!empty($transactionData)) {
+                    if (! empty($transactionData)) {
                         $delete = $wallethistory->updateCancelCallFlag(
                             $flag = WalletHistory::ISDELETE['REFUNDABLE'],
                             $status = WalletHistory::STATUS['COMPLETED'],
@@ -731,16 +721,16 @@ class WalletController extends Controller
                         );
                         // TODO Marko to create booking here
 
-                        //Refund balance to user wallet
-                        $walletData        = $wallet->checkWalletExits($transactionData[0]['user_id']);
-                        $balance           = $walletData['raw_balance'];
+                        // Refund balance to user wallet
+                        $walletData = $wallet->checkWalletExits($transactionData[0]['user_id']);
+                        $balance = $walletData['raw_balance'];
                         $available_balance = $walletData['available_balance'] + $transactionData[0]['amount'];
                         $wallet->updateWalletData($transactionData[0]['user_id'], $balance, $available_balance);
                         DB::commit();
 
                         $response = response()->success([
-                            'message' => __('REFUND_SUCCESSFULLY_TO_WALLET'), //"Refund successfully to wallet.",
-                            'data'    => [
+                            'message' => __('REFUND_SUCCESSFULLY_TO_WALLET'), // "Refund successfully to wallet.",
+                            'data' => [
                                 'is_chargeable' => false,
                             ],
                         ]);
@@ -750,14 +740,14 @@ class WalletController extends Controller
                         $response = response()->error(__('USER_NOT_FOUND'));
                     }
                 } else {
-                    $date           = Carbon::now();
-                    $currentData    = strtotime($date->toDateTimeString());
+                    $date = Carbon::now();
+                    $currentData = strtotime($date->toDateTimeString());
                     $cancelDateTIme = strtotime($request->cancel_date);
-                    $timediff       = $currentData - $cancelDateTIme;
+                    $timediff = $currentData - $cancelDateTIme;
                     if ($timediff > WalletHistory::TIME['Hrs24']) {
                         $transactionData = $wallethistory->getTansactionByBookinId($userId, $bookingId);
 
-                        if (!$transactionData->isEmpty()) {
+                        if (! $transactionData->isEmpty()) {
                             $delete = $wallethistory->updateCancelCallFlag(
                                 $flag = WalletHistory::ISDELETE['CHARGEABLE'],
                                 $status = WalletHistory::STATUS['PENDING'],
@@ -767,8 +757,8 @@ class WalletController extends Controller
                             DB::commit();
 
                             $response = response()->success([
-                                'message' => __('TALK_CHARGEABLE'), //"Call chargeable.",
-                                'data'    => [
+                                'message' => __('TALK_CHARGEABLE'), // "Call chargeable.",
+                                'data' => [
                                     'is_chargeable' => true,
                                 ],
                             ]);
@@ -779,7 +769,7 @@ class WalletController extends Controller
                         }
                     } else {
                         $transactionData = $wallethistory->getTansactionByBookinId($userId, $bookingId);
-                        if (!empty($transactionData)) {
+                        if (! empty($transactionData)) {
                             $delete = $wallethistory->updateCancelCallFlag(
                                 $flag = WalletHistory::ISDELETE['NON_CHARGEABLE'],
                                 $status = WalletHistory::STATUS['CANCELLED'],
@@ -789,8 +779,8 @@ class WalletController extends Controller
                             DB::commit();
 
                             $response = response()->success([
-                                'message' => __('TALK_CANCEL_BY_USER'), //"Call cancelled by user.",
-                                'data'    => [
+                                'message' => __('TALK_CANCEL_BY_USER'), // "Call cancelled by user.",
+                                'data' => [
                                     'is_chargeable' => false,
                                 ],
                             ]);
@@ -804,7 +794,7 @@ class WalletController extends Controller
             }
         } catch (\Exception $exception) {
             DB::rollback();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -814,7 +804,7 @@ class WalletController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6005, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6005, 500);
         }
 
         return $response;
@@ -828,15 +818,15 @@ class WalletController extends Controller
         }
 
         try {
-            Log::notice("\n\n" . '::WalletController::addPayPalTransaction::$request');
+            Log::notice("\n\n".'::WalletController::addPayPalTransaction::$request');
             Log::notice($request);
 
-            $userId          = $request['user_id'];
-            $amount          = $request['amount'];
+            $userId = $request['user_id'];
+            $amount = $request['amount'];
             $transactionType = $request['transaction_type'];
-            $transactionId   = $request['transaction_id'];
-            $responseData    = $request['response'];
-            $status          = $request['status'];
+            $transactionId = $request['transaction_id'];
+            $responseData = $request['response'];
+            $status = $request['status'];
 
             $response = [];
             if (empty(trim($userId))) {
@@ -845,30 +835,30 @@ class WalletController extends Controller
             } elseif (empty(trim($amount))) {
                 $response['success'] = false;
                 $response['message'] = __('AMOUNT_IS_REQUIRED'); // "Ammount is required.";
-            } elseif ($transactionType == "") {
+            } elseif ($transactionType == '') {
                 $response['success'] = false;
                 $response['message'] = __(
                     'TRANSACTION_TYPE_IS_REQUIRED'
-                ); //"TransactionType is required : 0=Booking, 1=Add points into wallet, 2=Extend Call";
+                ); // "TransactionType is required : 0=Booking, 1=Add points into wallet, 2=Extend Call";
             } elseif (empty(trim($transactionId))) {
                 $response['success'] = false;
                 $response['message'] = __(
                     'TRANSACTION_ID_IS_REQUIRED'
-                ); //"TransactionId is required : Which is came from PayPal response";
+                ); // "TransactionId is required : Which is came from PayPal response";
             } elseif (empty(trim($responseData))) {
                 $response['success'] = false;
-                $response['message'] = __('RESPONSE_IS_REQUIRED'); //"Response is required";
+                $response['message'] = __('RESPONSE_IS_REQUIRED'); // "Response is required";
             } elseif (empty(trim($status))) {
                 $response['success'] = false;
-                $response['message'] = __('STATUS_IS_REQUIRED'); //"Status is required";
+                $response['message'] = __('STATUS_IS_REQUIRED'); // "Status is required";
             }
 
-            if (!empty($response)) {
+            if (! empty($response)) {
                 $response['success'] = false;
             } else {
-                $user = new User();
+                $user = new User;
                 $user = $user->getUserDataById($userId);
-                if (!$user) {
+                if (! $user) {
                     // return response()->json([
                     //     'success' => false,
                     //     'message' => __('USER_NOT_FOUND'), //"User not found.",
@@ -877,22 +867,22 @@ class WalletController extends Controller
                     return response()->error(__('USER_NOT_FOUND'));
                 }
 
-                $payPalTransactions     = new PaypalTransactions();
+                $payPalTransactions = new PaypalTransactions;
                 $checkTransactionExists = $payPalTransactions->getTransactionById($transactionId);
                 if (empty($checkTransactionExists)) {
                     $data = [
-                        'user_id'          => (int)$userId,
-                        'amount'           => $amount,
+                        'user_id' => (int) $userId,
+                        'amount' => $amount,
                         'transaction_type' => $transactionType,
-                        'transaction_id'   => $transactionId,
-                        'response'         => $responseData,
-                        'status'           => $status,
+                        'transaction_id' => $transactionId,
+                        'response' => $responseData,
+                        'status' => $status,
                     ];
 
                     $insertedID = $payPalTransactions->addPayPalTransaction($data);
 
                     if ($status == 1 && $insertedID > 0) {
-                        $wallethistory             = new WalletHistory();
+                        $wallethistory = new WalletHistory;
                         $responseFromWalletHistory = $wallethistory->addFundsInWallet(
                             $user,
                             $amount,
@@ -910,15 +900,15 @@ class WalletController extends Controller
                             }
 
                             $responseArr = [
-                                'user_id'           => $user->id,
-                                'balance'           => $user->wallet_balance,
+                                'user_id' => $user->id,
+                                'balance' => $user->wallet_balance,
                                 'available_balance' => $user->wallet_balance,
                             ];
-                            $response    = [
+                            $response = [
                                 'success' => true,
                                 'message' => __('MONEY_ADDED_TO_WALLET_SUCCESSFULLY'),
-                                //"Money Added to wallet successfully.",]
-                                'data'    => $responseArr,
+                                // "Money Added to wallet successfully.",]
+                                'data' => $responseArr,
                             ];
                         } else {
                             if ($sourceOfPayment == WalletHistory::SOURCE['WALLET']) {
@@ -926,7 +916,7 @@ class WalletController extends Controller
                             }
                             $response = [
                                 'success' => false,
-                                'message' => __('SOMETHING_WENT_WRONG'), //"Something went wrong!",
+                                'message' => __('SOMETHING_WENT_WRONG'), // "Something went wrong!",
                             ];
                         }
                     } else {
@@ -935,7 +925,7 @@ class WalletController extends Controller
                         }
                         $response = [
                             'success' => false,
-                            'message' => __('SOMETHING_WENT_WRONG'), //"Something went wrong!",
+                            'message' => __('SOMETHING_WENT_WRONG'), // "Something went wrong!",
                         ];
                     }
                 } else {
@@ -944,7 +934,7 @@ class WalletController extends Controller
                     }
                     $response = [
                         'success' => false,
-                        'message' => __('EXIST_TRANSACTION_ID'), //" Exist Paypal Transaction ID!",
+                        'message' => __('EXIST_TRANSACTION_ID'), // " Exist Paypal Transaction ID!",
                     ];
                 }
             }
@@ -952,7 +942,7 @@ class WalletController extends Controller
             if ($sourceOfPayment == WalletHistory::SOURCE['WALLET']) {
                 DB::rollback();
             }
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -967,7 +957,7 @@ class WalletController extends Controller
             //     'success' => false
             // ];
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_6006, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_6006, 500);
         }
 
         return $response;
@@ -975,12 +965,12 @@ class WalletController extends Controller
 
     public function getPaymentMethods(Request $request)
     {
-        Log::notice("\n\n" . '::WalletController::getPaymentMethods::$request');
+        Log::notice("\n\n".'::WalletController::getPaymentMethods::$request');
         Log::notice($request->all());
 
-        $credit_cards    = (new StripeController())->retrievePaymentMethods($request)->getData(true);
-        $credit_cards    = $credit_cards['success'] ? $credit_cards['data'] : [];
-        $paypal_accounts = (new PayPalController())->paypalPaymentMethods($request)->getData(true);
+        $credit_cards = (new StripeController)->retrievePaymentMethods($request)->getData(true);
+        $credit_cards = $credit_cards['success'] ? $credit_cards['data'] : [];
+        $paypal_accounts = (new PayPalController)->paypalPaymentMethods($request)->getData(true);
         $paypal_accounts = $paypal_accounts['success'] ? $paypal_accounts['data'] : [];
         $default_payment = $request->user()->default_payment_method;
         $payment_methods = [];
@@ -1004,11 +994,11 @@ class WalletController extends Controller
         } else {
             $response = response()->success([
                 'message' => __('SUCCESSFULLY_RETRIEVED_PAYMENT_METHODS'),
-                'data'    => $payment_methods,
+                'data' => $payment_methods,
             ]);
         }
 
-        Log::notice("\n\n" . '::WalletController::getPaymentMethods::$response');
+        Log::notice("\n\n".'::WalletController::getPaymentMethods::$response');
         Log::notice($response);
 
         return $response;
@@ -1016,17 +1006,17 @@ class WalletController extends Controller
 
     public function setPaymentMethods(Request $request)
     {
-        Log::notice("\n\n" . '::WalletController::setPaymentMethods::$request');
+        Log::notice("\n\n".'::WalletController::setPaymentMethods::$request');
         Log::notice($request->all());
 
-        $payment_methods   = $this->getPaymentMethods($request)->getData(true);
+        $payment_methods = $this->getPaymentMethods($request)->getData(true);
         $payment_method_id = $request->input('id');
-        $account_exists    = false;
+        $account_exists = false;
 
-        if (!$payment_methods['success']) {
+        if (! $payment_methods['success']) {
             $response = response()->error(__('SOMETHING_WENT_WRONG'));
 
-            Log::notice("\n\n" . '::WalletController::setPaymentMethods::$response');
+            Log::notice("\n\n".'::WalletController::setPaymentMethods::$response');
             Log::notice($response);
 
             return $response;
@@ -1043,7 +1033,7 @@ class WalletController extends Controller
             }
         }
 
-        if (!$account_exists) {
+        if (! $account_exists) {
             $response = response()->error(__('NO_PAYMENT_METHODS'));
         } else {
             $request->user()->update([
@@ -1053,7 +1043,7 @@ class WalletController extends Controller
             $response = response()->success(__('SUCCESSFULLY_CHANGED_PAYMENT_METHODS'));
         }
 
-        Log::notice("\n\n" . '::WalletController::setPaymentMethods::$response');
+        Log::notice("\n\n".'::WalletController::setPaymentMethods::$response');
         Log::notice($response);
 
         return $response;

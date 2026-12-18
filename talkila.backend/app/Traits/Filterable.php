@@ -9,9 +9,6 @@ trait Filterable
     /**
      * Filter talks for a given Category/Subcategory.
      *
-     * @param $filters
-     * @param $offset
-     * @param $limit
      *
      * @return array
      */
@@ -41,7 +38,7 @@ trait Filterable
 
         return [
             'talks_count' => $talks->count(),
-            'data'        => $talks->offset($offset)->limit($limit)->get(),
+            'data' => $talks->offset($offset)->limit($limit)->get(),
         ];
     }
 }

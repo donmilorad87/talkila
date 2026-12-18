@@ -3,15 +3,17 @@
 namespace App\ModelsApi;
 
 use App\Models;
+use Illuminate\Support\Carbon;
 
 /**
  * App\ModelsApi\StaticForbiddenName
  *
  * @property int $id
  * @property string $name
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName query()
@@ -20,6 +22,7 @@ use App\Models;
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName whereId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName whereName($value)
  * @method static \Illuminate\Database\Eloquent\Builder|StaticForbiddenName whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class StaticForbiddenName extends Models\StaticForbiddenName

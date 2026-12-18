@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
-
 class LoggedHeaderComposerProvider extends ServiceProvider
 {
     /**
@@ -27,10 +26,10 @@ class LoggedHeaderComposerProvider extends ServiceProvider
     {
         //
     }
+
     public function composeLoggedHeader()
     {
         view()->composer(
-            'frontend.partials.components.header-third'
-        , 'App\Http\Composers\LoggedHeaderComposer');
+            'frontend.partials.components.header-third', 'App\Http\Composers\LoggedHeaderComposer');
     }
 }

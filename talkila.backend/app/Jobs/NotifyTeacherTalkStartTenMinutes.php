@@ -25,7 +25,7 @@ class NotifyTeacherTalkStartTenMinutes implements ShouldQueue
     protected string $talkName;
 
     /**
-     * @var string|double Talk price.
+     * @var string|float Talk price.
      */
     private $talkPrice;
 
@@ -34,20 +34,14 @@ class NotifyTeacherTalkStartTenMinutes implements ShouldQueue
      */
     private $talkDuration;
 
-
     /**
      * Create a new job instance.
-     *
-     * @param $supplierId
-     * @param $talkName
-     * @param $talkPrice
-     * @param $talkDuration
      */
     public function __construct($supplierId, $talkName, $talkPrice, $talkDuration)
     {
-        $this->supplierId   = $supplierId;
-        $this->talkName     = $talkName;
-        $this->talkPrice    = $talkPrice;
+        $this->supplierId = $supplierId;
+        $this->talkName = $talkName;
+        $this->talkPrice = $talkPrice;
         $this->talkDuration = $talkDuration;
     }
 
@@ -67,13 +61,13 @@ class NotifyTeacherTalkStartTenMinutes implements ShouldQueue
         }
 
         $data = [
-            'user_id'            => $this->supplierId,
+            'user_id' => $this->supplierId,
             'notification_value' => $this->supplierId,
-            'type'               => __('NOTIFICATION_TALK_START_IN_10_MINUTES'),
+            'type' => __('NOTIFICATION_TALK_START_IN_10_MINUTES'),
             'notification_title' => __('NOTIFICATION_SUPPLIER_TALK_START_IN_10_MINUTES_TITLE'),
-            'notification_body'  => __('NOTIFICATION_SUPPLIER_TALK_START_IN_10_MINUTES_BODY', [
-                'talkName'     => $this->talkName,
-                'talkPrice'    => $this->talkPrice,
+            'notification_body' => __('NOTIFICATION_SUPPLIER_TALK_START_IN_10_MINUTES_BODY', [
+                'talkName' => $this->talkName,
+                'talkPrice' => $this->talkPrice,
                 'talkDuration' => $this->talkDuration,
             ]),
         ];

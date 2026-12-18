@@ -2,14 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Booking;
-use App\Models\BookingsPayout;
-use App\Models\Payout;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyBookingsPayoutRequest;
 use App\Http\Requests\StoreBookingsPayoutRequest;
 use App\Http\Requests\UpdateBookingsPayoutRequest;
+use App\Models\BookingsPayout;
+use App\Models\Payout;
 use Gate;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,15 +24,15 @@ class BookingsPayoutsController extends Controller
 
         if ($request->ajax()) {
             $query = BookingsPayout::with(['payouts', 'calls'])->select(sprintf('%s.*', (new BookingsPayout)->table));
-            $table = Datatables::of($query);
+            $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '&nbsp;');
             $table->addColumn('actions', '&nbsp;');
 
             $table->editColumn('actions', function ($row) {
-                $viewGate      = 'bookings_payout_show';
-                $editGate      = 'bookings_payout_edit';
-                $deleteGate    = 'bookings_payout_delete';
+                $viewGate = 'bookings_payout_show';
+                $editGate = 'bookings_payout_edit';
+                $deleteGate = 'bookings_payout_delete';
                 $crudRoutePart = 'bookings-payout-invoices';
 
                 return view('partials.datatablesActions', compact(
@@ -46,7 +45,7 @@ class BookingsPayoutsController extends Controller
             });
 
             $table->editColumn('id', function ($row) {
-                return $row->id ? $row->id : "";
+                return $row->id ? $row->id : '';
             });
             $table->addColumn('payouts_invoice_number', function ($row) {
                 return $row->payouts ? $row->payouts->invoice_number : '';

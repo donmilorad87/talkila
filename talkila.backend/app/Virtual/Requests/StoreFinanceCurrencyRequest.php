@@ -12,12 +12,9 @@ namespace App\Virtual\Requests;
  */
 class StoreFinanceCurrencyRequest
 {
-// Swagger Deffinition
-
-
+    // Swagger Deffinition
 
     public $id;
-
 
     /**
      * @OA\Property(
@@ -30,9 +27,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $iso_code;
-
 
     /**
      * @OA\Property(
@@ -45,9 +40,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $short_code;
-
 
     /**
      * @OA\Property(
@@ -60,9 +53,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $name;
-
 
     /**
      * @OA\Property(
@@ -75,9 +66,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $value;
-
 
     /**
      * @OA\Property(
@@ -90,9 +79,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var string
      */
-
     public $symbol;
-
 
     /**
      * @OA\Property(
@@ -105,9 +92,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $created_at;
-
 
     /**
      * @OA\Property(
@@ -120,9 +105,7 @@ class StoreFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $updated_at;
-
 
     /**
      * @OA\Property(
@@ -135,9 +118,5 @@ class StoreFinanceCurrencyRequest
      *
      * @var \DateTime
      */
-
     public $deleted_at;
-
-
-
 }

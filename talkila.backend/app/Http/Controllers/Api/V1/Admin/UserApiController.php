@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
-//namespace Google\Cloud\Samples\Vision;
+// namespace Google\Cloud\Samples\Vision;
 
 use App\Exceptions\Handler;
+use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ResendVerificationEmailRequest;
 use App\Mail\AccountActivation;
@@ -35,6 +36,7 @@ use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -43,7 +45,6 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Intervention\Image\Laravel\Facades\Image;
-
 
 /**
  * @OA\Tag(
@@ -54,7 +55,6 @@ use Intervention\Image\Laravel\Facades\Image;
 
 /**
  * Class UserApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class UserApiController extends Controller
 {
@@ -63,20 +63,13 @@ class UserApiController extends Controller
 
     /**
      * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-
-    /**
-     *
+     * @return JsonResponse
      */
     const DIRECTORY_USER_IMAGES = 'assets/images/user/';
 
     /**
-     * @param  Request  $request
-     * @param           $id
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param  $id
+     * @return JsonResponse
      */
 
     /**
@@ -105,11 +98,11 @@ class UserApiController extends Controller
     public function getSuggestions(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::getSuggestions::$request');
+            Log::notice("\n\n".'::UserApiController::getSuggestions::$request');
             Log::notice($request->all());
 
             $requestedSuggestionsLimit = $request->input('showLimit', 10);
-            $loggedUser                = $request->user();
+            $loggedUser = $request->user();
 
             // TODO is this condition valid? you need to exclude only users that current logged-in user blocked
             $blockedUser = UserBlocked::query()->where('user_id', $request->user()->id)
@@ -165,15 +158,15 @@ class UserApiController extends Controller
 
             foreach ($suggestedUsers as $suggestedUser) {
                 $suggestedUser->follow_pending = UserFollowed::where([
-                    'state'            => UserFollowed::STATE['requested'],
+                    'state' => UserFollowed::STATE['requested'],
                     'follower_user_id' => $suggestedUser->id,
-                    'user_id'          => $request->user()->id,
+                    'user_id' => $request->user()->id,
                 ])->exists();
             }
 
             $suggestedUsers->toArray();
 
-            Log::notice("\n\n" . '::UserApiController::getSuggestions::spam::$suggestedUsers');
+            Log::notice("\n\n".'::UserApiController::getSuggestions::spam::$suggestedUsers');
             Log::notice($suggestedUsers);
 
             if (empty($suggestedUsers)) {
@@ -182,24 +175,24 @@ class UserApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::getSuggestions::$response');
+                Log::notice("\n\n".'::UserApiController::getSuggestions::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => $suggestedUsers,
+                'data' => $suggestedUsers,
                 'message' => 'Successfully got user suggestions.',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::getSuggestions::$response');
+            Log::notice("\n\n".'::UserApiController::getSuggestions::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -210,7 +203,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4000,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4000,
                 'success' => false,
             ], 500);
         }
@@ -244,21 +237,21 @@ class UserApiController extends Controller
     public function dontShowAgainUser(Request $request, $id)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::dontShowAgainUser::$request');
+            Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$request');
             Log::notice($request->all());
 
-            Log::notice("\n\n" . '::UserApiController::dontShowAgainUser::$id');
+            Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$id');
             Log::notice($id);
 
             DB::beginTransaction();
 
-            $followUser                          = new UserDontShowAgain();
-            $followUser->user_id                 = $request->user()->id;
+            $followUser = new UserDontShowAgain;
+            $followUser->user_id = $request->user()->id;
             $followUser->dont_show_again_user_id = $id;
-            $followUser->created_at              = date('Y-m-d H:i:s');
+            $followUser->created_at = date('Y-m-d H:i:s');
             $followUser->save();
 
-            Log::notice("\n\n" . '::UserApiController::dontShowAgainUser::$followUser');
+            Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$followUser');
             Log::notice($followUser);
 
             DB::commit();
@@ -267,13 +260,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::dontShowAgainUser::$response');
+            Log::notice("\n\n".'::UserApiController::dontShowAgainUser::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -284,7 +277,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4001,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4001,
                 'success' => false,
             ], 500);
         }
@@ -294,7 +287,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) picture
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -325,12 +317,12 @@ class UserApiController extends Controller
     public function editProfilePhoto(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$request');
+            Log::notice("\n\n".'::UserApiController::editProfilePhoto::$request');
             Log::notice($request->all());
 
-            $file       = $request->file('file');
+            $file = $request->file('file');
             $loggedUser = $request->user();
-            $user       = User::query()->select('id')
+            $user = User::query()->select('id')
                 ->selectRaw("CASE WHEN id = $loggedUser->id THEN profile_picture_tmp ELSE profile_picture END AS profile_picture")
                 ->where('id', '=', $request->user()->id)->first();
 
@@ -340,7 +332,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePhoto::$response');
                 Log::notice($response);
 
                 return $response;
@@ -348,12 +340,12 @@ class UserApiController extends Controller
 
             if (empty($file)) {
                 $response = response()->json([
-                    'errors'  => ['file' => 'File is required'],
+                    'errors' => ['file' => 'File is required'],
                     'message' => 'File is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePhoto::$response');
                 Log::notice($response);
 
                 return $response;
@@ -371,31 +363,31 @@ class UserApiController extends Controller
                 $extension = $file->getClientOriginalExtension() !== ''
                     ? $file->getClientOriginalExtension()
                     : explode(
-                          "/",
-                          $file->getClientMimeType()
-                      )[count(explode("/", $file->getClientMimeType())) - 1];
+                        '/',
+                        $file->getClientMimeType()
+                    )[count(explode('/', $file->getClientMimeType())) - 1];
 
-                $imageName       = substr(time(), -8) . ".{$extension}";
-                $imagePath       = self::DIRECTORY_USER_IMAGES . $user->id;
+                $imageName = substr(time(), -8).".{$extension}";
+                $imagePath = self::DIRECTORY_USER_IMAGES.$user->id;
                 $imagePathPublic = public_path($imagePath);
 
-                if (!is_dir($imagePathPublic)) {
+                if (! is_dir($imagePathPublic)) {
                     mkdir($imagePathPublic, 0777, true);
                 }
 
-                Image::decode($file)->resize(300, 300)->save($imagePathPublic . DIRECTORY_SEPARATOR . $imageName);
+                Image::decode($file)->resize(300, 300)->save($imagePathPublic.DIRECTORY_SEPARATOR.$imageName);
 
-                $userImage          = new UserImagesApi;
+                $userImage = new UserImagesApi;
                 $userImage->user_id = $user->id;
-                $userImage->image   = asset('/') . $imagePath . DIRECTORY_SEPARATOR . $imageName;
-                $userImage->state   = UserImagesApi::STATE['pending'];
-                $userImage->size    = 300;
+                $userImage->image = asset('/').$imagePath.DIRECTORY_SEPARATOR.$imageName;
+                $userImage->state = UserImagesApi::STATE['pending'];
+                $userImage->size = 300;
                 $userImage->save();
 
-                $user->profile_picture_tmp = asset('/') . $imagePath . DIRECTORY_SEPARATOR . $imageName . "?t=" . microtime(true);
+                $user->profile_picture_tmp = asset('/').$imagePath.DIRECTORY_SEPARATOR.$imageName.'?t='.microtime(true);
                 $user->save();
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$user');
+                Log::notice("\n\n".'::UserApiController::editProfilePhoto::$user');
                 Log::notice($user);
                 DB::commit();
                 $response = response()->json([
@@ -403,7 +395,7 @@ class UserApiController extends Controller
                     'success' => true,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePhoto::$response');
                 Log::notice($response);
 
                 return $response;
@@ -414,14 +406,14 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePhoto::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePhoto::$response');
                 Log::notice($response);
 
                 return $response;
             }
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::commit();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -432,7 +424,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4002,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4002,
                 'success' => false,
             ], 500);
         }
@@ -442,7 +434,6 @@ class UserApiController extends Controller
      * Edit user (profile) username
      *
      * @param  Request  $request
-     *
      * @return [string] message
      */
 
@@ -474,17 +465,17 @@ class UserApiController extends Controller
         try {
             //  Set always to return positive validation because google is not a proper validator
             $response = response()->json([
-                'data'    => true,
+                'data' => true,
                 'message' => 'Image for upload',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::detectImageSafeSearch::$response');
+            Log::notice("\n\n".'::UserApiController::detectImageSafeSearch::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -495,7 +486,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4022,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4022,
                 'success' => false,
             ], 500);
         }
@@ -504,7 +495,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) username
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -535,7 +525,7 @@ class UserApiController extends Controller
     public function editProfileName(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileName::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileName::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -548,7 +538,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileName::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileName::$response');
                 Log::notice($response);
 
                 return $response;
@@ -557,12 +547,12 @@ class UserApiController extends Controller
             if (empty($request->input('name'))) {
                 DB::rollBack();
                 $response = response()->json([
-                    'errors'  => ['name' => 'Field name is required'],
+                    'errors' => ['name' => 'Field name is required'],
                     'message' => 'Field name is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileName::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileName::$response');
                 Log::notice($response);
 
                 return $response;
@@ -570,7 +560,7 @@ class UserApiController extends Controller
 
             $validatedNameResponse = HelperModel::validateName($request->input('name'))->getData(true);
 
-            if (!$validatedNameResponse['success']) {
+            if (! $validatedNameResponse['success']) {
                 return $validatedNameResponse;
             }
 
@@ -583,13 +573,13 @@ class UserApiController extends Controller
                 'success' => true,
             ]);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileName::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileName::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -600,7 +590,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4003,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4003,
                 'success' => false,
             ], 500);
         }
@@ -608,7 +598,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) username
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -639,7 +628,7 @@ class UserApiController extends Controller
     public function editProfileUsername(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileUsername::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileUsername::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -652,7 +641,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
                 Log::notice($response);
 
                 return $response;
@@ -661,12 +650,12 @@ class UserApiController extends Controller
             if (empty($request->input('username'))) {
                 DB::rollBack();
                 $response = response()->json([
-                    'errors'  => ['username' => 'Field username is required'],
+                    'errors' => ['username' => 'Field username is required'],
                     'message' => 'Field username is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
                 Log::notice($response);
 
                 return $response;
@@ -679,20 +668,20 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $requestedUsername = $request->input('username');
-            $existUsername     = User::query()->where('username', $requestedUsername)->where(
+            $existUsername = User::query()->where('username', $requestedUsername)->where(
                 'id',
                 '!=',
                 $request->user()->id
             )->exists();
 
-            Log::notice("\n\n" . '::UserApiController::editProfileUsername::$existUsername');
+            Log::notice("\n\n".'::UserApiController::editProfileUsername::$existUsername');
             Log::notice($existUsername);
 
             if ($existUsername) {
@@ -702,7 +691,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
                 Log::notice($response);
 
                 return $response;
@@ -710,21 +699,21 @@ class UserApiController extends Controller
 
             $validatedNameResponse = HelperModel::validateName($request->input('username'))->getData(true);
 
-            if (!$validatedNameResponse['success']) {
+            if (! $validatedNameResponse['success']) {
                 return $validatedNameResponse;
             }
 
-            Log::notice("\n\n" . '::UserApiController::editProfileUsername::$requestedUsername');
+            Log::notice("\n\n".'::UserApiController::editProfileUsername::$requestedUsername');
             Log::notice($requestedUsername);
 
-            if (preg_match("/[A-Za-z0-9]+/", $requestedUsername) != true) {
+            if (preg_match('/[A-Za-z0-9]+/', $requestedUsername) != true) {
                 DB::rollBack();
                 $response = response()->json([
                     'message' => 'Username need to be without special characters.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
                 Log::notice($response);
 
                 return $response;
@@ -746,13 +735,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileUsername::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileUsername::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -763,7 +752,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4004,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4004,
                 'success' => false,
             ], 500);
         }
@@ -772,7 +761,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) website
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -800,11 +788,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function editProfileNameAndUsername(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -816,7 +803,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$response');
                 Log::notice($response);
 
                 return $response;
@@ -831,7 +818,7 @@ class UserApiController extends Controller
             }
             if (empty($request->input('username'))) {
                 $dataErrors['username'] = [
-                    __('ATTRIBUTE_REQUIRED', ['attribute' => 'username'])
+                    __('ATTRIBUTE_REQUIRED', ['attribute' => 'username']),
                 ];
             }
             if (preg_match('/[!@#$%^&*()+={}\|\[\]]/', $request->input('username'))) {
@@ -840,82 +827,81 @@ class UserApiController extends Controller
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'message' => 'The given data was invalid.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            $requestedUsername    = $request->input('username');
-            $requestedName        = $request->input('name');
+            $requestedUsername = $request->input('username');
+            $requestedName = $request->input('name');
             $requestedDescription = $request->input('description');
-            $existUsername        = User::query()->where('username', $requestedUsername)->where(
+            $existUsername = User::query()->where('username', $requestedUsername)->where(
                 'id',
                 '!=',
                 $request->user()->id
             )->exists();
 
-            Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$existUsername');
+            Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$existUsername');
             Log::notice($existUsername);
 
             if ($existUsername) {
                 $response = response()->json([
-                    'errors'  => ['username' => ['Already existing user with that username.']],
+                    'errors' => ['username' => ['Already existing user with that username.']],
                     'message' => 'Already existing user with that username.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$requestedUsername');
+            Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$requestedUsername');
             Log::notice($requestedUsername);
 
-            if (preg_match("/[A-Za-z0-9]+/", $requestedUsername) != true) {
+            if (preg_match('/[A-Za-z0-9]+/', $requestedUsername) != true) {
                 $response = response()->json([
-                    'errors'  => ['username' => ['Username need to be without special characters.']],
+                    'errors' => ['username' => ['Username need to be without special characters.']],
                     'message' => 'Username need to be without special characters.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            $validatedNameResponse     = HelperModel::validateName($requestedName)->getData(true);
+            $validatedNameResponse = HelperModel::validateName($requestedName)->getData(true);
             $validatedUsernameResponse = HelperModel::validateName($requestedUsername)->getData(true);
 
-            if (!$validatedNameResponse['success']) {
+            if (! $validatedNameResponse['success']) {
                 return $validatedNameResponse;
             }
 
-            if (!$validatedUsernameResponse['success']) {
+            if (! $validatedUsernameResponse['success']) {
                 return $validatedUsernameResponse;
             }
 
-            $user->name     = $requestedName;
+            $user->name = $requestedName;
             $user->username = $requestedUsername;
-            if (!is_null($requestedDescription)) {
+            if (! is_null($requestedDescription)) {
                 $user->description = $requestedDescription;
             }
             $user->save();
 
             session()->put(['username' => $requestedUsername]);
 
-
-            (new JoinTheClubApiController())->joinTheClubComplete($request->merge(['step' => 1]));
+            (new JoinTheClubApiController)->joinTheClubComplete($request->merge(['step' => 1]));
 
             DB::commit();
             $response = response()->json([
@@ -923,13 +909,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileNameAndUsername::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileNameAndUsername::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -940,7 +926,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4005,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4005,
                 'success' => false,
             ], 500);
         }
@@ -949,7 +935,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) biography
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -980,7 +965,7 @@ class UserApiController extends Controller
     public function editProfileWebsite(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileWebsite::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileWebsite::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -992,7 +977,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileWebsite::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileWebsite::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1000,12 +985,12 @@ class UserApiController extends Controller
 
             if (empty($request->input('website'))) {
                 $response = response()->json([
-                    'errors'  => ['website' => 'Field website is required'],
+                    'errors' => ['website' => 'Field website is required'],
                     'message' => 'Field website is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileWebsite::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileWebsite::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1020,13 +1005,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileWebsite::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileWebsite::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1037,7 +1022,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4006,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4006,
                 'success' => false,
             ], 500);
         }
@@ -1046,7 +1031,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) biography
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1077,7 +1061,7 @@ class UserApiController extends Controller
     public function editProfileBiography(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileBiography::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileBiography::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1089,7 +1073,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileBiography::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileBiography::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1097,12 +1081,12 @@ class UserApiController extends Controller
 
             if (empty($request->input('biography'))) {
                 $response = response()->json([
-                    'errors'  => ['biography' => 'Field biography is required'],
+                    'errors' => ['biography' => 'Field biography is required'],
                     'message' => 'Field biography is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileBiography::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileBiography::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1113,13 +1097,13 @@ class UserApiController extends Controller
 
             $notificationData = [
                 'user_id' => $user->id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['about_me_changed'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['about_me_changed'],
             ];
 
             $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileBiography::$notification');
+            Log::notice("\n\n".'::UserApiController::editProfileBiography::$notification');
             Log::notice($notification);
 
             DB::commit();
@@ -1128,13 +1112,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileBiography::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileBiography::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1145,17 +1129,15 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4007,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4007,
                 'success' => false,
             ], 500);
         }
     }
 
-
     /**
      * Edit user (profile) biography
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1186,7 +1168,7 @@ class UserApiController extends Controller
     public function editProfileCV(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileCV::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileCV::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1198,7 +1180,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileCV::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileCV::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1208,12 +1190,12 @@ class UserApiController extends Controller
 
             $notificationData = [
                 'user_id' => $userCv->user_id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['new_cv'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['new_cv'],
             ];
-            $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+            $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileCV::$notification');
+            Log::notice("\n\n".'::UserApiController::editProfileCV::$notification');
             Log::notice($notification);
 
             DB::commit();
@@ -1222,13 +1204,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileCV::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileCV::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1239,7 +1221,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4008,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4008,
                 'success' => false,
             ], 500);
         }
@@ -1248,7 +1230,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) biography
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1279,7 +1260,7 @@ class UserApiController extends Controller
     public function editProfileLanguage(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileLanguage::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileLanguage::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1291,13 +1272,13 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileLanguage::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileLanguage::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            $language   = $request->input('language');
+            $language = $request->input('language');
             $dataErrors = [];
 
             if (empty($language)) {
@@ -1306,31 +1287,30 @@ class UserApiController extends Controller
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'message' => 'These fields are required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileLanguage::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileLanguage::$response');
                 Log::notice($response);
 
                 return $response;
             }
-
 
             User::query()->where('id', '=', $request->user()->id)
                 ->update(['last_language' => $language]);
 
             $notificationData = [
                 'user_id' => $user->id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['language_settings_changed'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['language_settings_changed'],
             ];
-            $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+            $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileLanguage::$notification');
+            Log::notice("\n\n".'::UserApiController::editProfileLanguage::$notification');
             Log::notice($notification);
 
             DB::commit();
@@ -1339,13 +1319,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileLanguage::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileLanguage::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1356,7 +1336,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4009,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4009,
                 'success' => false,
             ], 500);
         }
@@ -1365,7 +1345,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) videoUrl
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1396,7 +1375,7 @@ class UserApiController extends Controller
     public function editProfileProfession(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileProfession::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileProfession::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1412,7 +1391,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileProfession::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileProfession::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1420,12 +1399,12 @@ class UserApiController extends Controller
 
             if (empty($request->input('profession'))) {
                 $response = response()->json([
-                    'errors'  => ['profession' => ['Field profession is required']],
+                    'errors' => ['profession' => ['Field profession is required']],
                     'message' => 'Field profession is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileProfession::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileProfession::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1433,7 +1412,7 @@ class UserApiController extends Controller
 
             $requestedLanguage = StaticProfession::DATABASE_LANGUAGE[$request->header('Application-Language', 'en')];
 
-            Log::notice("\n\n" . '::UserApiController::editProfileProfession::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileProfession::$request');
             Log::notice($requestedLanguage);
 
             $existingProfession = StaticProfession::query()->where(
@@ -1441,17 +1420,17 @@ class UserApiController extends Controller
                 $request->input('profession')
             )->first();
 
-            Log::notice("\n\n" . '::UserApiController::editProfileProfession::$existingProfession');
+            Log::notice("\n\n".'::UserApiController::editProfileProfession::$existingProfession');
             Log::notice($existingProfession);
 
             if (empty($existingProfession)) {
                 $response = response()->json([
-                    'errors'  => ['profession' => ['This profession is not recognised in the system.']],
+                    'errors' => ['profession' => ['This profession is not recognised in the system.']],
                     'message' => 'This profession is not recognised in the system.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileProfession::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileProfession::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1459,18 +1438,18 @@ class UserApiController extends Controller
 
             $professionName = $request->input('profession');
 
-            $user->profession    = $professionName;
+            $user->profession = $professionName;
             $user->profession_id = $existingProfession->id;
             $user->save();
 
             $notificationData = [
                 'user_id' => $user->id,
-                'type'    => 'custom',
-                'value'   => Notifications::VALUE['profession_changed'],
+                'type' => 'custom',
+                'value' => Notifications::VALUE['profession_changed'],
             ];
-            $notification     = NotificationsApiController::sendNotification($request, $notificationData);
+            $notification = NotificationsApiController::sendNotification($request, $notificationData);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileProfession::$notification');
+            Log::notice("\n\n".'::UserApiController::editProfileProfession::$notification');
             Log::notice($notification);
 
             DB::commit();
@@ -1479,13 +1458,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileProfession::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileProfession::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1496,7 +1475,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4010,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4010,
                 'success' => false,
             ], 500);
         }
@@ -1505,7 +1484,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) privateStatus
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1533,11 +1511,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function editProfileVideo(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileVideo::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileVideo::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1549,7 +1526,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileVideo::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileVideo::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1557,12 +1534,12 @@ class UserApiController extends Controller
 
             if (empty($request->input('video_url'))) {
                 $response = response()->json([
-                    'errors'  => ['video_url' => ['Field is required']],
+                    'errors' => ['video_url' => ['Field is required']],
                     'message' => 'Field is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileVideo::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileVideo::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1576,17 +1553,16 @@ class UserApiController extends Controller
                 $youtubeVideo = $request->input('video_url');
             } else {
                 $response = response()->json([
-                    'errors'  => ['video_url' => ['Video need to be from youtube.com']],
+                    'errors' => ['video_url' => ['Video need to be from youtube.com']],
                     'message' => 'Video need to be from youtube.com',
                     'success' => false,
                 ]);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileVideo::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileVideo::$response');
                 Log::notice($response);
 
                 return $response;
             }
-
 
             $user->youtube_video = $youtubeVideo;
             $user->save();
@@ -1597,13 +1573,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileVideo::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileVideo::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1614,7 +1590,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4011,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4011,
                 'success' => false,
             ], 500);
         }
@@ -1623,7 +1599,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) email
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1654,7 +1629,7 @@ class UserApiController extends Controller
     public function editProfilePrivateStatus(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfilePrivateStatus::$request');
+            Log::notice("\n\n".'::UserApiController::editProfilePrivateStatus::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1666,7 +1641,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePrivateStatus::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePrivateStatus::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1674,12 +1649,12 @@ class UserApiController extends Controller
 
             if (empty($request->input('private_status'))) {
                 $response = response()->json([
-                    'errors'  => ['private_status' => 'Field private status is required'],
+                    'errors' => ['private_status' => 'Field private status is required'],
                     'message' => 'Field private status is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileVideo::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileVideo::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1694,13 +1669,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfilePrivateStatus::$response');
+            Log::notice("\n\n".'::UserApiController::editProfilePrivateStatus::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1711,7 +1686,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4012,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4012,
                 'success' => false,
             ], 500);
         }
@@ -1720,7 +1695,6 @@ class UserApiController extends Controller
     /**
      * Edit user (profile) password
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1748,12 +1722,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
-
     public function editProfileEmail(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfileEmail::$request');
+            Log::notice("\n\n".'::UserApiController::editProfileEmail::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1765,7 +1737,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileEmail::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileEmail::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1773,15 +1745,14 @@ class UserApiController extends Controller
 
             if (empty($request->input('email'))) {
                 $response = response()->json([
-                    'errors'  => [
-                        'email' =>
-                            ['Field email is required'],
+                    'errors' => [
+                        'email' => ['Field email is required'],
                     ],
                     'message' => 'Field email is required',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileEmail::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileEmail::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1795,15 +1766,14 @@ class UserApiController extends Controller
 
             if ($existEmail) {
                 $response = response()->json([
-                    'errors'  => [
-                        'email' =>
-                            ['Already existing user with that email.'],
+                    'errors' => [
+                        'email' => ['Already existing user with that email.'],
                     ],
                     'message' => 'Already existing user with that email.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfileEmail::$response');
+                Log::notice("\n\n".'::UserApiController::editProfileEmail::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1811,14 +1781,14 @@ class UserApiController extends Controller
 
             if ($user->email != $request->input('email')) {
                 $hashedCode = Hash::make(
-                    substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$<>"), 0, 10)
+                    substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!$<>'), 0, 10)
                 );
 
-                $emailChangeRequest                    = new EmailChangeVerification;
-                $emailChangeRequest->requested_email   = $request->input('email');
-                $emailChangeRequest->user_id           = $user->id;
+                $emailChangeRequest = new EmailChangeVerification;
+                $emailChangeRequest->requested_email = $request->input('email');
+                $emailChangeRequest->user_id = $user->id;
                 $emailChangeRequest->verification_code = $hashedCode;
-                $emailChangeRequest->status            = EmailChangeVerification::STATE['requested'];
+                $emailChangeRequest->status = EmailChangeVerification::STATE['requested'];
                 $emailChangeRequest->save();
 
                 $verificationMessage = route(
@@ -1837,19 +1807,19 @@ class UserApiController extends Controller
                     )
                 );
 
-//                if ($emailResponse == true) {
+                //                if ($emailResponse == true) {
                 DB::commit();
                 $response = response()->json([
                     'success' => true,
                     'message' => 'Successfully sent request for change of email.',
                 ]);
-//                } else {
-//                    DB::rollBack();
-//                    $response = response()->json([
-//                        'success' => false,
-//                        'message' => 'Error happen during send request for change of email',
-//                    ]);
-//                }
+                //                } else {
+                //                    DB::rollBack();
+                //                    $response = response()->json([
+                //                        'success' => false,
+                //                        'message' => 'Error happen during send request for change of email',
+                //                    ]);
+                //                }
 
                 Log::notice('::AuthController::register::$response');
                 Log::notice($response);
@@ -1858,21 +1828,20 @@ class UserApiController extends Controller
             }
 
             $response = response()->json([
-                'errors'  => [
-                    'email' =>
-                        ['That your current email.'],
+                'errors' => [
+                    'email' => ['That your current email.'],
                 ],
                 'message' => 'That your current email',
                 'success' => false,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfileEmail::$response');
+            Log::notice("\n\n".'::UserApiController::editProfileEmail::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -1883,7 +1852,7 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4013,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4013,
                 'success' => false,
             ], 500);
         }
@@ -1892,7 +1861,6 @@ class UserApiController extends Controller
     /**
      * Get user (profile) total booking amount
      *
-     * @param  Request  $request
      *
      * @return [string] message
      */
@@ -1920,11 +1888,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function editProfilePassword(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::editProfilePassword::$request');
+            Log::notice("\n\n".'::UserApiController::editProfilePassword::$request');
             Log::notice($request->all());
             DB::beginTransaction();
 
@@ -1936,7 +1903,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePassword::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePassword::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1944,30 +1911,30 @@ class UserApiController extends Controller
 
             if (empty($request->input('new_password'))) {
                 $response = response()->json([
-                    'errors'  => [
+                    'errors' => [
                         'new_password' => ['New password cannot be empty.'],
                     ],
                     'message' => 'Password is required.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePassword::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePassword::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
-            //Take old password and logged user email and check if that is valid password
-            if (!Hash::check($request->input('password'), $user->password)) {
+            // Take old password and logged user email and check if that is valid password
+            if (! Hash::check($request->input('password'), $user->password)) {
                 $response = response()->json([
-                    'errors'  => [
+                    'errors' => [
                         'password' => ['Wrong original password. Password confirmation is not matching, please try again.'],
                     ],
                     'message' => 'Wrong original password',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::editProfilePassword::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePassword::$response');
                 Log::notice($response);
 
                 return $response;
@@ -1975,20 +1942,19 @@ class UserApiController extends Controller
 
             // check is input field new_password_confirmation  same as input password
             $validator = Validator::make($request->all(), [
-                'new_password'           => 'required|min:8',
+                'new_password' => 'required|min:8',
                 'new_password_confirmed' => 'required|min:8|same:new_password',
             ]);
 
-
             if ($validator->fails()) {
                 $response = response()->json([
-                    'errors'  => [
+                    'errors' => [
                         'new_password_confirmed' => ['New password is not matching with confirmed password.'],
                     ],
                     'message' => 'New password is not matching with confirmed password',
                     'success' => false,
                 ], 200);
-                Log::notice("\n\n" . '::UserApiController::editProfilePassword::$response');
+                Log::notice("\n\n".'::UserApiController::editProfilePassword::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2004,13 +1970,13 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::editProfilePassword::$response');
+            Log::notice("\n\n".'::UserApiController::editProfilePassword::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2021,16 +1987,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4014,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4014,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
 
     /**
@@ -2056,11 +2020,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function getTotalBookingAmount(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::getTotalBookingAmount::$request');
+            Log::notice("\n\n".'::UserApiController::getTotalBookingAmount::$request');
             Log::notice($request->all());
 
             $loggedInUserId = $request->user()->id;
@@ -2078,26 +2041,26 @@ class UserApiController extends Controller
                     'message' => 'There is no payout amount',
                     'success' => true,
                 ], 200);
-                Log::notice("\n\n" . '::UserApiController::getTotalBookingAmount::$response');
+                Log::notice("\n\n".'::UserApiController::getTotalBookingAmount::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => [
+                'data' => [
                     'payoutAmount' => $payoutAmount / 100,
                 ],
                 'message' => 'Total booking amount for logged in user',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::getTotalBookingAmount::$response');
+            Log::notice("\n\n".'::UserApiController::getTotalBookingAmount::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2108,16 +2071,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4015,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4015,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
 
     /**
@@ -2146,13 +2107,13 @@ class UserApiController extends Controller
     public function getTotalBookingAmountMonthly(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::getTotalBookingAmountMonthly::$request');
+            Log::notice("\n\n".'::UserApiController::getTotalBookingAmountMonthly::$request');
             Log::notice($request->all());
 
             $loggedInUserId = $request->user()->id;
 
             $currentMonth = date('m');
-            $currentYear  = date('Y');
+            $currentYear = date('Y');
 
             $userBookings = Booking::query()->where('state', Booking::STATE['paid'])
                 ->whereMonth('start_date', $currentMonth)
@@ -2171,9 +2132,9 @@ class UserApiController extends Controller
                 ->groupBy('formatted_dop')
                 ->get()->toArray();
 
-            if (!empty($currentMonthSum)) {
-                $currentMonthBooking['formatted_dop'] = $currentYear . '-' . $currentMonth;
-                $currentMonthBooking['total_all']     = (int)number_format($currentMonthSum / 100, 2, '.', '');
+            if (! empty($currentMonthSum)) {
+                $currentMonthBooking['formatted_dop'] = $currentYear.'-'.$currentMonth;
+                $currentMonthBooking['total_all'] = (int) number_format($currentMonthSum / 100, 2, '.', '');
                 $currentMonthBooking['current_month'] = 1;
                 array_unshift($payoutAmount, $currentMonthBooking);
             }
@@ -2183,26 +2144,26 @@ class UserApiController extends Controller
                     'message' => 'There is no payouts amount for months',
                     'success' => true,
                 ], 200);
-                Log::notice("\n\n" . '::UserApiController::getTotalBookingAmountMonthly::$response');
+                Log::notice("\n\n".'::UserApiController::getTotalBookingAmountMonthly::$response');
                 Log::notice($response);
 
                 return $response;
             }
 
             $response = response()->json([
-                'data'    => [
+                'data' => [
                     'bookingAmount' => $payoutAmount,
                 ],
                 'message' => 'Total booking amount for logged in user',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::getTotalBookingAmountMonthly::$response');
+            Log::notice("\n\n".'::UserApiController::getTotalBookingAmountMonthly::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2213,16 +2174,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4016,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4016,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
 
     /**
@@ -2248,15 +2207,14 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function getCurrentMonthPayout(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::getCurrentMonthPayout::$request');
+            Log::notice("\n\n".'::UserApiController::getCurrentMonthPayout::$request');
             Log::notice($request->all());
 
             $currentMonth = date('m');
-            $currentYear  = date('Y');
+            $currentYear = date('Y');
 
             $userBookings = Booking::query()->where('state', Booking::STATE['paid'])
                 ->whereMonth('start_date', $currentMonth)
@@ -2269,17 +2227,17 @@ class UserApiController extends Controller
                 ->sum('amount_value');
 
             $response = response()->json([
-                'data'    => $payoutAmount / 100,
+                'data' => $payoutAmount / 100,
                 'message' => 'Total booking amount for logged in user',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::getCurrentMonthPayout::$response');
+            Log::notice("\n\n".'::UserApiController::getCurrentMonthPayout::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2290,16 +2248,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4017,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4017,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse|mixed
+     * @return JsonResponse|mixed
      */
 
     /**
@@ -2328,15 +2284,15 @@ class UserApiController extends Controller
     public function monthlyPayoutEmailInvoice(Request $request)
     {
         try {
-            $loggedUser      = $request->user();
+            $loggedUser = $request->user();
             $userBillingData = BillingAddress::query()->where('state', BillingAddress::STATE['valid'])
                 ->where('id', $loggedUser->billing_address_id)
                 ->first()
                 ->toArray();
-            $monthData       = $this->getRequestedMonthPayout($request, true)->getData(true);
+            $monthData = $this->getRequestedMonthPayout($request, true)->getData(true);
 
             if (empty($monthData['errors'])) {
-                $userData     = $monthData['data']['monthData'];
+                $userData = $monthData['data']['monthData'];
                 $bookingsData = $monthData['data']['monthBookings'];
             } else {
                 return $monthData;
@@ -2360,12 +2316,12 @@ class UserApiController extends Controller
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::monthlyPayoutEmailInvoice::$response');
+            Log::notice("\n\n".'::UserApiController::monthlyPayoutEmailInvoice::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2376,16 +2332,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4019,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4019,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
 
     /**
@@ -2414,15 +2368,15 @@ class UserApiController extends Controller
     public function getRequestedMonthPayout(Request $request, $pagination = null)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::getRequestedMonthPayout::$request');
+            Log::notice("\n\n".'::UserApiController::getRequestedMonthPayout::$request');
             Log::notice($request->all());
 
             $loggedInUserId = $request->user()->id;
             $requestedMonth = $request->input('month');
-            $requestedYear  = $request->input('year');
+            $requestedYear = $request->input('year');
 
             $displayOffset = $request->input('offset', 0);
-            $displayLimit  = !empty($pagination) ? 500 : $request->input('limit', 5);
+            $displayLimit = ! empty($pagination) ? 500 : $request->input('limit', 5);
 
             $dataErrors = [];
 
@@ -2437,14 +2391,14 @@ class UserApiController extends Controller
                 ];
             }
 
-            if (!empty($dataErrors)) {
+            if (! empty($dataErrors)) {
                 $response = response()->json([
-                    'errors'  => $dataErrors,
+                    'errors' => $dataErrors,
                     'message' => 'The given data was invalid.',
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::getRequestedMonthPayout::$response');
+                Log::notice("\n\n".'::UserApiController::getRequestedMonthPayout::$response');
                 Log::notice($response);
 
                 return $response;
@@ -2471,7 +2425,7 @@ class UserApiController extends Controller
                     'success' => false,
                 ], 200);
 
-                Log::notice("\n\n" . '::UserApiController::getRequestedMonthPayout::$profilePayout');
+                Log::notice("\n\n".'::UserApiController::getRequestedMonthPayout::$profilePayout');
                 Log::notice($response);
 
                 return $response;
@@ -2488,17 +2442,17 @@ class UserApiController extends Controller
                 ->first()
                 ->toArray();
 
-            $monthBookingsData['name']             = $request->user()->name;
+            $monthBookingsData['name'] = $request->user()->name;
             $monthBookingsData['recipient_number'] = '1484-2356-123';
-            $monthBookingsData['payout_type']      = $profilePayout->method;
-            $monthBookingsData['payout_value']     = $mappedPayoutMethod;
+            $monthBookingsData['payout_type'] = $profilePayout->method;
+            $monthBookingsData['payout_value'] = $mappedPayoutMethod;
 
             if (date('Y') == $requestedYear && date('m') == $requestedMonth) {
                 $monthBookingsData['current_month'] = 1;
-                $monthBookingsData['money_text']    = "Am 10.$requestedMonth.$requestedYear haben wir dier die Aberchung via E-mail geschuk";
+                $monthBookingsData['money_text'] = "Am 10.$requestedMonth.$requestedYear haben wir dier die Aberchung via E-mail geschuk";
             } else {
                 $monthBookingsData['current_month'] = 0;
-                $monthBookingsData['money_text']    = 'Am 10.12.2020 haben wir dier die Aberchung via E-mail geschuk';
+                $monthBookingsData['money_text'] = 'Am 10.12.2020 haben wir dier die Aberchung via E-mail geschuk';
             }
 
             $userBookings = $userBookings->pluck('id');
@@ -2508,7 +2462,7 @@ class UserApiController extends Controller
                 'amount_currency',
                 'creation_date'
             )
-                ->selectRaw("(amount_value / 100) AS amount_value")
+                ->selectRaw('(amount_value / 100) AS amount_value')
                 ->where('status', Booking::STATE['paid'])
                 ->whereIn('booking_id', $userBookings)
                 ->orderByDesc('created_at')
@@ -2517,20 +2471,20 @@ class UserApiController extends Controller
                 ->toArray();
 
             $response = response()->json([
-                'data'    => [
-                    'monthData'     => $monthBookingsData,
+                'data' => [
+                    'monthData' => $monthBookingsData,
                     'monthBookings' => $payoutAmount,
                 ],
                 'message' => 'All bookings and data from logged in user for requested month.',
                 'success' => true,
             ], 200);
 
-            Log::notice("\n\n" . '::UserApiController::getRequestedMonthPayout::$response');
+            Log::notice("\n\n".'::UserApiController::getRequestedMonthPayout::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2541,16 +2495,14 @@ class UserApiController extends Controller
             );
 
             return response()->json([
-                'message' => 'Error: ' . Handler::TYPE_EXCEPTION_4018,
+                'message' => 'Error: '.Handler::TYPE_EXCEPTION_4018,
                 'success' => false,
             ], 500);
         }
     }
 
     /**
-     * @param  Request  $request
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
 
     /**
@@ -2576,11 +2528,10 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function checkUsernameUnique(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::checkUsernameUnique::$request');
+            Log::notice("\n\n".'::UserApiController::checkUsernameUnique::$request');
             Log::notice($request->all());
 
             $dataForm = $request->all();
@@ -2592,19 +2543,19 @@ class UserApiController extends Controller
             app()->setLocale($request->header('Application-Language', 'en'));
 
             $messages = [
-                'username.required'  => __('ATTRIBUTE_REQUIRED', ['attribute' => 'username']),
-                'username.string'    => __('ATTRIBUTE_STRING', ['attribute' => 'username']),
-                'username.unique'    => __('ATTRIBUTE_UNIQUE', ['attribute' => 'username']),
-                'username.regex'     => __('ATTRIBUTE_FORMAT', ['attribute' => 'username']),
+                'username.required' => __('ATTRIBUTE_REQUIRED', ['attribute' => 'username']),
+                'username.string' => __('ATTRIBUTE_STRING', ['attribute' => 'username']),
+                'username.unique' => __('ATTRIBUTE_UNIQUE', ['attribute' => 'username']),
+                'username.regex' => __('ATTRIBUTE_FORMAT', ['attribute' => 'username']),
                 'username.not_regex' => __('ATTRIBUTE_FORMAT', ['attribute' => 'username']),
             ];
 
             $validator = validator($dataForm, $rules, $messages);
 
-            if (!empty($validator->errors()->messages())) {
+            if (! empty($validator->errors()->messages())) {
                 $response = response()->error([
                     'message' => __('USERNAME_INVALID'),
-                    'data'    => [
+                    'data' => [
                         'errors' => $validator->errors()->messages(),
                     ],
                 ]);
@@ -2617,13 +2568,13 @@ class UserApiController extends Controller
 
             $validatedNameResponse = HelperModel::validateName($request->input('username'))->getData(true);
 
-            if (!$validatedNameResponse['success']) {
-                $object           = new \stdClass();
+            if (! $validatedNameResponse['success']) {
+                $object = new \stdClass;
                 $object->username = [$validatedNameResponse['message']];
 
                 return response()->error([
                     'message' => __('USERNAME_INVALID'),
-                    'data'    => [
+                    'data' => [
                         'errors' => $object,
                     ],
                 ]);
@@ -2631,12 +2582,12 @@ class UserApiController extends Controller
 
             $response = response()->success(__('USERNAME_VALID'));
 
-            Log::notice("\n\n" . '::UserApiController::checkUsernameUnique::$response');
+            Log::notice("\n\n".'::UserApiController::checkUsernameUnique::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2646,14 +2597,13 @@ class UserApiController extends Controller
                 __FUNCTION__
             );
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4020, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4020, 500);
         }
     }
 
     /**
-     * @param $path
-     *
-     * @return \Illuminate\Http\JsonResponse
+     * @param  $path
+     * @return JsonResponse
      */
 
     /**
@@ -2682,7 +2632,7 @@ class UserApiController extends Controller
     public function checkEmailUnique(Request $request)
     {
         try {
-            Log::notice("\n\n" . '::UserApiController::checkEmailUnique::$request');
+            Log::notice("\n\n".'::UserApiController::checkEmailUnique::$request');
             Log::notice($request->all());
 
             $dataForm = $request->all();
@@ -2695,21 +2645,21 @@ class UserApiController extends Controller
 
             $messages = [
                 // 'email.email'    => 'The :attribute need to be of type email.',
-                'email.email'    => __('ATTRIBUTE_EMAIL', ['attribute' => 'email']),
+                'email.email' => __('ATTRIBUTE_EMAIL', ['attribute' => 'email']),
                 // 'email.required' => 'The :attribute is required.',
                 'email.required' => __('ATTRIBUTE_REQUIRED', ['attribute' => 'email']),
                 // 'email.string'   => 'The :attribute need to be string.',
-                'email.string'   => __('ATTRIBUTE_STRING', ['attribute' => 'email']),
+                'email.string' => __('ATTRIBUTE_STRING', ['attribute' => 'email']),
                 // 'email.unique'   => 'The :attribute need to be unique, already exist user with that email in the system.',
-                'email.unique'   => __('ATTRIBUTE_UNIQUE', ['attribute' => 'email']),
+                'email.unique' => __('ATTRIBUTE_UNIQUE', ['attribute' => 'email']),
             ];
 
             $validator = validator($dataForm, $rules, $messages);
 
-            if (!empty($validator->errors()->messages())) {
+            if (! empty($validator->errors()->messages())) {
                 $response = response()->error([
                     'message' => __('EMAIL_INVALID'),
-                    'data'    => [
+                    'data' => [
                         'errors' => $validator->errors()->messages(),
                     ],
                 ], 200);
@@ -2722,12 +2672,12 @@ class UserApiController extends Controller
 
             $response = response()->success(__('EMAIL_VALID'));
 
-            Log::notice("\n\n" . '::UserApiController::checkEmailUnique::$response');
+            Log::notice("\n\n".'::UserApiController::checkEmailUnique::$response');
             Log::notice($response);
 
             return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class . '::' . __FUNCTION__ . ' (ERROR)::');
+        } catch (Exception $exception) {
+            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report(
                 $exception,
@@ -2742,17 +2692,15 @@ class UserApiController extends Controller
             //     'success' => false,
             // ], 500);
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4021, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4021, 500);
         }
     }
-
 
     /**
      * Wrap web new email verification method to call from api
      *
-     * @param  Request  $request
      *
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
+     * @return JsonResponse|RedirectResponse
      */
 
     /**
@@ -2778,17 +2726,16 @@ class UserApiController extends Controller
      *     },
      * )
      */
-
     public function verification(Request $request)
     {
         try {
             $request->merge(['api_call' => true]);
 
-            return (new \App\Http\Controllers\Admin\UsersController)->verification($request);
-        } catch (\Exception $e) {
+            return (new UsersController)->verification($request);
+        } catch (Exception $e) {
             Log::error(var_export($e, true));
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4023, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4023, 500);
         }
     }
 
@@ -2802,27 +2749,26 @@ class UserApiController extends Controller
             $response = response()->success(__('SUCCESSFULLY_DELETED_IMAGE'));
 
             return $response;
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error(var_export($e, true));
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4024, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4024, 500);
         }
     }
 
     /**
      * Wrap web new account verification method to call from api
      *
-     * @param  Request  $request
      *
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
+     * @return JsonResponse|RedirectResponse
      */
     public function newAccountVerification(Request $request)
     {
         try {
             $request->merge(['api_call' => true]);
 
-            return (new \App\Http\Controllers\Admin\UsersController)->registrationVerification($request);
-        } catch (\Exception $e) {
+            return (new UsersController)->registrationVerification($request);
+        } catch (Exception $e) {
             Log::error(var_export($e, true));
 
             return response()->error(__('REQUEST_FAILED'), 500);
@@ -2831,10 +2777,6 @@ class UserApiController extends Controller
 
     /**
      * Resend verification email to the user.
-     *
-     * @param  ResendVerificationEmailRequest  $request
-     *
-     * @return JsonResponse
      */
     public function resendVerificationEmail(ResendVerificationEmailRequest $request): JsonResponse
     {
@@ -2845,7 +2787,7 @@ class UserApiController extends Controller
 
             app()->setLocale($request->header('Application-Language', 'de') ?? session('language'));
 
-            if (!$user) {
+            if (! $user) {
                 return response()->error(__('SOMETHING_WENT_WRONG'));
             }
 
@@ -2868,7 +2810,7 @@ class UserApiController extends Controller
                 'verification_token' => $token,
             ]);
 
-            $verificationMessage = config('app.frontend_url') . '/verification-account?id=' . $user->id . '&hash=' . $token . '&user_email=' . $user->email;
+            $verificationMessage = config('app.frontend_url').'/verification-account?id='.$user->id.'&hash='.$token.'&user_email='.$user->email;
 
             $emailResponse = Mail::to($request->email)->queue(
                 new AccountActivation(
@@ -2895,19 +2837,18 @@ class UserApiController extends Controller
      * Update iOS Voip Token (VoIP token is required to show native (mobile app) calling/talk screen)
      * - this will be called when the user enables notification on iOS (user have the option on iOS to disable/enable notification)
      *
-     * @param  Request  $request
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
     public function updateIOSVoipToken(Request $request)
     {
         try {
-            $loggedUser    = $request->user();
-            $voip_token    = $request->input('voip_token');
+            $loggedUser = $request->user();
+            $voip_token = $request->input('voip_token');
             $firebase_type = $request->input('device_type');
 
-            if (!empty($voip_token) && $voip_token != $loggedUser->voip_token) {
-                Log::notice("\n\n" . '::UserApiController::updateIOSVoipToken::$voip_token');
+            if (! empty($voip_token) && $voip_token != $loggedUser->voip_token) {
+                Log::notice("\n\n".'::UserApiController::updateIOSVoipToken::$voip_token');
                 Log::notice($voip_token);
 
                 User::query()->find($loggedUser->id)->update(['voip_token' => $voip_token]);
@@ -2915,8 +2856,8 @@ class UserApiController extends Controller
                 User::query()->where('voip_token', $voip_token)->where('id', '!=', $loggedUser->id)->update(['voip_token' => null]);
             }
 
-            if (!empty($firebase_type)) {
-                if (!empty($voip_token) && $firebase_type == 'ios') {
+            if (! empty($firebase_type)) {
+                if (! empty($voip_token) && $firebase_type == 'ios') {
                     SocketParticipant::query()->where('user_id', $loggedUser->id)->update(['firebase_id' => $voip_token]);
 
                     SocketParticipant::query()->where('user_id', '!=', $loggedUser->id)->where('firebase_id', $voip_token)->update(['firebase_id' => null]);
@@ -2926,10 +2867,10 @@ class UserApiController extends Controller
             $response = response()->success(__('SUCCESSFULLY_UPDATED_VOIP_TOKEN'));
 
             return $response;
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error(var_export($e, true));
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4024, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4024, 500);
         }
     }
 
@@ -2942,7 +2883,7 @@ class UserApiController extends Controller
             ]);
 
             return response()->success(__('SUCCESSFULLY_UPDATED_COUNTRY_OF_RESIDENCE'));
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return response()->error(__('SOMETHING_WENT_WRONG'));
         }
     }
@@ -2955,11 +2896,11 @@ class UserApiController extends Controller
             DB::commit();
 
             return response()->success(__('SUCCESSFULLY_DELETED_USER_ACCOUNT'));
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
-            Log::error('Account deletion failed for user ' . $request->user()->id . ': ' . $exception->getMessage());
+            Log::error('Account deletion failed for user '.$request->user()->id.': '.$exception->getMessage());
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4025, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4025, 500);
         }
     }
 
@@ -2972,50 +2913,49 @@ class UserApiController extends Controller
             DB::commit();
 
             return response()->success(__('SUCCESSFULLY_RESTORED_USER_ACCOUNT'));
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             DB::rollBack();
 
-            return response()->error('Error: ' . Handler::TYPE_EXCEPTION_4025, 500);
+            return response()->error('Error: '.Handler::TYPE_EXCEPTION_4025, 500);
         }
     }
 
     /**
      * Revoke Apple Access token and details.
      *
-     * @param  Request  $request
      *
      * @return mixed
      */
     public function appleAccountNotification(Request $request)
     {
-        Log::notice("\n\n" . '::UserApiController::appleAccountNotification::$request');
+        Log::notice("\n\n".'::UserApiController::appleAccountNotification::$request');
         Log::notice(json_encode($request->all()));
 
         $jtwEvent = $this->getPayloadEvent($request->input('payload'));
 
         $user = $this->getUserFromToken($jtwEvent->sub);
 
-        if (!$user) {
+        if (! $user) {
             $response = response()->error(__('USER_NOT_FOUND'));
 
-            Log::notice("\n\n" . '::UserApiController::appleAccountNotification::getUserFromToken::$response');
+            Log::notice("\n\n".'::UserApiController::appleAccountNotification::getUserFromToken::$response');
             Log::notice($response);
 
             return $response;
         }
 
         $user->update([
-            'apple_token'   => null,
+            'apple_token' => null,
             'apple_details' => null,
-            'login_type'    => User::LOGIN_TYPE['standard'],
+            'login_type' => User::LOGIN_TYPE['standard'],
         ]);
 
         $token = app(PasswordBroker::class)->createToken($user);
 
         DB::table(config('auth.passwords.users.table'))
             ->insert([
-                'email'      => $user->email,
-                'token'      => Hash::make($token),
+                'email' => $user->email,
+                'token' => Hash::make($token),
                 'created_at' => now(),
             ]);
 
@@ -3028,24 +2968,23 @@ class UserApiController extends Controller
      * Decode Apple Notification payload and return the Event.
      *
      * @param  string  $payload  Apple Notification payload.
-     *
      * @return mixed
      */
     protected function getPayloadEvent(string $payload)
     {
-        $tokenParts   = explode('.', $payload);
+        $tokenParts = explode('.', $payload);
         $tokenHeaders = base64_decode($tokenParts[0]);
         $tokenPayload = base64_decode($tokenParts[1]);
 
-        Log::notice("\n\n" . '::UserApiController::appleAccountNotification::$headers');
+        Log::notice("\n\n".'::UserApiController::appleAccountNotification::$headers');
         Log::notice($tokenHeaders);
 
-        Log::notice("\n\n" . '::UserApiController::appleAccountNotification::$payload');
+        Log::notice("\n\n".'::UserApiController::appleAccountNotification::$payload');
         Log::notice($tokenPayload);
 
-        $jwtHeader  = json_decode($tokenHeaders);
+        $jwtHeader = json_decode($tokenHeaders);
         $jwtPayload = json_decode($tokenPayload);
-        $jtwEvent   = json_decode($jwtPayload->events);
+        $jtwEvent = json_decode($jwtPayload->events);
 
         return $jtwEvent;
     }
@@ -3053,7 +2992,6 @@ class UserApiController extends Controller
     /**
      * Retrieve the User via Apple Token.
      *
-     * @param  string  $token
      *
      * @return Builder|Model|object
      */

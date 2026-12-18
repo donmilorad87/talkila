@@ -9,6 +9,7 @@ use App\Virtual\Models\ProfilCv;
  *     type="object",
  *     title="ProfilCvResource",
  *     description="ProfilCv resource",
+ *
  *     @OA\Xml(
  *         name="ProfilCvResource"
  *     )

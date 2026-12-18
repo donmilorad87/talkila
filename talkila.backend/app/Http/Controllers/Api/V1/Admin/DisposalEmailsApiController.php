@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers\Api\V1\Admin;
 
-use App\ModelsApi\DisposalEmail;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreDisposalEmailRequest;
 use App\Http\Requests\UpdateDisposalEmailRequest;
 use App\Http\Resources\Admin\DisposalEmailResource;
+use App\ModelsApi\DisposalEmail;
 use Gate;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-
 
 /**
  * @OA\Tag(
@@ -26,11 +28,14 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"DisposalEmails"},
  *      summary="Get list of DisposalEmails",
  *      description="Returns list of DisposalEmails",
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/DisposalEmailResource")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
@@ -47,21 +52,25 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"DisposalEmails"},
  *      summary="Get requested fields from form and create new DisposalEmail",
  *      description="Get requested fields from form and create new DisposalEmail",
+ *
  *      @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/StoreDisposalEmailRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=201,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/DisposalEmail")
  *       ),
+ *
  *       @OA\Response(response=400, description="Bad request"),
  *       security={
  *           {"bearer_token": {}}
  *       }
  *     )
- *
  */
 
 /**
@@ -71,20 +80,25 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"DisposalEmails"},
  *      summary="Get DisposalEmails information",
  *      description="Returns DisposalEmails data",
+ *
  *      @OA\Parameter(
  *          name="disposal_email",
  *          description="DisposalEmail id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/DisposalEmail")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -102,24 +116,31 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"DisposalEmails"},
  *      summary="Get DisposalEmails update information",
  *      description="Get requested fields from form and update requested DisposalEmail",
+ *
  *      @OA\Parameter(
  *          name="disposal_email",
  *          description="DisposalEmail id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *     @OA\RequestBody(
  *          required=true,
+ *
  *          @OA\JsonContent(ref="#/components/schemas/UpdateDisposalEmailRequest")
  *      ),
+ *
  *      @OA\Response(
  *          response=202,
  *          description="successful operation",
+ *
  *          @OA\JsonContent(ref="#/components/schemas/DisposalEmail")
  *       ),
+ *
  *      @OA\Response(response=400, description="Bad request"),
  *      @OA\Response(response=404, description="Resource Not Found"),
  *      security={
@@ -137,15 +158,18 @@ use Symfony\Component\HttpFoundation\Response;
  *      tags={"DisposalEmail"},
  *      summary="Delete DisposalEmail",
  *      description="Take requested DisposalEmail and delete it from system",
+ *
  *      @OA\Parameter(
  *          name="disposal_email",
  *          description="DisposalEmail id",
  *          required=true,
  *          in="path",
+ *
  *          @OA\Schema(
  *              type="integer"
  *          )
  *      ),
+ *
  *      @OA\Response(
  *          response=200,
  *          description="successful operation"
@@ -161,7 +185,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 /**
  * Class DisposalEmailsApiController
- * @package App\Http\Controllers\Api\V1\Admin
  */
 class DisposalEmailsApiController extends Controller
 {
@@ -176,8 +199,7 @@ class DisposalEmailsApiController extends Controller
     }
 
     /**
-     * @param StoreDisposalEmailRequest $request
-     * @return \Illuminate\Http\JsonResponse|object
+     * @return JsonResponse|object
      */
     public function store(StoreDisposalEmailRequest $request)
     {
@@ -189,7 +211,6 @@ class DisposalEmailsApiController extends Controller
     }
 
     /**
-     * @param DisposalEmail $disposalEmail
      * @return DisposalEmailResource
      */
     public function show(DisposalEmail $disposalEmail)
@@ -200,9 +221,7 @@ class DisposalEmailsApiController extends Controller
     }
 
     /**
-     * @param UpdateDisposalEmailRequest $request
-     * @param DisposalEmail $disposalEmail
-     * @return \Illuminate\Http\JsonResponse|object
+     * @return JsonResponse|object
      */
     public function update(UpdateDisposalEmailRequest $request, DisposalEmail $disposalEmail)
     {
@@ -214,8 +233,8 @@ class DisposalEmailsApiController extends Controller
     }
 
     /**
-     * @param DisposalEmail $disposalEmail
-     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
+     * @return Application|ResponseFactory|\Illuminate\Http\Response
+     *
      * @throws \Exception
      */
     public function destroy(DisposalEmail $disposalEmail)

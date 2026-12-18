@@ -78,21 +78,20 @@ class RemoveEmailFiles extends Command
     /**
      * Retrieve User Email path.
      *
-     * @param  User               $user   User that the email was sent to.
+     * @param  User  $user  User that the email was sent to.
      * @param  EmailHistoriesLog  $email  Email History Model.
-     *
      * @return array{path:string, directory:string, name:string}
      */
-    function getFile(User $user, EmailHistoriesLog $email): array
+    public function getFile(User $user, EmailHistoriesLog $email): array
     {
-        $name      = basename($email->message);
+        $name = basename($email->message);
         $directory = storage_path("mails/$user->id");
-        $path      = "$directory/$name";
+        $path = "$directory/$name";
 
         return [
             'directory' => $directory,
-            'name'      => basename($path),
-            'path'      => $path,
+            'name' => basename($path),
+            'path' => $path,
         ];
     }
 }

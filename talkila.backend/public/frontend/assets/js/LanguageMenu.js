@@ -10,9 +10,9 @@ class LanguageMenu {
         if (document.getElementsByClassName('languageCell')[0]) {
 
 
-            let languageCell = document.getElementsByClassName('languageCell')
-            let languageList = document.getElementsByClassName('languageList')[0]
-            let numberOfFlags = languageList.getElementsByClassName('languageListCell')
+            const languageCell = document.getElementsByClassName('languageCell')
+            const languageList = document.getElementsByClassName('languageList')[0]
+            const numberOfFlags = languageList.getElementsByClassName('languageListCell')
 
 
 
@@ -46,12 +46,12 @@ class LanguageMenu {
                         languageList.style.border       = '1px solid rgba(6,4,3,0.1)'
                         languageList.style.boxShadow    = 'inset 0 0 0 1px rgba(6, 4, 3, 0.1)'
                         e.target.dataset.opened         = 1
-                        let that = e.target
+                        const that = e.target
                         for (let i = 0; i < numberOfFlags.length; i++) {
                             numberOfFlags[i].addEventListener('click', function () {
 
-                                let helper =  numberOfFlags[i]
-                                let cln = helper.cloneNode(true)
+                                const helper =  numberOfFlags[i]
+                                const cln = helper.cloneNode(true)
                                 cln.getElementsByTagName('p')[0].remove()
 
                                 document.getElementById('languageCellFlag').innerHTML = cln.innerHTML
@@ -68,7 +68,7 @@ class LanguageMenu {
 
                                 document.getElementsByClassName('rotate90')[0].innerHTML = '<svg width="8" height="14" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.3" d="M-6.16331e-08 10.59L4.59 6L-4.62904e-07 1.41L1.42 -6.20702e-08L7.42 6L1.42 12L-6.16331e-08 10.59Z" fill="#172B4D"></path></svg>'
 
-                                let that2 = numberOfFlags[i]
+                                const that2 = numberOfFlags[i]
                                 setTimeout(function () {
                                     for (let i = 0; i < numberOfFlags.length; i++) {
                                         if (numberOfFlags[i].className.indexOf('dnone') !== -1) {
@@ -107,13 +107,13 @@ class LanguageMenu {
 
     }
     checkIfIsInOptionButton(event) {
-        let languageCell = document.getElementsByClassName('languageCell')
-        let languageList = document.getElementsByClassName('languageList')[0]
-        let parentElement = document.getElementsByClassName('lanugageMainCont')[0]
-        let parentElement2 = document.getElementsByClassName('languageList')[0]
+        const languageCell = document.getElementsByClassName('languageCell')
+        const languageList = document.getElementsByClassName('languageList')[0]
+        const parentElement = document.getElementsByClassName('lanugageMainCont')[0]
+        const parentElement2 = document.getElementsByClassName('languageList')[0]
 
-        let isClickInside = parentElement.contains(event.target);
-        let isClickInside2 = parentElement2.contains(event.target);
+        const isClickInside = parentElement.contains(event.target);
+        const isClickInside2 = parentElement2.contains(event.target);
 
         if (!isClickInside && !isClickInside2) {
             languageList.style.height = '0px'
@@ -126,17 +126,17 @@ class LanguageMenu {
     }
     inputFlags(flags) {
 
-        let languageList = document.getElementsByClassName('languageList')
+        const languageList = document.getElementsByClassName('languageList')
 
         for (let i = 0; i < languageList.length; i++) {
 
             if (languageList[i].dataset.filled === "0") {
 
-                let languageListCell = languageList[i].getElementsByClassName('languageListCell')
+                const languageListCell = languageList[i].getElementsByClassName('languageListCell')
 
                 for (let i = 0; i < languageListCell.length; i++) {
 
-                    let svgDiv = document.createElement('div')
+                    const svgDiv = document.createElement('div')
 
                     svgDiv.innerHTML = flags[languageListCell[i].dataset.platform]
 
@@ -151,7 +151,7 @@ class LanguageMenu {
 
     getFlagsData(url, callback, localStorageName) {
 
-        var xhttp = new XMLHttpRequest()
+        const xhttp = new XMLHttpRequest()
 
         xhttp.onreadystatechange = function () {
 
@@ -161,7 +161,7 @@ class LanguageMenu {
 
             if (this.readyState == 4 && this.status == 200) {
                 document.getElementsByTagName('html')[0].style.cursor = 'default'
-                let flags = JSON.parse(this.responseText)
+                const flags = JSON.parse(this.responseText)
                 localStorage.setItem(localStorageName, this.responseText)
                 localStorage.setItem('appVersion', document.getElementById('app_version').textContent.trim())
                 callback(flags)
@@ -182,5 +182,5 @@ class LanguageMenu {
 
 
 (function () {
-    let languageMenu = new LanguageMenu()
+    const languageMenu = new LanguageMenu()
 })()

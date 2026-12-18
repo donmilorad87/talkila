@@ -2,14 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Models\StaticMetric;
 use Gate;
 use Illuminate\Foundation\Http\FormRequest;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Class StoreStaticMetricRequest
- * @package App\Http\Requests
  */
 class StoreStaticMetricRequest extends FormRequest
 {
@@ -24,51 +22,51 @@ class StoreStaticMetricRequest extends FormRequest
     }
 
     /**
-     * @return \string[][]
+     * @return string[][]
      */
     public function rules()
     {
         return [
-            'user_id'                      => [
+            'user_id' => [
                 'required',
                 'integer',
             ],
-            'follower'                     => [
+            'follower' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'reviews'                      => [
+            'reviews' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'talks'                        => [
+            'talks' => [
                 'nullable',
                 'integer',
                 'max:999999',
             ],
-            'revenue'                      => [
+            'revenue' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'bad_reports'                  => [
+            'bad_reports' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'send_emails'                  => [
+            'send_emails' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'searches_per_day'             => [
+            'searches_per_day' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
@@ -79,13 +77,13 @@ class StoreStaticMetricRequest extends FormRequest
                 'integer',
                 'max:9',
             ],
-            'dont_show_again'              => [
+            'dont_show_again' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',
                 'max:2147483647',
             ],
-            'visited'                      => [
+            'visited' => [
                 'nullable',
                 'integer',
                 'min:-2147483648',

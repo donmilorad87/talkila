@@ -15,19 +15,18 @@ class CreateCreditCardTable extends Migration
     {
         Schema::create('credit_card', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('stripe_card_id',100);
-            $table->string('stripe_customer_id',100);
-            $table->string('user_id',11);
-            $table->string('card_last_four_digit',11);
-            $table->string('card_month_expire',11);
-            $table->string('card_year_expire',11);
-            $table->string('card_brand',25);
+            $table->string('stripe_card_id', 100);
+            $table->string('stripe_customer_id', 100);
+            $table->string('user_id', 11);
+            $table->string('card_last_four_digit', 11);
+            $table->string('card_month_expire', 11);
+            $table->string('card_year_expire', 11);
+            $table->string('card_brand', 25);
             $table->tinyInteger('default_card');
             $table->timestamps();
             $table->softDeletes();
         });
     }
-    
 
     /**
      * Reverse the migrations.
