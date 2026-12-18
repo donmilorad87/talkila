@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Services\PayoutProcessor;
 use App\Services\PayoutService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -354,6 +355,27 @@ class TeacherPayoutsTest extends TestCase
 
         $this->expectException(LogicException::class);
         PayoutLedgerEntry::query()->firstOrFail()->delete();
+    }
+
+    /** Card #23: the database itself refuses changes, also for queries that bypass the model. */
+    public function test_the_database_refuses_updates_and_deletes_of_ledger_rows(): void
+    {
+        $this->available();
+        $refused = function (callable $write): string {
+            try {
+                $write();
+            } catch (QueryException $exception) {
+                return $exception->getMessage();
+            }
+
+            return 'allowed';
+        };
+
+        $this->assertStringContainsString('append-only', $refused(fn () => DB::table('payout_ledger')->update(['amount_cents' => 999999])));
+        $this->assertStringContainsString('append-only', $refused(fn () => DB::table('payout_ledger')->delete()));
+        $this->assertSame([1200, 1200], DB::table('payout_ledger')->orderBy('id')->pluck('amount_cents')->all());
+        $this->paypalDestination();
+        $this->assertSame('allowed', $refused(fn () => $this->payouts->request($this->teacher, 100)), 'inserts still work');
     }
 
     public function test_an_approved_refund_takes_back_the_teacher_share_and_reports_an_earlier_payout(): void

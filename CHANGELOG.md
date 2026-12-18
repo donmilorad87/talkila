@@ -7,6 +7,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 ### Security
 - Names, messages, reviews and billing addresses that users typed are escaped in e-mails and on profile pages, so nobody can put HTML into another person's e-mail or page.
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
+- The payout ledger (every teacher's balance history) is protected in the database itself: its rows cannot be changed or deleted, only added.
 ### Added
 - Admins can close a payout stuck with an unknown outcome by hand after checking PayPal: mark it paid, or failed (the amount goes back to the teacher's balance and the teacher is e-mailed). A reason is required, the action is written to the payout ledger and the audit log, and no money is sent. It is offered only once automatic resends have stopped.
 ### Changed
