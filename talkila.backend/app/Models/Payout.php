@@ -60,6 +60,7 @@ class Payout extends Model
 
     protected $casts = [
         'sales_tax' => 'array',
+        'talkila_sales_tax' => 'array',
     ];
 
     const PAID_WITH = [

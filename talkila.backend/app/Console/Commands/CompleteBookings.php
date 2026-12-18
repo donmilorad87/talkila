@@ -37,9 +37,8 @@ class CompleteBookings extends Command
      *
      * @return int
      */
-    public function handle()
+    public function handle(): int
     {
-        $static_matric = new PayoutAndBookingsManagementController;
-        $static_matric->processCompletedBookings();
+        return (new PayoutAndBookingsManagementController)->processCompletedBookings() ? self::SUCCESS : self::FAILURE;
     }
 }

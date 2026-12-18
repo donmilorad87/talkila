@@ -6,6 +6,7 @@ use App\Entity\CallTypes;
 use App\Traits\Auditable;
 use Carbon\Carbon;
 use DateTimeInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -234,6 +235,13 @@ class Booking extends Model
     public function talksBookingsPayouts()
     {
         return $this->hasOne(BookingsPayout::class, 'bookings_id', 'id');
+    }
+
+    /** Leaves out bookings with a pending or approved refund request: those are never completed or paid out. */
+    public function scopeWithoutOpenRefundRequest(Builder $query): Builder
+    {
+        return $query->whereNotIn('bookings.id', RefundRequest::query()
+            ->where('status', '!=', RefundRequest::STATUS['rejected'])->select('booking_id'));
     }
 
     public function talksFeedback()

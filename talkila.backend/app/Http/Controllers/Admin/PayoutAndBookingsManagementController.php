@@ -16,7 +16,8 @@ class PayoutAndBookingsManagementController
 {
     const TALKILA_COMMISSION = 0.80;
 
-    public function processCompletedBookings()
+    /** @return bool false when it failed (the error is reported and nothing changed) */
+    public function processCompletedBookings(): bool
     {
         try {
             DB::beginTransaction();
@@ -25,12 +26,14 @@ class PayoutAndBookingsManagementController
             $dCaptureDate = date('Y-m-d H:i:00', strtotime('-2 days'));
 
             $oBookings = Booking::query()
-                ->select('id', 'price', 'start_call', 'state')
+                ->select('id', 'price', 'start_call', 'state', 'booking_type')
                 ->whereIn('state', [Booking::STATE['paid'], Booking::STATE['captured']])
                 ->where('start_call', '<', $dTodayDate)
-                ->with('talksFeedback:id,stars_content');
+                ->withoutOpenRefundRequest()
+                ->with('talksFeedback:id,booking_id,stars_content');
 
-            $oBookings->chunk(50, function ($batch) use ($dCaptureDate) {
+            // By id: chunk() pages by offset and skipped bookings once earlier ones left the paid state.
+            $oBookings->chunkById(50, function ($batch) use ($dCaptureDate) {
                 /**
                  * @var $oBookingItem \App\Models\Booking
                  */
@@ -57,15 +60,20 @@ class PayoutAndBookingsManagementController
             });
 
             DB::commit();
+
+            return true;
         } catch (\Throwable $exception) {
             DB::rollBack();
             Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_1001, self::class, __FUNCTION__);
+
+            return false;
         }
     }
 
-    public function processPayoutPerMonth()
+    /** @return bool false when it failed (the error is reported and nothing changed) */
+    public function processPayoutPerMonth(): bool
     {
         try {
             DB::beginTransaction();
@@ -88,6 +96,7 @@ class PayoutAndBookingsManagementController
                         $q2->where('start_call', '<', $dToPayoutDate);
                     });
                 })
+                ->withoutOpenRefundRequest()
                 ->orderBy('teacher_user_id');
 
             $teacherUserId = 0;
@@ -117,6 +126,8 @@ class PayoutAndBookingsManagementController
                         $oPayout->payout_date = $dToPayoutDate;
                         $oPayout->price = 0;
                         $oPayout->sales_tax = [];
+                        $oPayout->talkila_revenue = 0;
+                        $oPayout->talkila_sales_tax = [];
                         $oPayout->reference = $uuid;
                         $oPayout->save();
 
@@ -208,17 +219,23 @@ class PayoutAndBookingsManagementController
                     'finance_currencies_id' => 1,
                     'payout_date' => $dToPayoutDate,
                     'price' => 0,
+                    'sales_tax' => [],
                     'talkila_revenue' => 0,
+                    'talkila_sales_tax' => [],
                     'reference' => (string) Str::uuid(),
                 ]);
             }
 
             DB::commit();
+
+            return true;
         } catch (\Throwable $exception) {
             DB::rollBack();
             Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
 
             app(Handler::class)->report($exception, Handler::PRIORITY['URGENT'], Handler::TYPE_EXCEPTION_1002, self::class, __FUNCTION__);
+
+            return false;
         }
     }
 }

@@ -37,9 +37,8 @@ class PayoutProcess extends Command
      *
      * @return int
      */
-    public function handle()
+    public function handle(): int
     {
-        $static_matric = new PayoutAndBookingsManagementController;
-        $static_matric->processPayoutPerMonth();
+        return (new PayoutAndBookingsManagementController)->processPayoutPerMonth() ? self::SUCCESS : self::FAILURE;
     }
 }
