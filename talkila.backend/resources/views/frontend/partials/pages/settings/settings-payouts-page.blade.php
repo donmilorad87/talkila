@@ -41,7 +41,12 @@
     <section class="payouts__section" aria-labelledby="payouts-destination">
         <h2 id="payouts-destination" class="payouts__title">{{ __('Payout destination') }}</h2>
         @if ($destination)
-            <p>{{ $destination->method == \App\Models\ProfilPayoutMethod::METHOD['paypal'] ? 'PayPal' : 'IBAN' }}: {{ $destination->masked() }}</p>
+            @if ($destination->method == \App\Models\ProfilPayoutMethod::METHOD['paypal'])
+                <p>PayPal: {{ $destination->masked() }}</p>
+            @else
+                <p>IBAN: {{ $destination->masked() }}</p>
+                <p class="payouts__error" role="alert">{{ __('Payouts to a bank account are not available yet. Add a PayPal account to get paid.') }}</p>
+            @endif
             @if ($holdUntil && $holdUntil->isFuture())
                 <p class="payouts__hint">{{ __('For your security, payouts are possible from :date.', ['date' => $holdUntil->format('d.m.Y H:i')]) }}</p>
             @endif
@@ -52,20 +57,10 @@
 
         <form method="POST" action="{{ route('settings_payout_destination') }}" class="payouts__form">
             @csrf
-            <fieldset>
-                <legend>{{ __('Where should we send your money?') }}</legend>
-                <label><input type="radio" name="method" value="paypal" @checked(old('method', 'paypal') === 'paypal')> PayPal</label>
-                <label><input type="radio" name="method" value="iban" @checked(old('method') === 'iban')> {{ __('BANK_TRANSFER') }}</label>
-            </fieldset>
+            <input type="hidden" name="method" value="paypal">
             <label for="payout-paypal">{{ __('PayPal e-mail (for PayPal)') }}</label>
-            <input id="payout-paypal" name="paypal_email" type="email" autocomplete="email" value="{{ old('paypal_email') }}">
+            <input id="payout-paypal" name="paypal_email" type="email" required autocomplete="email" value="{{ old('paypal_email') }}">
             @error('paypal_email')<p class="payouts__error" role="alert">{{ $message }}</p>@enderror
-            <label for="payout-iban">{{ __('IBAN (for a bank transfer)') }}</label>
-            <input id="payout-iban" name="iban" type="text" autocomplete="off" value="{{ old('iban') }}">
-            @error('iban')<p class="payouts__error" role="alert">{{ $message }}</p>@enderror
-            <label for="payout-holder">{{ __('ACCOUNT_HOLDER') }}</label>
-            <input id="payout-holder" name="holder" type="text" autocomplete="name" value="{{ old('holder') }}">
-            @error('holder')<p class="payouts__error" role="alert">{{ $message }}</p>@enderror
             <label for="payout-password">{{ __('Current password') }}</label>
             <input id="payout-password" name="current_password" type="password" required autocomplete="current-password">
             @error('current_password')<p class="payouts__error" role="alert">{{ $message }}</p>@enderror

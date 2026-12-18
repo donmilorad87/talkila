@@ -20,7 +20,9 @@ class UpdateProfilPayoutMethodRequest extends StoreProfilPayoutMethodRequest
     {
         $rules = array_diff_key(parent::rules(), ['user_id' => true]);
         if ((string) $this->input('state') === ProfilPayoutMethod::STATE['not_valid']) {
-            $rules['value'] = ['nullable']; // disabling keeps the stored destination; the form never shows it unmasked
+            // disabling keeps the stored destination (the form never shows it unmasked), whatever its method: old IBANs too
+            $rules['value'] = ['nullable'];
+            $rules['method'] = ['nullable'];
         }
 
         return $rules;

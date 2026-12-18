@@ -85,7 +85,7 @@ class PayoutsMethodsController extends Controller
     public function store(StoreProfilPayoutMethodRequest $request, PayoutService $payouts)
     {
         $payouts->changeDestination(User::query()->findOrFail($request->integer('user_id')), (string) $request->input('method'),
-            $request->destinationValue(), null);
+            $request->destinationValue());
 
         return redirect()->route('admin.profile-payout-methods.index');
     }
@@ -108,7 +108,7 @@ class PayoutsMethodsController extends Controller
             $profilPayoutMethod->forceFill(['state' => ProfilPayoutMethod::STATE['not_valid']])->save();
         } else {
             $payouts->changeDestination(User::withTrashed()->findOrFail($profilPayoutMethod->user_id), (string) $request->input('method'),
-                $request->destinationValue(), null);
+                $request->destinationValue());
         }
 
         return redirect()->route('admin.profile-payout-methods.index');

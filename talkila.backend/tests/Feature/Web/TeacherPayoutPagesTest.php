@@ -166,15 +166,26 @@ class TeacherPayoutPagesTest extends TestCase
                 ['hours' => 48, 'date' => now()->addHours(48)->format('d.m.Y H:i')])]);
     }
 
-    public function test_ibans_are_validated_on_the_server(): void
+    /** Card #14: payouts are PayPal-only. New IBAN destinations are refused; an old one stays stored but the page asks for PayPal. */
+    public function test_new_iban_destinations_are_refused_and_the_page_offers_paypal_only(): void
     {
-        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'iban', 'iban' => 'DE89 3704 0044 0532 0130 01',
-            'holder' => 'Tea Cher', 'current_password' => 'secret-password'])->assertSessionHasErrors('iban');
-        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'iban', 'iban' => 'de89 3704 0044 0532 0130 00',
-            'holder' => 'Tea Cher', 'current_password' => 'secret-password'])->assertSessionHasNoErrors();
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'iban', 'iban' => 'DE89370400440532013000',
+            'holder' => 'Tea Cher', 'current_password' => 'secret-password'])->assertSessionHasErrors('method');
+        $this->actingAs($this->makeUser('admin', 'Admin'))->post('/profile-payout-methods', ['user_id' => $this->teacher->id,
+            'method' => ProfilPayoutMethod::METHOD['iban'], 'value' => 'DE89370400440532013000', 'state' => 1])->assertSessionHasErrors('method');
+        $this->assertSame(0, ProfilPayoutMethod::query()->count());
+        Mail::assertNothingQueued();
 
-        $this->assertSame('DE89370400440532013000', ProfilPayoutMethod::query()->sole()->value);
-        $this->assertSame('Tea Cher', DB::table('billing_addresses')->where('id', $this->teacher->billing_address_id)->value('iban_recipient_name'));
+        $old = new ProfilPayoutMethod;
+        $old->forceFill(['user_id' => $this->teacher->id, 'method' => ProfilPayoutMethod::METHOD['iban'],
+            'value' => 'DE89370400440532013000', 'state' => ProfilPayoutMethod::STATE['valid']])->save();
+        $this->actingAs($this->teacher)->get('/settings/payout')->assertOk()
+            ->assertDontSee('name="iban"', false)->assertDontSee('value="iban"', false)->assertDontSee('name="holder"', false)
+            ->assertSee('DE89 **** 3000')->assertSee(__('Payouts to a bank account are not available yet. Add a PayPal account to get paid.'));
+
+        $this->actingAs(User::query()->where('username', 'admin')->sole())->put("/profile-payout-methods/{$old->id}",
+            ['method' => ProfilPayoutMethod::METHOD['iban'], 'value' => '', 'state' => 0])->assertSessionHasNoErrors();
+        $this->assertSame(ProfilPayoutMethod::STATE['not_valid'], (string) $old->fresh()->state, 'an old IBAN can still be disabled');
     }
 
     public function test_admins_see_payout_requests_and_teachers_do_not(): void

@@ -51,49 +51,17 @@ class PayoutController extends Controller
         return back()->with('payout_status', __('Your payout was requested. It is sent automatically within a few minutes.'));
     }
 
+    /** Payouts are PayPal-only (card #14): a bank account (IBAN) can no longer be saved as a destination. */
     public function destination(Request $request, PayoutService $payouts): RedirectResponse
     {
         $data = $request->validate([
-            'method' => ['required', Rule::in(['iban', 'paypal'])],
-            'iban' => ['exclude_unless:method,iban', 'required', 'string', 'max:42'],
-            'holder' => ['exclude_unless:method,iban', 'required', 'string', 'min:2', 'max:120'],
-            'paypal_email' => ['exclude_unless:method,paypal', 'required', 'string', 'email:rfc', 'max:254'],
+            'method' => ['required', Rule::in(['paypal'])],
+            'paypal_email' => ['required', 'string', 'email:rfc', 'max:254'],
             'current_password' => ['required', 'current_password'],
         ]);
-        if ($data['method'] === 'iban') {
-            $iban = self::normalizeIban($data['iban']);
-            if (! self::validIban($iban)) {
-                return back()->withErrors(['iban' => __('VALIDATION_WRONG_IBAN_FORMAT')])->withInput($request->except('current_password'));
-            }
-            $payouts->changeDestination($request->user(), ProfilPayoutMethod::METHOD['iban'], $iban, trim($data['holder']));
-        } else {
-            $payouts->changeDestination($request->user(), ProfilPayoutMethod::METHOD['paypal'], mb_strtolower(trim($data['paypal_email'])), null);
-        }
+        $payouts->changeDestination($request->user(), ProfilPayoutMethod::METHOD['paypal'], mb_strtolower(trim($data['paypal_email'])));
 
         return back()->with('payout_status', __('Your payout destination was saved. For your security, payouts are possible :hours hours after a change.',
             ['hours' => PayoutService::HOLD_HOURS]));
-    }
-
-    public static function normalizeIban(string $iban): string
-    {
-        return strtoupper(preg_replace('/\s+/', '', $iban) ?? '');
-    }
-
-    /** ISO 13616: country, check digits, then the mod-97 of the rearranged number is 1. */
-    public static function validIban(string $iban): bool
-    {
-        if (preg_match('/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/', $iban) !== 1) {
-            return false;
-        }
-        $digits = '';
-        foreach (str_split(substr($iban, 4).substr($iban, 0, 4)) as $char) {
-            $digits .= ctype_alpha($char) ? (string) (ord($char) - 55) : $char;
-        }
-        $remainder = 0;
-        foreach (str_split($digits, 7) as $chunk) {
-            $remainder = (int) ((string) $remainder.$chunk) % 97;
-        }
-
-        return $remainder === 1;
     }
 }

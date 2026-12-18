@@ -139,19 +139,17 @@ class PayoutService
         });
     }
 
-    /** Saves a new destination (the caller checked the password); payouts wait HOLD_HOURS and the teacher is mailed. */
-    public function changeDestination(User $teacher, string $method, string $value, ?string $holder): ProfilPayoutMethod
+    /** Saves a new PayPal destination (the caller checked the password); payouts wait HOLD_HOURS and the teacher is mailed. */
+    public function changeDestination(User $teacher, string $method, string $value): ProfilPayoutMethod
     {
-        assert(in_array($method, ProfilPayoutMethod::METHOD, true));
-        $destination = DB::transaction(function () use ($teacher, $method, $value, $holder) {
+        assert($method === ProfilPayoutMethod::METHOD['paypal'], 'payouts are PayPal-only (card #14)');
+        assert($value !== '');
+        $destination = DB::transaction(function () use ($teacher, $method, $value) {
             $this->lock($teacher->id);
             ProfilPayoutMethod::query()->where('user_id', $teacher->id)->update(['state' => ProfilPayoutMethod::STATE['not_valid']]);
             $destination = new ProfilPayoutMethod;
             $destination->forceFill(['user_id' => $teacher->id, 'method' => $method, 'value' => $value,
                 'state' => ProfilPayoutMethod::STATE['valid']])->save();
-            if ($holder !== null && $teacher->billing_address_id) {
-                DB::table('billing_addresses')->where('id', $teacher->billing_address_id)->update(['iban_recipient_name' => $holder]);
-            }
 
             return $destination;
         });
