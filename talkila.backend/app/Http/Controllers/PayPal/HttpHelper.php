@@ -55,9 +55,9 @@ class HttpHelper
      */
     private function _setDefaults()
     {
-        curl_setopt($this->_curl, CURLOPT_VERBOSE, 1);
-        curl_setopt($this->_curl, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($this->_curl, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($this->_curl, CURLOPT_VERBOSE, 0);
+        curl_setopt($this->_curl, CURLOPT_SSL_VERIFYPEER, true); // PayPal calls carry the API secret and money: never skip TLS checks
+        curl_setopt($this->_curl, CURLOPT_SSL_VERIFYHOST, 2);
         curl_setopt($this->_curl, CURLOPT_SSLVERSION, 'CURL_SSLVERSION_TLSv1_2');
         curl_setopt($this->_curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
         curl_setopt($this->_curl, CURLOPT_RETURNTRANSFER, 1);

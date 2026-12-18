@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\LanguagesController;
 use App\Http\Controllers\Admin\LanguagesProfilController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PayoutRequestsController;
 use App\Http\Controllers\Admin\PayoutsController;
 use App\Http\Controllers\Admin\PayoutsMethodsController;
 use App\Http\Controllers\Admin\PermissionsController;
@@ -262,6 +263,10 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::get('refund-requests', [RefundRequestsController::class, 'index'])->name('refund-requests.index');
     Route::post('refund-requests/{refundRequest}/approve', [RefundRequestsController::class, 'approve'])->name('refund-requests.approve');
     Route::post('refund-requests/{refundRequest}/reject', [RefundRequestsController::class, 'reject'])->name('refund-requests.reject');
+
+    // Teacher payout requests: sent automatically; admins see them and may retry one stuck in progress
+    Route::get('payout-requests', [PayoutRequestsController::class, 'index'])->name('payout-requests.index');
+    Route::post('payout-requests/{payoutRequest}/retry', [PayoutRequestsController::class, 'retry'])->name('payout-requests.retry');
 
     // Feedback
     Route::delete('feedback/destroy', [FeedbackController::class, 'massDestroy'])->name('feedback.massDestroy');

@@ -65,13 +65,17 @@ class ScheduleRunsInProcessTest extends TestCase
             'notify:duration' => '* * * * *',
             'start:newroom' => '* * * * *',
             'bookings:refund' => '*/10 * * * *',
+            'complete:bookings' => '*/15 * * * *',
+            'payout:process' => '*/5 * * * *',
         ], $timing);
     }
 
-    public function test_no_show_refund_requests_never_run_twice_at_once(): void
+    public function test_money_tasks_never_run_twice_at_once(): void
     {
-        $event = collect($this->appEvents())->sole(fn ($event) => $event->description === 'bookings:refund');
+        foreach (['bookings:refund', 'complete:bookings', 'payout:process'] as $command) {
+            $event = collect($this->appEvents())->sole(fn ($event) => $event->description === $command);
 
-        $this->assertTrue($event->withoutOverlapping);
+            $this->assertTrue($event->withoutOverlapping, $command);
+        }
     }
 }

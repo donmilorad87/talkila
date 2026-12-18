@@ -44,6 +44,9 @@ class Kernel extends ConsoleKernel
         $this->artisan($schedule, 'calendars:sync')->dailyAt('00:00');
         // Teacher no-shows only open refund requests for admin review; it never moves money.
         $this->artisan($schedule, 'bookings:refund')->everyTenMinutes()->withoutOverlapping(10);
+        // Finished talks credit the teacher's balance; payout requests are sent and followed without admin approval.
+        $this->artisan($schedule, 'complete:bookings')->everyFifteenMinutes()->withoutOverlapping(15);
+        $this->artisan($schedule, 'payout:process')->everyFiveMinutes()->withoutOverlapping(15);
 
         foreach (['check_talk_start_time_one_minute', 'check_talk_start_time_ten_minutes', 'calendars:fetch',
             'notify:duration', 'start:newroom'] as $command) {

@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Exceptions\RefundFailed;
 use App\Http\Controllers\Controller;
 use App\Models\RefundRequest;
+use App\Services\PayoutService;
 use App\Services\RefundService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 /** The admin review queue: every refund goes through here (approve to the wallet or the gateway, or reject). */
 class RefundRequestsController extends Controller
 {
-    public function index(RefundService $refunds): View
+    public function index(RefundService $refunds, PayoutService $payouts): View
     {
         abort_if(Gate::denies('booking_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
         $requests = RefundRequest::query()
@@ -30,6 +31,7 @@ class RefundRequestsController extends Controller
         return view('admin.refundRequests.index', [
             'requests' => $requests,
             'gateways' => $requests->mapWithKeys(fn (RefundRequest $request) => [$request->id => $refunds->gateway($request->booking)]),
+            'paidOut' => $requests->mapWithKeys(fn (RefundRequest $request) => [$request->id => $request->isPending() ? $payouts->paidOutAt($request->booking) : null]),
         ]);
     }
 

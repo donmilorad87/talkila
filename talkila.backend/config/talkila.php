@@ -25,4 +25,10 @@ return [
         'connect_jtc' => env('PAYPAL_CONNECT_JTC'),
         'sbn_code' => env('SBN_CODE'),
     ],
+
+    'payouts' => [
+        // Bookings that finished before this date are never credited to a teacher balance (they belong to the old
+        // monthly statements). shortcut: one global date; set PAYOUT_CREDIT_BOOKINGS_SINCE when the history is settled.
+        'credit_bookings_since' => env('PAYOUT_CREDIT_BOOKINGS_SINCE', '2026-12-18 00:00:00'),
+    ],
 ];

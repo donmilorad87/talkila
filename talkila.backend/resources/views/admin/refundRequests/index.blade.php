@@ -42,6 +42,9 @@
                                 </td>
                                 <td>
                                     @if ($request->isPending())
+                                        @if ($paidOut[$request->id])
+                                            <div class="alert alert-warning p-2" role="alert">{{ __('The teacher was already paid for this booking on :date. Approving refunds the student; the teacher share is taken back from the teacher balance.', ['date' => $paidOut[$request->id]]) }}</div>
+                                        @endif
                                         <form method="POST" action="{{ route('admin.refund-requests.approve', $request->id) }}" class="mb-2">
                                             @csrf
                                             <label class="sr-only" for="method-{{ $request->id }}">{{ __('Refund to') }}</label>

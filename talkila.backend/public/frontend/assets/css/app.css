@@ -33788,3 +33788,69 @@ body.no_talk > main {
 .toastify.notification {
   z-index: 2147483647;
 }
+
+.payouts__section {
+  margin: 0 0 32px;
+}
+
+.payouts__title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.payouts__balance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 8px;
+}
+.payouts__balance div {
+  flex: 1 1 200px;
+}
+.payouts__balance dt {
+  font-weight: 400;
+}
+.payouts__balance dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.payouts__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+.payouts__form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.payouts__form .btn {
+  align-self: flex-start;
+}
+
+.payouts__hint {
+  font-size: 0.875rem;
+}
+
+.payouts__notice {
+  padding: 8px 12px;
+  border-left: 4px solid #2e7d32;
+}
+
+.payouts__error {
+  margin: 0;
+  color: #b00020;
+}
+
+.payouts__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.payouts__table th,
+.payouts__table td {
+  padding: 6px 8px;
+  text-align: left;
+}

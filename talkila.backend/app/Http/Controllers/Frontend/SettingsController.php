@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\V1\Admin\BillingAddressApiController;
 use App\Http\Controllers\Api\V1\Admin\CalendarController;
 use App\Http\Controllers\Api\V1\Admin\CreditCardController;
 use App\Http\Controllers\Api\V1\Admin\PaymentMethodController;
-use App\Http\Controllers\Api\V1\Admin\PayoutsMethodsApiController;
 use App\Http\Controllers\Api\V1\Admin\PayPalController;
 use App\Http\Controllers\Api\V1\Admin\UserBlockedApiController;
 use App\Http\Controllers\Api\V1\Admin\UserFollowedApiController;
@@ -76,40 +75,6 @@ class SettingsController extends Controller
             'page_name' => __('SETTINGS'),
 
         ]);
-    }
-
-    public function settings_payouts_page(Request $request)
-    {
-        // settings payout page
-        $loggedUser = UserController::loggedUserData($request);
-
-        $user = auth()->user();
-
-        $userPayoutMethodsObject = new PayoutsMethodsApiController;
-        $userPayoutMethods = $userPayoutMethodsObject->userPayoutMethods($request)->getData(true);
-
-        if ($request->has('code')) {
-            $paypal = new PayPalController;
-
-            $request->merge([
-                'authorization_code' => $request->input('code'),
-            ]);
-
-            $paypal->paypalPayoutConnect($request);
-        }
-
-        return view(
-            'frontend.pages.settings_payout_page',
-            [
-                'page_name' => __('SETTINGS'),
-                'loggedUserData' => $loggedUser['data'],
-
-                'userPayoutMethods' => $userPayoutMethods['data'] ?? [],
-                'payouts' => $user->payouts,
-                'totalEarnings' => $user->payouts->sum('price') + $user->getCurrentEarnings()->get('total'),
-                'current_earnings' => number_format($user->getCurrentEarnings()->get('total'), 2),
-            ]
-        );
     }
 
     /** Full GDPR erasure (Talkila's data sources, then User::deactivate(), which also sends the AccountDeleted mail). */

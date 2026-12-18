@@ -53,6 +53,29 @@ class ProfilPayoutMethod extends Model
         'valid' => '1',
     ];
 
+    /** The IBAN or PayPal e-mail is personal and payment data: encrypted at rest with the app key. */
+    protected $casts = ['value' => 'encrypted'];
+
+    /** Never serialised (Auditable writes the model to audit_logs). */
+    protected $hidden = ['value'];
+
+    /** For screens, e-mails and logs: DE89 **** 3000, j***@example.com. */
+    public static function mask(string $method, string $value): string
+    {
+        if ($method === self::METHOD['paypal']) {
+            [$name, $domain] = array_pad(explode('@', $value, 2), 2, '');
+
+            return mb_substr($name, 0, 1).'***@'.$domain;
+        }
+
+        return mb_substr($value, 0, 4).' **** '.mb_substr($value, -4);
+    }
+
+    public function masked(): string
+    {
+        return self::mask((string) $this->method, (string) $this->value);
+    }
+
     protected function serializeDate(DateTimeInterface $date)
     {
         return $date->format('Y-m-d H:i:s');

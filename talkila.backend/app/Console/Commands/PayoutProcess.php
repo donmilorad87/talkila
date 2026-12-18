@@ -2,41 +2,19 @@
 
 namespace App\Console\Commands;
 
-use App\Http\Controllers\Admin\PayoutAndBookingsManagementController;
+use App\Services\PayoutProcessor;
 use Illuminate\Console\Command;
 
 class PayoutProcess extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'payout:process';
 
-    /**
-     * The console command description.
-     * IMPORTANT: NEED TO RUN AT 27 day of every month
-     *
-     * @var string
-     */
-    protected $description = 'Bookings State Management';
+    protected $description = 'Sends the teachers\' payout requests and follows them until paid or failed';
 
-    /**
-     * Create a new command instance.
-     *
-     * @return void
-     */
-    public function __construct()
+    public function handle(PayoutProcessor $processor): int
     {
-        parent::__construct();
-    }
+        $processor->run();
 
-    /**
-     * Execute the console command.
-     */
-    public function handle(): int
-    {
-        return (new PayoutAndBookingsManagementController)->processPayoutPerMonth() ? self::SUCCESS : self::FAILURE;
+        return self::SUCCESS;
     }
 }

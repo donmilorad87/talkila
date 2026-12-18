@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\V1\Admin;
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PayPal\PayPalHelper;
-use App\Models\ProfilPayoutMethod;
 use App\Models\WalletHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -232,42 +231,6 @@ class PayPalController extends Controller
             );
 
             return response()->error('Error: '.Handler::TYPE_EXCEPTION_10004, 500);
-        }
-    }
-
-    /**
-     * Attempt to connect the user via authorization code for Payout.
-     *
-     *
-     * @return mixed
-     */
-    public function paypalPayoutConnect(Request $request)
-    {
-        try {
-            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice(json_encode($request->except(Controller::SECRET_INPUT)));
-
-            $paypalHelper = new PayPalHelper;
-            $code = $request->input('code') ?? $request->input('authorization_code');
-            $paypalResponse = $paypalHelper->userInfo($code);
-            $paypal_email = $paypalResponse['data']['emails'][0]['value'];
-
-            // Invalidated old Payout Methods.
-            $request->user()->payoutMethod()->update([
-                'state' => ProfilPayoutMethod::STATE['not_valid'],
-            ]);
-
-            // Add new Payout Method.
-            $request->user()->payoutMethod()->create([
-                'method' => ProfilPayoutMethod::METHOD['paypal'],
-                'value' => $paypal_email,
-            ]);
-
-            return response()->success('Connected Paypal account.');
-        } catch (\Exception $exception) {
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-
-            return response()->error('Error: '.Handler::TYPE_EXCEPTION_10007, 500);
         }
     }
 }

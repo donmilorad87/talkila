@@ -16,6 +16,12 @@
                         <span class="title">{{ __('Refund requests') }}</span>
                     </a>
                 @endcan
+                @can('payout_access')
+                    <a class="nav-link" href="{{ route('admin.payout-requests.index') }}">
+                        <i data-feather="send" class="icon"></i>
+                        <span class="title">{{ __('Payout requests') }}</span>
+                    </a>
+                @endcan
 
                 <a class="nav-link" href="{{ route('admin.socket-rooms.index') }}">
                     <i data-feather="check-square" class="icon"></i>

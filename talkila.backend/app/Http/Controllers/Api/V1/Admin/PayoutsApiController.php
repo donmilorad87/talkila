@@ -4,13 +4,10 @@ namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ApiRequests\StorePayoutRequest;
 use App\Mail\PayoutSummaryMail;
 use App\Models\Payout;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Mail;
 
@@ -43,34 +40,6 @@ use Mail;
  *     )
  *
  * Returns list of Payouts
- */
-
-/**
- * @OA\Post(
- *      path="/v1/payout-invoices",
- *      operationId="store",
- *      tags={"Payouts"},
- *      summary="Get requested fields from form and create new Payout",
- *      description="Get requested fields from form and create new Payout",
- *
- *      @OA\RequestBody(
- *          required=true,
- *
- *          @OA\JsonContent(ref="#/components/schemas/StorePayoutRequest")
- *      ),
- *
- *      @OA\Response(
- *          response=201,
- *          description="successful operation",
- *
- *          @OA\JsonContent(ref="#/components/schemas/Payout")
- *       ),
- *
- *       @OA\Response(response=400, description="Bad request"),
- *       security={
- *           {"bearer_token": {}}
- *       }
- *     )
  */
 
 /**
@@ -157,44 +126,6 @@ class PayoutsApiController extends Controller
             ], 500);
         }
     }
-
-    /**
-     * @return JsonResponse|object
-     */
-    public function store(StorePayoutRequest $request)
-    {
-        try {
-            DB::beginTransaction();
-            $payout = Payout::create($request->all());
-
-            DB::commit();
-
-            $response = response()->json([
-                'data' => $payout,
-                'message' => 'Payout successfully created.',
-                'success' => false,
-            ], 200);
-
-            Log::notice('::PayoutsApiController::store::$response');
-            Log::notice($response);
-
-            return $response;
-        } catch (\Exception $exception) {
-            DB::rollBack();
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-
-            app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_3201, self::class, __FUNCTION__);
-
-            return response()->json([
-                'message' => 'Error: '.Handler::TYPE_EXCEPTION_3201,
-                'success' => false,
-            ], 500);
-        }
-    }
-
-    /**
-     * @return JsonResponse
-     */
 
     /**
      * @OA\Get(
@@ -353,8 +284,9 @@ class PayoutsApiController extends Controller
      *
      * @return mixed
      */
-    public function sendPayoutsMail(Payout $payout)
+    public function sendPayoutsMail(Request $request, Payout $payout)
     {
+        abort_unless((int) $payout->user_id === (int) $request->user()->id, 403);
         $payout = $payout->load('user', 'user.billing', 'user.billing.countries', 'user.payoutMethod', 'bookings', 'bookings.talk');
 
         try {

@@ -81,50 +81,6 @@ class PayPalHelper
      *    Set curl url.
      *    Set curl body.
      *
-     * @param  string  $code  Authorization code
-     */
-    private function _getAccessToken($code)
-    {
-        $this->_http->resetHelper();
-        $this->_setDefaultHeaders();
-        $this->_http->setUrl($this->_createApiUrl('oauth2/token'));
-        $this->_http->setAuthentication(config('paypal.client_id').':'.config('paypal.secret'));
-        $this->_http->setBody("grant_type=authorization_code&code=$code");
-        $returnData = $this->_http->sendRequest();
-        $this->_token = $returnData['access_token'];
-    }
-
-    /**
-     *    Actual call to curl helper to create an order using PayPal REST APIs.
-     *
-     *    Reset curl helper.
-     *    Set default PayPal headers.
-     *    Set API call specific headers.
-     *    Set curl url.
-     *    Set curl body.
-     *
-     * @return array PayPal REST create response
-     */
-    private function _getUserInfo()
-    {
-        $this->_http->resetHelper();
-        $this->_setDefaultHeaders();
-        $this->_http->addHeader('Content-Type: application/json');
-        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
-        $this->_http->setUrl($this->_createApiUrl('identity/oauth2/userinfo?schema=paypalv1.1', 'v1'));
-
-        return $this->_http->sendRequest();
-    }
-
-    /**
-     *    Actual call to curl helper to create an order using PayPal REST APIs.
-     *
-     *    Reset curl helper.
-     *    Set default PayPal headers.
-     *    Set API call specific headers.
-     *    Set curl url.
-     *    Set curl body.
-     *
      * @param  array  $postData  Url to be called using curl
      * @return array PayPal REST create response
      */
@@ -263,26 +219,6 @@ class PayPalHelper
         $this->_http->setBody($postData);
 
         return $this->_http->sendRequest();
-    }
-
-    /**
-     *    Call private order create class function to forward curl request to helper.
-     *
-     *    Get Access Token.
-     *    Call internal REST userinfo function.
-     *
-     * @param  string  $code  Authorization code
-     * @return array Formatted API response
-     */
-    public function userInfo($code): array
-    {
-        $this->_getAccessToken($code);
-        $returnData = $this->_getUserInfo();
-
-        return [
-            'ack' => true,
-            'data' => $returnData,
-        ];
     }
 
     /**

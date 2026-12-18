@@ -20,7 +20,6 @@ Route::post('/frontend/api/add-profile-verification', [UploadController::class, 
 Route::post('/frontend/api/edit-profile-photo', [UploadController::class, 'editProfilePhoto'])->name('editProfilePhoto');
 Route::post('/frontend/api/join-the-club-availability', [UserController::class, 'joinTheClubAvailability'])->name('joinTheClubAvailability');
 Route::delete('/frontend/api/delete-availability/{id}', [UserController::class, 'deleteAvailability'])->name('deleteAvailability');
-Route::post('/frontend/api/set-profile-payout-methods', [JTCController::class, 'setProfilPayoutMethods'])->name('setProfilPayoutMethods');
 Route::post('/frontend/api/join-the-club-accounting', [JTCController::class, 'joinTheClubAccount'])->name('joinTheClubAccount');
 Route::post('/frontend/api/edit-profile-name', [SettingsController::class, 'editProfileName'])->name('editProfileName');
 Route::post('/frontend/api/edit-profile-biography', [SettingsController::class, 'editProfileBiography'])->name('editProfileBiography');

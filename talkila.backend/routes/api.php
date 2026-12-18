@@ -17,7 +17,6 @@ use App\Http\Controllers\Api\V1\Admin\NotificationSettingsController;
 use App\Http\Controllers\Api\V1\Admin\PageApiController;
 use App\Http\Controllers\Api\V1\Admin\PaymentMethodController;
 use App\Http\Controllers\Api\V1\Admin\PayoutsApiController;
-use App\Http\Controllers\Api\V1\Admin\PayoutsMethodsApiController;
 use App\Http\Controllers\Api\V1\Admin\PayPalController;
 use App\Http\Controllers\Api\V1\Admin\ProfilCvApiController;
 use App\Http\Controllers\Api\V1\Admin\ProfileVerificationApiController;
@@ -166,9 +165,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::get('search-users', [SearchesApiController::class, 'searchUsers']);
 
     // Profil Payout Methods
-    Route::apiResource('profile-payout-methods', PayoutsMethodsApiController::class);
-    Route::get('user-payout-methods', [PayoutsMethodsApiController::class, 'userPayoutMethods']);
-    Route::post('set-profile-payout-methods', [PayoutsMethodsApiController::class, 'setPayoutMethodToUser']);
+    // Payout destinations are read and changed only on the teacher payout page (Frontend\PayoutController)
 
     // Profil Cvs
     Route::apiResource('profile-cvs', ProfilCvApiController::class);
@@ -192,7 +189,7 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::get('countries', [VATController::class, 'index']);
 
     // Payout Invoices
-    Route::apiResource('payouts', PayoutsApiController::class)->except('show');
+    Route::get('payouts', [PayoutsApiController::class, 'index'])->name('payouts.index');
     Route::get('payouts/current-earnings', [PayoutsApiController::class, 'currentEarnings'])->name('payouts.current.earnings');
     Route::get('payouts/{payout:id}', [PayoutsApiController::class, 'show'])->name('payouts.show');
     Route::post('payouts/{payout}/send-payout-summary', [PayoutsApiController::class, 'sendPayoutsMail'])->name('payouts.email.summary');
@@ -332,7 +329,6 @@ Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], f
     Route::post('paypal-create-order', [PayPalController::class, 'paypalCreateOrder']);
     Route::post('paypal-capture-order', [PayPalController::class, 'paypalCaptureOrder']);
     Route::post('paypal-authorize-order', [PayPalController::class, 'paypalAuthorizeOrder']);
-    Route::post('paypal-payout-connect', [PayPalController::class, 'paypalPayoutConnect']);
     Route::post('store-paypal-data', [PayPalController::class, 'paypalStoreData']);
 
     Route::post('connect-calendar', [CalendarController::class, 'connect']);

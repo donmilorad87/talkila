@@ -8,6 +8,7 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\IdentityController;
 use App\Http\Controllers\Frontend\Jtc2Controller;
 use App\Http\Controllers\Frontend\NotificationController;
+use App\Http\Controllers\Frontend\PayoutController;
 use App\Http\Controllers\Frontend\RefundRequestController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\SettingsController;
@@ -29,8 +30,12 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/settings/reviews', [ReviewController::class, 'settingsReviews'])->name('settings_reviews');
     Route::get('/settings/reviews-partial', [ReviewController::class, 'settingsReviewsPartial'])->name('settings_reviews');
     Route::get('/settings/feedback/comments', [ReviewController::class, 'getFeedbackComments'])->name('get_feedback_comments');
-    Route::get('/settings/payout', [SettingsController::class, 'settings_payouts_page'])->name('settings_payouts_page');
-    Route::get('/settings/payout/{payout}', [SettingsController::class, 'payoutByDate'])->name('payout.by.date');
+    // Teacher payouts: the logged-in teacher only (no ids from the client); requests and destination changes are rate limited.
+    Route::middleware('role:Teacher')->group(function () {
+        Route::get('/settings/payout', [PayoutController::class, 'show'])->name('settings_payouts_page');
+        Route::post('/settings/payout/request', [PayoutController::class, 'request'])->middleware('throttle:5,60')->name('settings_payout_request');
+        Route::post('/settings/payout/destination', [PayoutController::class, 'destination'])->middleware('throttle:5,60')->name('settings_payout_destination');
+    });
     Route::get('/settings/wallets', [SettingsController::class, 'settings_wallets'])->name('settings_wallets');
     Route::get('/add-stripe-card', [HomeController::class, 'addStripeCard'])->name('addStripeCard');
 

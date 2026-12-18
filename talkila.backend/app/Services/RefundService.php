@@ -104,6 +104,7 @@ class RefundService
             }
             $booking->update(['state' => Booking::STATE['refunded']]);
             BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['refunded']);
+            app(PayoutService::class)->reverseEarning($booking, $admin); // the teacher's credited share goes back too
             $this->decide($request, $admin, RefundRequest::STATUS['approved'], ['method' => $method]);
         });
         $this->mailRefunded($request->booking);

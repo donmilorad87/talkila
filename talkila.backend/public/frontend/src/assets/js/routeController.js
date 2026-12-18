@@ -743,46 +743,6 @@ function accountVerificationF() {
 
 }
 
-function jtcSetPayoutOptions() {
-    loadScript('/frontend/assets/js/formValidators.js' + version, function () {
-
-        loadScript('/frontend/assets/js/step4Validation.js' + version, function () {
-
-        });
-    });
-}
-
-function jtcSetPayoutOptionsF() {
-
-
-    const paypalEnv = document.getElementById('ppenv').value
-
-
-
-    const settingsPayoutPayPalReturnUrl = document.getElementById('appUrl').value + '/settings/payout';
-    const settingsPayoutPayPalAppid = document.getElementById('settingsAppId').value;
-
-    paypal.use(['login'], function (login) {
-        login.render({
-            'appid': settingsPayoutPayPalAppid,
-            'authend': paypalEnv,
-            'scopes': 'email',
-            'containerid': 'paypal-button-container2',
-            'responseType': 'code',
-            'locale': 'en-us',
-            'buttonType': 'CWP',
-            'buttonShape': 'pill',
-            'buttonSize': 'lg',
-            'fullPage': 'true',
-            'returnurl': settingsPayoutPayPalReturnUrl,
-        })
-    })
-
-
-
-
-}
-
 function talksAndAvailabilityF() {
     loadScript('/frontend/assets/js/formValidators.js' + version, function () {
         loadScript('/frontend/assets/js/talksAndAvailabilityValidation.js' + version, function () {
@@ -2087,120 +2047,6 @@ function jtc_welcomeF() {
 
 }
 
-function settingsPayoutExclusive() {
-    const cpPayments = document.getElementsByClassName('cpPayment');
-    let hasEventListener = false;
-
-    for (let i = 0; i < cpPayments.length; i++) {
-        cpPayments[i].addEventListener('click', function () {
-            //this.dataset.date, uzimamo date i saljemo ga preko ajaxa serveru, server nam vraca podatke za payment popup
-            const xhr = new XMLHttpRequest();
-
-            // Payout Data from clicked element.
-            const data = {
-                payout: this.getAttribute('data-payout'),
-            };
-
-            let url = '/v1/payouts/' + data.payout;
-
-            // Popup element.
-            const popup = document.getElementById(cpPayments[i].dataset.popup);
-
-
-            if (data.payout === 'currentEarnings') {
-                url = '/v1/payouts/current-earnings';
-            }
-
-            xhr.open('GET', url, true);
-            xhr.setRequestHeader('Content-Type', 'application/json');
-            xhr.setRequestHeader('Authorization', document.querySelector('meta[name="access_token"]').content);
-            xhr.setRequestHeader('Accept-Language', document.querySelector('meta[name="app_language"]').content);
-
-            xhr.send();
-
-            xhr.onreadystatechange = function () {
-                if (this.readyState === 4 && this.status === 200) {
-                    const response = JSON.parse(this.response);
-
-                    populatePopup(response.data)
-
-                    calculatePopUpHeight(document.getElementById('payoutPopup'), 52)
-                }
-            }
-
-            /**
-             * Populate Payout Modal with the Data from the response.
-             *
-             * @param data
-             */
-            function populatePopup(data) {
-                const popupBookingsContainer = popup.querySelector('.paymentItemsContainer');
-                const popupBookings = popup.querySelectorAll('.paymentItemsPaymentPopup');
-
-                popup.querySelector('.add-time-title').innerHTML = (url !== '/v1/payouts/current-earnings' ? getPoTranslate('PAYOUT') : getPoTranslate('TOTAL')) + ' ' + getPoTranslate('MONTH_' + data.month.toUpperCase() + '_LONG') + ' ' + data.year;
-                popup.querySelector('.payoutPopupMethodTotal').innerHTML = '€ ' + data.payout;
-                popup.querySelector('.payoutPopupMethodTotalSub').innerHTML = data.talks_count + ' ' + getPoTranslate('TALKS') + ' / ' + data.duration;
-                popup.querySelector('.payoutPopupBoldText').innerHTML = data.payout_date ? getPoTranslate('PAYOUT_MODAL_SUBTITLE').replace(':method', 'IBAN').replace(':date', data.payout_date) : 'Current earnings';
-                popup.querySelector('.payoutTableBlackText.iban').innerHTML = data.iban;
-                popup.querySelector('.payoutTableBlackText.name').innerHTML = data.name;
-
-                if (!hasEventListener) {
-                    popup.querySelector('.btn').addEventListener('click', sendPayoutMail.bind(event, data.payout_id));
-                    hasEventListener = true;
-                }
-
-                popup.querySelector('.btn').style.display = (url !== '/v1/payouts/current-earnings' ? 'inline-block' : 'none');
-
-                if (url === '/v1/payouts/current-earnings') {
-                    popup.querySelector('div').style.overflowY = 'hidden';
-                    popupBookingsContainer.style.maxHeight = '200px';
-                    popupBookingsContainer.style.overflowY = 'auto';
-                }
-
-                data.bookings.forEach(booking => {
-                    const popupBooking = popupBookings[0].cloneNode(true);
-
-                    popupBooking.querySelector('.payoutTableBlackText').innerHTML = booking.headline;
-                    popupBooking.querySelector('.stateOfPaymentPayout').innerHTML = booking.date + ' ' + (booking.extension ? '(Extension)' : '');
-                    popupBooking.querySelector('.pricePayment').innerHTML = booking.price + ' €';
-
-                    popupBookingsContainer.appendChild(popupBooking.cloneNode(true));
-                });
-
-                popupBookings.forEach(booking => booking.outerHTML = '');
-            }
-
-            /**
-             * Send Payout Summary to the Client.
-             *
-             * @param payout
-             */
-            function sendPayoutMail(payout) {
-                const xhr = new XMLHttpRequest();
-                xhr.open('POST', '/v1/payouts/' + payout + '/send-payout-summary');
-                xhr.setRequestHeader('Content-Type', 'application/json');
-                xhr.setRequestHeader('Authorization', bearerToken);
-                xhr.setRequestHeader('Accept-Language', document.querySelector('meta[name="app_language"]').content);
-                xhr.send();
-
-                xhr.onreadystatechange = function () {
-                    if (this.readyState === 4 && this.status === 200) {
-                        const response = JSON.parse(this.response);
-                        toastify(response.message);
-                    }
-                };
-            }
-
-            setTimeout(function () {
-                calculatePopUpHeight(document.getElementById(cpPayments[i].dataset.popup), 52);
-            }, 310);
-
-            openPopup(this.dataset.popup);
-        });
-
-    }
-}
-
 function settings_followingF() {
 
     //reject user from private fallowing list
@@ -2551,11 +2397,6 @@ export function routeController() {
             break;
         case 'settings_transaction_history':
             settings_payouts();
-            break;
-        case 'settings_payouts_page':
-            jtcSetPayoutOptions();
-            jtcSetPayoutOptionsF();
-            settingsPayoutExclusive();
             break;
         case 'talkCategorySubcategory':
             talkCategorySubcategoryF();
