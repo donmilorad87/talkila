@@ -85,7 +85,7 @@ function REDIAL_Send_Event_Function(call) {
 
 function HANGUP_Send_Event_Function(call, reason) {
 
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
         clearInterval(checkForExtendionInterval)
     }
 

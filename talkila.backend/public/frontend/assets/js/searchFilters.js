@@ -290,7 +290,7 @@ function showMoreSearchTalks() {
     for (let i = 0; i < submitFilterZ.length; i++) {
         submitFilterZ[i].addEventListener('click', function () {
 
-            if (JSON.stringify(window.filterObjClone) != JSON.stringify(window.filterObj)) {
+            if (JSON.stringify(window.filterObjClone) !== JSON.stringify(window.filterObj)) {
 
                 let pointer
                 if (document.body.className === "favorites_talks") {
@@ -888,7 +888,7 @@ function checkFilterChange() {
 
                 setTimeout(function () {
 
-                    if (JSON.stringify(window.filterObjClone) != JSON.stringify(window.filterObj)) {
+                    if (JSON.stringify(window.filterObjClone) !== JSON.stringify(window.filterObj)) {
 
                         const serachFilterButton = document.getElementById('serachFilterButton')
                         that.parentElement.parentElement.append(serachFilterButton)
@@ -968,7 +968,7 @@ function checkDurationFilters() {
                         const desktopInputs = document.getElementById('durationFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
 
-                            if (desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes == this.dataset.length) {
+                            if (desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes === this.dataset.length) {
 
                                 desktopInputs[j].dataset.checked2 = "1"
                                 desktopInputs[j].dataset.clicked = "1"
@@ -987,7 +987,7 @@ function checkDurationFilters() {
 
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.length) {
+                            if (mobileDropdown[j].value === this.dataset.length) {
 
                                 mobileDropdown[j].selected = true
                                 addRedDotForCloseDropdownFilters(document.getElementById('filterDuration').parentElement, true)
@@ -1005,7 +1005,7 @@ function checkDurationFilters() {
                     if (document.getElementById('durationFilters')?.getElementsByTagName('input')) {
                         const desktopInputs = document.getElementById('durationFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
-                            if (desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes == this.dataset.length) {
+                            if (desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes === this.dataset.length) {
                                 desktopInputs[j].dataset.checked2 = "0"
                                 desktopInputs[j].dataset.clicked = "0"
                                 desktopInputs[j].checked = false
@@ -1020,7 +1020,7 @@ function checkDurationFilters() {
                         let counterSelected = 0
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.length) {
+                            if (mobileDropdown[j].value === this.dataset.length) {
                                 mobileDropdown[j].selected = false
                             }
                             if (mobileDropdown[j].selected) {
@@ -1028,7 +1028,7 @@ function checkDurationFilters() {
                             }
                         }
 
-                        if (counterSelected == 0) {
+                        if (counterSelected === 0) {
                             document.getElementById('filterDuration').parentElement.getElementsByClassName('redDot')[0].remove()
                             document.getElementById('filterDuration').parentElement.getElementsByClassName('dynamicStyle')[0].remove()
                             document.getElementById('filterDuration').parentElement.dataset.filter = '0'
@@ -1052,7 +1052,7 @@ function checkDurationFilters() {
                         const mobileInputs = document.getElementById('lengthAvailability').getElementsByClassName('filterLengthBadge')
                         for (let j = 0; j < mobileInputs.length; j++) {
 
-                            if (mobileInputs[j].dataset.length == this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
+                            if (mobileInputs[j].dataset.length === this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
                                 mobileInputs[j].classList.add('active')
                                 mobileInputs[j].dataset.checked = "1"
                                 mobileInputs[j].dataset.checked2 = "1"
@@ -1066,7 +1066,7 @@ function checkDurationFilters() {
 
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
+                            if (mobileDropdown[j].value === this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
                                 mobileDropdown[j].selected = true
                                 addRedDotForCloseDropdownFilters(document.getElementById('filterDuration').parentElement, true)
                                 break
@@ -1087,7 +1087,7 @@ function checkDurationFilters() {
                     if (document.getElementById('lengthAvailability')?.getElementsByClassName('filterLengthBadge')) {
                         const mobileInputs = document.getElementById('lengthAvailability').getElementsByClassName('filterLengthBadge')
                         for (let j = 0; j < mobileInputs.length; j++) {
-                            if (mobileInputs[j].dataset.length == this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
+                            if (mobileInputs[j].dataset.length === this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
                                 mobileInputs[j].classList.remove('active')
                                 mobileInputs[j].dataset.checked = "0"
                                 mobileInputs[j].dataset.checked2 = "0"
@@ -1105,7 +1105,7 @@ function checkDurationFilters() {
 
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
+                            if (mobileDropdown[j].value === this.parentElement.getElementsByTagName('label')[0].dataset.minutes) {
                                 mobileDropdown[j].selected = false
 
                             }
@@ -1114,7 +1114,7 @@ function checkDurationFilters() {
                             }
                         }
 
-                        if (counterSelected == 0) {
+                        if (counterSelected === 0) {
                             document.getElementById('filterDuration').parentElement.getElementsByClassName('redDot')[0]?.remove()
                             document.getElementById('filterDuration').parentElement.getElementsByClassName('dynamicStyle')[0]?.remove()
                             document.getElementById('filterDuration').parentElement.dataset.filter = '0'
@@ -1177,7 +1177,7 @@ function checkDurationFilters() {
 
                         for (const option of document.getElementById('filterDuration').options) {
                             if (option.selected) {
-                                if (option.value == mobileInputs[j].dataset.length) {
+                                if (option.value === mobileInputs[j].dataset.length) {
                                     mobileInputs[j].classList.add('active')
                                     mobileInputs[j].dataset.checked = "1"
                                     mobileInputs[j].dataset.checked2 = "1"
@@ -1207,7 +1207,7 @@ function checkDurationFilters() {
 
                         for (const option of document.getElementById('filterDuration').options) {
                             if (option.selected) {
-                                if (option.value == desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes) {
+                                if (option.value === desktopInputs[j].parentElement.getElementsByTagName('label')[0].dataset.minutes) {
                                     desktopInputs[j].dataset.checked2 = "1"
                                     desktopInputs[j].dataset.clicked = "1"
                                     desktopInputs[j].checked = true
@@ -1253,7 +1253,7 @@ function checkAvailabilityFilters() {
                         const desktopInputs = document.getElementById('availabilityFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
 
-                            if (desktopInputs[j].dataset.day == this.dataset.day) {
+                            if (desktopInputs[j].dataset.day === this.dataset.day) {
 
                                 desktopInputs[j].dataset.checked2 = "1"
                                 desktopInputs[j].dataset.clicked = "1"
@@ -1270,7 +1270,7 @@ function checkAvailabilityFilters() {
 
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.value) {
+                            if (mobileDropdown[j].value === this.dataset.value) {
                                 mobileDropdown[j].selected = true
                                 addRedDotForCloseDropdownFilters(document.getElementById('filterDays').parentElement, true)
                                 break
@@ -1287,7 +1287,7 @@ function checkAvailabilityFilters() {
                     if (document.getElementById('availabilityFilters')?.getElementsByTagName('input')) {
                         const desktopInputs = document.getElementById('availabilityFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
-                            if (desktopInputs[j].dataset.day == this.dataset.day) {
+                            if (desktopInputs[j].dataset.day === this.dataset.day) {
                                 desktopInputs[j].dataset.checked2 = "0"
                                 desktopInputs[j].dataset.clicked = "0"
                                 desktopInputs[j].checked = false
@@ -1302,7 +1302,7 @@ function checkAvailabilityFilters() {
 
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.value) {
+                            if (mobileDropdown[j].value === this.dataset.value) {
                                 mobileDropdown[j].selected = false
                             }
 
@@ -1332,7 +1332,7 @@ function checkAvailabilityFilters() {
                         const mobileInputs = document.getElementsByClassName('avaSmallFilter')[0].getElementsByClassName('filterDayBadge')
                         for (let j = 0; j < mobileInputs.length; j++) {
 
-                            if (mobileInputs[j].dataset.day == this.dataset.day) {
+                            if (mobileInputs[j].dataset.day === this.dataset.day) {
                                 mobileInputs[j].classList.add('active')
                                 mobileInputs[j].dataset.checked = "1"
                                 mobileInputs[j].dataset.checked2 = "1"
@@ -1345,7 +1345,7 @@ function checkAvailabilityFilters() {
                         const mobileDropdown = document.getElementById('filterDays').getElementsByTagName('option')
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.value) {
+                            if (mobileDropdown[j].value === this.dataset.value) {
                                 mobileDropdown[j].selected = true
                                 addRedDotForCloseDropdownFilters(document.getElementById('filterDays').parentElement, true)
                                 break
@@ -1364,7 +1364,7 @@ function checkAvailabilityFilters() {
                         const mobileInputs = document.getElementsByClassName('avaSmallFilter')[0].getElementsByClassName('filterDayBadge')
 
                         for (let j = 0; j < mobileInputs.length; j++) {
-                            if (mobileInputs[j].dataset.day == this.dataset.day) {
+                            if (mobileInputs[j].dataset.day === this.dataset.day) {
                                 mobileInputs[j].classList.remove('active')
                                 mobileInputs[j].dataset.checked = "0"
                                 mobileInputs[j].dataset.checked2 = "0"
@@ -1378,7 +1378,7 @@ function checkAvailabilityFilters() {
                         const mobileDropdown = document.getElementById('filterDays').getElementsByTagName('option')
                         for (let j = 0; j < mobileDropdown.length; j++) {
 
-                            if (mobileDropdown[j].value == this.dataset.value) {
+                            if (mobileDropdown[j].value === this.dataset.value) {
                                 mobileDropdown[j].selected = false
                             }
 
@@ -1468,7 +1468,7 @@ function checkAvailabilityFilters() {
 
                             if (option.selected) {
 
-                                if (option.value == desktopInputs[j].dataset.value) {
+                                if (option.value === desktopInputs[j].dataset.value) {
                                     desktopInputs[j].dataset.checked2 = "1"
                                     desktopInputs[j].dataset.clicked = "1"
                                     desktopInputs[j].checked = true
@@ -1484,7 +1484,7 @@ function checkAvailabilityFilters() {
                     const mobileInputs = document.getElementsByClassName('avaSmallFilter')[0].getElementsByClassName('filterDayBadge')
                     for (let j = 0; j < mobileInputs.length; j++) {
 
-                        if (mobileInputs[j].dataset.day == this.dataset.day) {
+                        if (mobileInputs[j].dataset.day === this.dataset.day) {
                             mobileInputs[j].classList.add('active')
                             mobileInputs[j].dataset.checked = "1"
                             mobileInputs[j].dataset.checked2 = "1"
@@ -1552,7 +1552,7 @@ function checkTalkTypeFilters() {
 
                                 for (let j = 0; j < desktopInputs.length; j++) {
 
-                                    if (smallFilterItems[i].dataset.type == desktopInputs[j].dataset.type) {
+                                    if (smallFilterItems[i].dataset.type === desktopInputs[j].dataset.type) {
 
                                         /*      desktopInputs[j].dataset.checked2 = "1"
                                              desktopInputs[j].dataset.clicked = "1" */
@@ -1589,7 +1589,7 @@ function checkTalkTypeFilters() {
 
                             for (let j = 0; j < desktopInputs.length; j++) {
 
-                                if (this.dataset.type == desktopInputs[j].dataset.type) {
+                                if (this.dataset.type === desktopInputs[j].dataset.type) {
 
                                     /*      desktopInputs[j].dataset.checked2 = "1"
                                          desktopInputs[j].dataset.clicked = "1" */
@@ -1612,7 +1612,7 @@ function checkTalkTypeFilters() {
                     if (this.dataset.clicked === "1") {
 
                         for (let i = 0; i < typeDesktopInputs.length; i++) {
-                            if (typeDesktopInputs[i].dataset.type == this.dataset.type) {
+                            if (typeDesktopInputs[i].dataset.type === this.dataset.type) {
 
                                 typeDesktopInputs[i].dataset.clicked = "1"
                                 typeDesktopInputs[i].dataset.checked2 = "1"
@@ -1623,7 +1623,7 @@ function checkTalkTypeFilters() {
                     } else if (this.dataset.clicked === "0") {
 
                         for (let i = 0; i < typeDesktopInputs.length; i++) {
-                            if (typeDesktopInputs[i].dataset.type == this.dataset.type) {
+                            if (typeDesktopInputs[i].dataset.type === this.dataset.type) {
 
                                 typeDesktopInputs[i].dataset.clicked = "0"
                                 typeDesktopInputs[i].dataset.checked2 = "0"
@@ -1659,7 +1659,7 @@ function checkTalkTypeFilters() {
                             }
                         }
 
-                        if (counter2 == 1) {
+                        if (counter2 === 1) {
                             const redDot = document.createElement('div')
                             redDot.className = 'redDot'
                             redDot.innerHTML = '✕'
@@ -1705,7 +1705,7 @@ function checkTalkTypeFilters() {
                             }
                         }
 
-                        if (counter2 == 0) {
+                        if (counter2 === 0) {
 
                             document.getElementById('filterTypes').parentElement.getElementsByClassName('redDot')[0]?.removeEventListener('click', clearRedDotEvent)
                             document.getElementById('filterTypes').parentElement.getElementsByClassName('redDot')[0]?.remove()
@@ -1800,7 +1800,7 @@ function checkTalkTypeFilters() {
 
                             if (option.selected) {
 
-                                if (option.dataset.type == desktopInputs[j].dataset.type) {
+                                if (option.dataset.type === desktopInputs[j].dataset.type) {
                                     desktopInputs[j].dataset.checked2 = "1"
                                     desktopInputs[j].dataset.clicked = "1"
                                     desktopInputs[j].checked = true
@@ -1829,7 +1829,7 @@ function checkTalkTypeFilters() {
 
                         for (const option of document.getElementById('filterTypes').options) {
                             if (option.selected) {
-                                if (option.dataset.type == mobileInputs[j].dataset.type) {
+                                if (option.dataset.type === mobileInputs[j].dataset.type) {
                                     mobileInputs[j].classList.add('active')
                                     mobileInputs[j].dataset.checked = "1"
                                     mobileInputs[j].dataset.checked2 = "1"
@@ -2016,7 +2016,7 @@ function checkPriceFilters() {
                         const desktopInputs = document.getElementById('priceFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
 
-                            if (desktopInputs[j].dataset.price == this.dataset.price) {
+                            if (desktopInputs[j].dataset.price === this.dataset.price) {
 
                                 desktopInputs[j].dataset.checked2 = "1"
                                 desktopInputs[j].checked = true
@@ -2039,7 +2039,7 @@ function checkPriceFilters() {
                         const desktopInputs = document.getElementById('priceFilters').getElementsByTagName('input')
                         for (let j = 0; j < desktopInputs.length; j++) {
 
-                            if (desktopInputs[j].dataset.price == this.dataset.price) {
+                            if (desktopInputs[j].dataset.price === this.dataset.price) {
 
                                 desktopInputs[j].dataset.checked2 = "0"
                                 desktopInputs[j].checked = false
@@ -2062,7 +2062,7 @@ function checkPriceFilters() {
                         const mobileInputs = document.getElementsByClassName('filterPrice')[0].getElementsByClassName('filterPriceBadge')
                         for (let j = 0; j < mobileInputs.length; j++) {
 
-                            if (mobileInputs[j].dataset.price == this.dataset.price) {
+                            if (mobileInputs[j].dataset.price === this.dataset.price) {
 
                                 mobileInputs[j].dataset.checked2 = "1"
                                 mobileInputs[j].classList.add('active')
@@ -2085,7 +2085,7 @@ function checkPriceFilters() {
                         const mobileInputs = document.getElementsByClassName('filterPrice')[0].getElementsByClassName('filterPriceBadge')
                         for (let j = 0; j < mobileInputs.length; j++) {
 
-                            if (mobileInputs[j].dataset.price == this.dataset.price) {
+                            if (mobileInputs[j].dataset.price === this.dataset.price) {
 
                                 mobileInputs[j].dataset.checked2 = "0"
                                 mobileInputs[j].classList.remove('active')
@@ -2121,7 +2121,7 @@ function checkLanguageFilters() {
 
                         desktopInputs[j].parentElement.getElementsByTagName('label')[0].style.color = 'rgb(140, 151, 172)'
 
-                        if (desktopInputs[j].dataset.id == this.value) {
+                        if (desktopInputs[j].dataset.id === this.value) {
 
                             desktopInputs[j].checked = true
                             desktopInputs[j].parentElement.getElementsByTagName('label')[0].style.color = 'rgb(23, 43, 77)'
@@ -2142,7 +2142,7 @@ function checkLanguageFilters() {
                         const options = mobileInputs.getElementsByTagName('option')
                         for (let i = 0; i < options.length; i++) {
 
-                            if (options[i].dataset.id == this.dataset.id) {
+                            if (options[i].dataset.id === this.dataset.id) {
 
                                 mobileInputs.selectedIndex = i
                             }

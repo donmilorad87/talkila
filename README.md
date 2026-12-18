@@ -289,8 +289,8 @@ npm run lint                                                                    
   `--list`, `--check` = every test file is in a group). A new test file goes into at least one group; CI's lint job
   fails otherwise. A manual CI run (Actions → Run workflow) takes the same list in **Test groups**.
 - **Lint** covers our own JS/CSS in `public/` (vendored libraries and compiled bundles are skipped) and the PHP (Pint).
-  In CI any ESLint or Stylelint error or Pint difference **fails the build**; ESLint warnings (`==` in legacy scripts) are
-  only reported. BEM class names are required in new stylesheets (the existing ones are listed in `.stylelintrc.json`).
+  In CI any ESLint or Stylelint error or Pint difference **fails the build** (`eqeqeq` included: only `x == null` may
+  stay loose). BEM class names are required in new stylesheets (the existing ones are listed in `.stylelintrc.json`).
 
 ---
 

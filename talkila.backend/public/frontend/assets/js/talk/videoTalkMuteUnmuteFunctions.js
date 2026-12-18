@@ -5,13 +5,13 @@ function checkForMutedUsers(data) {
     const activeUsers = data ? data.active_users : dataObj.active_users
     const studentsvideoBox = document.getElementsByClassName('videoBox')
 
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
 
         for (let i = 0; i < activeUsers.length; i++) {
 
             for (let j = 0; j < studentsvideoBox.length; j++) {
 
-                if (studentsvideoBox[j].dataset.id == activeUsers[i].user_id) {
+                if (String(activeUsers[i].user_id) === studentsvideoBox[j].dataset.id) {
 
                     if (activeUsers[i].voice_status === 20) {
 
@@ -26,7 +26,7 @@ function checkForMutedUsers(data) {
 
                         studentsvideoBox[j].append(muteAudioDiv)
 
-                        if (userObj1.id == activeUsers[i].user_id) {
+                        if (String(userObj1.id) === String(activeUsers[i].user_id)) {
 
                             call.muted = true
                             if(document.getElementById('audio-mute-unmute')){
@@ -40,7 +40,7 @@ function checkForMutedUsers(data) {
                             studentsvideoBox[j].getElementsByClassName('mutedMicrophoneStudent')[0].remove()
                         }
 
-                        if (userObj1.id == activeUsers[i].user_id) {
+                        if (String(userObj1.id) === String(activeUsers[i].user_id)) {
 
                             call.muted = false
                             if(document.getElementById('audio-mute-unmute')){
@@ -72,7 +72,7 @@ function checkForMutedUsers(data) {
 
                         }, 310)
 
-                        if (userObj1.id == activeUsers[i].user_id) {
+                        if (String(userObj1.id) === String(activeUsers[i].user_id)) {
 
                             call.videoMuted = true
                             if (document.getElementById('video-mute-unmute')) {
@@ -83,7 +83,7 @@ function checkForMutedUsers(data) {
                         }
                     } else if (activeUsers[i].video_status === 31) {
                         //video will allready be unmuted
-                        if (userObj1.id == activeUsers[i].user_id) {
+                        if (String(userObj1.id) === String(activeUsers[i].user_id)) {
                             call.videoMuted = false
                             if (document.getElementById('video-mute-unmute')) {
                                 document.getElementById('video-mute-unmute').innerHTML = Icons.camera
@@ -94,7 +94,7 @@ function checkForMutedUsers(data) {
                 }
             }
 
-            if (document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId == activeUsers[i].user_id) {
+            if (String(activeUsers[i].user_id) === document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId) {
 
                 if (activeUsers[i].voice_status === 20) {
                     if (document.getElementsByClassName('videoBoxProfesor')[0]) {
@@ -125,12 +125,12 @@ function checkForMutedUsers(data) {
 
             }
         }
-    } else if (call.user_type == UserTypes.PROVIDER) {
+    } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
         for (let i = 0; i < activeUsers.length; i++) {
             for (let j = 0; j < studentsvideoBox.length; j++) {
 
-                if (studentsvideoBox[j].dataset.id == activeUsers[i].user_id) {
+                if (String(activeUsers[i].user_id) === studentsvideoBox[j].dataset.id) {
 
                     if (activeUsers[i].voice_status === 20) {
 
@@ -176,7 +176,7 @@ function checkForMutedUsers(data) {
                 }
             }
 
-            if (document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId == activeUsers[i].user_id) {
+            if (String(activeUsers[i].user_id) === document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId) {
 
                 if (activeUsers[i].voice_status === 20) {
                     const muteAudioDiv = document.createElement('div')
@@ -187,7 +187,7 @@ function checkForMutedUsers(data) {
                     }
                     document.getElementsByClassName('videoBoxProfesor')[0].append(muteAudioDiv)
 
-                    if (userObj1.id == activeUsers[i].user_id) {
+                    if (String(userObj1.id) === String(activeUsers[i].user_id)) {
                         call.muted = true
                         if(document.getElementById('audio-mute-unmute')){
                             document.getElementById('audio-mute-unmute').innerHTML = Icons.microphoneMuted
@@ -201,7 +201,7 @@ function checkForMutedUsers(data) {
                         document.getElementsByClassName('videoBoxProfesor')[0].getElementsByClassName('mutedMicrophoneProfessor')[0].remove()
                     }
 
-                    if (userObj1.id == activeUsers[i].user_id) {
+                    if (String(userObj1.id) === String(activeUsers[i].user_id)) {
 
                         call.muted = false
                         if(document.getElementById('audio-mute-unmute')){
@@ -217,7 +217,7 @@ function checkForMutedUsers(data) {
                         document.getElementsByClassName('videoBoxProfesor')[0].getElementsByClassName('turnOfVideo')[0].style.transform = 'scale(1)'
                     }, 310)
 
-                    if (userObj1.id == activeUsers[i].user_id) {
+                    if (String(userObj1.id) === String(activeUsers[i].user_id)) {
                         call.videoMuted = true
                         if (document.getElementById('video-mute-unmute')) {
                             document.getElementById('video-mute-unmute').innerHTML = Icons.cameraMuted
@@ -226,7 +226,7 @@ function checkForMutedUsers(data) {
 
 
                 } else if (activeUsers[i].video_status === 31) {
-                    if (userObj1.id == activeUsers[i].user_id) {
+                    if (String(userObj1.id) === String(activeUsers[i].user_id)) {
                         call.videoMuted = false
                         if (document.getElementById('video-mute-unmute')) {
                             document.getElementById('video-mute-unmute').innerHTML = Icons.camera
@@ -442,7 +442,7 @@ function unmute(sendEvent = true) {
  */
 function muteVideo(sendEvent = true) {
 
-    if (call.user_type == UserTypes.PROVIDER) {
+    if (Number(call.user_type) === UserTypes.PROVIDER) {
         document.getElementsByClassName("videoBoxProfesor")[0].getElementsByClassName("turnOnVideo")[0].style.transform = 'scale(0)'
     } else {
 
@@ -496,7 +496,7 @@ function muteVideo(sendEvent = true) {
  */
 function unmuteVideo(sendEvent = true) {
 
-    if (call.user_type == UserTypes.PROVIDER) {
+    if (Number(call.user_type) === UserTypes.PROVIDER) {
         document.getElementsByClassName("videoBoxProfesor")[0].getElementsByClassName("turnOnVideo")[0].style.transform = 'scale(1)'
     } else {
 

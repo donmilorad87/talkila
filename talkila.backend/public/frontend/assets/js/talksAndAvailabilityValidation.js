@@ -107,7 +107,7 @@ function talksAndAvailabilityValidation() {
             const data = app_talk_categories.talk_categories.data
 
             for (let i = 0; i < data.length; i++) {
-                if (data[i].id == category) {
+                if (String(data[i].id) === String(category)) {
                     const subcategories = data[i].subcategories
                     const option = document.createElement('option')
                     option.className = "dn"
@@ -182,7 +182,7 @@ function talksAndAvailabilityValidation() {
             }
             privateStatus["durationPStatus"] = inputDriver(params)
             const durationP = document.getElementById('durationP')
-            postPrivateData["duration"] = durationP.selectedIndex != (-1) ? durationP.options[durationP.selectedIndex].value : '';
+            postPrivateData["duration"] = durationP.selectedIndex !== -1 ? durationP.options[durationP.selectedIndex].value : '';
         }
 
         function pricePHandler() {
@@ -212,7 +212,7 @@ function talksAndAvailabilityValidation() {
                 msg: false
             }
             privateStatus["languagePStatus"] = inputDriver(params)
-            postPrivateData["language"] = languageP.selectedIndex != -1 ? languageP.options[languageP.selectedIndex].value : '';
+            postPrivateData["language"] = languageP.selectedIndex !== -1 ? languageP.options[languageP.selectedIndex].value : '';
         }
 
         function allowVideoTalkPHandler() {
@@ -294,7 +294,7 @@ function talksAndAvailabilityValidation() {
                 const data = app_talk_categories.talk_categories.data
 
                 for (let i = 0; i < data.length; i++) {
-                    if (data[i].id == category) {
+                    if (String(data[i].id) === String(category)) {
                         const subcategories = data[i].subcategories
                         const option = document.createElement('option')
                         option.className = "dn"
@@ -423,7 +423,7 @@ function talksAndAvailabilityValidation() {
             function languageGHandler() {
                 const params = { el: languageG, type: "select", min: 1, max: 50, svg: false, warn: false, msg: false }
                 groupStatus["languageGStatus"] = inputDriver(params)
-                postGroupData["language"] = languageG.selectedIndex != -1 ? languageG.options[languageG.selectedIndex].value : '';
+                postGroupData["language"] = languageG.selectedIndex !== -1 ? languageG.options[languageG.selectedIndex].value : '';
             }
 
             function allowVideoTalkGHandler() {
@@ -801,7 +801,7 @@ function updateTalkFieldFrontend(talkData) {
 
     for (let i = 0; i < dataTalkId.length; i++) {
 
-        if (dataTalkId[i].dataset.talkId == talkData.talkId) {
+        if (String(talkData.talkId) === dataTalkId[i].dataset.talkId) {
             if (talkData.talkType === 2) {
                 if (document.body.className === 'jtc2_add_your_first_talk') {
                     if (dataTalkId[i].parentElement.getElementsByClassName('talkDurationMinutes')[0]) {
@@ -814,13 +814,13 @@ function updateTalkFieldFrontend(talkData) {
                     }
 
                     if (dataTalkId[i].parentElement.getElementsByClassName('iconsSearchItem')[0]) {
-                        talkData.anonym_call == 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
+                        Number(talkData.anonym_call) === 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
 
-                        if (talkData.call_type == 1) {
+                        if (Number(talkData.call_type) === 1) {
                             dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0].classList.remove('dn')
                             dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.add('dn')
 
-                        } else if (talkData.call_type == 2) {
+                        } else if (Number(talkData.call_type) === 2) {
                             dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0].classList.add('dn')
                             dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.remove('dn')
                         }
@@ -840,23 +840,23 @@ function updateTalkFieldFrontend(talkData) {
                     }
 
                     if (dataTalkId[i].parentElement.getElementsByClassName('iconsSearchItem')[0]) {
-                        talkData.anonym_call == 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
+                        Number(talkData.anonym_call) === 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
 
-                        if (talkData.call_type == 1) {
+                        if (Number(talkData.call_type) === 1) {
                             if(dataTalkId[i].tagName !== 'TD'){
                                 dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0]?.classList.remove('dn')
                                 dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.add('dn')
                             }
-                            if(dataTalkId[i].tagName == 'TD'){
+                            if(dataTalkId[i].tagName === 'TD'){
                                 dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].innerHTML = cameraCrossedSVGIcon
                             }
 
-                        } else if (talkData.call_type == 2) {
+                        } else if (Number(talkData.call_type) === 2) {
                             if(dataTalkId[i].tagName !== 'TD'){
                                 dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0]?.classList.add('dn')
                                 dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.remove('dn')
                             }
-                            if(dataTalkId[i].tagName == 'TD'){
+                            if(dataTalkId[i].tagName === 'TD'){
                                 dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].innerHTML = cameraSVGIcon
                             }
 
@@ -886,13 +886,13 @@ function updateTalkFieldFrontend(talkData) {
                     }
 
                     if (dataTalkId[i].parentElement.getElementsByClassName('iconsSearchItem')[0]) {
-                        talkData.anonym_call == 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
+                        Number(talkData.anonym_call) === 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
 
-                        if (talkData.call_type == 1) {
+                        if (Number(talkData.call_type) === 1) {
                             dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0].classList.remove('dn')
                             dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.add('dn')
 
-                        } else if (talkData.call_type == 2) {
+                        } else if (Number(talkData.call_type) === 2) {
                             dataTalkId[i].parentElement.getElementsByClassName('phoneIcon')[0].classList.add('dn')
                             dataTalkId[i].parentElement.getElementsByClassName('cameraIcon')[0].classList.remove('dn')
                         }
@@ -925,15 +925,15 @@ function updateTalkFieldFrontend(talkData) {
                     if (dataTalkId[i].parentElement.getElementsByClassName('iconsSearchItem')[0]) {
 
                         const iconContainer = dataTalkId[i].parentElement.getElementsByClassName('iconsSearchItem')[0]
-                        iconContainer.getElementsByClassName('cameraIcon')[0].innerHTML = talkData.call_type == 1 ? cameraCrossedSVGIcon : cameraSVGIcon
+                        iconContainer.getElementsByClassName('cameraIcon')[0].innerHTML = Number(talkData.call_type) === 1 ? cameraCrossedSVGIcon : cameraSVGIcon
 
                         talkData.anonym_call === 1 ? dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.remove('dn') : dataTalkId[i].parentElement.getElementsByClassName('annonContainer')[0].classList.add('dn')
                     }
 
                     if (dataTalkId[i].parentElement.getElementsByClassName('switch-input')[0]) {
 
-                        talkData.state == 1 ? dataTalkId[i].parentElement.getElementsByClassName('switch-input')[0].checked = false : dataTalkId[i].parentElement.getElementsByClassName('switch-input')[0].checked = true
-                        talkData.state == 1 ? dataTalkId[i].parentElement.getElementsByClassName('shareTalk')[0].classList.add('dn') : dataTalkId[i].parentElement.getElementsByClassName('shareTalk')[0].classList.remove('dn')
+                        Number(talkData.state) === 1 ? dataTalkId[i].parentElement.getElementsByClassName('switch-input')[0].checked = false : dataTalkId[i].parentElement.getElementsByClassName('switch-input')[0].checked = true
+                        Number(talkData.state) === 1 ? dataTalkId[i].parentElement.getElementsByClassName('shareTalk')[0].classList.add('dn') : dataTalkId[i].parentElement.getElementsByClassName('shareTalk')[0].classList.remove('dn')
                     }
 
 

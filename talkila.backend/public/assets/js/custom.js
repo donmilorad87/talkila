@@ -4,7 +4,7 @@
 		// Navbar active
         const url = window.location;
         const menuItem = $('.sidemenu .navbar-nav a, .top-menu .navbar-nav a').filter(function() {
-            return this.href == url;
+            return String(url) === this.href;
         })
         menuItem.addClass('active');
 
@@ -62,7 +62,7 @@
         // Back To Top Button JS
         $('body').append('<div id="toTop"><i class="lni lni-chevron-up">&#8593;</i></div>');
         $(window).scroll(function () {
-            if ($(this).scrollTop() != 0) {
+            if (Number($(this).scrollTop()) !== 0) {
              $('#toTop').fadeIn();
             } else {
                 $('#toTop').fadeOut();

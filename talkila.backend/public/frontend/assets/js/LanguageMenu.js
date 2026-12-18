@@ -155,11 +155,11 @@ class LanguageMenu {
 
         xhttp.onreadystatechange = function () {
 
-            if (this.readyState == 1) {
+            if (this.readyState === 1) {
                 document.getElementsByTagName('html')[0].style.cursor = 'progress'
             }
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
                 document.getElementsByTagName('html')[0].style.cursor = 'default'
                 const flags = JSON.parse(this.responseText)
                 localStorage.setItem(localStorageName, this.responseText)

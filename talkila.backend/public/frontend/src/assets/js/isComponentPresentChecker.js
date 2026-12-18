@@ -127,7 +127,7 @@ export function isPresent() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
                 const response = JSON.parse(this.response)
 
                 if (response.success === true) {
@@ -186,7 +186,7 @@ export function isPresent() {
 
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response)
 
                         if (response.success === true) {
@@ -269,7 +269,7 @@ export function isPresent() {
 
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response)
 
                         if (response.success === true) {
@@ -366,7 +366,7 @@ export function isPresent() {
 
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response)
 
                         if (response.success === true) {
@@ -470,7 +470,7 @@ export function isPresent() {
                     }
                     xhr.onreadystatechange = function () {
 
-                        if (this.readyState == 4 && this.status == 200) {
+                        if (this.readyState === 4 && this.status === 200) {
                             const response = JSON.parse(this.response)
 
                             if (response.success === true) {
@@ -550,7 +550,7 @@ export function isPresent() {
                 }
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response)
 
                         if (response.success === true) {
@@ -660,11 +660,11 @@ export function isPresent() {
 
             document.getElementsByClassName('filterOpener')[0].addEventListener('click', function () {
 
-                if (window.newFilterIsOpened == "0") {
+                if (String(window.newFilterIsOpened) === "0") {
 
                     openNewFilter()
 
-                } else if (window.newFilterIsOpened == "1") {
+                } else if (String(window.newFilterIsOpened) === "1") {
 
                     closeNewFilter()
 
@@ -706,7 +706,7 @@ export function isPresent() {
 
         window.addEventListener('resize', function () {
             if (window.innerWidth > 767) {
-                if (window.newFilterIsOpened == 1) {
+                if (Number(window.newFilterIsOpened) === 1) {
                     closeNewFilter()
                     openFilter()
 
@@ -1168,7 +1168,7 @@ export function isPresent() {
             for (i = 0; i < 9; i++) {
                 ctx.beginPath()
                 ctx.fillStyle = 'rgba(255, 184, 5,.' + i + ')'
-                if (posX.length == i) {
+                if (posX.length === i) {
                     angle = pi * i * .25
                     posX[i] = xCenter + radius * Math.cos(angle)
                     posY[i] = yCenter + radius * Math.sin(angle)
@@ -2238,12 +2238,12 @@ export function isPresent() {
         } else {
             window.addEventListener('resize', function () {
                 if (window.innerWidth < 768) {
-                    if (window.filterOpened == "1") {
+                    if (String(window.filterOpened) === "1") {
                         document.getElementsByClassName('desktopContainer')[0].style.opacity = '0'
                         closeFilter()
                     }
                 } else if (window.innerWidth > 1023) {
-                    if (window.filterOpened == "1") {
+                    if (String(window.filterOpened) === "1") {
                         document.getElementsByClassName('desktopContainer')[0].style.opacity = '0'
                         showLoading()
                         closeFilter()
@@ -2277,7 +2277,7 @@ export function isPresent() {
 
 
                 } else if (window.innerWidth > 1023) {
-                    if (window.filterOpenedHelper != 1) {
+                    if (Number(window.filterOpenedHelper) !== 1) {
                         if (document.getElementsByClassName('mainSearchContainerZ')[0]) {
                             document.getElementsByClassName('mainSearchContainerZ')[0].style.opacity = '0'
                         }
@@ -2315,10 +2315,10 @@ export function isPresent() {
 
         document.getElementsByClassName('fButtonCont')[0].addEventListener('click', function () {
 
-            if (window.filterOpened != "1") {
+            if (String(window.filterOpened) !== "1") {
 
                 openFilter()
-            } else if (window.filterOpened == "1") {
+            } else if (String(window.filterOpened) === "1") {
 
                 closeFilter()
             }

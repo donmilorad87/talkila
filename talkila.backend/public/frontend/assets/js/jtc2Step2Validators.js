@@ -82,8 +82,8 @@ function initJtc2Step2Validators() {
 
 
 
-                if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                    if (e.data == 'e') {
+                if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                    if (e.data === 'e') {
 
                         first.value = ''
                     }
@@ -91,16 +91,16 @@ function initJtc2Step2Validators() {
                     first.focus()
 
                 } else if (
-                    e.data == 0 ||
-                    e.data == 1 ||
-                    e.data == 2 ||
-                    e.data == 3 ||
-                    e.data == 4 ||
-                    e.data == 5 ||
-                    e.data == 6 ||
-                    e.data == 7 ||
-                    e.data == 8 ||
-                    e.data == 9
+                    e.data === '0' ||
+                    e.data === '1' ||
+                    e.data === '2' ||
+                    e.data === '3' ||
+                    e.data === '4' ||
+                    e.data === '5' ||
+                    e.data === '6' ||
+                    e.data === '7' ||
+                    e.data === '8' ||
+                    e.data === '9'
                 ) {
 
                     first.style.border = "1px solid transparent"
@@ -129,8 +129,8 @@ function initJtc2Step2Validators() {
         seccond.addEventListener('input', function (e) {
 
 
-            if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                if (e.data == 'e') {
+            if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                if (e.data === 'e') {
 
                     first.value = ''
                 }
@@ -143,16 +143,16 @@ function initJtc2Step2Validators() {
                 }
 
             } else if (
-                e.data == 0 ||
-                e.data == 1 ||
-                e.data == 2 ||
-                e.data == 3 ||
-                e.data == 4 ||
-                e.data == 5 ||
-                e.data == 6 ||
-                e.data == 7 ||
-                e.data == 8 ||
-                e.data == 9
+                e.data === '0' ||
+                e.data === '1' ||
+                e.data === '2' ||
+                e.data === '3' ||
+                e.data === '4' ||
+                e.data === '5' ||
+                e.data === '6' ||
+                e.data === '7' ||
+                e.data === '8' ||
+                e.data === '9'
             ) {
 
                 seccond.style.border = "1px solid transparent"
@@ -180,8 +180,8 @@ function initJtc2Step2Validators() {
 
 
 
-            if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                if (e.data == 'e') {
+            if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                if (e.data === 'e') {
 
                     third.value = ''
                 }
@@ -192,16 +192,16 @@ function initJtc2Step2Validators() {
                 }
 
             } else if (
-                e.data == 0 ||
-                e.data == 1 ||
-                e.data == 2 ||
-                e.data == 3 ||
-                e.data == 4 ||
-                e.data == 5 ||
-                e.data == 6 ||
-                e.data == 7 ||
-                e.data == 8 ||
-                e.data == 9
+                e.data === '0' ||
+                e.data === '1' ||
+                e.data === '2' ||
+                e.data === '3' ||
+                e.data === '4' ||
+                e.data === '5' ||
+                e.data === '6' ||
+                e.data === '7' ||
+                e.data === '8' ||
+                e.data === '9'
             ) {
 
                 third.style.border = "1px solid transparent"
@@ -220,8 +220,8 @@ function initJtc2Step2Validators() {
 
 
 
-            if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                if (e.data == 'e') {
+            if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                if (e.data === 'e') {
 
                     fourth.value = ''
                 }
@@ -232,16 +232,16 @@ function initJtc2Step2Validators() {
                 }
 
             } else if (
-                e.data == 0 ||
-                e.data == 1 ||
-                e.data == 2 ||
-                e.data == 3 ||
-                e.data == 4 ||
-                e.data == 5 ||
-                e.data == 6 ||
-                e.data == 7 ||
-                e.data == 8 ||
-                e.data == 9
+                e.data === '0' ||
+                e.data === '1' ||
+                e.data === '2' ||
+                e.data === '3' ||
+                e.data === '4' ||
+                e.data === '5' ||
+                e.data === '6' ||
+                e.data === '7' ||
+                e.data === '8' ||
+                e.data === '9'
             ) {
 
                 fourth.style.border = "1px solid transparent"
@@ -260,8 +260,8 @@ function initJtc2Step2Validators() {
         fifth.addEventListener('input', function (e) {
 
 
-            if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                if (e.data == 'e') {
+            if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                if (e.data === 'e') {
 
                     fifth.value = ''
                 }
@@ -272,16 +272,16 @@ function initJtc2Step2Validators() {
                 }
 
             } else if (
-                e.data == 0 ||
-                e.data == 1 ||
-                e.data == 2 ||
-                e.data == 3 ||
-                e.data == 4 ||
-                e.data == 5 ||
-                e.data == 6 ||
-                e.data == 7 ||
-                e.data == 8 ||
-                e.data == 9
+                e.data === '0' ||
+                e.data === '1' ||
+                e.data === '2' ||
+                e.data === '3' ||
+                e.data === '4' ||
+                e.data === '5' ||
+                e.data === '6' ||
+                e.data === '7' ||
+                e.data === '8' ||
+                e.data === '9'
             ) {
 
                 fifth.style.border = "1px solid transparent"
@@ -297,8 +297,8 @@ function initJtc2Step2Validators() {
         sixth.addEventListener('input', function (e) {
             pasteCode(e)
 
-            if (e.inputType === "deleteContentBackward" || e.data == 'e') {
-                if (e.data == 'e') {
+            if (e.inputType === "deleteContentBackward" || e.data === 'e') {
+                if (e.data === 'e') {
 
                     sixth.value = ''
                 }
@@ -309,16 +309,16 @@ function initJtc2Step2Validators() {
                 }
 
             } else if (
-                e.data == 0 ||
-                e.data == 1 ||
-                e.data == 2 ||
-                e.data == 3 ||
-                e.data == 4 ||
-                e.data == 5 ||
-                e.data == 6 ||
-                e.data == 7 ||
-                e.data == 8 ||
-                e.data == 9
+                e.data === '0' ||
+                e.data === '1' ||
+                e.data === '2' ||
+                e.data === '3' ||
+                e.data === '4' ||
+                e.data === '5' ||
+                e.data === '6' ||
+                e.data === '7' ||
+                e.data === '8' ||
+                e.data === '9'
             ) {
 
                 sixth.style.border = "1px solid transparent"

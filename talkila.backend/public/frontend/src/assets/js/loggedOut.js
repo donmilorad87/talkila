@@ -209,7 +209,7 @@ export function showMoreTalks() {
         }
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
                 const response = JSON.parse(this.response)
 
                 if (response.success === true) {

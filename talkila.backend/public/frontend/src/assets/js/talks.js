@@ -42,11 +42,11 @@ export function pauseTalks() {
         }
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.responseText)
 
-                if (response.success == true) {
+                if (response.success === true) {
                     toastify(response.message)
                     if (document.body.className === 'logged_in') {
                         if (parent) {
@@ -87,11 +87,11 @@ export function pauseTalks() {
         }
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function () {
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.responseText)
 
-                if (response.success == true) {
+                if (response.success === true) {
 
                     toastify(response.message)
                     if (document.body.className === 'logged_in') {
@@ -177,11 +177,11 @@ export function deleteTalk() {
                     const xhr = new XMLHttpRequest()
 
                     xhr.onreadystatechange = function () {
-                        if (this.readyState == 4 && this.status == 200) {
+                        if (this.readyState === 4 && this.status === 200) {
 
                             const response = JSON.parse(this.responseText)
 
-                            if (response.success == true) {
+                            if (response.success === true) {
 
                                 toastify(response.message)
                                 location.reload()

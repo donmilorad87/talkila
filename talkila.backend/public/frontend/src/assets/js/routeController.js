@@ -334,7 +334,7 @@ function settingsProfileF() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.response);
 
@@ -344,7 +344,7 @@ function settingsProfileF() {
                     if (response.data) {
                         const rateApps = document.getElementById('feedbackPopUp').getElementsByClassName('rateApp');
                         for (let i = 0; i < rateApps.length; i++) {
-                            if (rateApps[i].dataset.feedback == response.data.rating) {
+                            if (String(response.data.rating) === rateApps[i].dataset.feedback) {
                                 rateApps[i].classList.add('selected')
                             }
                             document.getElementById('feedbackText').value = response.data.comment
@@ -400,7 +400,7 @@ function settingsProfileF() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
                 const response = JSON.parse(this.response)
 
                 if (response.success === true) {
@@ -479,7 +479,7 @@ function settingsNotificationF() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     const response = JSON.parse(this.response);
 
                     if (response.success === true) {
@@ -549,7 +549,7 @@ function settingsNotificationF() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     const response = JSON.parse(this.response);
 
                     if (response.success === true) {
@@ -805,7 +805,7 @@ function talksAndAvailabilityF() {
 
             const talk = location.href.split('talk=')[1];
 
-            if (talk != undefined) {
+            if (talk != null) {
                 const modal = document.querySelector('[data-talk-id="' + talk + '"]');
                 modal.click();
             }
@@ -846,7 +846,7 @@ function talksAndAvailabilityF() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
 
                     document.getElementById('blankPopupPopuper').innerHTML = this.response;
 
@@ -1028,7 +1028,7 @@ function book_slotF() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
 
                 document.getElementById('profile-reviews').innerHTML = this.response
@@ -1123,7 +1123,7 @@ function feedbackComments() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
 
                     const response = JSON.parse(this.response);
 
@@ -1202,7 +1202,7 @@ function feedbackComments() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
 
 
                     const response = JSON.parse(this.response)
@@ -1228,16 +1228,16 @@ function feedbackComments() {
                             }
                         }
                     } else {
-                        if (response.total_items == 0) {
+                        if (Number(response.total_items) === 0) {
 
-                            if (pointer == 1) {
+                            if (pointer === 1) {
 
                                 document.getElementById('reviews-empty-received').classList.remove('dn');
                                 document.getElementById('reviews-list-received').innerHTML = '';
                                 document.getElementById('reviews-more-received').classList.add('dn')
                                 document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
-                            } else if (pointer == 2) {
+                            } else if (pointer === 2) {
 
                                 document.getElementById('reviews-empty-given').classList.remove('dn');
                                 document.getElementById('reviews-list-given').innerHTML = '';
@@ -1248,7 +1248,7 @@ function feedbackComments() {
 
                         } else {
 
-                            if (pointer == 1) {
+                            if (pointer === 1) {
 
                                 if (sourcePointer) {
                                     document.getElementById('reviews-list-received').innerHTML += response.html;
@@ -1270,7 +1270,7 @@ function feedbackComments() {
                                 document.getElementById('reviewHeighter').style.height = (document.getElementById('reviews-more-received').closest('.coursesBlock').offsetHeight + document.getElementById('bMySlotsButtons').offsetHeight + 32) + 'px'
 
 
-                            } else if (pointer == 2) {
+                            } else if (pointer === 2) {
 
                                 if (sourcePointer) {
                                     document.getElementById('reviews-list-given').innerHTML += response.html;
@@ -1397,7 +1397,7 @@ function feedbackComments() {
 
                     xhttp.onreadystatechange = function () {
 
-                        if (this.readyState == 4 && this.status == 200) {
+                        if (this.readyState === 4 && this.status === 200) {
 
                             const response = JSON.parse(this.response)
 
@@ -1797,7 +1797,7 @@ function book_slot_paymentF() {
 
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
 
                         const response = JSON.parse(this.response);
 
@@ -2051,7 +2051,7 @@ function jtc_welcomeF() {
 
             xhr.onreadystatechange = function () {
 
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     const response = JSON.parse(this.response);
 
                     if (response.success === true) {
@@ -2119,7 +2119,7 @@ function settingsPayoutExclusive() {
             xhr.send();
 
             xhr.onreadystatechange = function () {
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     const response = JSON.parse(this.response);
 
                     populatePopup(response.data)
@@ -2184,7 +2184,7 @@ function settingsPayoutExclusive() {
                 xhr.send();
 
                 xhr.onreadystatechange = function () {
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response);
                         toastify(response.message);
                     }
@@ -2222,7 +2222,7 @@ function settings_followingF() {
 
                 xhr.onreadystatechange = function () {
 
-                    if (this.readyState == 4 && this.status == 200) {
+                    if (this.readyState === 4 && this.status === 200) {
                         const response = JSON.parse(this.response)
 
                         if (response.success === true) {

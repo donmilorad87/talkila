@@ -65,7 +65,7 @@ export default [
             globals: { ...globals.browser, ...globals.jquery, ...PAGE_GLOBALS },
         },
         rules: {
-            eqeqeq: 'error',
+            eqeqeq: [ 'error', 'always', { null: 'ignore' } ], // `x == null` (null or undefined) is the one allowed ==
             'prefer-const': 'error',
             'no-var': 'error',
             // A classic script's top-level functions are called from other files and from the markup
@@ -84,13 +84,6 @@ export default [
         files: [ `${ PUBLIC }/frontend/src/**/*.js`, `${ PUBLIC }/frontend/socket.js` ],
         languageOptions: { sourceType: 'module' },
         rules: { 'no-unused-vars': 'error' },
-    },
-    {
-        // Legacy code: == compares strings from the DOM with numbers in many places, so === is only for new code.
-        // Reported as a warning; new files (frontend/src/assets/js/lib, components, pages) must use ===.
-        files: [ `${ PUBLIC }/**/*.js` ],
-        ignores: [ `${ PUBLIC }/frontend/src/assets/js/{lib,components,pages}/**` ],
-        rules: { eqeqeq: 'warn' },
     },
     {
         files: [ `${ PUBLIC }/frontend/vite.config.js`, `${ PUBLIC }/frontend/tests/**`, 'tests/**', 'scripts/**', '*.config.js' ],

@@ -274,7 +274,7 @@ function connectToSocket(connectFun, createLocalTracksFun, createLocalVideoTrack
  */
 function connectToRoom(data) {
     console.log('usli smo u room connect');
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
         if (call.interactive_mode === CallInteractionTypes.WATCH) {
             document.getElementById('callSettingsInner').innerHTML = ''
             document.getElementById('enterRoom').classList.remove('dn')
@@ -365,9 +365,9 @@ function connectToRoom(data) {
     openPopup('callSetting')
 
     // setting isAudio for first time
-    isAudio = call.talk_type == TalkTypes.VOICE_CALL
+    isAudio = Number(call.talk_type) === TalkTypes.VOICE_CALL
 
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
         if (call.is_anonym === 1) {
             isAudio = true
         }
@@ -391,7 +391,7 @@ function connectToRoom(data) {
         const muteAllAudio = document.getElementsByClassName('mute-all-audio'),
             muteAllVideo = document.getElementsByClassName('mute-all-video')
 
-        if (call.user_type == UserTypes.PROVIDER) {
+        if (Number(call.user_type) === UserTypes.PROVIDER) {
 
             if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE) {
                 document.getElementById('raise_hand_list_button').classList.remove('dn')
@@ -419,7 +419,7 @@ function connectToRoom(data) {
                 }
             }
 
-        } else if (call.user_type == UserTypes.CLIENT) {
+        } else if (Number(call.user_type) === UserTypes.CLIENT) {
             if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE) {
                 document.getElementById('raise_hand_list_button').classList.remove('dn')
                 document.getElementById('raise_hand').classList.remove('dn')
@@ -472,7 +472,7 @@ function connectToRoom(data) {
 
 
     // Display or hide extension button
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
 
 
         checkForExtendionInterval = setInterval(() => {
@@ -585,7 +585,7 @@ function connectToRoom(data) {
         SupplierRejectRaisedHand_Socket_Listen_Function(call, others)
         SupplierAcceptRaisedHand_Socket_Listen_Function(call, others)
 
-    } else if (call.user_type == UserTypes.PROVIDER) {
+    } else if (Number(call.user_type) === UserTypes.PROVIDER) {
         extendCallLogicsProfesor(call)
 
         window.Echo.channel("user." + call.provider_id).listen("ExtensionCancelled", function (data) {
@@ -712,7 +712,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
                         const attachedElements = publication.track.detach()
 
                         attachedElements.forEach((element) => element.remove())
-                        if (call.user_type == UserTypes.CLIENT) {
+                        if (Number(call.user_type) === UserTypes.CLIENT) {
                             clearInterval(checkForExtendionInterval)
                         }
 
@@ -726,14 +726,14 @@ function connectToTwillioRoom(data, pointerForRecconection) {
             //disconect from socket server
             window.onunload = function () {
                 window.Echo.disconnect()
-                if (call.user_type == UserTypes.CLIENT) {
+                if (Number(call.user_type) === UserTypes.CLIENT) {
                     clearInterval(checkForExtendionInterval)
                 }
             }
 
             window.addEventListener('beforeunload', () => {
                 twilioRoom.disconnect()
-                if (call.user_type == UserTypes.CLIENT) {
+                if (Number(call.user_type) === UserTypes.CLIENT) {
                     clearInterval(checkForExtendionInterval)
                 }
             })
@@ -776,11 +776,11 @@ function connectToTwillioRoom(data, pointerForRecconection) {
 
             ClientRaiseHand_Socket_Listen_Function(call, others)
 
-            if (call.user_type == UserTypes.CLIENT) {
+            if (Number(call.user_type) === UserTypes.CLIENT) {
                 const activeParticipant = getActiveParticipant(userObj1.id)
                 studentEnteringRoom(twilioRoom.localParticipant, call, others, activeParticipant, userObj1)
 
-            } else if (call.user_type == UserTypes.PROVIDER) {
+            } else if (Number(call.user_type) === UserTypes.PROVIDER) {
                 document.getElementById('time-left-wrapper').style.display = 'flex'
                 teacherEnteringRoom(twilioRoom.localParticipant)
             }
@@ -885,7 +885,7 @@ function participantConnected(participant) {
             }).showToast()
 
 
-            if (participant.identity == call.provider_id) {
+            if (String(participant.identity) === String(call.provider_id)) {
                 console.log('ovo se desavfa');
                 teacherEnteringRoom(participant)
                 optionButton2()
@@ -1001,7 +1001,7 @@ function getUsernameOfParticipant(active_users, id) {
 
 function getActiveParticipant(id) {
     for (let i = 0; i < dataObj.active_users.length; i++) {
-        if (dataObj.active_users[i].user_id == id) {
+        if (String(dataObj.active_users[i].user_id) === String(id)) {
             return dataObj.active_users[i]
         }
 
@@ -1058,7 +1058,7 @@ function addParticipantToParticipantsList(participant, nameOfParticipant, active
 
     chattingBoxInner.appendChild(timingBoxRight)
 
-    if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP && pointerForTeacher !== 2) {
+    if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.GROUP && pointerForTeacher !== 2) {
         const optionButton = document.createElement('div')
         optionButton.className = 'optionButton oButtonVideoCall'
         optionButton.dataset.id = participant.identity
@@ -1169,10 +1169,10 @@ function teacherEnteringRoom(participant) {
     participant.tracks.forEach(function (publication) {
 
         if (publication.isSubscribed) {
-            if (publication.track.kind == "video") {
+            if (publication.track.kind === "video") {
 
                 trackSubscribed(videoBox, publication.track, true);
-            } else if (publication.track.kind == "audio") {
+            } else if (publication.track.kind === "audio") {
 
                 trackSubscribed(audioBox, publication.track);
             }
@@ -1183,7 +1183,7 @@ function teacherEnteringRoom(participant) {
 
     //event za kad participant subscribe track - to vide drugi ne vidi on
     participant.on("trackSubscribed", function (track) {
-        if (track.kind == "video") {
+        if (track.kind === "video") {
 
             if (track.name === 'screnShare') {
 
@@ -1192,7 +1192,7 @@ function teacherEnteringRoom(participant) {
                 trackSubscribed(videoBox, track, true)
             }
 
-        } else if (track.kind == "audio") {
+        } else if (track.kind === "audio") {
             trackSubscribed(audioBox, track, true)
         }
 
@@ -1223,7 +1223,7 @@ function teacherEnteringRoom(participant) {
             //audioBox.innerHTML = getPoTranslate('AUDIO_MUTED')
         }
 
-        if (track.kind == "video") {
+        if (track.kind === "video") {
 
             if (track.trackName === 'screnShare') {
 
@@ -1253,7 +1253,7 @@ function teacherEnteringRoom(participant) {
             /* turnOnVideo.style.cssText = 'display: none; opacity: 1; transform: scale(1);'
             turnOfVideo.style.cssText = 'display: flex; opacity: 1; transform: scale(1);'
             turnOnVideo.innerHTML = "" */
-        } else if (track.kind == "audio") {
+        } else if (track.kind === "audio") {
             // remove the audio elements from div
 
         }
@@ -1277,10 +1277,10 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
     const username = participant.identity
     let entering
 
-    if (participant.identity == call.user_id) {
+    if (String(participant.identity) === String(call.user_id)) {
         entering = studentUsername.name_of_user
     } else {
-        entering = others.filter(user => user.user_id == participant.identity)[0].name_of_user
+        entering = others.filter(user => String(user.user_id) === String(participant.identity))[0].name_of_user
     }
 
     const notificationStringEnter = getPoTranslate('NOTIFICATION_ENTER', {
@@ -1327,7 +1327,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
 
         if (noPinnedStudentsFrame.length < 2) {
 
-            if (username == call.user_id) {
+            if (String(username) === String(call.user_id)) {
                 document.getElementById('rowOne').insertBefore(videoBoxCreated, document.getElementById('rowOne').firstChild)
 
             } else {
@@ -1336,7 +1336,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
             calculateHeightOfVideoBoxes(noPinnedStudentsFrame, 2)
 
         } else if (noPinnedStudentsFrame.length > 1 && noPinnedStudentsFrame.length < 3) {
-            if (username == call.user_id) {
+            if (String(username) === String(call.user_id)) {
                 document.getElementById('rowOne').insertBefore(videoBoxCreated, document.getElementById('rowOne').firstChild)
             } else {
                 document.getElementById('rowOne').insertBefore(videoBoxCreated, document.getElementById('rowOne').lastChild)
@@ -1379,7 +1379,7 @@ function studentEnteringRoom(participant, call, others, studentUsername) {
             calculateHeightOfVideoBoxes(noPinnedStudentsFrame, 8)
         }
 
-        const user_picture = others.filter(user => user.user_id == username)[0].user_image
+        const user_picture = others.filter(user => String(user.user_id) === String(username))[0].user_image
 
         Toastify({
             text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + entering + '</h5><p class="fl cw p0m0">' + notificationStringEnter + '</p></div>',
@@ -1452,13 +1452,13 @@ function studentExitingRoom(username, call, others) {
 
     let name_of_user
 
-    if (call.user_id != username) {
-        name_of_user = others.filter(user => user.user_id == username)[0].name_of_user
+    if (String(call.user_id) !== String(username)) {
+        name_of_user = others.filter(user => String(user.user_id) === String(username))[0].name_of_user
     } else {
         name_of_user = 'You'
     }
 
-    const user_picture = others.filter(user => user.user_id == username)[0].user_image
+    const user_picture = others.filter(user => String(user.user_id) === String(username))[0].user_image
 
     Toastify({
         text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + name_of_user + '</h5><p class="fl cw p0m0">' + notificationStringLeft + '</p></div>',
@@ -1536,7 +1536,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
             window.eTar.dataset.opened = '0'
             window.eTar.getElementsByClassName('position-span')[0].append(document.getElementsByClassName('oButtonVideoCall')[0])
         }
-        if (muteCall.dataset.muted == '0') {
+        if (muteCall.dataset.muted === '0') {
 
             findParticipantToMute(this.parentElement.dataset.id, 1, 1)
 
@@ -1549,11 +1549,11 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
                       } */
 
             // if provider send event to mute this client for all CallTypes.ONE_TO_ONE
-            if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP) {
+            if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.GROUP) {
                 window.isProffessor = 1
                 //here we send SUPPLIER_SET_CLIENT_AUDIO_OFF event to backend
                 SUPPLIER_SET_CLIENT_AUDIO_OFF_Send_Event_Function(call, participant.identity)
-            } else if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.ONE_TO_ONE) {
+            } else if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.ONE_TO_ONE) {
                 window.isProffessor = 1
 
                 SUPPLIER_SET_CLIENT_AUDIO_OFF_Send_Event_Function(call, parent.dataset.id)
@@ -1574,10 +1574,10 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
             muteCall.innerHTML = '<span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.66667 5.49181L0.754181 1.57933L1.57914 0.75437L13.2458 12.421L12.4208 13.246L9.86161 10.6868C9.21614 11.1885 8.43541 11.5245 7.58333 11.6307V12.2502H9.33333V13.4168H4.66667V12.2502H6.41667V11.6307C4.11465 11.3437 2.33333 9.37994 2.33333 7.00016V5.8335H3.5V7.00016C3.5 8.93316 5.067 10.5002 7 10.5002C7.75589 10.5002 8.45582 10.2605 9.02796 9.85311L8.1853 9.01044C7.83792 9.21571 7.43272 9.3335 7 9.3335C5.71134 9.3335 4.66667 8.28883 4.66667 7.00016V5.49181ZM7.30217 8.12732C7.20579 8.15309 7.1045 8.16683 7 8.16683C6.35567 8.16683 5.83333 7.64449 5.83333 7.00016V6.65848L7.30217 8.12732ZM8.16667 2.91683V5.70853L9.33333 6.8752V2.91683C9.33333 1.62817 8.28866 0.583496 7 0.583496C5.92743 0.583496 5.0239 1.30717 4.75102 2.29289L5.83333 3.3752V2.91683C5.83333 2.2725 6.35567 1.75016 7 1.75016C7.64433 1.75016 8.16667 2.2725 8.16667 2.91683ZM11.2924 8.83429L10.3779 7.9198C10.4575 7.62675 10.5 7.31841 10.5 7.00016V5.8335H11.6667V7.00016C11.6667 7.65129 11.5333 8.27128 11.2924 8.83429Z" fill="#172B4D"></path></svg></span> <span> Mute User</span>'
             audioHolder.style = 'opacity: 1; display: block; transform: scale(1);'
             // if  provider send event to unmute the client for all
-            if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP) {
+            if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.GROUP) {
                 //here we send SUPPLIER_SET_CLIENT_TO_AUDIO_ON event to backend
                 SUPPLIER_SET_CLIENT_TO_AUDIO_ON_Send_Event_Function(call, participant.identity)
-            } else if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.ONE_TO_ONE) {
+            } else if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.ONE_TO_ONE) {
                 document.getElementById('audio-track-' + participant.identity).getElementsByTagName('audio')[0].play()
                 SUPPLIER_SET_CLIENT_TO_AUDIO_ON_Send_Event_Function(call, parent.dataset.id)
             } else {
@@ -1608,7 +1608,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
             turnOnVideo.style.opacity = '0'
 
             setTimeout(function () {
-                if (call.user_type == UserTypes.PROVIDER && call.call_type == CallTypes.GROUP) {
+                if (Number(call.user_type) === UserTypes.PROVIDER && Number(call.call_type) === CallTypes.GROUP) {
                     // if  provider send event to disable video of this client for all
                     SUPPLIER_SET_CLIENT_VIDEO_OFF_Send_Event_Function(call, participant.identity)
                 }
@@ -1638,7 +1638,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
             setTimeout(function () {
                 // if am provider send event to enable his video for all
-                if (call.user_type == UserTypes.PROVIDER) {
+                if (Number(call.user_type) === UserTypes.PROVIDER) {
                     SUPPLIER_SET_CLIENT_VIDEO_ON_Send_Event_Function(call, participant.identity)
                 }
 
@@ -1667,7 +1667,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
     // The teacher can kick a student in group and 1-on-1 talks. The backend (TwilioController::kickUser) checks
     // the role itself and, when the last student is kicked, closes the room and ends the call.
-    if (call.user_type == UserTypes.PROVIDER) {
+    if (Number(call.user_type) === UserTypes.PROVIDER) {
 
 
         const kickUser = document.createElement('li')
@@ -1714,7 +1714,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
 
     let isItUserAnonym
 
-    if (call.provider_id == userObj1.id) {
+    if (String(call.provider_id) === String(userObj1.id)) {
         for (let i = 0; i < dataObj.active_users.length; i++) {
             if (dataObj.active_users[i].user_id !== userObj1.id) {
                 isItUserAnonym = dataObj.active_users[i].is_anonym
@@ -1771,7 +1771,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     //adding video turned off container
     videoBox.append(turnOfVideo)
 
-    if (call.user_id != participant.identity) {
+    if (String(call.user_id) !== String(participant.identity)) {
         //adding option button only if the user is not me
         videoBox.insertBefore(position_span, videoBox.firstChild)
     }
@@ -1798,11 +1798,11 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     participant.tracks.forEach(function (publication) {
 
         if (publication.isSubscribed) {
-            if (publication.track.kind == "video") {
+            if (publication.track.kind === "video") {
 
                 trackSubscribed(videoBox.getElementsByClassName('turnOnVideo')[0], publication.track, true)
 
-            } else if (publication.track.kind == "audio") {
+            } else if (publication.track.kind === "audio") {
 
                 trackSubscribed(audioBox, publication.track)
             }
@@ -1812,7 +1812,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     // on new track subscribed
     participant.on("trackSubscribed", function (track) {
 
-        if (track.kind == "video") {
+        if (track.kind === "video") {
 
             turnOfVideo.style.cssText = 'display: none; opacity: 1; transform: scale(1);'
             turnOnVideo.style.cssText = 'display: flex; opacity: 1; transform: scale(1); width: 100%;'
@@ -1823,7 +1823,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
             } else {
                 trackSubscribed(turnOnVideo, track)
             }
-        } else if (track.kind == "audio") {
+        } else if (track.kind === "audio") {
 
             // add it to audio div
             let audioHolder
@@ -1849,7 +1849,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
     // on track unpublished from a participant
     participant.on("trackUnpublished", function (track) {
 
-        if (track.kind == "video") {
+        if (track.kind === "video") {
 
             if (track.trackName === 'screnShare') {
 
@@ -1874,7 +1874,7 @@ function createVideoBox(username, pointer, participant, name, studentUsername) {
             }
 
 
-        } else if (track.kind == "audio") {
+        } else if (track.kind === "audio") {
             // remove the audio elements from div
 
         }
@@ -1913,7 +1913,7 @@ function disConnectFromRoom() {
 
     HANGUP_Send_Event_Function(call, reason)
 
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
         clearInterval(checkForExtendionInterval)
     }
 
@@ -2030,7 +2030,7 @@ async function checkPermissionsAndPublishTracks() {
     console.log('desnuo sam se');
     let bothAllowed
 
-    if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
+    if (Number(call.user_type) === UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
         bothAllowed = true
     } else {
         const permissions = []
@@ -2064,15 +2064,15 @@ async function checkPermissionsAndPublishTracks() {
         )
 
         if (isAudio) {
-            bothAllowed = permissions[0].state == "granted"
+            bothAllowed = permissions[0].state === "granted"
         } else {
-            bothAllowed = permissions[0].state == "granted" && permissions[1].state == "granted"
+            bothAllowed = permissions[0].state === "granted" && permissions[1].state === "granted"
         }
 
         permissions.forEach(function (permission) {
-            if (permission.state == "prompt") {
+            if (permission.state === "prompt") {
                 console.log('ovde 00');
-                if (permission.permissionName == "camera") {
+                if (permission.permissionName === "camera") {
                     console.log('ovde 00 camera');
                     document.getElementById('accessCamera').addEventListener('click', function () {
                         navigator.mediaDevices.getUserMedia({
@@ -2101,7 +2101,7 @@ async function checkPermissionsAndPublishTracks() {
                         });
                     })
                 }
-                if (permission.permissionName == "microphone") {
+                if (permission.permissionName === "microphone") {
                     console.log('ovde 00 mic');
                     document.getElementById('allowMic').addEventListener('click', function () {
                         navigator.mediaDevices.getUserMedia({
@@ -2125,20 +2125,20 @@ async function checkPermissionsAndPublishTracks() {
                         });
                     })
                 }
-            } else if (permission.state == "denied") {
+            } else if (permission.state === "denied") {
                 console.log('ovde 00 ipak denied');
-                if (permission.permissionName == "camera") {
+                if (permission.permissionName === "camera") {
                     document.getElementById('webCamAllowed').textContent = '2'
                     console.log('ovde 00 ipak denied cam');
                 }
-                if (permission.permissionName == "microphone") {
+                if (permission.permissionName === "microphone") {
                     console.log('ovde 00 ipak denied mic');
                     document.getElementById('microphoneAllowed').textContent = '2'
                 }
                 setAccesCameraMic()
             } else {
                 console.log('ovde 00 ipak ko zna ?!');
-                if (permission.permissionName == "camera") {
+                if (permission.permissionName === "camera") {
                     console.log('ovde 00 ipak ko zna ?! cam');
                     document.getElementById('webCamAllowed').textContent = '1'
                     setAccesCameraMic()
@@ -2147,7 +2147,7 @@ async function checkPermissionsAndPublishTracks() {
                         audio: false
                     })
                 }
-                if (permission.permissionName == "microphone") {
+                if (permission.permissionName === "microphone") {
                     console.log('ovde 00 ipak ko zna ?! mic');
                     document.getElementById('microphoneAllowed').textContent = '1'
                     setAccesCameraMic()
@@ -2165,7 +2165,7 @@ async function checkPermissionsAndPublishTracks() {
         let audio = true
         let video = true
 
-        if (call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
+        if (Number(call.user_type) === UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH) {
             console.log('44');
             audio = true
             video = true
@@ -2181,7 +2181,7 @@ async function checkPermissionsAndPublishTracks() {
             document.getElementById('microphoneAllowed').textContent = '1'
 
             let audioPointer = false
-            if (call.is_anonym === 1 && call.talk_type === 2 && call.user_type == UserTypes.CLIENT) {
+            if (call.is_anonym === 1 && call.talk_type === 2 && Number(call.user_type) === UserTypes.CLIENT) {
                 audioPointer = true
             }
 
@@ -2199,7 +2199,7 @@ async function checkPermissionsAndPublishTracks() {
             console.log(audio, video);
             tracks.forEach(function (track) {
 
-                if (track.kind == "video") {
+                if (track.kind === "video") {
                     localVideoTrack = track
                 } else {
                     localAudioTrack = track
@@ -2221,17 +2221,17 @@ async function checkPermissionsAndPublishTracks() {
                         const active_users = response.data.active_users
 
                         for (let i = 0; i < active_users.length; i++) {
-                            if (userObj1.id == active_users[i].user_id) {
-                                if (localVideoTrack.kind == "video") {
+                            if (String(userObj1.id) === String(active_users[i].user_id)) {
+                                if (localVideoTrack.kind === "video") {
 
-                                    if (active_users[i].video_status == Events.VIDEO_OFF) {
+                                    if (Number(active_users[i].video_status) === Events.VIDEO_OFF) {
                                         localVideoTrack.disable()
 
                                         call.videoMuted = true
                                         if (document.getElementById("video-mute-unmute")) {
                                             document.getElementById('video-mute-unmute').innerHTML = Icons.cameraMuted
                                         }
-                                    } else if (active_users[i].video_status == Events.VIDEO_ON) {
+                                    } else if (Number(active_users[i].video_status) === Events.VIDEO_ON) {
                                         localVideoTrack.enable()
 
                                         call.videoMuted = false
@@ -2239,16 +2239,16 @@ async function checkPermissionsAndPublishTracks() {
                                             document.getElementById('video-mute-unmute').innerHTML = Icons.camera
                                         }
                                     }
-                                } else if (localAudioTrack.kind == "audio") {
+                                } else if (localAudioTrack.kind === "audio") {
 
-                                    if (active_users[i].voice_status == Events.AUDIO_OFF) {
+                                    if (Number(active_users[i].voice_status) === Events.AUDIO_OFF) {
 
                                         localAudioTrack.disable()
                                         if (document.getElementById('audio-mute-unmute')) {
                                             document.getElementById('audio-mute-unmute').innerHTML = Icons.microphoneMuted
                                         }
                                         call.muted = true
-                                    } else if (active_users[i].voice_status == Events.AUDIO_ON) {
+                                    } else if (Number(active_users[i].voice_status) === Events.AUDIO_ON) {
                                         call.muted = false
 
                                         localAudioTrack.enable()
@@ -2357,12 +2357,12 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                     true
                 )
 
-                if (publication.track.kind == "video") {
+                if (publication.track.kind === "video") {
 
                     track.enable()
                     call.videoMuted = false
 
-                } else if (publication.track.kind == "audio") {
+                } else if (publication.track.kind === "audio") {
 
                     track.enable()
                     call.muted = false
@@ -2370,7 +2370,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                 }
             } else {
                 console.log('mi smo ovde4344')
-                if (call.user_type == UserTypes.PROVIDER) {
+                if (Number(call.user_type) === UserTypes.PROVIDER) {
                     console.log('mi smo ovde4344 a ovde pogotovo')
                     trackSubscribed(
                         document.getElementsByClassName("videoBoxProfesor")[0].getElementsByClassName("videoBoxTeacher")[0],
@@ -2378,7 +2378,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                         true
                     )
 
-                    if (publication.track.kind == "video") {
+                    if (publication.track.kind === "video") {
                         fetch(socketServerUrl + '/api/room-status', {
                             method: "POST",
                             body: JSON.stringify({
@@ -2395,16 +2395,16 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                                 const active_users = response.data.active_users
 
                                 for (let i = 0; i < active_users.length; i++) {
-                                    if (userObj1.id == active_users[i].user_id) {
+                                    if (String(userObj1.id) === String(active_users[i].user_id)) {
 
-                                        if (active_users[i].video_status == Events.VIDEO_OFF) {
+                                        if (Number(active_users[i].video_status) === Events.VIDEO_OFF) {
                                             track.disable()
 
                                             call.videoMuted = true
                                             if (document.getElementById("video-mute-unmute")) {
                                                 document.getElementById('video-mute-unmute').innerHTML = Icons.cameraMuted
                                             }
-                                        } else if (active_users[i].video_status == Events.VIDEO_ON) {
+                                        } else if (Number(active_users[i].video_status) === Events.VIDEO_ON) {
                                             track.enable()
 
                                             call.videoMuted = false
@@ -2420,7 +2420,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
 
 
                             })
-                    } else if (publication.track.kind == "audio") {
+                    } else if (publication.track.kind === "audio") {
                         fetch(socketServerUrl + '/api/room-status', {
                             method: "POST",
                             body: JSON.stringify({
@@ -2436,17 +2436,17 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                                 const active_users = response.data.active_users
 
                                 for (let i = 0; i < active_users.length; i++) {
-                                    if (userObj1.id == active_users[i].user_id) {
+                                    if (String(userObj1.id) === String(active_users[i].user_id)) {
 
 
-                                        if (active_users[i].voice_status == Events.AUDIO_OFF) {
+                                        if (Number(active_users[i].voice_status) === Events.AUDIO_OFF) {
 
                                             track.disable()
                                             if (document.getElementById('audio-mute-unmute')) {
                                                 document.getElementById('audio-mute-unmute').innerHTML = Icons.microphoneMuted
                                             }
                                             call.muted = true
-                                        } else if (active_users[i].voice_status == Events.AUDIO_ON) {
+                                        } else if (Number(active_users[i].voice_status) === Events.AUDIO_ON) {
                                             call.muted = false
 
                                             track.enable()
@@ -2464,9 +2464,9 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                             })
                     }
 
-                } else if (call.user_type == UserTypes.CLIENT) {
+                } else if (Number(call.user_type) === UserTypes.CLIENT) {
                     console.log('mi ovde nismo 4344411111');
-                    if (publication.track.kind == "video") {
+                    if (publication.track.kind === "video") {
                         const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
                         trackSubscribed(
@@ -2491,23 +2491,23 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                             .then(response => {
 
                                 const active_users = response.data.active_users
-                                if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && call.user_type == UserTypes.CLIENT) {
+                                if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && Number(call.user_type) === UserTypes.CLIENT) {
                                     track.disable()
 
                                     call.videoMuted = true
                                 } else {
                                     for (let i = 0; i < active_users.length; i++) {
-                                        if (userObj1.id == active_users[i].user_id) {
+                                        if (String(userObj1.id) === String(active_users[i].user_id)) {
 
 
-                                            if (active_users[i].video_status == Events.VIDEO_OFF) {
+                                            if (Number(active_users[i].video_status) === Events.VIDEO_OFF) {
                                                 track.disable()
 
                                                 call.videoMuted = true
                                                 if (document.getElementById("video-mute-unmute")) {
                                                     document.getElementById('video-mute-unmute').innerHTML = Icons.cameraMuted
                                                 }
-                                            } else if (active_users[i].video_status == Events.VIDEO_ON) {
+                                            } else if (Number(active_users[i].video_status) === Events.VIDEO_ON) {
                                                 track.enable()
 
                                                 call.videoMuted = false
@@ -2522,7 +2522,7 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
 
 
                             })
-                    } else if (publication.track.kind == "audio") {
+                    } else if (publication.track.kind === "audio") {
 
                         const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
@@ -2547,21 +2547,21 @@ function applyTracksSelection(tracks, pointerForInteractiveOne = false) {
                             .then(response => {
 
                                 const active_users = response.data.active_users
-                                if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && call.user_type == UserTypes.CLIENT) {
+                                if (call.interactive_mode === CallInteractionTypes.INTERACTIVE_ONE && Number(call.user_type) === UserTypes.CLIENT) {
                                     track.disable()
                                     call.muted = true
                                 } else {
                                     for (let i = 0; i < active_users.length; i++) {
-                                        if (userObj1.id == active_users[i].user_id) {
+                                        if (String(userObj1.id) === String(active_users[i].user_id)) {
 
-                                            if (active_users[i].voice_status == Events.AUDIO_OFF) {
+                                            if (Number(active_users[i].voice_status) === Events.AUDIO_OFF) {
 
                                                 track.disable()
                                                 if (document.getElementById('audio-mute-unmute')) {
                                                     document.getElementById('audio-mute-unmute').innerHTML = Icons.microphoneMuted
                                                 }
                                                 call.muted = true
-                                            } else if (active_users[i].voice_status == Events.AUDIO_ON) {
+                                            } else if (Number(active_users[i].voice_status) === Events.AUDIO_ON) {
                                                 call.muted = false
 
                                                 track.enable()
@@ -2621,7 +2621,7 @@ function updateDeviceSelectionOptions(options) {
                     select.appendChild(option);
 
                     select.addEventListener('change', function () {
-                        if (kind == "audioinput") {
+                        if (kind === "audioinput") {
                             applyAudioInputDeviceChange()
                         } else {
                             // sync the preview with connected tracks.
@@ -2647,7 +2647,7 @@ async function applyAudioInputDeviceChange(event) {
         event.stopPropagation()
     }
 
-    if (!(call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
+    if (!(Number(call.user_type) === UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
         localAudioTrack = await applyInputDeviceSelection(deviceSelections.audioinput.value, localAudioTrack, 'audio')
         maybeEnableConnectButton()
         return localAudioTrack
@@ -2665,7 +2665,7 @@ async function applyVideoInputDeviceChange(event) {
         const videoNotAvailable = document.getElementById('video-not-available');
         videoNotAvailable.style.display = 'none'
     }
-    if (!(call.user_type == UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
+    if (!(Number(call.user_type) === UserTypes.CLIENT && call.interactive_mode === CallInteractionTypes.WATCH)) {
         const video = document.querySelector('video#videoinputpreview');
         localVideoTrack = await applyInputDeviceSelection(deviceSelections.videoinput.value, localVideoTrack, 'video');
         localVideoTrack.attach(video);
@@ -2719,7 +2719,7 @@ function getRoomStatusBeforeConnect() {
 
             dataObj = response.data
 
-            if (call.user_type == UserTypes.CLIENT) {
+            if (Number(call.user_type) === UserTypes.CLIENT) {
                 if (call.is_anonym === 1) {
 
                     isAudio = true
@@ -2773,7 +2773,7 @@ function getRoomStatusBeforeConnect() {
 
                 call.booking_id = response.data.active_users[0].booking_id
 
-                if (response.data.state == RoomStates.ROOM_IN_PROGRESS) {
+                if (Number(response.data.state) === RoomStates.ROOM_IN_PROGRESS) {
 
 
 
@@ -2826,7 +2826,7 @@ function getRoomStatusBeforeConnect() {
 
 function preCallConfiguration() {
 
-    if (call.user_type == UserTypes.CLIENT) {
+    if (Number(call.user_type) === UserTypes.CLIENT) {
         if (call.is_anonym === 1) {
             showNoAccessLabel(true, call)
             isAudio = true
@@ -2842,7 +2842,7 @@ function preCallConfiguration() {
 
     //set class on main element for professor and remove extend button from professors side
 
-    if (call.user_type == UserTypes.PROVIDER) {
+    if (Number(call.user_type) === UserTypes.PROVIDER) {
         document.getElementsByTagName('main')[0].classList.add('professorVideoTalkMain')
         if (document.getElementsByClassName('extendMobileLi')[0]) {
             document.getElementsByClassName('extendMobileLi')[0].remove()

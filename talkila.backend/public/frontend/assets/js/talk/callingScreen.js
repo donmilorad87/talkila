@@ -32,7 +32,7 @@ function checkRooms() {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
 
             try {
                 response = JSON.parse(this.response)
@@ -73,12 +73,12 @@ function checkRooms() {
 
                 }
 
-                if (response.data.room.talk_type == consts.VOICE_CALL) {
+                if (Number(response.data.room.talk_type) === consts.VOICE_CALL) {
                     document.getElementsByClassName('audioCallIconText')[0].classList.remove('dn')
                     document.getElementsByClassName('videoCallIconText')[0].classList.add('dn')
                 }
 
-                if (response.data.room.talk_type == consts.VIDEO_CALL) {
+                if (Number(response.data.room.talk_type) === consts.VIDEO_CALL) {
                     document.getElementsByClassName('audioCallIconText')[0].classList.add('dn')
                     document.getElementsByClassName('videoCallIconText')[0].classList.remove('dn')
                 }
@@ -88,7 +88,7 @@ function checkRooms() {
                 window.localStorage.setItem('call', JSON.stringify(call))
 
 
-                if (response.data.room.is_active == 1 || response.data.room.is_active == 2) {
+                if (Number(response.data.room.is_active) === 1 || Number(response.data.room.is_active) === 2) {
 
                     try {
 
@@ -110,13 +110,13 @@ function checkRooms() {
                     const profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
 
                     if (call.call_type === consts.ONE_TO_ONE) {
-                        if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
+                        if (String(call.provider_id) === document.querySelector("meta[name='user_id']").getAttribute("content")) {
                             profile_image_calling_screen.src = response.data.room.user_image
                         } else {
                             profile_image_calling_screen.src = response.data.room.user_image
                         }
                     } else {
-                        if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
+                        if (String(call.provider_id) === document.querySelector("meta[name='user_id']").getAttribute("content")) {
                             profile_image_calling_screen.src = '/assets/images/talkilaLogo.png'
                         } else {
                             profile_image_calling_screen.src = (response.data.other_people[0].user_image != null || typeof response.data.other_people[0].user_image !== 'undefined') ? response.data.other_people[0].user_image : '/assets/images/talkilaLogo.png'
@@ -195,7 +195,7 @@ function checkRooms() {
                             document.getElementsByClassName('reject-call-rejoin')[0].addEventListener('click', rejectTalkExtension)
                         })
                     }
-                } else if (response.data.room.is_active == 0) {
+                } else if (Number(response.data.room.is_active) === 0) {
 
                     openPopup('call-popup')
 
@@ -229,13 +229,13 @@ function checkRooms() {
                         const profile_image_calling_screen = document.getElementsByClassName('profile_image_calling_screen')[0]
 
                         if (call.call_type === consts.ONE_TO_ONE) {
-                            if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
+                            if (String(call.provider_id) === document.querySelector("meta[name='user_id']").getAttribute("content")) {
                                 profile_image_calling_screen.src = response.data.room.user_image
                             } else {
                                 profile_image_calling_screen.src = response.data.room.user_image
                             }
                         } else {
-                            if (call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content")) {
+                            if (String(call.provider_id) === document.querySelector("meta[name='user_id']").getAttribute("content")) {
                                 profile_image_calling_screen.src = '/assets/images/talkilaLogo.svg'
                             } else {
                                 profile_image_calling_screen.src = (call.user_image != null || typeof call.user_image !== 'undefined') ? call.user_image : '/assets/images/talkilaLogo.svg'
@@ -277,16 +277,16 @@ function checkRooms() {
 
                         for (let index = 0; index < roomTypes.length; index++) {
                             const element = roomTypes[index];
-                            element.textContent = call.call_type == consts.GROUP ? getPoTranslate('GALLERY') : getPoTranslate('PRIVATE')
+                            element.textContent = Number(call.call_type) === consts.GROUP ? getPoTranslate('GALLERY') : getPoTranslate('PRIVATE')
                         }
 
                         for (let index = 0; index < talkTypes.length; index++) {
                             const element = talkTypes[index];
-                            element.textContent = call.talk_type == consts.VIDEO_CALL ? getPoTranslate('VIDEO_TALK') : getPoTranslate('AUDIO') + ' ' + getPoTranslate('TALK')
+                            element.textContent = Number(call.talk_type) === consts.VIDEO_CALL ? getPoTranslate('VIDEO_TALK') : getPoTranslate('AUDIO') + ' ' + getPoTranslate('TALK')
                         }
 
 
-                        if (call.call_type == consts.GROUP) {
+                        if (Number(call.call_type) === consts.GROUP) {
                             if (response.data.other_people.length > 1) {
                                 /* for (let index = 0; index < roomCounts.length; index++) {
                                     const element = roomCounts[index];
@@ -329,7 +329,7 @@ function checkRooms() {
 
 
                     }
-                } else if (response.data.room.is_active == 9) {
+                } else if (Number(response.data.room.is_active) === 9) {
 
                     declineCall()
 
@@ -513,7 +513,7 @@ function declineCall() {
         }
 
 
-        const isSupplier = call.provider_id == document.querySelector("meta[name='user_id']").getAttribute("content") ? true : false
+        const isSupplier = String(call.provider_id) === document.querySelector("meta[name='user_id']").getAttribute("content") ? true : false
 
         const htmlForNotification = getHTMLforNotification(isSupplier, 9)
 

@@ -46,7 +46,7 @@ window.select_group_language = function(languageId){
 
         for (let k = 0; k < options.length; k++) {
 
-            if (options[k].value == languageId) {
+            if (String(languageId) === options[k].value) {
 
                 options[k].parentElement.classList.add('ok')
                 languageG.selectedIndex = k
@@ -63,7 +63,7 @@ window.select_language = function(languageId){
 
         for (let k = 0; k < options.length; k++) {
 
-            if (options[k].value == languageId) {
+            if (String(languageId) === options[k].value) {
 
                 options[k].parentElement.classList.add('ok')
                 languageP.selectedIndex = k
@@ -81,7 +81,7 @@ window.select_group_category_input_and_select_subcategory = function(data, categ
     if(category_id){
         for (let k = 0; k < options.length; k++) {
 
-            if (options[k].value == category_id) {
+            if (String(category_id) === options[k].value) {
 
                 categoryG.classList.add('ok')
 
@@ -115,7 +115,7 @@ window.select_group_category_input_and_select_subcategory = function(data, categ
             if(talk_sub_category_id){
                 for (let k = 0; k < options.length; k++) {
 
-                    if (options[k].value == talk_sub_category_id) {
+                    if (String(talk_sub_category_id) === options[k].value) {
 
                         options[k].parentElement.classList.add('ok')
                         subCategoryG.selectedIndex = k
@@ -137,7 +137,7 @@ window.select_category_input_and_select_subcategory = function(data, category_id
     if(category_id){
         for (let k = 0; k < options.length; k++) {
 
-            if (options[k].value == category_id) {
+            if (String(category_id) === options[k].value) {
 
                 categoryP.classList.add('ok')
                 subCategoryP.parentElement.parentElement.classList.remove('dn')
@@ -170,7 +170,7 @@ window.select_category_input_and_select_subcategory = function(data, category_id
             if(talk_sub_category_id){
                 for (let k = 0; k < options.length; k++) {
 
-                    if (options[k].value == talk_sub_category_id) {
+                    if (String(talk_sub_category_id) === options[k].value) {
 
                         options[k].parentElement.classList.add('ok')
                         subCategoryP.selectedIndex = k
@@ -207,7 +207,7 @@ window.inputGroupLanguages = function(){
 
             for (let k = 0; k < languageGOptions.length; k++) {
 
-                if (languageGOptions[k].value == '33') {
+                if (languageGOptions[k].value === '33') {
 
                     languageGOptions[k].parentElement.classList.add('ok')
                     document.getElementById('languageG').selectedIndex = k
@@ -240,7 +240,7 @@ window.inputLanguages = function(){
 
             for (let k = 0; k < languagePOptions.length; k++) {
 
-                if (languagePOptions[k].value == '33') {
+                if (languagePOptions[k].value === '33') {
 
                     languagePOptions[k].parentElement.classList.add('ok')
                     document.getElementById('languageP').selectedIndex = k
@@ -379,10 +379,10 @@ window.getCookie = function (cname) {
     const ca = document.cookie.split(';');
     for (let i = 0; i < ca.length; i++) {
         let c = ca[i];
-        while (c.charAt(0) == ' ') {
+        while (c.charAt(0) === ' ') {
             c = c.substring(1);
         }
-        if (c.indexOf(name) == 0) {
+        if (c.indexOf(name) === 0) {
             return c.substring(name.length, c.length);
         }
     }
@@ -621,7 +621,7 @@ window.editAvailability = function(that) {
 
     for (let i = 0; i < userAvailabilites.length; i++) {
 
-        if (userAvailabilites[i].id == that.dataset.timeSlotId) {
+        if (String(userAvailabilites[i].id) === that.dataset.timeSlotId) {
             //set day
             setAndClearDay(document.getElementById('time-slot-popup'), userAvailabilites[i].weekday)
 

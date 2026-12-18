@@ -97,7 +97,7 @@ function initStep3Validation() {
 
                     for (let i = 0; i < states.length; i++) {
 
-                        if (states[i].dataset.timeSlotId == formData.timeSlotId) {
+                        if (String(formData.timeSlotId) === states[i].dataset.timeSlotId) {
 
 
 

@@ -33,7 +33,7 @@ if (document.getElementsByClassName('share_screen')[0]) {
                             closeScreenShare()
                         }
 
-                        if (call.user_type == UserTypes.PROVIDER) {
+                        if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                             const participantVideoFrame = document.getElementsByClassName('videoBoxTeacher')[0]
 
@@ -45,8 +45,8 @@ if (document.getElementsByClassName('share_screen')[0]) {
                                 true
                             )
 
-                        } else if (call.user_type == UserTypes.CLIENT) {
-                            if (publication.track.kind == "video") {
+                        } else if (Number(call.user_type) === UserTypes.CLIENT) {
+                            if (publication.track.kind === "video") {
 
                                 const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 
@@ -87,14 +87,14 @@ if (document.getElementsByClassName('share_screen')[0]) {
                         twilioRoom.localParticipant.unpublishTrack(publication.track);
                         publication.track.detach().forEach((element) => {
 
-                            if (call.user_type == UserTypes.PROVIDER) {
+                            if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                                 if(element.parentElement.classList.contains('teacherScreenShare')){
                                     element.parentElement.classList.remove('teacherScreenShare')
                                 }
                                 element.remove()
                             }
-                            else if (call.user_type == UserTypes.CLIENT) {
+                            else if (Number(call.user_type) === UserTypes.CLIENT) {
                                 element.remove()
                             }
 
@@ -123,7 +123,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 
 
 
-        if (data.user_id != userObj.id) {
+        if (String(data.user_id) !== String(userObj.id)) {
 
 
 
@@ -152,7 +152,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 function ScreenShareOff_Socket_Listen_Function(call, userObj) {
     window.Echo.channel("room." + call.socket_room_id).listen("ScreenShareOff", function (data) {
 
-        if (data.user_id != userObj.id) {
+        if (String(data.user_id) !== String(userObj.id)) {
 
             if (localStorage.getItem('arrayForScreenShare') !== null) {
 

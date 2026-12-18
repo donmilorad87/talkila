@@ -35,32 +35,32 @@ function submitReviewXMLHttpRequestFunction() {
     }
 
     const xhr = new XMLHttpRequest()
-    const pointer = window.reviewCarouselItemsCount == 1 ? 0 : window.reviewCarouselItemIndex
+    const pointer = Number(window.reviewCarouselItemsCount) === 1 ? 0 : window.reviewCarouselItemIndex
     const token = document.querySelector('meta[name="csrf-token"]').content
 
     const data = {
         'user_id': call.call_type === CallTypes.GROUP ?
-            call.user_type == UserTypes.PROVIDER ?
+            Number(call.user_type) === UserTypes.PROVIDER ?
                 document.getElementsByClassName('reviewSubmitButton')[pointer].dataset.userId :
                 document.getElementsByClassName('reviewSubmitButton')[0].dataset.userId
             :
             document.getElementsByClassName('reviewSubmitButton')[0].dataset.userId,
         'booking_id': dataObj.active_users[0].booking_id /* 314 */ ,
         'stars_content': call.call_type === CallTypes.GROUP ?
-            call.user_type == UserTypes.PROVIDER ?
+            Number(call.user_type) === UserTypes.PROVIDER ?
                 document.getElementsByClassName('rateAnswerUser')[pointer].dataset.rate
                 :
                 document.getElementsByClassName('rateAnswerUser')[0].dataset.rate
             :
             document.getElementsByClassName('rateAnswerUser')[0].dataset.rate,
         'stars_voice_quality': call.call_type === CallTypes.GROUP ?
-            call.user_type == UserTypes.PROVIDER ?
+            Number(call.user_type) === UserTypes.PROVIDER ?
                 document.getElementsByClassName('rateAnswerVoiceVideo')[pointer].dataset.rate :
                 document.getElementsByClassName('rateAnswerVoiceVideo')[0].dataset.rate
             :
             document.getElementsByClassName('rateAnswerVoiceVideo')[0].dataset.rate,
         'description': call.call_type === CallTypes.GROUP ?
-            call.user_type == UserTypes.PROVIDER ?
+            Number(call.user_type) === UserTypes.PROVIDER ?
                 document.getElementsByClassName('innerCarouselElement')[pointer].getElementsByClassName('reviewDescription')[0].value :
                 document.getElementsByClassName('innerCarouselElement')[0].getElementsByClassName('reviewDescription')[0].value
             :
@@ -75,23 +75,23 @@ function submitReviewXMLHttpRequestFunction() {
 
     xhr.onreadystatechange = function() {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
 
             const response = JSON.parse(this.response)
 
             if (response.success === true) {
 
                 if (call.call_type === CallTypes.ONE_TO_ONE) {
-                    if (call.user_type == UserTypes.CLIENT) {
+                    if (Number(call.user_type) === UserTypes.CLIENT) {
 
                         submitReviewXMLHttpRequestFunctionHelper(getPoTranslate('SUPPLIER_SUCCESSFULLY_REVIEWED'))
-                    } else if (call.user_type == UserTypes.PROVIDER) {
+                    } else if (Number(call.user_type) === UserTypes.PROVIDER) {
                         submitReviewXMLHttpRequestFunctionHelper(getPoTranslate('CLIENT_SUCCESSFULLY_REVIEWED'))
                     }
                 } else if (call.call_type === CallTypes.GROUP) {
-                    if (call.user_type == UserTypes.CLIENT) {
+                    if (Number(call.user_type) === UserTypes.CLIENT) {
                         submitReviewXMLHttpRequestFunctionHelper(getPoTranslate('SUPPLIER_SUCCESSFULLY_REVIEWED'))
-                    } else if (call.user_type == UserTypes.PROVIDER) {
+                    } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                         if (window.reviewCarouselItemsCount > 1) {
                             Carousel.get('#reviewCarousel')?.remove(window.reviewCarouselItemIndex)
@@ -197,14 +197,14 @@ async function setReviewPopupups(){
     const reviewPopup = document.getElementById('reviewPopUp')
 
     if (call.call_type === CallTypes.ONE_TO_ONE) {
-        if (call.user_type == UserTypes.CLIENT) {
+        if (Number(call.user_type) === UserTypes.CLIENT) {
             const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type === 2) {
                     setReviewPopupupsHelper(reviewPopup, active_users[i], 1, userObj1.id)
                 }
             }
-        } else if (call.user_type == UserTypes.PROVIDER) {
+        } else if (Number(call.user_type) === UserTypes.PROVIDER) {
             const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
                 if (active_users[i].user_type === 1) {
@@ -214,15 +214,15 @@ async function setReviewPopupups(){
         }
     } else if (call.call_type === CallTypes.GROUP) {
 
-        if (call.user_type == UserTypes.CLIENT) {
+        if (Number(call.user_type) === UserTypes.CLIENT) {
             const active_users = dataObj.active_users
             for (let i = 0; i < active_users.length; i++) {
-                if (active_users[i].user_type == UserTypes.PROVIDER) {
+                if (Number(active_users[i].user_type) === UserTypes.PROVIDER) {
                     console.log('aktivni user: ' + active_users[i], 'logged user object : ' + userObj1);
                     setReviewPopupupsHelper(reviewPopup, active_users[i], 1, userObj1.id)
                 }
             }
-        } else if (call.user_type == UserTypes.PROVIDER) {
+        } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
             const active_users = dataObj.active_users
             const groupStudents = []

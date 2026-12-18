@@ -6,11 +6,11 @@ function trackSubscribed(div, track) {
     const element = track.attach()
 
     if(track.name === 'screnShare'){
-        if (call.user_type == UserTypes.PROVIDER) {
+        if (Number(call.user_type) === UserTypes.PROVIDER) {
             div.classList.add('screnShared')
             element.classList.add('screnShare')
             element.style.transform = 'scaleX(1,1)'
-        } else if (call.user_type == UserTypes.CLIENT) {
+        } else if (Number(call.user_type) === UserTypes.CLIENT) {
             div.classList.add('teacherScreenShare')
             element.classList.add('screnShare')
             element.style.transform = 'scaleX(1,1)'
@@ -43,7 +43,7 @@ function trackSubscribed2(div, track, pointer) {
         element.style.transform = 'scaleX(1)'
         element.style.width = '100%'
 
-        if (call.user_type == UserTypes.PROVIDER) {
+        if (Number(call.user_type) === UserTypes.PROVIDER) {
 
 
             if (track.name === 'screnShare') {
@@ -57,7 +57,7 @@ function trackSubscribed2(div, track, pointer) {
             }
 
 
-        } else if (call.user_type == UserTypes.CLIENT) {
+        } else if (Number(call.user_type) === UserTypes.CLIENT) {
             //ovde trenutno nismo, ovo ce se desavati kada teacher screen sharuje
             const participantVideoFrame = getParticipantVideoFrame(userObj1.id)
 

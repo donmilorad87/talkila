@@ -23,7 +23,7 @@ export function calendarLogics() {
 
                     xhr.onreadystatechange = function () {
 
-                        if (this.readyState == 4 && this.status == 200) {
+                        if (this.readyState === 4 && this.status === 200) {
                             const response = JSON.parse(this.response);
 
                             if (response.success === true) {
@@ -227,7 +227,7 @@ export function calendarLogics() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.response)
 
@@ -346,7 +346,7 @@ export function calendarLogics() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.response)
 
@@ -425,7 +425,7 @@ export function calendarLogics() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.response)
 
@@ -494,7 +494,7 @@ export function acceptFollowRequest(e) {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
 
             if (response.success === true) {
@@ -650,7 +650,7 @@ export function removePrivateFollower(e) {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
 
             if (response.success === true) {
@@ -754,7 +754,7 @@ export function unfallowFunction(e, t) {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
 
             if (response.success === true) {
@@ -995,7 +995,7 @@ export function followFunction(e, t) {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
             if (document.body.className === "profile") {
 

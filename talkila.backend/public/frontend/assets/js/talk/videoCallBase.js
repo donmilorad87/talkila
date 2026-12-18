@@ -589,7 +589,7 @@ function showNoAccessLabel(anonTalkPointer = false, call = false) {
 
             document.getElementsByClassName('noCamAndMicAccess')[0].classList.remove('dn')
 
-        } else if (microphoneAllowed == '1') {
+        } else if (String(microphoneAllowed) === '1') {
             document.getElementsByClassName('noCamAndMicAccess')[0].classList.add('dn')
         }
     }else if(call.talk_type === 2){
@@ -611,7 +611,7 @@ function showNoAccessLabel(anonTalkPointer = false, call = false) {
 
             document.getElementsByClassName('noCamAndMicAccess')[0].classList.remove('dn')
 
-        } else if (webCamAllowed == '1' && microphoneAllowed == '1') {
+        } else if (String(webCamAllowed) === '1' && String(microphoneAllowed) === '1') {
             document.getElementsByClassName('noCamAndMicAccess')[0].classList.add('dn')
         }
     }
@@ -814,7 +814,7 @@ function getParticipantVideoFrame(id) {
 
     for (let i = 0; i < videoBox.length; i++) {
 
-        if (videoBox[i].dataset.id == id) {
+        if (String(id) === videoBox[i].dataset.id) {
 
             return videoBox[i]
         }
@@ -829,7 +829,7 @@ function showHideParticipants() {
             document.getElementsByClassName('viewProfesor')[0].addEventListener('click', function () {
 
 
-                if (call.user_type != UserTypes.PROVIDER) {
+                if (Number(call.user_type) !== UserTypes.PROVIDER) {
 
                     const videoBox = document.getElementById('rowOne').getElementsByClassName('videoBox')[0]
                     const talkTop = document.getElementById('privateTalkStudentHelder')
@@ -923,7 +923,7 @@ function showHideParticipants() {
                 } else {
 
 
-                    if (call.user_type == UserTypes.CLIENT) {
+                    if (Number(call.user_type) === UserTypes.CLIENT) {
                         if (document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox')[0]) {
                             const videoBox = document.getElementById('rowOne')
                             const talkTop = document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox')[0]
@@ -967,7 +967,7 @@ function showHideParticipants() {
                         }
 
 
-                    } else if (call.user_type == UserTypes.PROVIDER) {
+                    } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                         if (!(document.getElementsByClassName('small-4')[0].getElementsByClassName('videoBox').length < 1)) {
                             document.getElementsByClassName('videoBoxProfesorCont')[0].classList.remove('small-12')

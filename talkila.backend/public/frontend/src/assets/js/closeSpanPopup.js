@@ -92,10 +92,10 @@ export function showPopup() {
             const url = '/set-booking/notification/?booking_id=' + bookingId + '&notification_state=' + notification_state;
 
             xhttp.onreadystatechange = function () {
-                if (this.readyState == 1) {
+                if (this.readyState === 1) {
                     document.getElementsByTagName('html')[0].style.cursor = 'progress'
                 }
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     document.getElementsByTagName('html')[0].style.cursor = 'default'
 
                     const response = JSON.parse(xhttp.responseText)
@@ -142,10 +142,10 @@ export function showPopup() {
 
 
             xhttp.onreadystatechange = function () {
-                if (this.readyState == 1) {
+                if (this.readyState === 1) {
                     document.getElementsByTagName('html')[0].style.cursor = 'progress'
                 }
-                if (this.readyState == 4 && this.status == 200) {
+                if (this.readyState === 4 && this.status === 200) {
                     document.getElementsByTagName('html')[0].style.cursor = 'default'
 
                     const response = JSON.parse(xhttp.responseText)

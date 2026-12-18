@@ -29,7 +29,7 @@ const translate = {
 
 function removeCommaFromValidationWarning(validationWarningText) {
     if (validationWarningText) {
-        if (validationWarningText.trim().charAt(validationWarningText.trim().length - 1) == ",") {
+        if (validationWarningText.trim().charAt(validationWarningText.trim().length - 1) === ",") {
             return validationWarningText.trim().substring(0, validationWarningText.trim().length - 1)
         }
         return validationWarningText
@@ -123,7 +123,7 @@ function usernameCheck(value, target) {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
                 const response = JSON.parse(this.response)
                 if (response.success === true) {
                     window.usernameStatus = {
@@ -198,7 +198,7 @@ function usernameCheck(value, target) {
 
 
                 }
-            } else if (this.readyState == 4 && this.status == 400) {
+            } else if (this.readyState === 4 && this.status === 400) {
 
                 const response = JSON.parse(this.response)
 

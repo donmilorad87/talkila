@@ -370,7 +370,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
             if (e.target.dataset.verification === "verificationId") {
                 setTimeout(function () {
 
-                    if (window.verificationSuccess == 1) {
+                    if (Number(window.verificationSuccess) === 1) {
                         if( document.body.className === "jtc2_verify_account"){
                             uploadFile(window.files[0], 1, {step:4,redirect:'/jtc/account-created'})
                         }else{
@@ -515,7 +515,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
         })
 
         xhr.addEventListener('readystatechange', function () {
-            if (xhr.readyState == 4 && xhr.status == 200) {
+            if (xhr.readyState === 4 && xhr.status === 200) {
 
 
                 if (JSON.parse(this.response).success === true) {
@@ -537,9 +537,9 @@ if (document.getElementsByClassName("drop-area")[0]) {
                     uploadFormReset()
                 }
                 hideLoading()
-            } else if (xhr.readyState == 4 && xhr.status != 200) {
+            } else if (xhr.readyState === 4 && xhr.status !== 200) {
                 // Error. Inform the user
-                if (xhr.status == 413) {
+                if (xhr.status === 413) {
                     toastify(fileTooBigMessage())
                     uploadFormReset()
                 } else {
@@ -590,7 +590,7 @@ if (document.getElementsByClassName("drop-area")[0]) {
                     const base64data = reader.result
 
                     if (document.getElementsByClassName('loggedPic')[0]) {
-                        if (window.verificationSuccess != 1){
+                        if (Number(window.verificationSuccess) !== 1){
                             document.getElementsByClassName('loggedPic')[0].getElementsByTagName('img')[0].src = base64data
                         }
 

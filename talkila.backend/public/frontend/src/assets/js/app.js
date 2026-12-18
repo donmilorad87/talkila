@@ -61,7 +61,7 @@ class CheckCache {
         xhttp.onreadystatechange = function () {
 
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.response)
 
@@ -298,7 +298,7 @@ window.setAndClearDay = function (parentElementOfSevenDays, x) {
     parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].classList.remove('active')
     const days = parentElementOfSevenDays.getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
     for (let j = 0; j < days.length; j++) {
-        if (days[j].dataset.index == x) {
+        if (String(x) === days[j].dataset.index) {
             days[j].classList.add('active')
         }
     }
@@ -1085,7 +1085,7 @@ window.clearForm = function (form) {
         ele[i].value = ''
 
 
-        if (ele[i].id != "languageP") {
+        if (ele[i].id !== "languageP") {
             ele[i].classList.remove('ok')
         }
 
@@ -1158,7 +1158,7 @@ window.clearForm = function (form) {
 window.selectOptionByValue = function (selectOptionElement, valueForSelect) {
     if (document.body.className !== "profile" && document.body.className !== "settings_reviews") {
         for (let i = 0; i < selectOptionElement.options.length; i++) {
-            if (selectOptionElement.options[i].value == valueForSelect) {
+            if (String(valueForSelect) === selectOptionElement.options[i].value) {
                 selectOptionElement.selectedIndex = i;
                 selectOptionElement.classList.add('ok')
                 break;

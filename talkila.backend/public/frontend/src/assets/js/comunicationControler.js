@@ -4,11 +4,11 @@ export function getTalkData(id) {
 
     xhttp.onreadystatechange = function () {
 
-        if (this.readyState == 1) {
+        if (this.readyState === 1) {
             showLoading()
         }
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
 
             const response = JSON.parse(this.response)
 
@@ -52,7 +52,7 @@ export function getTalkData(id) {
                 const durationP = document.getElementById('durationP')
                 const durationPOptions = durationP.options
                 for (let i = 0; i < durationPOptions.length; i++) {
-                    if (durationPOptions[i].value == talk_data.duration) {
+                    if (String(talk_data.duration) === durationPOptions[i].value) {
                         durationP.selectedIndex = i
                         durationP.classList.add('ok')
                         break
@@ -66,7 +66,7 @@ export function getTalkData(id) {
                 form['allowVideoTalkP'].checked = talk_data.talk_type === 1 ? false : true
                 form['pauseThisTalk'].checked = talk_data.state === 1 ? false : true
 
-                form['allowAnonimousTalkP'].checked = talk_data.is_anonymous_allowed == 1 ? true : false
+                form['allowAnonimousTalkP'].checked = Number(talk_data.is_anonymous_allowed) === 1 ? true : false
                 document.getElementById('addPrivateTalk').getElementsByClassName('deleteTalkButtoner')[0].classList.remove('dn')
 
                 document.getElementsByClassName('pauseWrap')[0].classList.remove('dn')
@@ -104,7 +104,7 @@ export function getTalkData(id) {
 
                 for (let k = 0; k < maxParticipantsOptions.length; k++) {
 
-                    if (maxParticipantsOptions[k].value == talk_data.max_participiants) {
+                    if (String(talk_data.max_participiants) === maxParticipantsOptions[k].value) {
 
                         participantsG.classList.add('ok')
                         participantsG.selectedIndex = k
@@ -129,7 +129,7 @@ export function getTalkData(id) {
                 if(talk_data.interactive_mode){
                     for (let k = 0; k < options.length; k++) {
 
-                        if (options[k].value == talk_data.interactive_mode) {
+                        if (String(talk_data.interactive_mode) === options[k].value) {
 
                             options[k].parentElement.classList.add('ok')
                             talkInteractionTypeG.selectedIndex = k
@@ -141,14 +141,14 @@ export function getTalkData(id) {
                 form['allowVideoTalkG'].checked = talk_data.is_anonymous_allowed === 0 ? false : true
                 form['allowVideoTalkG'].checked = talk_data.talk_type === 1 ? false : true
 
-                form['allowAnonimousTalkG'].checked = talk_data.is_anonymous_allowed == 1 ? true : false
+                form['allowAnonimousTalkG'].checked = Number(talk_data.is_anonymous_allowed) === 1 ? true : false
 
                 document.getElementById('group-talk-form').getElementsByClassName('pauseWrap')[0].classList.remove('dn')
 
                 document.getElementById('group-talk-form').getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].classList.remove('active')
                 const daysDivs = document.getElementById('group-talk-form').getElementsByClassName('date-scheduler-wrap')[0].getElementsByTagName('div')
                 for (let i = 0; i < daysDivs.length; i++) {
-                    if (daysDivs[i].dataset.index == talk_data.weekday) {
+                    if (String(talk_data.weekday) === daysDivs[i].dataset.index) {
                         daysDivs[i].classList.add('active')
                     }
 
@@ -238,11 +238,11 @@ export function uploadFile(file) {
     })
 
     xhr.addEventListener('readystatechange', function () {
-        if (xhr.readyState == 4 && xhr.status == 200) {
+        if (xhr.readyState === 4 && xhr.status === 200) {
 
             const obj = JSON.parse(this.responseText)
 
-            if (obj.success == false) {
+            if (obj.success === false) {
                 toastify(obj.message)
                 takePictureAgainHelper()
             } else {
@@ -252,7 +252,7 @@ export function uploadFile(file) {
             }
 
             /* updateProgress(i, 100) */ // <- Add this
-        } else if (xhr.readyState == 4 && xhr.status != 200) {
+        } else if (xhr.readyState === 4 && xhr.status !== 200) {
             // Error. Inform the user
             uploadCamPictureHelper(0)
 

@@ -172,7 +172,7 @@ export function initializePayPal(intentValue) {
                             return res.json()
                         }).then(function (res) {
 
-                            if (res.success == true) {
+                            if (res.success === true) {
 
 
                                 if (document.body.className === "settings_wallets") {
@@ -276,12 +276,12 @@ export function extendTalkPaymentInitialize() {
 
         xhr.onreadystatechange = function () {
 
-            if (this.readyState == 4 && this.status == 200) {
+            if (this.readyState === 4 && this.status === 200) {
 
                 const response = JSON.parse(this.responseText)
 
 
-                if (response.success == true) {
+                if (response.success === true) {
 
                     walletBalance = parseFloat(response.data.available_balance_regular_format)
                     document.getElementById('upperBallance').textContent = walletBalance
@@ -289,7 +289,7 @@ export function extendTalkPaymentInitialize() {
 
                     const walletBalanceContainer = document.getElementsByClassName('wallet_balance_section')[0]
 
-                    if(parseFloat(response.data.available_balance_regular_format) == 0){
+                    if(parseFloat(response.data.available_balance_regular_format) === 0){
 
 
                         walletBalanceContainer.classList.add('dn')
@@ -541,7 +541,7 @@ function addCreditCardSubmit(stripe) {
 
                                 xhr.onreadystatechange = function () {
 
-                                    if (this.readyState == 4 && this.status == 200) {
+                                    if (this.readyState === 4 && this.status === 200) {
 
                                         const response = JSON.parse(this.responseText)
 
@@ -724,9 +724,14 @@ function getCardIcon(card_brand) {
 }
 
 export function initializeStripe() {
+    const stripe_key = document.getElementById('spck')?.value
+    if (!stripe_key) { // no publishable key (a server without Stripe): no card form, the wallet and PayPal still work
+        console.warn('Stripe is not configured: card payments are off')
+        return
+    }
+
     loadScript('https://js.stripe.com/v3/', function () {
 
-        const stripe_key = document.getElementById('spck').value
         const stripe = Stripe(stripe_key)
         const elements = stripe.elements()
 
@@ -816,11 +821,11 @@ bookingPayment()
                         const xhr = new XMLHttpRequest()
 
                         xhr.onreadystatechange = function () {
-                            if (this.readyState == 4 && this.status == 200) {
+                            if (this.readyState === 4 && this.status === 200) {
 
                                 const response = JSON.parse(this.responseText)
 
-                                if (response.depositeInWallet.success == true) {
+                                if (response.depositeInWallet.success === true) {
 
                                     if (Object.prototype.hasOwnProperty.call(response.depositeInWallet, 'data')) {
 
@@ -905,11 +910,11 @@ bookingPayment()
 
                         const xhr = new XMLHttpRequest()
                         xhr.onreadystatechange = function () {
-                            if (this.readyState == 4 && this.status == 200) {
+                            if (this.readyState === 4 && this.status === 200) {
 
                                 const response = JSON.parse(this.responseText)
 
-                                if (response.success == true) {
+                                if (response.success === true) {
 
                                     if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
 
@@ -1023,12 +1028,12 @@ bookingPayment()
                         const xhr = new XMLHttpRequest()
 
                         xhr.onreadystatechange = function () {
-                            if (this.readyState == 4 && this.status == 200) {
+                            if (this.readyState === 4 && this.status === 200) {
 
                                 const response = JSON.parse(this.responseText)
 
 
-                                if (response.depositeInWallet.success == true) {
+                                if (response.depositeInWallet.success === true) {
 
                                     if (Object.prototype.hasOwnProperty.call(response.depositeInWallet, 'data')) {
 
@@ -1118,7 +1123,7 @@ bookingPayment()
 
                         xhr.onreadystatechange = function () {
 
-                            if (this.readyState == 4 && this.status == 200) {
+                            if (this.readyState === 4 && this.status === 200) {
 
                                 const response = JSON.parse(this.response)
 
@@ -1261,11 +1266,11 @@ export function initializeBookingPayment() {
 
                     const xhr = new XMLHttpRequest()
                     xhr.onreadystatechange = function () {
-                        if (this.readyState == 4 && this.status == 200) {
+                        if (this.readyState === 4 && this.status === 200) {
 
                             const response = JSON.parse(this.responseText)
 
-                            if (response.success == true) {
+                            if (response.success === true) {
                                 if (Object.prototype.hasOwnProperty.call(response, 'data')) {
                                     if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
 
@@ -1399,7 +1404,7 @@ function selectDefaultCardHelper(e) {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
 
             if (response.success === true) {
@@ -1540,7 +1545,7 @@ function cardDelete() {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
             const response = JSON.parse(this.response)
 
             if (response.success === true) {

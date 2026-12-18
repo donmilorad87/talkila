@@ -85,7 +85,7 @@ function initVerification() {
             if (nameStatus.isOk && window.fileUpl) {
                 //submitVerification()
 
-                if(window.verificationSuccess != 2){
+                if(Number(window.verificationSuccess) !== 2){
                     window.verificationSuccess = 1
                 }
 

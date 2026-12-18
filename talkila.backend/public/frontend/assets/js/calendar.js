@@ -48,7 +48,7 @@ if (document.body.className !== "booking") {
     const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
     for (let i = 0; i < dates.length; i++) {
-        if (dates[i].dataset.date == splitter2[2]) {
+        if (String(splitter2[2]) === dates[i].dataset.date) {
             dates[i].classList.add('selected')
         }
     }
@@ -66,7 +66,7 @@ if (document.body.className !== "booking") {
         const dates = document.getElementById('calendar-body').getElementsByTagName('td')
 
         for (let i = 0; i < dates.length; i++) {
-            if (dates[i].dataset.date == deter[2]) {
+            if (String(deter[2]) === dates[i].dataset.date) {
                 dates[i].classList.add('selected')
             }
         }
@@ -478,7 +478,7 @@ function showCalendar(month, year) {
 
                 if (typeof bookingArray !== 'undefined') {
 
-                    bookingsCount = bookingArray[fullDate] != undefined ? '+' + bookingArray[fullDate] : '';
+                    bookingsCount = bookingArray[fullDate] != null ? '+' + bookingArray[fullDate] : '';
                 } else {
                     bookingsCount = ''
                 }
@@ -526,7 +526,7 @@ function showCalendar(month, year) {
                         cell.classList.add('pea')
                     }
                     cell.innerHTML = "<p class='dateNumber'>" + date + "</p> <p class='innerDate iDate" + date + "'>" + bookingsCount + "</p>";
-                    if (addZero(d.getMonth()) == addZero(month) && addZero(d.getDate()) == addZero(date)) {
+                    if (addZero(d.getMonth()) === addZero(month) && addZero(d.getDate()) === addZero(date)) {
                         cell.classList.add('today')
                     }
                 }
@@ -712,10 +712,10 @@ function cancelationReasonsAjax() {
 
                                 showLoading()
                                 xhttp.onreadystatechange = function () {
-                                    if (this.readyState == 1) {
+                                    if (this.readyState === 1) {
                                         document.getElementsByTagName('html')[0].style.cursor = 'progress'
                                     }
-                                    if (this.readyState == 4 && this.status == 200) {
+                                    if (this.readyState === 4 && this.status === 200) {
                                         document.getElementsByTagName('html')[0].style.cursor = 'default';
 
                                         const response = JSON.parse(xhttp.responseText)
@@ -770,7 +770,7 @@ function showAndCalculateHeight(x, y) {
         if (counterHeight.length > 0) {
             let h = 0
             for (let i = 0; i < counterHeight.length; i++) {
-                if (counterHeight[i].offsetHeight != 0) {
+                if (counterHeight[i].offsetHeight !== 0) {
                     h += counterHeight[i].offsetHeight + 32
                 }
 
@@ -816,10 +816,10 @@ function getBookingByDate(date) {
     const url = '/get-booking/' + date;
 
     xhttp.onreadystatechange = function () {
-        if (this.readyState == 1) {
+        if (this.readyState === 1) {
             document.getElementsByTagName('html')[0].style.cursor = 'progress'
         }
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
 
 
 
@@ -873,7 +873,7 @@ function getBookingByDate(date) {
                     if (window.innerWidth > 767) {
                         const bookingItems = document.getElementById('deskBookings').getElementsByClassName('selectBooking')
                         for (let i = 0; i < bookingItems.length; i++) {
-                            if (bookingItems[i].dataset.bookingId == selectId) {
+                            if (String(selectId) === bookingItems[i].dataset.bookingId) {
                                 bookingItems[i].style.border = '1px solid rgba(6,4,3,.6)'
                                 bookingItems[i].style.boxShadow = '0px 0px 30px rgba(0, 0, 0, .16)'
                                 bookingItems[i].scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
@@ -896,7 +896,7 @@ function getBookingByDate(date) {
                         const bookingItems = document.getElementById('mobileBookings')?.getElementsByClassName('selectBooking')
                         if(bookingItems){
                             for (let i = 0; i < bookingItems.length; i++) {
-                                if (bookingItems[i].dataset.bookingId == selectId) {
+                                if (String(selectId) === bookingItems[i].dataset.bookingId) {
                                     bookingItems[i].style.border = '1px solid rgba(6,4,3,.6)'
                                     bookingItems[i].style.boxShadow = '0px 0px 30px rgba(0, 0, 0, .16)'
                                     bookingItems[i].scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
@@ -1010,7 +1010,7 @@ function getSevenDays(x, a, b) {
         let bookingsCount
 
         if (typeof bookingArray !== 'undefined') {
-            bookingsCount = bookingArray[dayFrame.dataset.date] != undefined ? '+' + bookingArray[dayFrame.dataset.date] : '';
+            bookingsCount = bookingArray[dayFrame.dataset.date] != null ? '+' + bookingArray[dayFrame.dataset.date] : '';
         } else {
             bookingsCount = ''
         }
@@ -1171,7 +1171,7 @@ window.calculateUserAvailabilites = function () {
         for (let j = 0; j < buttons.length; j++) {
 
             for (let k = 0; k < array.length; k++) {
-                if (array[k] == buttons[j].textContent) {
+                if (String(array[k]) === buttons[j].textContent) {
                     if (buttons[j].parentElement.classList.contains('weekly-time')) {
                         document.getElementsByClassName('weekly-time')[0].insertBefore(groupFrame, buttons[j])
                     }

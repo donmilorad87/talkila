@@ -37,16 +37,16 @@ function ReconnectToRoom_Socket_Listen_Function(call) {
 function ClientCallActions_Socket_Listen_Function(call) {
     window.Echo.channel("user." + call.user_id).listen("ClientCallActions", function (data) {
         console.log(data, 'krrrr');
-        if (data.action_on == "video") {
-            if (data.action == "off") {
+        if (data.action_on === "video") {
+            if (data.action === "off") {
                 muteVideo(false)
-            } else if (data.action == "on") {
+            } else if (data.action === "on") {
                 unmuteVideo(false)
             }
-        } else if (data.action_on == "voice") {
-            if (data.action == "off") {
+        } else if (data.action_on === "voice") {
+            if (data.action === "off") {
                 mute(false)
-            } else if (data.action == "on") {
+            } else if (data.action === "on") {
                 unmute(false)
             }
         }
@@ -55,16 +55,16 @@ function ClientCallActions_Socket_Listen_Function(call) {
 
 function GlobalCallActions_Socket_Listen_Function(call) {
     window.Echo.channel("room." + call.socket_room_id).listen("GlobalCallActions", function (data) {
-        if (data.action_on == "video") {
-            if (data.action == "off") {
+        if (data.action_on === "video") {
+            if (data.action === "off") {
                 muteVideo(false)
-            } else if (data.action == "on") {
+            } else if (data.action === "on") {
                 unmuteVideo(false)
             }
-        } else if (data.action_on == "voice") {
-            if (data.action == "off") {
+        } else if (data.action_on === "voice") {
+            if (data.action === "off") {
                 mute(false)
-            } else if (data.action == "on") {
+            } else if (data.action === "on") {
                 unmute(false)
             }
         }
@@ -259,7 +259,7 @@ function SingleUserNotify_Socket_Listen_Function(call) {
 function SingleUserExtension_Socket_Listen_Function(call) {
     window.Echo.channel("user." + call.user_id).listen("SingleUserExtension", function (data) {
 
-        if (call.user_type == UserTypes.PROVIDER) {
+        if (Number(call.user_type) === UserTypes.PROVIDER) {
 
             //ovde dodajemo podatke za provajdera
             document.getElementsByClassName('studentImageSuccesifulExtended')[0].src = data.client_profile_picture
@@ -322,12 +322,12 @@ function CallActionRequest_Socket_Listen_Function(call, userObj) {
 
         if (data.user_id === userObj.id) {
 
-            if (call.user_type == UserTypes.CLIENT) {
+            if (Number(call.user_type) === UserTypes.CLIENT) {
 
                 addAudioMuteStudentIcon(data)
                 addMuteProfesorVideo(data)
                 addMuteStudentVideo(data)
-            } else if (call.user_type == UserTypes.PROVIDER) {
+            } else if (Number(call.user_type) === UserTypes.PROVIDER) {
                 addAudioMuteProfesorIcon(data)
                 addMuteProfesorVideo(data)
                 addMuteStudentVideo(data)
@@ -336,7 +336,7 @@ function CallActionRequest_Socket_Listen_Function(call, userObj) {
         } else {
 
 
-            if (call.user_type == UserTypes.CLIENT) {
+            if (Number(call.user_type) === UserTypes.CLIENT) {
 
                 if (data.user_id === professor) {
 
@@ -349,7 +349,7 @@ function CallActionRequest_Socket_Listen_Function(call, userObj) {
                     addMuteProfesorVideo(data)
                     addMuteStudentVideo(data)
                 }
-            } else if (call.user_type == UserTypes.PROVIDER) {
+            } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                 if (data.user_id !== professor) {
                     addAudioMuteStudentIcon(data)
@@ -371,7 +371,7 @@ function addMuteStudentVideo(data) {
     const videoBox = document.getElementsByClassName('videoBox')
     const participantVideoFrame = getParticipantVideoFrame(data.user_id)
     for (let i = 0; i < videoBox.length; i++) {
-        if (videoBox[i].dataset.id == data.user_id) {
+        if (String(data.user_id) === videoBox[i].dataset.id) {
             if (data.action === 'video') {
 
                 if (data.action_state === 'off') {
@@ -394,7 +394,7 @@ function addMuteStudentVideo(data) {
 
                     }, 310)
                     const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
-                    if (call.user_type == UserTypes.PROVIDER) {
+                    if (Number(call.user_type) === UserTypes.PROVIDER) {
 
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].dataset.video = '0'
                         if (window.isProffessor !== 1) {
@@ -427,7 +427,7 @@ function addMuteStudentVideo(data) {
                             participantVideoFrame.getElementsByClassName('turnOnVideo')[0].style.transform = 'scale(1)'
                         }, 320)
                     }, 310)
-                    if (call.user_type == UserTypes.PROVIDER) {
+                    if (Number(call.user_type) === UserTypes.PROVIDER) {
                         const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].dataset.video = '1'
                         const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonVideoMuted')[0].getElementsByTagName('span')
@@ -445,7 +445,7 @@ function addMuteStudentVideo(data) {
 
 function addMuteProfesorVideo(data) {
 
-    if (document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId == data.user_id) {
+    if (String(data.user_id) === document.getElementsByClassName('videoBoxProfesor')[0].dataset.userId) {
         if (data.action === 'video') {
 
             if (data.action_state === 'off') {
@@ -504,7 +504,7 @@ function addAudioMuteStudentIcon(data) {
     const videoBox = document.getElementsByClassName('videoBox')
     for (let i = 0; i < videoBox.length; i++) {
 
-        if (videoBox[i].dataset.id == data.user_id) {
+        if (String(data.user_id) === videoBox[i].dataset.id) {
 
             if (data.action === 'voice') {
                 if (data.action_state === 'off') {
@@ -517,7 +517,7 @@ function addAudioMuteStudentIcon(data) {
                     }
                     videoBox[i].append(muteAudioDiv)
 
-                    if (call.user_type == UserTypes.PROVIDER) {
+                    if (Number(call.user_type) === UserTypes.PROVIDER) {
                         const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonMuted')[0].dataset.muted = '1'
                         const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
@@ -537,7 +537,7 @@ function addAudioMuteStudentIcon(data) {
                     if (videoBox[i].getElementsByClassName('mutedMicrophoneStudent')[0]) {
                         videoBox[i].getElementsByClassName('mutedMicrophoneStudent')[0].remove()
                     }
-                    if (call.user_type == UserTypes.PROVIDER) {
+                    if (Number(call.user_type) === UserTypes.PROVIDER) {
                         const dropDownMenu = document.getElementsByClassName('dropdown-menu-field')[0]
                         dropDownMenu.getElementsByClassName('optionButtonMuted')[0].dataset.muted = '0'
                         const videoBoxOptionButtonSpans = dropDownMenu.getElementsByClassName('optionButtonMuted')[0].getElementsByTagName('span')
@@ -605,11 +605,11 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
 
         const client = others.filter(other => other.user_id === data.client_id)[0]
 
-        if (call.user_type == UserTypes.CLIENT) {
+        if (Number(call.user_type) === UserTypes.CLIENT) {
             if (document.getElementById('raise_hand_list')) {
                 const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
 
-                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
+                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)
 
                 if (checkIfItIsAllreadyRaised.length === 0) {
                     const listItem = document.createElement('li')
@@ -637,12 +637,12 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
 
             }
 
-        } else if (call.user_type == UserTypes.PROVIDER) {
+        } else if (Number(call.user_type) === UserTypes.PROVIDER) {
 
             if (document.getElementById('raise_hand_list')) {
                 const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
 
-                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)
+                const checkIfItIsAllreadyRaised = Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)
 
                 if (checkIfItIsAllreadyRaised.length === 0) {
                     const listItem = document.createElement('li')
@@ -733,7 +733,7 @@ function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
         const provider = others.filter(other => other.user_id === call.provider_id)[0]
         const client = others.filter(other => other.user_id === data.client_id)[0]
         const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
-        Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)[0].remove()
+        Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)[0].remove()
 
         Toastify({
             text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + provider.name_of_user + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_ACCEPT_CLIENT_RASING_HAND', { username: client.name_of_user }) + '</p></div>',
@@ -780,7 +780,7 @@ function SupplierRejectRaisedHand_Socket_Listen_Function(call, others) {
         const provider = others.filter(other => other.user_id === call.provider_id)[0]
         const client = others.filter(other => other.user_id === data.client_id)[0]
         const orderedList = document.getElementById('raise_hand_list').getElementsByTagName('ol')[0]
-        Array.from(orderedList.getElementsByTagName('li')).filter(li => li.dataset.userId == data.client_id)[0].remove()
+        Array.from(orderedList.getElementsByTagName('li')).filter(li => String(data.client_id) === li.dataset.userId)[0].remove()
 
         Toastify({
             text: '<div class="fr"><h5 class="fl cw p0m0 w-100">' + provider.name_of_user + '</h5><p class="fl cw p0m0">' + getPoTranslate('HAS_REJECT_CLIENT_RASING_HAND', { username: client.name_of_user }) + '</p></div>',

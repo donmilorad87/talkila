@@ -781,7 +781,7 @@ function submitAccountDetails() {
 
     xhr.onreadystatechange = function () {
 
-        if (this.readyState == 4 && this.status == 200) {
+        if (this.readyState === 4 && this.status === 200) {
 
             const response = JSON.parse(this.response)
 
@@ -824,7 +824,7 @@ function submitAccountDetails() {
 
 
             hideLoading()
-        } else if (this.readyState == 4 && this.status != 200) {
+        } else if (this.readyState === 4 && this.status !== 200) {
 
 
             const response = JSON.parse(this.response)
