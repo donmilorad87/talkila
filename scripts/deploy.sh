@@ -75,7 +75,7 @@ remote "
 	$PHP_BIN artisan migrate --force
 	$PHP_BIN artisan db:seed --class=LegalSeeder --force # GDPR policies (/legal/*): publishes only a document that does not exist yet
 	test -f storage/oauth-private.key || $PHP_BIN artisan passport:keys # API token signing keys, once (storage/ is never uploaded)
-	$PHP_BIN artisan storage:link || echo '::warning title=storage:link failed::public/storage is not linked; uploaded files under storage/app/public will 404'
+	[ -e public/storage ] || ln -s ../storage/app/public public/storage # not artisan storage:link: Hostinger disables PHP symlink()/exec()
 	$PHP_BIN artisan config:cache
 	$PHP_BIN artisan view:cache
 "
