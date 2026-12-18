@@ -78,10 +78,10 @@ jobs:
           if [ "${#files[@]}" -eq 0 ]; then echo "No unit tests in: $TEST_GROUPS"; exit 0; fi
           node --test "${files[@]}"
 
-      # Pint comes from composer.lock; the runner's own PHP and Composer only need to unpack it (no app autoload).
+      # Pint comes from composer.lock; the runner's own PHP and Composer only need to unpack it (no app scripts run).
       - name: Install PHP dev tools (Pint)
         working-directory: talkila.backend
-        run: composer install --no-interaction --no-progress --no-scripts --no-autoloader --ignore-platform-reqs
+        run: composer install --no-interaction --no-progress --no-scripts --ignore-platform-reqs
 
       # Report-only for now: findings are listed in the summary but never fail the build.
       # To make lint blocking later, remove `continue-on-error` from the step below.
