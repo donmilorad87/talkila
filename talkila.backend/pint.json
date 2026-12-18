@@ -2,5 +2,8 @@
   "preset": "laravel",
   "notPath": [
     "database/seeders/StaticProfessionsTableSeeder.php"
+  ],
+  "exclude": [
+    "public/ckeditor"
   ]
 }
