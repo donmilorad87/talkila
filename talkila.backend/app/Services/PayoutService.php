@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Exceptions\PayoutRefused;
 use App\Mail\PayoutDestinationChanged;
+use App\Models\AuditLog;
 use App\Models\Booking;
 use App\Models\Payout;
 use App\Models\PayoutLedgerEntry;
@@ -118,25 +119,46 @@ class PayoutService
         });
     }
 
-    /** Closes a sent request: paid, or failed with the money back on the balance. Idempotent. */
-    public function settle(PayoutRequest $request, string $status, string $reason): bool
+    /**
+     * Closes a sent request: paid, or failed with the money back on the balance. Idempotent. With an admin (card #15) it
+     * is a manual resolution after checking PayPal: only for a request no longer sent automatically, audited, no money sent.
+     */
+    public function settle(PayoutRequest $request, string $status, string $reason, ?User $admin = null): bool
     {
         assert(in_array($status, [PayoutRequest::STATUS['paid'], PayoutRequest::STATUS['failed']], true));
+        assert($reason !== '');
 
-        return DB::transaction(function () use ($request, $status, $reason) {
+        return DB::transaction(function () use ($request, $status, $reason, $admin) {
             $this->lock((int) $request->user_id);
             $locked = PayoutRequest::query()->lockForUpdate()->findOrFail($request->id);
             if ($locked->status !== PayoutRequest::STATUS['processing']) {
                 return false;
             }
+            if ($admin !== null && ! $this->resolvable($locked)) {
+                return false;
+            }
+            $reason = Str::limit($admin === null ? $reason : "Marked {$status} by admin #{$admin->id}: {$reason}", 490);
             $locked->forceFill(['status' => $status, 'processed_at' => now(),
-                'failure_reason' => $status === 'failed' ? Str::limit($reason, 490) : null])->save();
+                'failure_reason' => $status === 'failed' ? $reason : null])->save();
             $this->record((int) $locked->user_id, $status === 'paid' ? 'payout_paid' : 'payout_failed',
-                $status === 'paid' ? 0 : $locked->amount_cents, ['payout_request_id' => $locked->id, 'reason' => Str::limit($reason, 490)]);
+                $status === 'paid' ? 0 : $locked->amount_cents, ['payout_request_id' => $locked->id, 'reason' => $reason, 'actor_id' => $admin?->id]);
+            if ($admin !== null) {
+                AuditLog::create(['description' => "payout_marked_{$status}", 'subject_id' => $locked->id, 'subject_type' => PayoutRequest::class,
+                    'user_id' => $admin->id, 'host' => request()->ip(), 'properties' => ['status' => $status, 'reason' => $reason,
+                        'amount_cents' => $locked->amount_cents, 'attempts' => $locked->attempts, 'gateway_reference' => $locked->gateway_reference]]);
+            }
             $request->setRawAttributes($locked->getAttributes());
 
             return true;
         });
+    }
+
+    /** No automatic send or resend can still be running: sent (only polled), or out of attempts and untouched for 10 minutes. */
+    private function resolvable(PayoutRequest $request): bool
+    {
+        $noMoreResends = $request->gateway_reference !== null || $request->attempts >= PayoutProcessor::MAX_ATTEMPTS;
+
+        return $noMoreResends && $request->updated_at->lte(now()->subMinutes(PayoutProcessor::RESEND_AFTER_MINUTES));
     }
 
     /** Saves a new PayPal destination (the caller checked the password); payouts wait HOLD_HOURS and the teacher is mailed. */

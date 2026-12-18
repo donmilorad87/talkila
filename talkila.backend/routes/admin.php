@@ -225,6 +225,7 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     // Teacher payout requests: sent automatically; admins see them and may retry one stuck in progress
     Route::get('payout-requests', [PayoutRequestsController::class, 'index'])->name('payout-requests.index');
     Route::post('payout-requests/{payoutRequest}/retry', [PayoutRequestsController::class, 'retry'])->name('payout-requests.retry');
+    Route::post('payout-requests/{payoutRequest}/resolve', [PayoutRequestsController::class, 'resolve'])->middleware('throttle:30,1,payout-resolve')->name('payout-requests.resolve');
 
     // Feedback
     Route::delete('feedback/destroy', [FeedbackController::class, 'massDestroy'])->name('feedback.massDestroy');

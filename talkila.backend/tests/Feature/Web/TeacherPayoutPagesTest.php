@@ -6,6 +6,7 @@ namespace Tests\Feature\Web;
 
 use App\Http\Middleware\VerifyCsrfToken;
 use App\Mail\PayoutDestinationChanged;
+use App\Mail\PayoutFailed;
 use App\Models\Booking;
 use App\Models\Payout;
 use App\Models\PayoutLedgerEntry;
@@ -13,6 +14,7 @@ use App\Models\PayoutRequest;
 use App\Models\ProfilPayoutMethod;
 use App\Models\RefundRequest;
 use App\Models\User;
+use App\Services\PayoutProcessor;
 use App\Services\PayoutService;
 use Database\Seeders\PermissionRoleTableSeeder;
 use Database\Seeders\PermissionsTableSeeder;
@@ -21,6 +23,7 @@ use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
@@ -199,6 +202,88 @@ class TeacherPayoutPagesTest extends TestCase
         $this->actingAs($this->teacher)->post("/payout-requests/{$request->id}/retry")->assertStatus(302);
         $this->actingAs($admin)->post("/payout-requests/{$request->id}/retry")->assertSessionHas('error');
         $this->assertSame('pending', $request->fresh()->status);
+    }
+
+    /** A payout stuck after the last automatic attempt (outcome unknown), untouched for 11 minutes. */
+    private function stuckPayout(): PayoutRequest
+    {
+        $this->earn($this->teacher);
+        $request = app(PayoutService::class)->request($this->teacher, 2400);
+        $request->forceFill(['status' => 'processing', 'attempts' => PayoutProcessor::MAX_ATTEMPTS])->save();
+        $this->travel(11)->minutes();
+
+        return $request;
+    }
+
+    /** Card #15: after checking PayPal an admin closes a stuck payout; reason required, ledger + audit entry, no money sent. */
+    public function test_an_admin_marks_a_stuck_payout_failed_and_the_money_goes_back(): void
+    {
+        Http::fake();
+        $request = $this->stuckPayout();
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->post("/payout-requests/{$request->id}/resolve", ['status' => 'failed',
+            'reason' => 'PayPal shows no batch for this payout'])->assertSessionHasNoErrors()->assertSessionHas('success');
+
+        $this->assertSame('failed', $request->fresh()->status);
+        $last = PayoutLedgerEntry::query()->latest('id')->first();
+        $this->assertSame(['payout_failed', 2400, $admin->id], [$last->event, $last->amount_cents, $last->actor_id]);
+        $this->assertStringContainsString('PayPal shows no batch for this payout', $last->reason);
+        $this->assertSame(2400, app(PayoutService::class)->balance($this->teacher)['available']);
+        $audit = DB::table('audit_logs')->where('description', 'payout_marked_failed')->sole();
+        $this->assertSame([$admin->id, $request->id, PayoutRequest::class], [(int) $audit->user_id, (int) $audit->subject_id, $audit->subject_type]);
+        $this->assertStringContainsString('PayPal shows no batch for this payout', $audit->properties);
+        Mail::assertQueued(PayoutFailed::class, fn (PayoutFailed $mail) => $mail->hasTo('teacher@example.com'));
+        Http::assertNothingSent();
+    }
+
+    public function test_an_admin_marks_a_stuck_payout_paid_without_sending_money(): void
+    {
+        Http::fake();
+        $request = $this->stuckPayout();
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->get('/payout-requests')->assertOk()->assertSee(route('admin.payout-requests.resolve', $request->id), false);
+        $this->actingAs($admin)->post("/payout-requests/{$request->id}/resolve", ['status' => 'paid',
+            'reason' => 'PayPal batch found, transfer completed'])->assertSessionHas('success');
+        $this->actingAs($admin)->get('/payout-requests')->assertOk()->assertSee(__('Payout marked as :status.', ['status' => __('Paid')]))
+            ->assertDontSee(route('admin.payout-requests.resolve', $request->id), false);
+
+        $this->assertSame('paid', $request->fresh()->status);
+        $last = PayoutLedgerEntry::query()->latest('id')->first();
+        $this->assertSame(['payout_paid', 0, $admin->id], [$last->event, $last->amount_cents, $last->actor_id]);
+        $this->assertSame(0, app(PayoutService::class)->balance($this->teacher)['available']);
+        $this->assertSame(1, DB::table('audit_logs')->where('description', 'payout_marked_paid')->count());
+        Mail::assertNotQueued(PayoutFailed::class);
+        Http::assertNothingSent();
+    }
+
+    public function test_resolving_needs_an_admin_a_reason_and_a_payout_no_longer_sent_automatically(): void
+    {
+        Http::fake();
+        $request = $this->stuckPayout();
+        $admin = $this->makeUser('admin', 'Admin');
+        $resolve = fn (User $user, array $data) => $this->actingAs($user)->post("/payout-requests/{$request->id}/resolve", $data);
+
+        $resolve($this->teacher, ['status' => 'failed', 'reason' => 'I want my money back'])->assertStatus(302)->assertSessionMissing('success');
+        $resolve($admin, ['status' => 'failed'])->assertSessionHasErrors('reason');
+        $resolve($admin, ['status' => 'failed', 'reason' => 'short'])->assertSessionHasErrors('reason');
+        $resolve($admin, ['status' => 'pending', 'reason' => 'Checked PayPal twice'])->assertSessionHasErrors('status');
+        $request->forceFill(['attempts' => PayoutProcessor::MAX_ATTEMPTS - 1])->save(); // automatic resends still running
+        $this->travel(11)->minutes();
+        $resolve($admin, ['status' => 'failed', 'reason' => 'Checked PayPal twice'])->assertSessionHas('error');
+        $request->forceFill(['attempts' => PayoutProcessor::MAX_ATTEMPTS])->save(); // just touched: a send may be in flight
+        $resolve($admin, ['status' => 'failed', 'reason' => 'Checked PayPal twice'])->assertSessionHas('error');
+
+        $this->assertSame('processing', $request->fresh()->status);
+        $this->assertSame(0, DB::table('audit_logs')->where('description', 'like', 'payout_marked_%')->count());
+        $this->assertSame('payout_requested', PayoutLedgerEntry::query()->latest('id')->value('event'));
+
+        $this->travel(11)->minutes();
+        $resolve($admin, ['status' => 'paid', 'reason' => 'Checked PayPal twice'])->assertSessionHas('success');
+        $resolve($admin, ['status' => 'failed', 'reason' => 'Checked PayPal twice'])->assertSessionHas('error'); // closed once only
+        $this->assertSame(1, PayoutLedgerEntry::query()->where('event', 'payout_paid')->count());
+        Http::assertNothingSent();
     }
 
     public function test_the_refund_queue_warns_when_the_teacher_was_already_paid(): void

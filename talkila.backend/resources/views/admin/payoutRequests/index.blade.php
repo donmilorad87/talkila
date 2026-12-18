@@ -1,6 +1,9 @@
 @extends('layout.mainlayout')
 @section('content')
 <h5 class="card-title">{{ __('Payout requests') }}</h5>
+@if (session('success'))<div class="alert alert-success" role="status">{{ session('success') }}</div>@endif
+@if (session('error'))<div class="alert alert-danger" role="alert">{{ session('error') }}</div>@endif
+@if ($errors->any())<div class="alert alert-danger" role="alert">{{ implode(' ', $errors->all()) }}</div>@endif
 
 <div class="row">
     <div class="col-xl-12">
@@ -43,6 +46,23 @@
                                             @csrf
                                             <button type="submit" class="btn btn-warning btn-sm">{{ __('Retry') }}</button>
                                         </form>
+                                        @if ($payout->gateway_reference !== null || $payout->attempts >= $maxAttempts)
+                                            <details class="mt-2">
+                                                <summary>{{ __('Resolve by hand') }}</summary>
+                                                <form method="POST" action="{{ route('admin.payout-requests.resolve', $payout->id) }}">
+                                                    @csrf
+                                                    <p><small>{{ __('Check this payout in PayPal first. Nothing is sent: marking it failed puts the amount back on the teacher\'s balance, marking it paid closes it.') }}</small></p>
+                                                    <label for="resolve-status-{{ $payout->id }}">{{ __('Status') }}</label>
+                                                    <select id="resolve-status-{{ $payout->id }}" name="status" class="form-control form-control-sm" required>
+                                                        <option value="paid">{{ __('Mark paid') }}</option>
+                                                        <option value="failed">{{ __('Mark failed') }}</option>
+                                                    </select>
+                                                    <label for="resolve-reason-{{ $payout->id }}">{{ __('Reason (what you checked in PayPal)') }}</label>
+                                                    <textarea id="resolve-reason-{{ $payout->id }}" name="reason" class="form-control form-control-sm" required minlength="10" maxlength="400" rows="2"></textarea>
+                                                    <button type="submit" class="btn btn-danger btn-sm mt-1">{{ __('Resolve') }}</button>
+                                                </form>
+                                            </details>
+                                        @endif
                                     @endif
                                 </td>
                             </tr>

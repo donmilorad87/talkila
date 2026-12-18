@@ -28,13 +28,16 @@ class PayoutProcessor
     /** Automatic resends of a request whose outcome stayed unknown; then it waits for an admin retry. */
     const MAX_ATTEMPTS = 5;
 
+    /** A request in progress without an answer is resent after this many minutes (an in-flight send is never raced). */
+    const RESEND_AFTER_MINUTES = 10;
+
     public function __construct(private PayoutService $payouts, private PayPalPayouts $paypal) {}
 
     public function run(): void
     {
         $toSend = PayoutRequest::query()->where('status', PayoutRequest::STATUS['pending'])
             ->orWhere(fn ($query) => $query->where('status', PayoutRequest::STATUS['processing'])->whereNull('gateway_reference')
-                ->where('attempts', '<', self::MAX_ATTEMPTS)->where('updated_at', '<', now()->subMinutes(10)))
+                ->where('attempts', '<', self::MAX_ATTEMPTS)->where('updated_at', '<', now()->subMinutes(self::RESEND_AFTER_MINUTES)))
             ->orderBy('id')->limit(self::PER_RUN)->get();
         foreach ($toSend as $request) {
             $this->send($request);
@@ -54,6 +57,19 @@ class PayoutProcessor
             throw new PayoutRefused(__('Only a payout in progress can be retried.'));
         }
         $request->isStuck() ? $this->send($request) : $this->poll($request);
+    }
+
+    /** Admin resolution after checking PayPal (card #15): never sends money; a failed one goes back to the balance and is mailed. */
+    public function resolve(PayoutRequest $request, User $admin, string $status, string $reason): void
+    {
+        if (! $this->payouts->settle($request, $status, $reason, $admin)) {
+            throw new PayoutRefused(__('Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.',
+                ['minutes' => self::RESEND_AFTER_MINUTES]));
+        }
+        Log::warning('Payout resolved by admin', ['payout_request' => $request->id, 'admin' => $admin->id, 'status' => $status]);
+        if ($status === PayoutRequest::STATUS['failed']) {
+            $this->mailFailed($request);
+        }
     }
 
     private function send(PayoutRequest $request): void
@@ -121,9 +137,13 @@ class PayoutProcessor
 
     private function fail(PayoutRequest $request, string $reason): void
     {
-        if (! $this->payouts->settle($request, PayoutRequest::STATUS['failed'], $reason)) {
-            return;
+        if ($this->payouts->settle($request, PayoutRequest::STATUS['failed'], $reason)) {
+            $this->mailFailed($request);
         }
+    }
+
+    private function mailFailed(PayoutRequest $request): void
+    {
         $teacher = User::withTrashed()->findOrFail($request->user_id);
         Mail::to($teacher->email)->queue(new PayoutFailed($teacher->last_language, $request->amount()));
     }
