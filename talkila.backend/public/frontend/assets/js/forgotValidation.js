@@ -14,7 +14,7 @@ function initForgotValidation() {
         emailInput.addEventListener("keyup", emailHandler)
         submitButton.addEventListener("click", handleSubmit)
 
-        function emailHandler(strict) {
+        function emailHandler() {
             const check = emailCheck(emailInput.value)
             emailStatus = check
             if (check.isOk) {

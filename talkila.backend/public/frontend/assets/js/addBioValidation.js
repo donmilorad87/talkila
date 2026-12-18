@@ -91,8 +91,6 @@ function initAddBioForm() {
                                     document.getElementsByClassName('profile-bio--editable')[0].textContent = formData.addBio.length > 19 ? formData.addBio.substring(0,20) + '...' : formData.addBio
                                 }
                             }
-                        }else{
-
                         }
                         toastify(response.message)
 

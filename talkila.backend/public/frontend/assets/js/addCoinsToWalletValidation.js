@@ -2,14 +2,12 @@ function initAddCoinsValidation() {
 
     const postStatus = {}
     const postData = {}
-
+    const coins = document.getElementById('coins')
 
     if (document.getElementById("addCoinsToWalletForm")) {
         const saveBtn = document.getElementById("add_coins")
 
         saveBtn.addEventListener("click", handleSubmitCoinsAdd)
-
-        const coins = document.getElementById('coins')
 
         coins.addEventListener("input", coinsHandler)
 
@@ -56,9 +54,7 @@ function initAddCoinsValidation() {
                     }
 
                 }
-            } else if (document.body.className === 'book_slot_payment' || document.body.className === 'video_conference') {
-
-            } else {
+            } else if (document.body.className !== 'book_slot_payment' && document.body.className !== 'video_conference') {
                 openPopup('addCoinsPaymentPopUpPartial')
             }
 

@@ -81,8 +81,6 @@ function initFullNameValidation() {
                 name: nameStatus
             }
 
-            const token  = '';
-
             if (nameStatus.isOk) {
                 //this is where ajax call should be made
 

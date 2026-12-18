@@ -18,7 +18,6 @@ function getPermisionsPopupLogics() {
     }
 
     let hasMicrophone = false;
-    let hasSpeakers = false;
     let hasWebcam = false;
 
     let isMicrophoneAlreadyCaptured = false;
@@ -100,10 +99,6 @@ function getPermisionsPopupLogics() {
 
                 if (device.kind === 'audioinput') {
                     hasMicrophone = true;
-                }
-
-                if (device.kind === 'audiooutput') {
-                    hasSpeakers = true;
                 }
 
                 if (device.kind === 'videoinput') {

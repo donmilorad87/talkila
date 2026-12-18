@@ -8,27 +8,27 @@ function pasteCode(pastedData) {
 
 
         if (pastedString[0]) {
-            first.value = pastedString[0]
+            document.getElementById('first').value = pastedString[0]
         }
 
         if (pastedString[1]) {
-            seccond.value = pastedString[1]
+            document.getElementById('seccond').value = pastedString[1]
         }
 
         if (pastedString[2]) {
-            third.value = pastedString[2]
+            document.getElementById('third').value = pastedString[2]
         }
 
         if (pastedString[3]) {
-            fourth.value = pastedString[3]
+            document.getElementById('fourth').value = pastedString[3]
         }
 
         if (pastedString[4]) {
-            fifth.value = pastedString[4]
+            document.getElementById('fifth').value = pastedString[4]
         }
 
         if (pastedString[5]) {
-            sixth.value = pastedString[5]
+            document.getElementById('sixth').value = pastedString[5]
         }
 
 
@@ -56,15 +56,14 @@ function initJtc2Step2Validators() {
 
 
         function handlePaste(e) {
-            let clipboardData, pastedData;
 
             // Stop data actually being pasted into div
 
             e.preventDefault()
 
             // Get pasted data via clipboard API
-            clipboardData = e.clipboardData || window.clipboardData;
-            pastedData = clipboardData.getData('Text');
+            const clipboardData = e.clipboardData || window.clipboardData;
+            const pastedData = clipboardData.getData('Text');
 
             // Do whatever with pasteddata
             if(pastedData.length >= 6){

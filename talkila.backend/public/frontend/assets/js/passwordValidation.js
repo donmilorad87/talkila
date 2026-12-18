@@ -13,13 +13,10 @@ function initPasswordValidation() {
 
 
         const passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
-        const passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
         const newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        const newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
         const confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        const confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
 
 
@@ -29,7 +26,7 @@ function initPasswordValidation() {
 
         submitButton.addEventListener("click", handleSubmit)
 
-        function passwordHandler(e) {
+        function passwordHandler() {
 
             countLabelDriver({ el: passwordInput, min: 8, max: 50 })
 
@@ -61,7 +58,7 @@ function initPasswordValidation() {
             passwordWarn.textContent = removeCommaFromValidationWarning(passwordWarn.textContent)
 
         }
-        function newPasswordHandler(e) {
+        function newPasswordHandler() {
 
             countLabelDriver({ el: newPasswordInput, min: 8, max: 50 })
 
@@ -107,7 +104,7 @@ function initPasswordValidation() {
 
         }
 
-        function confirmNewPasswordHandler(e) {
+        function confirmNewPasswordHandler() {
 
             countLabelDriver({ el: confirmNewPasswordInput, min: 8, max: 50 })
 
@@ -214,9 +211,7 @@ function initPasswordValidation() {
     function setPasswordWarn(passwordInput,check){
 
           for (let i = 0; i < Object.keys(check).length; i++) {
-                    if(Object.keys(check)[i] === 'isOk'){
-
-                    }else{
+                    if(Object.keys(check)[i] !== 'isOk'){
                         if(Object.values(check)[i].isOk){
 
                             createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'green', check, i)

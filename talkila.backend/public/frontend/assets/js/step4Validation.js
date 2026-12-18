@@ -107,7 +107,6 @@ function initStep4Validation() {
         }
         function calculateHeight(){
             const firstHeighter = document.getElementsByClassName('mobileStep4Form')[0].getElementsByClassName('grid-x')[0].offsetHeight
-            const secondHeighter = document.getElementsByClassName('bankTansferStuff')[0].getElementsByClassName('bankTansferStuffInner')[0].offsetHeight
             document.getElementsByClassName('mobileStep4Form')[0].style.height = firstHeighter + 'px'
             document.getElementsByClassName('bankTansferStuff')[0].style.height =  '253px'
             document.getElementsByClassName('bankTansferStuff')[0].style.maxHeight = '253px'

@@ -13,7 +13,7 @@ function initStep5Validation() {
             postData['accountingId'] = form['accountingId'].value;
         }
 
-        let name, address, city, zipCode, vatId, vatCheckbox,country,taxPercentage
+        let name, address, city, zipCode, vatId, vatCheckbox,country
 
         if(document.getElementById('clientForma').value === 'kormorana'){
 
@@ -262,7 +262,7 @@ function initStep5Validation() {
 
         }
 
-        function handleSubmit(e) {
+        function handleSubmit() {
 
             if(document.getElementById('clientForma').value === 'kormorana'){
                 countryHandler()

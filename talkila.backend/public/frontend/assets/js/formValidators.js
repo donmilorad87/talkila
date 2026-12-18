@@ -69,7 +69,7 @@ function checkLength2(value, min, max) {
 function usernameCheck2(value) {
 
     const nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
-    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
+    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=[\]{};':"\\|,.<>/?~]).*$/
     const numberFormat = /^(?=.*[0-9]).*$/
 
     return {
@@ -98,8 +98,7 @@ function usernameCheck(value, target) {
     const step1username = document.getElementsByClassName("step1username")
 
     const nameFormat = /^(?=^[^_\n][A-Za-z0-9_]+$)\w{4,50}$/;
-    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=\[\]{};':"\\|,.<>\/?~]).*$/
-    const numberFormat = /^(?=.*[0-9]).*$/
+    const symbolFormat = /(?=.*[`!@#$%^&*()\-+=[\]{};':"\\|,.<>/?~]).*$/
 
     if (value.match(nameFormat)) {
 
@@ -110,10 +109,6 @@ function usernameCheck(value, target) {
 
         step1username[0].innerHTML = value
         step1username[0].style.color = '#a6acb7'
-
-        const postData = {
-            username: value
-        }
 
         showLoading()
 
@@ -161,7 +156,7 @@ function usernameCheck(value, target) {
                         if (document.getElementById('suggestedUsernamesMesage')?.parentElement) {
                             document.getElementById('suggestedUsernamesMesage').parentElement.classList.remove('dn')
                         }
-                        if (response.hasOwnProperty('data')) {
+                        if (Object.prototype.hasOwnProperty.call(response, 'data')) {
 
                             window.usernameStatus = {
                                 isOk: false,
@@ -227,7 +222,7 @@ function usernameCheck(value, target) {
                             inputSuggestedHelper(false, false)
 
 
-                            if (response.hasOwnProperty('data')) {
+                            if (Object.prototype.hasOwnProperty.call(response, 'data')) {
 
                                 window.usernameStatus = {
                                     isOk: false,
@@ -270,7 +265,7 @@ function usernameCheck(value, target) {
                             inputSuggestedHelper(false, false)
 
 
-                            if (response.hasOwnProperty('data')) {
+                            if (Object.prototype.hasOwnProperty.call(response, 'data')) {
 
                                 window.usernameStatus = {
                                     isOk: false,
@@ -353,7 +348,7 @@ function usernameCheck(value, target) {
             }
             checkUsernameHelper(window.usernameStatus, usernameInput, usernamePreview, step1username, usernameSvg, usernameWarn)
             return window.usernameStatus
-        } catch (err) {
+        } catch {
             window.usernameStatus = {
                 isOk: false,
                 hasSymbol: value.match(symbolFormat) ? true : false,
@@ -478,12 +473,10 @@ function checkUsernameHelper(check, usernameInput, usernamePreview, step1usernam
 
 function nameCheck(value) {
 
-    const canSplit = value.indexOf(" ") >= 0
-
     const filter = {
         /* hasName: value.length > 1 ? true : false,
         hasSurname: canSplit && value.split(" ")[1].length > 0 ? true : false,
-        hasSymbol: value.match(/(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/) ? true : false,
+        hasSymbol: value.match(/(?=.*[`!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]).*$/) ? true : false,
         hasNumber: value.match(/^(?=.*[0-9]).*$/) ? true : false, */
         lengthLimit: value.length >= 2 && value.length <= 100 ? false : true
     }
@@ -536,7 +529,7 @@ function emailCheck(value) {
                 hasAfterDot: value.split("@")[1].split(".")[1] ? true : false
             }
 
-        } catch (err) {
+        } catch {
             return {
                 isOk: false,
                 hasBeforeAt: value.length > 0 ? true : false,
@@ -550,7 +543,7 @@ function emailCheck(value) {
 }
 
 function passwordCheck(value) {
-    const passwordFormat = /^(?=.{8,})(?=.*[a-z])(?=.*[0-9])(?=.*[A-Z])(?=.*[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/;
+    const passwordFormat = /^(?=.{8,})(?=.*[a-z])(?=.*[0-9])(?=.*[A-Z])(?=.*[ `!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]).*$/;
     if (value.match(passwordFormat) && value.length < 50) {
         return {
             isOk: true
@@ -571,7 +564,7 @@ function passwordCheck(value) {
                 }),
             },
             hasSymbol: {
-                isOk: value.match(/^(?=.*[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]).*$/) ? true : false,
+                isOk: value.match(/^(?=.*[ `!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~]).*$/) ? true : false,
                 translate: translate.oneSymbol
             },
             hasNumber: {
@@ -610,7 +603,7 @@ function createValidationElements(passwordValidationFieldsContainer, type, objec
 
 
 function countLabelDriver(params) {
-    params.el.value = params.el.value.trim() === '' ? params.el.value = '' : params.el.value = params.el.value
+    if (params.el.value.trim() === '') params.el.value = ''
     const counter = params.el.parentElement.getElementsByClassName("count-label")[0]
     counter.classList.remove('dn')
     counter.innerText = "(" + params.el.value.length + "/" + params.max + ")"
@@ -779,8 +772,6 @@ function inputDriver(params, tr) {
 
         if (params.svg) {
             verifiedSvg.classList.add("active")
-        } else {
-
         }
 
         if (defaultWarn) {

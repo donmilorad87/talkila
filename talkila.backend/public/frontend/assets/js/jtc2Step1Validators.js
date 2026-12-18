@@ -22,20 +22,13 @@ function initJtc2Step1Validators() {
         const nameInput = document.getElementsByClassName("name-input")
         const usernameInput = document.getElementById('desktopUsername')
 
-        const countLabel = document.getElementsByClassName("count-label")
 
         const nameWarn = document.getElementsByClassName("name-warn")
-        const usernameWarn = document.getElementsByClassName("username-warn")
 
         const nameSvg = document.getElementsByClassName("verified-name-svg")
-        const usernameSvg = document.getElementsByClassName("verified-username-svg")
 
-        const usernamePreview = document.getElementsByClassName("username-preview")
 
-        const step1name = document.getElementsByClassName("step1name")
-        const step1username = document.getElementsByClassName("step1username")
 
-        const submitButton = document.getElementsByClassName("submit-button")
         let debounceTimer
 
 
@@ -101,7 +94,7 @@ function initJtc2Step1Validators() {
         }
 
 
-        const updateDebounceValue = (array) => {
+        const updateDebounceValue = () => {
 
             usernameCheck(arrere[0], arrere[1])
 
@@ -122,7 +115,7 @@ function initJtc2Step1Validators() {
 
 
             } catch (error) {
-
+                console.error('jtc2Step1: cannot listen to #fullNameS', error)
             }
         }
 
@@ -230,38 +223,36 @@ function initJtc2Step1Validators() {
         document.getElementById("submitCreateProfileJtc2").addEventListener("click", handleSubmit)
 
 
+        const emailInput = jtc2Step1Form["emails"]
         if (!loggedIn) {
-
-            const emailInput = jtc2Step1Form["emails"]
-
             emailInput.addEventListener("input", emailHandler)
+        }
 
-            function emailHandler() {
-                const check = emailCheck(emailInput.value)
-                const emailWarn = emailInput.parentElement.getElementsByClassName('email-warn')[0]
-                const emailSvg = emailInput.parentElement.getElementsByClassName('verified-email-svg')[0]
-                const inputLabel = emailInput.parentElement.getElementsByClassName('input-label')[0]
-                emailStatus = check
-                if (check.isOk) {
-                    window.emailer = true
-                    emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
+        function emailHandler() {
+            const check = emailCheck(emailInput.value)
+            const emailWarn = emailInput.parentElement.getElementsByClassName('email-warn')[0]
+            const emailSvg = emailInput.parentElement.getElementsByClassName('verified-email-svg')[0]
+            const inputLabel = emailInput.parentElement.getElementsByClassName('input-label')[0]
+            emailStatus = check
+            if (check.isOk) {
+                window.emailer = true
+                emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
 
-                    emailInput.classList.remove("error")
-                    emailInput.classList.add("ok")
-                    emailSvg.classList.add("active")
-                    emailWarn.classList.remove("active")
-                    inputLabel.style.color = 'rgb(29, 41, 63)'
+                emailInput.classList.remove("error")
+                emailInput.classList.add("ok")
+                emailSvg.classList.add("active")
+                emailWarn.classList.remove("active")
+                inputLabel.style.color = 'rgb(29, 41, 63)'
 
 
-                } else {
-                    window.emailer = false
-                    emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#FD2A18'
-                    emailInput.classList.add("error")
-                    emailInput.classList.remove("ok")
-                    emailSvg.classList.remove("active")
-                    emailWarn.classList.add("active")
-                    inputLabel.style.color = 'rgb(253, 42, 24)'
-                }
+            } else {
+                window.emailer = false
+                emailInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#FD2A18'
+                emailInput.classList.add("error")
+                emailInput.classList.remove("ok")
+                emailSvg.classList.remove("active")
+                emailWarn.classList.add("active")
+                inputLabel.style.color = 'rgb(253, 42, 24)'
             }
         }
 
@@ -269,72 +260,67 @@ function initJtc2Step1Validators() {
 
 
 
+        const passwordInput = jtc2Step1Form["password"]
         if (!loggedIn) {
-
-            const passwordInput = jtc2Step1Form["password"]
             passwordInput.addEventListener("input", passwordHandler)
+        }
 
-            function passwordHandler() {
+        function passwordHandler() {
 
-                const passwordValidationFields = passwordInput.parentElement.getElementsByClassName('validationFields')[0]
+            const passwordValidationFields = passwordInput.parentElement.getElementsByClassName('validationFields')[0]
 
-                const passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
-                const passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
-
-
-                countLabelDriver({
-                    el: passwordInput,
-                    min: 8,
-                    max: 50
-                })
-                const check = passwordCheck(passwordInput.value)
+            const passwordSvg = passwordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
+            const passwordWarn = passwordInput.parentElement.getElementsByClassName("password-warn")[0]
 
 
-                passwordStatus = check
+            countLabelDriver({
+                el: passwordInput,
+                min: 8,
+                max: 50
+            })
+            const check = passwordCheck(passwordInput.value)
 
-                if (check.isOk) {
-                    passwordInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
-                    passwordInput.classList.remove("error")
-                    passwordInput.classList.add("ok")
-                    passwordSvg.classList.add("active")
-                    passwordWarn.classList.remove("active")
-                    passwordValidationFields.style.maxHeight = '0px'
-                    window.passer = true
-                } else {
-                    window.passer = false
-                    passwordValidationFields.innerHTML = ''
-                    passwordValidationFields.style.maxHeight = '100px'
-                    passwordInput.parentElement.getElementsByClassName('input-label')[0].style.color = 'rgb(253, 42, 24)'
-                    passwordInput.classList.add("error")
-                    passwordInput.classList.remove("ok")
-                    passwordSvg.classList.remove("active")
-                    passwordWarn.classList.add("active")
 
-                    for (let i = 0; i < Object.keys(check).length; i++) {
-                        if (Object.keys(check)[i] === 'isOk') {
+            passwordStatus = check
+
+            if (check.isOk) {
+                passwordInput.parentElement.getElementsByClassName('input-label')[0].style.color = '#1d293f'
+                passwordInput.classList.remove("error")
+                passwordInput.classList.add("ok")
+                passwordSvg.classList.add("active")
+                passwordWarn.classList.remove("active")
+                passwordValidationFields.style.maxHeight = '0px'
+                window.passer = true
+            } else {
+                window.passer = false
+                passwordValidationFields.innerHTML = ''
+                passwordValidationFields.style.maxHeight = '100px'
+                passwordInput.parentElement.getElementsByClassName('input-label')[0].style.color = 'rgb(253, 42, 24)'
+                passwordInput.classList.add("error")
+                passwordInput.classList.remove("ok")
+                passwordSvg.classList.remove("active")
+                passwordWarn.classList.add("active")
+
+                for (let i = 0; i < Object.keys(check).length; i++) {
+                    if (Object.keys(check)[i] !== 'isOk') {
+                        if (Object.values(check)[i].isOk) {
+
+                            createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'green', check, i)
 
                         } else {
-                            if (Object.values(check)[i].isOk) {
 
-                                createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'green', check, i)
+                            createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'red', check, i)
 
-                            } else {
-
-                                createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'red', check, i)
-
-                            }
                         }
-
                     }
 
                 }
 
-
-
-                passwordWarn.textContent = removeCommaFromValidationWarning(passwordWarn.textContent)
-
             }
 
+
+
+            passwordWarn.textContent = removeCommaFromValidationWarning(passwordWarn.textContent)
 
         }
 
@@ -817,10 +803,10 @@ function submitAccountDetails() {
 
 
 
-                if (response.hasOwnProperty('data')) {
+                if (Object.prototype.hasOwnProperty.call(response, 'data')) {
 
 
-                    if (response.data.hasOwnProperty('errors')) {
+                    if (Object.prototype.hasOwnProperty.call(response.data, 'errors')) {
 
                         const errors = response.data.errors
 
@@ -833,8 +819,6 @@ function submitAccountDetails() {
                 }
 
 
-            } else {
-
             }
 
 
@@ -845,9 +829,9 @@ function submitAccountDetails() {
 
             const response = JSON.parse(this.response)
 
-            if (response.hasOwnProperty('data')) {
+            if (Object.prototype.hasOwnProperty.call(response, 'data')) {
 
-                if (response.data.hasOwnProperty('errors')) {
+                if (Object.prototype.hasOwnProperty.call(response.data, 'errors')) {
 
                     const errors = response.data.errors
 
@@ -861,7 +845,7 @@ function submitAccountDetails() {
                 }
             }
 
-            if (response.hasOwnProperty('errors')) {
+            if (Object.prototype.hasOwnProperty.call(response, 'errors')) {
 
                 const errors = response.errors
 
@@ -888,7 +872,7 @@ function submitAccountDetails() {
     xhr.onerror = function (error) {
         hideLoading()
         toastify(this.statusText)
-        Sentry.captureException(new SubmitRemovePrivateFallowing(error + 'status: ' + this
+        Sentry.captureException(new Error('SubmitRemovePrivateFallowing: ' + error + 'status: ' + this
             .statusText +
             '|| response: ' + this.statusText + ' || url: ' + location.href));
     }
@@ -909,27 +893,27 @@ function pasteCode(pastedData) {
     const pastedString = pastedData
 
     if (pastedString[0]) {
-        first.value = pastedString[0]
+        document.getElementById('first').value = pastedString[0]
     }
 
     if (pastedString[1]) {
-        seccond.value = pastedString[1]
+        document.getElementById('seccond').value = pastedString[1]
     }
 
     if (pastedString[2]) {
-        third.value = pastedString[2]
+        document.getElementById('third').value = pastedString[2]
     }
 
     if (pastedString[3]) {
-        fourth.value = pastedString[3]
+        document.getElementById('fourth').value = pastedString[3]
     }
 
     if (pastedString[4]) {
-        fifth.value = pastedString[4]
+        document.getElementById('fifth').value = pastedString[4]
     }
 
     if (pastedString[5]) {
-        sixth.value = pastedString[5]
+        document.getElementById('sixth').value = pastedString[5]
     }
 
 }

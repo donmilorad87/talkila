@@ -171,7 +171,7 @@ class LanguageMenu {
         xhttp.open("GET", url, true)
 
         xhttp.onerror = function () {
-            Sentry.captureException(new GetDataError('status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
+            Sentry.captureException(new Error('GetDataError: status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
         }
 
         xhttp.send()
@@ -182,5 +182,5 @@ class LanguageMenu {
 
 
 (function () {
-    const languageMenu = new LanguageMenu()
+    new LanguageMenu()
 })()

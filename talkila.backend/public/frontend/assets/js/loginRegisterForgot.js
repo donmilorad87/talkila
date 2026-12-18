@@ -1,7 +1,7 @@
 function showHidePassword(){
     const passwordEyes = document.getElementsByClassName('eye-icon-mange')
     for(let i = 0; i < passwordEyes.length; i++){
-        passwordEyes[i].addEventListener('click', function(e){
+        passwordEyes[i].addEventListener('click', function(){
             if(this.dataset.showing === "0"){
                 this.parentNode.getElementsByTagName('input')[0].type = 'text'
                 this.parentNode.getElementsByTagName('input')[0].focus()
@@ -23,7 +23,7 @@ function showHidePassword(){
 function showHidePasswordSettings(){
     const passwordEyes = document.getElementsByClassName('eye-icon-mange')
     for(let i = 0; i < passwordEyes.length; i++){
-        passwordEyes[i].addEventListener('click', function(e){
+        passwordEyes[i].addEventListener('click', function(){
 
             if(this.dataset.showing === "0"){
                 this.parentNode.getElementsByTagName('input')[0].type = 'text'

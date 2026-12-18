@@ -11,6 +11,7 @@ function talksAndAvailabilityValidation() {
 
         const privateForm = document.getElementById("private-talk-form").elements
         let groupForm
+        const groupHandlers = {}
         if (document.getElementById("group-talk-form")) {
             groupForm = document.getElementById("group-talk-form").elements
         }
@@ -171,7 +172,7 @@ function talksAndAvailabilityValidation() {
 
         function durationPHandler() {
             const params = {
-                el: durationP,
+                el: document.getElementById('durationP'),
                 type: "select",
                 min: 0,
                 max: 1150,
@@ -180,6 +181,7 @@ function talksAndAvailabilityValidation() {
                 msg: false
             }
             privateStatus["durationPStatus"] = inputDriver(params)
+            const durationP = document.getElementById('durationP')
             postPrivateData["duration"] = durationP.selectedIndex != (-1) ? durationP.options[durationP.selectedIndex].value : '';
         }
 
@@ -442,6 +444,8 @@ function talksAndAvailabilityValidation() {
                 groupStatus["timeStatus"] = timeCheck(params)
                 postGroupData["endTime"] = endGTime[0].innerText + ":" + endGTime[1].innerText
             }
+            // handleSubmit and observeTimeDrumsChange, outside this block, call them
+            Object.assign(groupHandlers, { participantsGHandler, nameGHandler, categoryGHandler, subCategoryGHandler, descriptionGHandler, priceGHandler, languageGHandler, allowVideoTalkGHandler, allowAnonimousTalkGHandler, startGTimeHandler, endGTimeHandler, talkInteractionTypeHandlerG })
         }
 
 
@@ -480,14 +484,12 @@ function talksAndAvailabilityValidation() {
             const config = { attributes: true, childList: true, subtree: true };
 
             // Callback function to execute when mutations are observed
-            const callback = (mutationList, observer) => {
+            const callback = (mutationList) => {
                 for (const mutation of mutationList) {
                     if (mutation.type === "childList") {
 
 
-                        endGTimeHandler()
-
-                    } else if (mutation.type === "attributes") {
+                        groupHandlers.endGTimeHandler()
 
                     }
                 }
@@ -557,20 +559,20 @@ function talksAndAvailabilityValidation() {
                 }
 
             } else if (type === "group") {
-                participantsGHandler()
-                nameGHandler()
-                categoryGHandler()
-                subCategoryGHandler()
-                descriptionGHandler()
+                groupHandlers.participantsGHandler()
+                groupHandlers.nameGHandler()
+                groupHandlers.categoryGHandler()
+                groupHandlers.subCategoryGHandler()
+                groupHandlers.descriptionGHandler()
 
-                priceGHandler()
-                languageGHandler()
-                allowVideoTalkGHandler()
-                allowAnonimousTalkGHandler()
-                startGTimeHandler()
-                endGTimeHandler()
+                groupHandlers.priceGHandler()
+                groupHandlers.languageGHandler()
+                groupHandlers.allowVideoTalkGHandler()
+                groupHandlers.allowAnonimousTalkGHandler()
+                groupHandlers.startGTimeHandler()
+                groupHandlers.endGTimeHandler()
 
-                talkInteractionTypeHandlerG()
+                groupHandlers.talkInteractionTypeHandlerG()
 
                 postGroupData["talkDay"] = document.getElementById('addGroupTalk').getElementsByClassName('date-scheduler-wrap')[0].getElementsByClassName('active')[0].dataset.index
 
@@ -586,7 +588,7 @@ function talksAndAvailabilityValidation() {
                     document.getElementById('privateSubmit').classList.add('disabledButton')
 
 
-                    postGroupData["languages_id"] = languageG.value
+                    postGroupData["languages_id"] = document.getElementById('languageG').value
                     postGroupData["call_type"] = groupForm["allowVideoTalkG"].checked ? 2 : 1
                     postGroupData["headline"] = postGroupData["name"]
                     postGroupData["max_participiants"] = 1
@@ -633,8 +635,8 @@ function talksAndAvailabilityValidation() {
                             'state': 1,
                             'call_type': talkType,
                             'talk_type': formData.allowVideoTalk ? consts.VIDEO_CALL : consts.VOICE_CALL,
-                            'interactive_mode': formData.talkType === 2 ? talkInteractionTypeG[talkInteractionTypeG.selectedIndex].value : 2,
-                            'repeat': formData.talkType === 2 ? (allowRepeatG.checked ? 1 : 0) : 0,
+                            'interactive_mode': formData.talkType === 2 ? document.getElementById('talkInteractionTypeG')[document.getElementById('talkInteractionTypeG').selectedIndex].value : 2,
+                            'repeat': formData.talkType === 2 ? (document.getElementById('allowRepeatG').checked ? 1 : 0) : 0,
                             '_token': token
                         },
                         beforeSend: function () {
@@ -701,7 +703,6 @@ function talksAndAvailabilityValidation() {
                             'headline': formData.name ?? null,
                             'talk_categories_id': formData.category ?? null,
                             'talk_subcategories_id': formData.subCategory ?? null,
-                            'duration': parseInt(formData.duration) ?? null,
                             'duration': formData.talkType === 1 ? document.getElementById('durationP').value : diff_minutes(new Date('99 ' + formData.endTime), new Date('99 ' + formData.startTime)) ?? null,
                             'finance_currencies_id': 1,
                             'price': formData.price ?? null,
@@ -714,8 +715,8 @@ function talksAndAvailabilityValidation() {
                             'state': document.getElementById('private-talk-form').elements['pauseThisTalk'].checked ? 0 : 1,
                             'call_type': talkType,
                             'talk_type': formData.allowVideoTalk ? consts.VIDEO_CALL : consts.VOICE_CALL,
-                            'interactive_mode': formData.talkType === 2 ? talkInteractionTypeG[talkInteractionTypeG.selectedIndex].value : 2,
-                            'repeat': formData.talkType === 2 ? (allowRepeatG.checked ? 1 : 0) : 0,
+                            'interactive_mode': formData.talkType === 2 ? document.getElementById('talkInteractionTypeG')[document.getElementById('talkInteractionTypeG').selectedIndex].value : 2,
+                            'repeat': formData.talkType === 2 ? (document.getElementById('allowRepeatG').checked ? 1 : 0) : 0,
                             '_token': token
                         },
                         beforeSend: function () {

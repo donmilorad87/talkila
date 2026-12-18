@@ -14,10 +14,8 @@ function initForgotPasswordValidation() {
         const submitButton = document.getElementById("forgotPasswordEdit")
 
         const newPasswordWarn = newPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        const newPasswordSvg = newPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
         const confirmNewPasswordWarn = confirmNewPasswordInput.parentElement.getElementsByClassName("password-warn")[0]
-        const confirmNewPasswordSvg = confirmNewPasswordInput.parentElement.getElementsByClassName("verified-password-svg")[0]
 
 
         newPasswordInput.addEventListener("input", newPasswordHandler)
@@ -26,7 +24,7 @@ function initForgotPasswordValidation() {
         submitButton.addEventListener("click", handleSubmit)
 
 
-        function newPasswordHandler(e) {
+        function newPasswordHandler() {
 
             countLabelDriver({ el: newPasswordInput, min: 8, max: 50 })
 
@@ -64,7 +62,7 @@ function initForgotPasswordValidation() {
 
         }
 
-        function confirmNewPasswordHandler(e) {
+        function confirmNewPasswordHandler() {
 
             countLabelDriver({ el: confirmNewPasswordInput, min: 8, max: 50 })
 
@@ -137,9 +135,7 @@ function initForgotPasswordValidation() {
         function setPasswordWarn(passwordInput, check) {
 
             for (let i = 0; i < Object.keys(check).length; i++) {
-                if (Object.keys(check)[i] === 'isOk') {
-
-                } else {
+                if (Object.keys(check)[i] !== 'isOk') {
                     if (Object.values(check)[i].isOk) {
 
                         createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'green', check, i)

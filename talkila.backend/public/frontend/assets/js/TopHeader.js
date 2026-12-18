@@ -16,7 +16,7 @@ class TopHeader {
 
                 if (document.getElementsByClassName('menuIcon')[0]) {
 
-                    if (document.getElementsByClassName('menuIcon')[0].dataset.isOpen === "0") {W
+                    if (document.getElementsByClassName('menuIcon')[0].dataset.isOpen === "0") {
 
                         this.setMobileNav('-100%')
                     }
@@ -67,9 +67,7 @@ class TopHeader {
     }
 
     setMobileNav(value) {
-        if( document.getElementsByClassName('ptbo')[0]){
-
-        }  if (document.getElementsByClassName('mobileNav')[0]) {
+        if (document.getElementsByClassName('mobileNav')[0]) {
             document.getElementsByClassName('mobileNav')[0].style.right = value
         }
 
@@ -80,5 +78,5 @@ class TopHeader {
 
 
 (function () {
-    const topHeader = new TopHeader()
+    new TopHeader()
 })()

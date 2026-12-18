@@ -30,7 +30,6 @@ function initStep3Validation() {
             e.preventDefault()
             showLoading()
             const days = document.getElementsByClassName("date-scheduler-wrap")[0].children
-            const available = document.getElementById("availableCheckbox")
             const startTime = document.getElementsByClassName("startTime")[0].textContent.trim()
             const endTime = document.getElementsByClassName("endTime")[0].textContent.trim()
 

@@ -91,11 +91,6 @@ function billingPaymentValidation() {
         }
 
         function vatCBHandler() {
-            const params = {
-                el  : vatCheckbox,
-                type: 'checkbox',
-            };
-
             postData['vatCb'] = vatCheckbox.checked;
         }
 
@@ -115,20 +110,11 @@ function billingPaymentValidation() {
         }
 
         function taxPercentageHandler() {
-            const params                        = {
-                el  : taxPercentage,
-                type: 'select',
-                min : 1,
-                max : 50,
-                svg : true,
-                warn: false,
-                msg : false,
-            };
             formStatus['taxPercentageStatus'] = {isOk: true}
             postData['taxPercentage']         = taxPercentage.options[taxPercentage.selectedIndex].value;
         }
 
-        function handleSubmit(e) {
+        function handleSubmit() {
 
             nameHandler()
             addressHandler()

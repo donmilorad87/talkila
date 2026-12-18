@@ -75,9 +75,7 @@ function initLoginValidation() {
                 passwordWarn.classList.add("active")
 
                 for (let i = 0; i < Object.keys(check).length; i++) {
-                    if(Object.keys(check)[i] === 'isOk'){
-
-                    }else{
+                    if(Object.keys(check)[i] !== 'isOk'){
                         if(Object.values(check)[i].isOk){
 
                             createValidationElements(passwordInput.parentElement.getElementsByClassName('validationFields')[0], 'green', check, i)
