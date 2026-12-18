@@ -1,0 +1,230 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\Web;
+
+use App\Http\Middleware\VerifyCsrfToken;
+use App\Mail\PayoutDestinationChanged;
+use App\Models\Booking;
+use App\Models\Payout;
+use App\Models\PayoutLedgerEntry;
+use App\Models\PayoutRequest;
+use App\Models\ProfilPayoutMethod;
+use App\Models\RefundRequest;
+use App\Models\User;
+use App\Services\PayoutService;
+use Database\Seeders\PermissionRoleTableSeeder;
+use Database\Seeders\PermissionsTableSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
+use Laravel\Passport\Passport;
+use Tests\Concerns\MakesTalkilaData;
+use Tests\TestCase;
+
+/**
+ * Story #13 security: the payout page and its two POST routes act on the logged-in teacher only, every number comes
+ * from the server, destination changes need the password (mailed, encrypted, 48 h hold), and the admin views are
+ * admin-only. Card #12: the refund queue warns when the teacher was already paid for the booking.
+ */
+class TeacherPayoutPagesTest extends TestCase
+{
+    use MakesTalkilaData;
+    use RefreshDatabase;
+
+    private User $teacher;
+
+    private User $other;
+
+    private User $student;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seedBasics();
+        $this->seed([PermissionsTableSeeder::class, PermissionRoleTableSeeder::class]);
+        Mail::fake();
+        Queue::fake();
+        config(['talkila.payouts.credit_bookings_since' => '2000-01-01 00:00:00']);
+        $this->teacher = $this->makeUser('teacher', 'Teacher');
+        $this->other = $this->makeUser('other', 'Teacher');
+        $this->student = $this->makeUser('student');
+    }
+
+    /** 24.00 available for the teacher (two talks of 15.00 past the refund window) and a PayPal destination past the hold. */
+    private function earn(User $teacher): void
+    {
+        $talk = $this->makeTalk($teacher);
+        foreach ([20, 30] as $daysAgo) {
+            $this->makeBooking($talk, $this->student, now()->subDays($daysAgo)->format('Y-m-d H:00:00'), ['state' => Booking::STATE['completed']]);
+        }
+        Artisan::call('complete:bookings');
+        $destination = new ProfilPayoutMethod;
+        $destination->forceFill(['user_id' => $teacher->id, 'method' => ProfilPayoutMethod::METHOD['paypal'],
+            'value' => "{$teacher->username}.pp@example.com", 'state' => ProfilPayoutMethod::STATE['valid']])->save();
+        DB::table('payouts_methods')->where('id', $destination->id)->update(['created_at' => now()->subDays(3)]);
+    }
+
+    public function test_the_page_shows_only_the_teachers_own_balance_and_history(): void
+    {
+        $this->earn($this->teacher);
+        $this->earn($this->other);
+        app(PayoutService::class)->request($this->other, 2400);
+
+        $this->actingAs($this->teacher)->get('/settings/payout')->assertOk()
+            ->assertSee('24,00 €')->assertSee('t***@example.com')
+            ->assertDontSee('o***@example.com')->assertDontSee('teacher.pp@example.com');
+    }
+
+    public function test_students_get_no_payout_page_and_cannot_request(): void
+    {
+        $this->actingAs($this->student)->get('/settings/payout')->assertRedirect();
+        $this->actingAs($this->student)->post('/settings/payout/request', ['amount' => '1'])->assertRedirect();
+
+        $this->assertSame(0, PayoutRequest::query()->count());
+    }
+
+    public function test_only_the_amount_is_read_and_it_is_for_the_logged_in_teacher(): void
+    {
+        $this->earn($this->teacher);
+        $this->earn($this->other);
+
+        $this->actingAs($this->teacher)->post('/settings/payout/request', ['amount' => '10,50', 'user_id' => $this->other->id,
+            'amount_cents' => 999999, 'available' => 999999, 'payout_method_id' => 999])->assertSessionHasNoErrors();
+
+        $request = PayoutRequest::query()->sole();
+        $this->assertSame([$this->teacher->id, 1050], [(int) $request->user_id, $request->amount_cents]);
+        $this->assertSame(1350, app(PayoutService::class)->balance($this->teacher)['available']);
+        $this->assertSame(2400, app(PayoutService::class)->balance($this->other)['available']);
+    }
+
+    public function test_invalid_or_too_large_amounts_are_refused(): void
+    {
+        $this->earn($this->teacher);
+        $this->withoutMiddleware(ThrottleRequests::class); // seven tries; the limit has its own test
+
+        foreach (['abc', '-5', '1e5', '10.999', '', '0', '24.01'] as $amount) {
+            $this->actingAs($this->teacher)->post('/settings/payout/request', ['amount' => $amount])->assertSessionHasErrors('amount');
+        }
+
+        $this->assertSame(0, PayoutRequest::query()->count());
+    }
+
+    public function test_payout_writes_are_post_only_and_need_the_csrf_token(): void
+    {
+        $this->earn($this->teacher);
+        $this->app->instance(VerifyCsrfToken::class, new class($this->app, $this->app['encrypter']) extends VerifyCsrfToken
+        {
+            protected function runningUnitTests()
+            {
+                return false;
+            }
+        });
+
+        $this->actingAs($this->teacher)->post('/settings/payout/request', ['amount' => '5'])->assertStatus(419);
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'paypal'])->assertStatus(419);
+        $this->actingAs($this->teacher)->get('/settings/payout/request')->assertStatus(405);
+        $this->assertSame(0, PayoutRequest::query()->count());
+    }
+
+    public function test_payout_requests_and_destination_changes_are_rate_limited(): void
+    {
+        foreach (['/settings/payout/request', '/settings/payout/destination'] as $uri) {
+            for ($i = 0; $i < 5; $i++) {
+                $this->actingAs($this->teacher)->post($uri, [])->assertStatus(302);
+            }
+            $this->actingAs($this->teacher)->post($uri, [])->assertStatus(429);
+        }
+    }
+
+    public function test_changing_the_destination_needs_the_password_and_is_encrypted_mailed_and_held(): void
+    {
+        $this->freezeSecond();
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'paypal',
+            'paypal_email' => 'thief@example.com', 'current_password' => 'wrong'])->assertSessionHasErrors('current_password');
+        $this->assertSame(0, ProfilPayoutMethod::query()->count());
+
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'paypal',
+            'paypal_email' => ' New.Teacher@Example.com ', 'current_password' => 'secret-password'])->assertSessionHasNoErrors();
+
+        $raw = DB::table('payouts_methods')->where('user_id', $this->teacher->id)->sole();
+        $this->assertStringNotContainsString('example.com', $raw->value, 'stored encrypted');
+        $this->assertSame('new.teacher@example.com', Crypt::decryptString($raw->value));
+        Mail::assertQueued(PayoutDestinationChanged::class, fn (PayoutDestinationChanged $mail) => $mail->hasTo('teacher@example.com')
+            && $mail->destination === 'n***@example.com');
+        $this->assertStringNotContainsString('new.teacher', (string) DB::table('audit_logs')->latest('id')->value('properties'));
+
+        $this->earn($this->teacher); // a second, older destination is not the valid one: earn() adds one, make ours the latest
+        DB::table('payouts_methods')->where('id', '!=', $raw->id)->delete();
+        $this->actingAs($this->teacher)->post('/settings/payout/request', ['amount' => '5'])
+            ->assertSessionHasErrors(['amount' => __('For your security, payouts start :hours hours after the payout destination changed: from :date.',
+                ['hours' => 48, 'date' => now()->addHours(48)->format('d.m.Y H:i')])]);
+    }
+
+    public function test_ibans_are_validated_on_the_server(): void
+    {
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'iban', 'iban' => 'DE89 3704 0044 0532 0130 01',
+            'holder' => 'Tea Cher', 'current_password' => 'secret-password'])->assertSessionHasErrors('iban');
+        $this->actingAs($this->teacher)->post('/settings/payout/destination', ['method' => 'iban', 'iban' => 'de89 3704 0044 0532 0130 00',
+            'holder' => 'Tea Cher', 'current_password' => 'secret-password'])->assertSessionHasNoErrors();
+
+        $this->assertSame('DE89370400440532013000', ProfilPayoutMethod::query()->sole()->value);
+        $this->assertSame('Tea Cher', DB::table('billing_addresses')->where('id', $this->teacher->billing_address_id)->value('iban_recipient_name'));
+    }
+
+    public function test_admins_see_payout_requests_and_teachers_do_not(): void
+    {
+        $this->earn($this->teacher);
+        $request = app(PayoutService::class)->request($this->teacher, 1000);
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->get('/payout-requests')->assertOk()->assertSee('t***@example.com')->assertSee('10,00 €');
+        $this->actingAs($this->teacher)->get('/payout-requests')->assertStatus(302);
+        $this->actingAs($this->teacher)->post("/payout-requests/{$request->id}/retry")->assertStatus(302);
+        $this->actingAs($admin)->post("/payout-requests/{$request->id}/retry")->assertSessionHas('error');
+        $this->assertSame('pending', $request->fresh()->status);
+    }
+
+    public function test_the_refund_queue_warns_when_the_teacher_was_already_paid(): void
+    {
+        $this->freezeSecond();
+        $this->earn($this->teacher);
+        $paid = app(PayoutService::class)->request($this->teacher, 2400);
+        $paid->forceFill(['status' => 'paid', 'processed_at' => now()->subDay()])->save();
+        $booking = Booking::query()->findOrFail(PayoutLedgerEntry::query()->where('event', 'earning')->value('booking_id'));
+        $refund = RefundRequest::query()->create(['booking_id' => $booking->id, 'user_id' => $this->student->id, 'reason' => 'bad']);
+        $admin = $this->makeUser('admin', 'Admin');
+
+        $this->actingAs($admin)->get('/refund-requests')->assertOk()
+            ->assertSee('role="alert"', false)->assertSee(now()->subDay()->toDateTimeString()); // the warning, in the site language
+
+        $this->actingAs($admin)->post("/refund-requests/{$refund->id}/approve", ['method' => 'wallet'])->assertSessionHas('success');
+        $this->assertSame(-1200, (int) PayoutLedgerEntry::query()->where('event', 'refund')->value('amount_cents'));
+        $this->assertSame(-1200, app(PayoutService::class)->balance($this->teacher)['available']);
+    }
+
+    public function test_the_old_unprotected_destination_and_payout_endpoints_are_gone(): void
+    {
+        Passport::actingAs($this->teacher);
+        foreach (['/v1/set-profile-payout-methods', '/v1/profile-payout-methods', '/v1/paypal-payout-connect', '/v1/payouts'] as $uri) {
+            $this->assertContains($this->postJson($uri, ['method' => 2, 'paypal_email' => 'x@example.com', 'user_id' => $this->other->id,
+                'finance_currencies_id' => 1, 'price' => 1000])->getStatusCode(), [404, 405], $uri);
+        }
+        $this->actingAs($this->teacher)->post('/frontend/api/set-profile-payout-methods', ['method' => 2])->assertNotFound();
+        $this->assertSame(0, ProfilPayoutMethod::query()->count() + Payout::query()->count());
+    }
+
+    public function test_a_teacher_cannot_mail_another_teachers_payout_statement(): void
+    {
+        $payout = Payout::query()->forceCreate(['user_id' => $this->other->id, 'finance_currencies_id' => 1, 'price' => 10,
+            'sales_tax' => [], 'talkila_revenue' => 0, 'talkila_sales_tax' => [], 'reference' => 'ref']);
+        Passport::actingAs($this->teacher);
+
+        $this->postJson("/v1/payouts/{$payout->id}/send-payout-summary")->assertForbidden();
+    }
+}

@@ -4,6 +4,17 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- Changing the payout destination (PayPal e-mail or IBAN) needs the current password, sends an e-mail notice, and payouts wait 48 hours after a change. Destinations are stored encrypted and shown masked. Payout requests and destination changes are limited to 5 an hour, and the older ways of changing a destination without these checks were removed.
+- Connections to PayPal verify the server certificate.
+- A teacher can e-mail only their own payout statements, and the app endpoint that created payout statements was removed.
+### Added
+- Finished talks are completed automatically every 15 minutes and the teacher's share (80 %) is credited to the teacher's balance. It becomes available 14 days after the talk, when no refund is open for it.
+- Teachers see their available and pending balance and their payout history on the payout page and request a payout of any amount up to the available balance (one at a time). Payouts are sent to PayPal automatically within minutes, are never sent twice, and a failed payout puts the amount back and e-mails the teacher. Bank (IBAN) payouts are not available yet.
+- Admins see every payout request (status, attempts, PayPal reference) and can retry one whose outcome stayed unknown.
+- The refund queue warns the admin when the teacher was already paid for the booking; an approved refund takes the teacher's share back from their balance.
+### Removed
+- The monthly payout run; payouts follow the teacher's requests instead.
 
 ## [1.1.9] - 2026-12-18
 ### Security

@@ -52,13 +52,16 @@
       ]
     },
     "payments": {
-      "description": "Paying with a card (Stripe fake), PayPal (fake) and the wallet; Adyen webhooks; refunds only by admin review",
+      "description": "Paying with a card (Stripe fake), PayPal (fake) and the wallet; Adyen webhooks; refunds only by admin review; teacher balance and automatic payouts",
       "php": [
         "talkila.backend/tests/Feature/Web/PaymentsTest.php",
         "talkila.backend/tests/Feature/Web/AdyenWebhookTest.php",
         "talkila.backend/tests/Feature/Web/BookTalkTest.php",
         "talkila.backend/tests/Feature/Web/RefundRequestsTest.php",
-        "talkila.backend/tests/Feature/Console/NoShowRefundRequestTest.php"
+        "talkila.backend/tests/Feature/Console/NoShowRefundRequestTest.php",
+        "talkila.backend/tests/Feature/Web/TeacherPayoutPagesTest.php",
+        "talkila.backend/tests/Feature/Console/TeacherPayoutsTest.php",
+        "talkila.backend/tests/Feature/Console/PayoutRefundRequestsTest.php"
       ],
       "e2e": [
         "tests/e2e/booking.spec.js"
