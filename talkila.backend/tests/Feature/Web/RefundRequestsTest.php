@@ -131,6 +131,8 @@ class RefundRequestsTest extends TestCase
         $this->askForRefund($booking, as: $this->teacher)->assertForbidden();
         $this->askForRefund($this->pastBooking('5', 40))->assertSessionHasErrors('reason');
         $this->askForRefund($this->pastBooking(Booking::STATE['waiting']))->assertSessionHasErrors('reason');
+        $this->askForRefund($this->makeBooking($this->talk, $this->student, now()->addDays(3)->format('Y-m-d H:00:00')))
+            ->assertSessionHasErrors('reason');
         $this->assertSame(0, RefundRequest::count());
     }
 
@@ -173,6 +175,9 @@ class RefundRequestsTest extends TestCase
             [$request->fresh()->status, $request->fresh()->method, $request->fresh()->decided_by]);
         Mail::assertQueued(BookingRefundedTalkClient::class);
         Mail::assertQueued(BookingRefundedTalkSupplier::class);
+        $this->paidWith($booking, 'ch_fake', '{}'); // the booking page reads the payment
+        $this->actingAs($this->student)->get(route('booking_details', $booking->id))->assertOk()
+            ->assertSee('Refunded')->assertSee('Approved: the money was refunded.');
     }
 
     public function test_approving_a_card_payment_refunds_the_stripe_charge(): void

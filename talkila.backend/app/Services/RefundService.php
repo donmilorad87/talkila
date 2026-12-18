@@ -59,10 +59,10 @@ class RefundService
         if (! in_array((string) $booking->state, $states, true)) {
             return __('This booking cannot be refunded.');
         }
-        if ((string) $booking->state === Booking::STATE['paid'] && $booking->start_call > now()) {
+        if ((string) $booking->state === Booking::STATE['paid'] && $booking->start_call > now()->toDateTimeString()) {
             return __('Cancel an upcoming talk to get your money back.');
         }
-        if ($booking->end_call < now()->subDays(self::REQUEST_WINDOW_DAYS)) {
+        if ($booking->end_call < now()->subDays(self::REQUEST_WINDOW_DAYS)->toDateTimeString()) {
             return __('Refunds can be requested up to :days days after the talk.', ['days' => self::REQUEST_WINDOW_DAYS]);
         }
 

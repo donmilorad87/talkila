@@ -86,6 +86,12 @@ class BookingController extends Controller
     public static function bookingSwitchBadge($bookingStatus)
     {
         switch ($bookingStatus) {
+            case 4:
+                return [
+                    'badgePointer' => 4,
+                    'itemClass' => 'canceledBookingStudent',
+                    'itemText' => __('Refunded'),
+                ];
             case 7:
                 return [
                     'badgePointer' => 7,
