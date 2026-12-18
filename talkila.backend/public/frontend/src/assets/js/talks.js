@@ -161,7 +161,7 @@ export function deleteTalk() {
                 removeCourse()
             } catch (err) {
                 hideLoading()
-                Sentry.captureException(new TryCatchRemoveCourseFunction(err));
+                Sentry.captureException(new Error('TryCatchRemoveCourseFunction: ' + err));
             }
 
             function removeCourse() {

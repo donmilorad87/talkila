@@ -41,7 +41,7 @@ export function openProfileMenu() {
 
     if (document.getElementsByClassName('closeDropDownMenu')[0]) {
         const closeDropDownMenu = document.getElementsByClassName('closeDropDownMenu')[0]
-        closeDropDownMenu.addEventListener('click', function (e) {
+        closeDropDownMenu.addEventListener('click', function () {
             closeMainDropdownMenu()
         })
     }

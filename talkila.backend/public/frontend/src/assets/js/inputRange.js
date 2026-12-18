@@ -6,7 +6,7 @@
 function isOlderEdgeOrIE() {
     return (
       window.navigator.userAgent.indexOf("MSIE ") > -1 ||
-      !!navigator.userAgent.match(/Trident.*rv\:11\./) ||
+      !!navigator.userAgent.match(/Trident.*rv:11\./) ||
       window.navigator.userAgent.indexOf("Edge") > -1
     );
   }

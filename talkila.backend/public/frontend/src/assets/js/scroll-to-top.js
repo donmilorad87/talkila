@@ -2,7 +2,7 @@
 
 export function scrollToTop() {
 
-    document.body.addEventListener('scroll', function(e) {
+    document.body.addEventListener('scroll', function() {
 
         if (document.body.scrollTop > 400) {
             document.getElementById('scroller').style.opacity = 1

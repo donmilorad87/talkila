@@ -14,7 +14,7 @@ export function scrollDirection() {
     }
 }
 
-function scrollDirectionDetect(e) {
+function scrollDirectionDetect() {
 
     this.addEventListener("wheel", detetctScrollUpDown, { passive: false });
     this.addEventListener('mouseleave', mouseLeaveEvent, { passive: false });

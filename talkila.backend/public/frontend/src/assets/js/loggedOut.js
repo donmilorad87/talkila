@@ -108,7 +108,7 @@ function initCarousels() {
     function mobileCarousels() {
 
         setTimeout(function () {
-            const owl4 = new Carousel("#mobile-slider-one", {
+            new Carousel("#mobile-slider-one", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -118,7 +118,7 @@ function initCarousels() {
             document.getElementById('mobile-slider-one').style.opacity = '1'
         }, 30)
         setTimeout(function () {
-            const owl5 = new Carousel("#mobile-slider-two", {
+            new Carousel("#mobile-slider-two", {
                 margin: 20,
                 dots: true,
                 nav: false,
@@ -257,7 +257,7 @@ export function showMoreTalks() {
         }
         xhr.onerror = function (error) {
             hideLoading()
-            Sentry.captureException(new GetTeacherTalksError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+            Sentry.captureException(new Error('GetTeacherTalksError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
         }
 
         xhr.open("GET", url, true)

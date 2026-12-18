@@ -15,9 +15,6 @@ export function getTalkData(id) {
             document.getElementById('acceptRemovingCourse').dataset.talkId = response.data.id
             if (response.data.call_type === consts.ONE_TO_ONE) {
                 //input languages
-                const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-                const languages = app_languages.data.languages
-
                 inputLanguages()
 
 
@@ -39,7 +36,7 @@ export function getTalkData(id) {
 
 
 
-                talkInputP.focus()
+                document.getElementById('talkInputP').focus()
 
                 const talk_data = response.data
                 const form = document.getElementById('private-talk-form').elements
@@ -52,6 +49,7 @@ export function getTalkData(id) {
 
 
                 //set duration
+                const durationP = document.getElementById('durationP')
                 const durationPOptions = durationP.options
                 for (let i = 0; i < durationPOptions.length; i++) {
                     if (durationPOptions[i].value == talk_data.duration) {
@@ -84,9 +82,6 @@ export function getTalkData(id) {
                 const form = document.getElementById('group-talk-form').elements
 
                 //input languages
-                const app_languages = JSON.parse(localStorage.getItem('app_languages_' + getCookie('activeLang')))
-                const languages = app_languages.data.languages
-
                 inputGroupLanguages()
 
                 select_group_language(getLanguageId())
@@ -103,6 +98,7 @@ export function getTalkData(id) {
 
                 hideLoading()
 
+                const participantsG = document.getElementById('participantsG')
                 const maxParticipantsOptions = participantsG.options
                 const talk_data = response.data
 
@@ -128,6 +124,7 @@ export function getTalkData(id) {
                 form['priceG'].value = parseFloat(talk_data.price)
                 form['priceG'].classList.add('ok')
 
+                const talkInteractionTypeG = document.getElementById('talkInteractionTypeG')
                 const options = talkInteractionTypeG.options
                 if(talk_data.interactive_mode){
                     for (let k = 0; k < options.length; k++) {
@@ -227,7 +224,7 @@ export function uploadFile(file) {
     })
 
     // Update progress (can be used to show progress indicator)
-    xhr.upload.addEventListener("progress", function (e) {
+    xhr.upload.addEventListener("progress", function () {
 
         /* updateProgress(i, (e.loaded * 100.0 / e.total) || 100) */
     })
@@ -240,7 +237,7 @@ export function uploadFile(file) {
 
     })
 
-    xhr.addEventListener('readystatechange', function (e) {
+    xhr.addEventListener('readystatechange', function () {
         if (xhr.readyState == 4 && xhr.status == 200) {
 
             const obj = JSON.parse(this.responseText)
@@ -321,28 +318,10 @@ function uploadCamPictureHelper(x, f) {
     hideLoading()
 }
 
-class UploadFileGetTokenError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "UploadFileGetTokenError"
-    }
-}
 class editProfilePhotoError extends Error {
     constructor(message) {
         super(message)
         this.name = "editProfilePhotoError"
-    }
-}
-class GetDataError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetDataError"
-    }
-}
-class PostDataError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "PostDataError"
     }
 }
 class GetTalkDataError extends Error {
@@ -352,9 +331,3 @@ class GetTalkDataError extends Error {
     }
 }
 
-class GetCategorySubcategoriesError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetCategorySubcategoriesError"
-    }
-}

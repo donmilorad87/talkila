@@ -145,7 +145,7 @@ export function isPresent() {
         xhr.onerror = function (error) {
 
             toastify(this.statusText)
-            Sentry.captureException(new RemoveSocialVerify(error + 'status: ' + this
+            Sentry.captureException(new Error('RemoveSocialVerify: ' + error + 'status: ' + this
                 .statusText +
                 '|| response: ' + this.statusText + ' || url: ' + location.href));
         }
@@ -468,7 +468,6 @@ export function isPresent() {
                     const params = {
                         '_token': token
                     }
-                    const that = this
                     xhr.onreadystatechange = function () {
 
                         if (this.readyState == 4 && this.status == 200) {
@@ -549,7 +548,6 @@ export function isPresent() {
                 const params = {
                     '_token': token
                 }
-                const that = this
                 xhr.onreadystatechange = function () {
 
                     if (this.readyState == 4 && this.status == 200) {
@@ -653,7 +651,6 @@ export function isPresent() {
     if (document.getElementById('newFilterSubmit')) {
         window.newFilterIsOpened = 0
         window.filterOpened = 0
-        const newFilterSubmit = document.getElementById('newFilterSubmit')
         if (document.getElementsByClassName('filterOpener')[0]) {
 
             document.getElementById('newFilterPopup').addEventListener('click', function () {
@@ -762,7 +759,7 @@ export function isPresent() {
 
     if (document.getElementById('lengthAvailability')) {
 
-        var owl1 = new Carousel("#lengthAvailability", {
+        new Carousel("#lengthAvailability", {
             margin: 4,
             dots: true,
             nav: false,
@@ -963,7 +960,7 @@ export function isPresent() {
         const testimonialAboutMeProfile = document.getElementById('other-teachers-carousel')
 
 
-        var owl1 = new Carousel(testimonialAboutMeProfile, {
+        new Carousel(testimonialAboutMeProfile, {
             margin: 20,
             dots: false,
             nav: true,
@@ -990,7 +987,7 @@ export function isPresent() {
         const testimonialAboutMeProfile = document.getElementById('testimonialAboutMeProfile')
 
 
-        var owl1 = new Carousel(testimonialAboutMeProfile, {
+        new Carousel(testimonialAboutMeProfile, {
             margin: 20,
             dots: false,
             nav: true,
@@ -1017,7 +1014,7 @@ export function isPresent() {
             const testimonialAboutMe = document.getElementsByClassName('testimonialAboutMe')
             for (let i = 0; i < testimonialAboutMe.length; i++) {
 
-                var owl1 = new Carousel(testimonialAboutMe[i], {
+                new Carousel(testimonialAboutMe[i], {
                     margin: 20,
                     dots: true,
                     nav: false,
@@ -1098,7 +1095,7 @@ export function isPresent() {
 
                 } catch (error) {
 
-                    Sentry.captureException(new TryCatchCopyURLPathError(err));
+                    Sentry.captureException(new TryCatchCopyURLPathError(error));
 
                 }
             })
@@ -1154,17 +1151,17 @@ export function isPresent() {
     }
 
     function processLoading(element) {
-        let c = element,
+        const c = element,
             ctx = c.getContext('2d'),
             pi = Math.PI,
             xCenter = c.width / 2,
             yCenter = c.height / 2,
             radius = c.width / 6,
             startSize = radius / 6,
-            num = 9,
             posX = [],
-            posY = [],
-            angle, size, i
+            posY = []
+        let num = 9,
+            angle, i
         window.setInterval(function () {
             num++
             ctx.clearRect(0, 0, xCenter * 2, yCenter * 2)
@@ -1468,7 +1465,7 @@ export function isPresent() {
 
             }
 
-            function clearphoto(e) {
+            function clearphoto() {
 
                 const context = canvas.getContext('2d')
                 context.fillStyle = "#AAA"
@@ -1492,7 +1489,7 @@ export function isPresent() {
 
             }
 
-            window.takePictureAgainFunction = function (e) {
+            window.takePictureAgainFunction = function () {
 
                 if (document.getElementsByClassName('takePictureAgain')[0]) {
                     const takePictureAgainButtons = document.getElementsByClassName('takePictureAgain')
@@ -1614,12 +1611,12 @@ export function isPresent() {
                             aspectRatio: 1 / 1,
                             minCropBoxWidth: 300,
                             minCropBoxHeight: 300,
-                            crop(event) {
+                            crop() {
 
                                 const kr = croppero.getCroppedCanvas()
 
                                 if (kr) {
-                                    const initialAvatarURL = kr.toBlob(function (blobObject) {
+                                    kr.toBlob(function (blobObject) {
 
                                         window.blobObj = blobObject
                                     })
@@ -1711,13 +1708,8 @@ export function isPresent() {
                             }
 
                         } else {
-                            if (shbts[i].classList.contains('zi999')) {
-
-                            } else {
-                                if (window.teacherShareHelper) {
-                                    document.getElementById('shareProfilePopUp2').getElementsByClassName('profile-path-holder')[0].value = window.teacherShareHelper
-                                }
-
+                            if (!shbts[i].classList.contains('zi999') && window.teacherShareHelper) {
+                                document.getElementById('shareProfilePopUp2').getElementsByClassName('profile-path-holder')[0].value = window.teacherShareHelper
                             }
 
                         }
@@ -2043,18 +2035,6 @@ export function isPresent() {
         e.stopImmediatePropagation()
     }
 
-    if (document.getElementById('changeAvailability')) {
-        if (document.getElementById('changeAvailability').getElementsByClassName('date-time')[0]) {
-
-
-            allClickableTimeSlot()
-
-
-
-        }
-    }
-
-
     if (document.getElementsByClassName('date-scheduler-wrap')[0]) {
 
         const dateSchedulerWrap = document.getElementsByClassName('date-scheduler-wrap')
@@ -2100,7 +2080,7 @@ export function isPresent() {
 
         const categoryCarousel = document.getElementById('categoryCarousel')
 
-        const defaultCarousel = new Carousel(categoryCarousel, {
+        new Carousel(categoryCarousel, {
 
             loop: false,
             nav: false,
@@ -2154,7 +2134,7 @@ export function isPresent() {
     if (document.getElementsByClassName('defaultCarousel')[0]) {
         const defaultCarousels = document.getElementsByClassName('defaultCarousel')
         for (let i = 0; i < defaultCarousels.length; i++) {
-            const defaultCarousel = new Carousel(defaultCarousels[i], {
+            new Carousel(defaultCarousels[i], {
 
                 // autoplay: true,
 
@@ -2328,8 +2308,6 @@ export function isPresent() {
 
                     openFilter()
                     window.filterOpenedHelper = 0
-
-                } else if (window.innerWidth > 1023) {
 
                 }
             }

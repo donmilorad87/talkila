@@ -201,7 +201,7 @@ function signUpF() {
 
     loadScript('/frontend/assets/js/formValidators.js' + version, function () {
         loadScript('/frontend/assets/js/signUpValidation.js' + version, function () {
-            window.onSubmit = function (token) {
+            window.onSubmit = function () {
                 handleSubmitto();
                 grecaptcha.reset();
             };
@@ -630,20 +630,10 @@ function talks() {
 
     const divElem = document.getElementsByClassName('fixedPositionMobile')[0]
 
-    const resizeObserver = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-            if (window.innerWidth > 639) {
-
-                if (divElem.dataset.fixed === '1') {
-                    divElem.style.top = document.querySelector('main .steperko').offsetHeight + 'px'
-                }
-            } else {
-                if (divElem.dataset.fixed === '1') {
-
-                    divElem.style.top = document.querySelector('main .steperko').offsetHeight + 'px'
-                }
-            }
-
+    // one observed element: the callback gets one entry
+    const resizeObserver = new ResizeObserver(() => {
+        if (divElem.dataset.fixed === '1') {
+            divElem.style.top = document.querySelector('main .steperko').offsetHeight + 'px'
         }
     });
 
@@ -864,7 +854,7 @@ function talksAndAvailabilityF() {
 
                         for (let i = 0; i < owls.length; i++) {
 
-                            const owl1 = new Carousel(owls[i], {
+                            new Carousel(owls[i], {
                                 margin: 10,
                                 dots: true,
                                 nav: false,
@@ -1198,7 +1188,6 @@ function feedbackComments() {
 
         function getFeedbackComments(star, offset, pointer, sourcePointer) {
 
-            const totalFeedbacks = parseInt(document.getElementById('totalFeedbackCount').value)
             const limit = 2
             star = star ? star : 5
 
@@ -1217,7 +1206,7 @@ function feedbackComments() {
 
                     const response = JSON.parse(this.response)
 
-                    if (response.hasOwnProperty('noData')) {
+                    if (Object.prototype.hasOwnProperty.call(response, 'noData')) {
                         if (response.noData === true) {
 
                             toastify(response.message)
@@ -1412,7 +1401,7 @@ function feedbackComments() {
                             const response = JSON.parse(this.response)
 
 
-                            if (response.hasOwnProperty('noData')) {
+                            if (Object.prototype.hasOwnProperty.call(response, 'noData')) {
                                 if (response.noData === true) {
                                     if (pointer === '1') {
                                         allRatingS[i].closest('.inner-review').getElementsByClassName('no-found-heading')[0].classList.remove('dn')
@@ -2064,7 +2053,6 @@ function jtc_welcomeF() {
                     const response = JSON.parse(this.response);
 
                     if (response.success === true) {
-                        const partnerId = document.querySelector("meta[name='partner_id']")
                         if (loggedIn) {
                             location.href = '/jtc/create-profile';
                         } else {

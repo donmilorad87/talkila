@@ -1,61 +1,42 @@
 window.maxPopup = 0
 
 export function showPopup() {
-    let mainPopup
     const popupTrigers = document.getElementsByClassName('cp')
 
     let helperClose
 
     for (let i = 0; i < popupTrigers.length; i++) {
-        popupTrigers[i].addEventListener('click', function (e) {
+        popupTrigers[i].addEventListener('click', function () {
             const popupBases = document.getElementsByClassName('popupBase')
 
-            if (this.dataset.popup === 'addCardPopUp') {
-
-            } else if (this.dataset.popup === 'time-slot-popup') {
+            // These popups open on top of the one that is showing; any other closes it first
+            const opensOnTop = [
+                'addCardPopUp',
+                'uploadDropArea',
+                'editFullName',
+                'editEmail',
+                'professionEdit',
+                'addShortDescription',
+                'addYouTubeVideo',
+                'setPrivateProfile',
+                'takePictureWithWebCam',
+                'editPassword',
+                'add_cv_work_experience',
+                'add_education',
+                'cardPopUp',
+                'addPrivateTalk',
+                'deleteTalkPopup',
+                'cv_popup',
+                'calendar_popup',
+                'social_verify',
+                'connected_calendars',
+                'deleteProfilePopup',
+            ]
+            if (this.dataset.popup === 'time-slot-popup') {
                 if (this.dataset.jtctimeslot === "1") {
                     window.poperClickedZ = 1
                 }
-                //this list is for not closing popup when new one is opened in front
-            } else if (this.dataset.popup === 'uploadDropArea') {
-
-            } else if (this.dataset.popup === 'editFullName') {
-
-            } else if (this.dataset.popup === 'editEmail') {
-
-            } else if (this.dataset.popup === 'professionEdit') {
-
-            } else if (this.dataset.popup === 'addShortDescription') {
-
-            } else if (this.dataset.popup === 'addYouTubeVideo') {
-
-            } else if (this.dataset.popup === 'setPrivateProfile') {
-
-            } else if (this.dataset.popup === 'takePictureWithWebCam') {
-
-            } else if (this.dataset.popup === 'editPassword') {
-
-            } else if (this.dataset.popup === 'add_cv_work_experience') {
-
-            } else if (this.dataset.popup === 'add_education') {
-
-            } else if (this.dataset.popup === 'cardPopUp') {
-
-            } else if (this.dataset.popup === 'addPrivateTalk') {
-
-            } else if (this.dataset.popup === 'deleteTalkPopup') {
-
-            } else if (this.dataset.popup === 'cv_popup') {
-
-            } else if (this.dataset.popup === 'calendar_popup') {
-
-            } else if (this.dataset.popup === 'social_verify') {
-
-            } else if (this.dataset.popup === 'connected_calendars') {
-
-            } else if (this.dataset.popup === 'deleteProfilePopup') {
-
-            } else {
+            } else if (!opensOnTop.includes(this.dataset.popup)) {
                 if (window.popupIsShowing === 1) {
 
                     closePopupBeforeOpenOtherOne()
@@ -103,7 +84,7 @@ export function showPopup() {
     const notificationBeforeMeeting = document.getElementsByClassName('notificationBeforeMeeting')
 
     for (let i = 0; i < notificationBeforeMeeting.length; i++) {
-        notificationBeforeMeeting[i].addEventListener('click', function (e) {
+        notificationBeforeMeeting[i].addEventListener('click', function () {
 
             const bookingId = this.getAttribute('data-booking-id');
             const notification_state = this.checked ? 1 : 0;
@@ -145,7 +126,7 @@ export function showPopup() {
 
     const cancelBooking = document.getElementsByClassName('cancelBooking')
     for (let i = 0; i < cancelBooking.length; i++) {
-        cancelBooking[i].addEventListener('click', function (e) {
+        cancelBooking[i].addEventListener('click', function () {
 
             const reasons = document.getElementsByClassName('reason')
             let checkedReason = 0
@@ -202,48 +183,6 @@ export function showPopup() {
         })
     }
 
-
-    // left: 37, up: 38, right: 39, down: 40,
-    // spacebar: 32, pageup: 33, pagedown: 34, end: 35, home: 36
-    const keys = { 37: 1, 38: 1, 39: 1, 40: 1 };
-
-    function preventDefault(e) {
-        e.preventDefault();
-    }
-
-    function preventDefaultForScrollKeys(e) {
-        if (keys[e.keyCode]) {
-            preventDefault(e);
-            return false;
-        }
-    }
-
-    // modern Chrome requires { passive: false } when adding event
-    let supportsPassive = false;
-    try {
-        window.addEventListener("test", null, Object.defineProperty({}, 'passive', {
-            get: function () { supportsPassive = true; }
-        }));
-    } catch (e) { }
-
-    const wheelOpt = supportsPassive ? { passive: false } : false;
-    const wheelEvent = 'onwheel' in document.createElement('div') ? 'wheel' : 'mousewheel';
-
-    // call this to Disable
-    function disableScroll() {
-        window.addEventListener('DOMMouseScroll', preventDefault, false); // older FF
-        window.addEventListener(wheelEvent, preventDefault, wheelOpt); // modern desktop
-        window.addEventListener('touchmove', preventDefault, wheelOpt); // mobile
-        window.addEventListener('keydown', preventDefaultForScrollKeys, false);
-    }
-
-    // call this to Enable
-    function enableScroll() {
-        window.removeEventListener('DOMMouseScroll', preventDefault, false);
-        window.removeEventListener(wheelEvent, preventDefault, wheelOpt);
-        window.removeEventListener('touchmove', preventDefault, wheelOpt);
-        window.removeEventListener('keydown', preventDefaultForScrollKeys, false);
-    }
 
     window.openPopup = function (x) {
 
@@ -544,10 +483,10 @@ export function showPopup() {
                     }, 100)
 
                     function setSizeOfCallingPopup() {
-                        let elHight, elHight1, elHight2
+                        let elHight
 
-                        elHight1 = document.getElementById('call-popup').getElementsByClassName('form-option')[0].offsetHeight
-                        elHight2 = document.getElementById('call-popup').getElementsByClassName('calling-model')[0].offsetHeight
+                        const elHight1 = document.getElementById('call-popup').getElementsByClassName('form-option')[0].offsetHeight
+                        const elHight2 = document.getElementById('call-popup').getElementsByClassName('calling-model')[0].offsetHeight
 
                         elHight1 > elHight2 ? elHight = elHight1 + 20 : elHight = elHight2 + 20
 
@@ -849,7 +788,7 @@ export function showPopup() {
                 this.id.trim().includes("classDetails")
 
             ) {
-
+                // stays open
             } else if (this.id.trim() === 'blankPopup') {
 
                 closePopup(this.id)
@@ -882,12 +821,10 @@ window.addEventListener("resize", function () {
 
 
     if (window.mainPopuper123 !== '' && typeof window.mainPopuper123 !== 'undefined') {
-        if (window.mainPopuper123.id !== "newFilterPopup" || 'appStorePupUp') {
-            if (window.mainPopuper123.getElementsByClassName('popuper')[0]) {
-                calculatePopUpHeight(window.mainPopuper123, window.mainPopuper123.getElementsByClassName('popuper')[0].dataset.offset)
-            } else if (window.mainPopuper123.getElementsByClassName('popuper2')[0]) {
-                calculatePopUpHeight(window.mainPopuper123, window.mainPopuper123.getElementsByClassName('popuper2')[0].dataset.offset)
-            }
+        if (window.mainPopuper123.getElementsByClassName('popuper')[0]) {
+            calculatePopUpHeight(window.mainPopuper123, window.mainPopuper123.getElementsByClassName('popuper')[0].dataset.offset)
+        } else if (window.mainPopuper123.getElementsByClassName('popuper2')[0]) {
+            calculatePopUpHeight(window.mainPopuper123, window.mainPopuper123.getElementsByClassName('popuper2')[0].dataset.offset)
         }
     }
 

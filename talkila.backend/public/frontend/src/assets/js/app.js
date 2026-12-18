@@ -72,7 +72,7 @@ class CheckCache {
         }
 
         xhttp.onerror = function () {
-            Sentry.captureException(new GetDataError('status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
+            Sentry.captureException(new Error('GetDataError: status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href))
         }
         xhttp.open("GET", url, true)
 
@@ -86,7 +86,7 @@ class CheckCache {
         xhttp.send()
     }
 
-    get_data_from_cache(obj) {
+    get_data_from_cache() {
         /* console.log(obj, 'kari') */
     }
 }
@@ -117,8 +117,8 @@ function boot() {
 
 
 
-            const checkCacheLanguages = new CheckCache("languages", app_languages_version.value, envAppBackendUrl + "/languages", getCookie('activeLang'))
-            const checkCacheTalkCategories = new CheckCache("talk_categories", app_talk_categories_version.value, "/category-subcategories", getCookie('activeLang'))
+            new CheckCache("languages", document.getElementById('app_languages_version').value, envAppBackendUrl + "/languages", getCookie('activeLang'))
+            new CheckCache("talk_categories", document.getElementById('app_talk_categories_version').value, "/category-subcategories", getCookie('activeLang'))
 
         } catch (error) {
             console.log('error', error)
@@ -141,7 +141,7 @@ function boot() {
     try {
 
 
-        const checkCacheFlags = new CheckCache("flags", app_flags_version.value, "/frontend/assets/js/lang.json")
+        new CheckCache("flags", document.getElementById('app_flags_version').value, "/frontend/assets/js/lang.json")
 
 
     } catch (error) {
@@ -182,7 +182,7 @@ window.sendEvents = function (event, options = {}, call) {
         .catch(function (e) {
             console.error('sendEvents error:', e)
             if (typeof Sentry !== 'undefined') {
-                Sentry.captureException(new SocketSendEventsError(e))
+                Sentry.captureException(new Error('SocketSendEventsError: ' + e))
             }
         })
 
@@ -1180,24 +1180,6 @@ window.showTimePupup = function () {
     openPopup('time-slot-popup')
 }
 
-//TODO
-window.allClickableTimeSlot = function (addtionalElementsToAddEvent) {
-
-
-    let allTableFieldsa, array1a, array2a, array3a
-
-    if (document.body.className === "logged_in") {
-
-        if (document.getElementById('changeAvailability').getElementsByClassName('date-time')[0]) {
-
-            allTableFieldsa = document.getElementById('changeAvailability').getElementsByClassName('date-time')
-        }
-
-    }
-
-
-}
-
 window.closeFilter = function () {
     if (document.getElementById('bgFilter')) {
 
@@ -1227,13 +1209,6 @@ window.closeFilter = function () {
 
 
 
-class GetBookingError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetBookingError"
-    }
-}
-
 class GetTokenForFallowUnfallowError extends Error {
     constructor(message) {
         super(message)
@@ -1252,27 +1227,6 @@ class UnfallowTalkError extends Error {
     constructor(message) {
         super(message)
         this.name = "UnfallowTalkError"
-    }
-}
-
-class GetTokenForCancelationReasonsError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetTokenForCancelationReasonsError"
-    }
-}
-
-class CallCancelationReasonsError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "CallCancelationReasonsError"
-    }
-}
-
-class GetTokenForRemoveProfilePhotoError extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetTokenForRemoveProfilePhotoError"
     }
 }
 

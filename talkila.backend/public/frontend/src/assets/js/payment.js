@@ -107,7 +107,7 @@ export function initializePayPal(intentValue) {
                 },
 
                 // Wait for the payment to be authorized by the customer
-                onApprove: function (data, actions) {
+                onApprove: function (data) {
 
                     const bookingObj = document.body.className === 'book_slot_payment' ? JSON.parse(getCookie('bookingObj')) : null
                     let amount, talk_id, start_call, extension_time, url
@@ -559,7 +559,7 @@ function addCreditCardSubmit(stripe) {
 
                                         removeActivePointerCreditCardsPointers()
 
-                                        if (response.data.cards.hasOwnProperty('deleted')) {
+                                        if (Object.prototype.hasOwnProperty.call(response.data.cards, 'deleted')) {
 
                                             const cards = document.getElementsByClassName('set_default_card')
                                             for (let i = 0; i < cards.length; i++) {
@@ -633,19 +633,7 @@ function addCreditCardSubmit(stripe) {
 
                     }
 
-                    class getStripeCardsForExtendionError extends Error {
-                        constructor(message) {
-                            super(message)
-                            this.name = "getStripeCardsForExtendionError"
-                        }
-                    }
 
-                    class tryCatchAddCreditCardFunction extends Error {
-                        constructor(message) {
-                            super(message)
-                            this.name = "tryCatchAddCreditCardFunction"
-                        }
-                    }
 
 
 
@@ -717,61 +705,21 @@ function createClonedElement(cardObject) {
 }
 
 function getCardIcon(card_brand) {
-    switch (card_brand) {
-        case 'visa':
-
-            if (document.getElementById('visaCard')) {
-                const cardIconTemplate = document.getElementById("visaCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-
-        case 'mastercard':
-
-            if (document.getElementById('mastercardCard')) {
-                const cardIconTemplate = document.getElementById("mastercardCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-
-        case 'amex':
-            if (document.getElementById('amexCard')) {
-                const cardIconTemplate = document.getElementById("amexCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'Discover':
-            if (document.getElementById('discoverCard')) {
-                const cardIconTemplate = document.getElementById("discoverCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'Diners Club':
-            if (document.getElementById('dinersClubCard')) {
-                const cardIconTemplate = document.getElementById("dinersClubCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'UnionPay':
-            if (document.getElementById('unionPayCard')) {
-                const cardIconTemplate = document.getElementById("unionPayCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'JCB':
-            if (document.getElementById('JCBCard')) {
-                const cardIconTemplate = document.getElementById("JCBCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'Cartes Bancaires':
-            if (document.getElementById('cartesBancairesCard')) {
-                const cardIconTemplate = document.getElementById("cartesBancairesCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'paypal':
-            if (document.getElementById('paypalCard')) {
-                const cardIconTemplate = document.getElementById("paypalCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
-        case 'Interac':
-            if (document.getElementById('interacCard')) {
-                const cardIconTemplate = document.getElementById("interacCard")
-                return cardIconTemplate.content.cloneNode(true)
-            }
+    const templateIds = {
+        'visa': 'visaCard',
+        'mastercard': 'mastercardCard',
+        'amex': 'amexCard',
+        'Discover': 'discoverCard',
+        'Diners Club': 'dinersClubCard',
+        'UnionPay': 'unionPayCard',
+        'JCB': 'JCBCard',
+        'Cartes Bancaires': 'cartesBancairesCard',
+        'paypal': 'paypalCard',
+        'Interac': 'interacCard',
+    }
+    const cardIconTemplate = Object.prototype.hasOwnProperty.call(templateIds, card_brand) ? document.getElementById(templateIds[card_brand]) : null
+    if (cardIconTemplate) {
+        return cardIconTemplate.content.cloneNode(true)
     }
 }
 
@@ -851,11 +799,8 @@ bookingPayment()
                         }
                         const defaultCardElement = activeCard.dataset.cardId
                         const amount = parseFloat(document.getElementById('online_amount').value)
-                        let payment_type, url
-
-
-                        payment_type = 'stripe'
-                        url = "/frontend/api/deposite-in-wallet"
+                        const payment_type = 'stripe'
+                        const url = "/frontend/api/deposite-in-wallet"
 
 
                         const params = {
@@ -877,9 +822,9 @@ bookingPayment()
 
                                 if (response.depositeInWallet.success == true) {
 
-                                    if (response.depositeInWallet.hasOwnProperty('data')) {
+                                    if (Object.prototype.hasOwnProperty.call(response.depositeInWallet, 'data')) {
 
-                                        if (response.depositeInWallet.data.hasOwnProperty('redirect')) {
+                                        if (Object.prototype.hasOwnProperty.call(response.depositeInWallet.data, 'redirect')) {
                                             const origins = location.origin
 
                                             if (origins.includes('www.')) {
@@ -938,10 +883,8 @@ bookingPayment()
                             return
                         }
                         const defaultCardElement = activeCardEl.parentElement.parentElement
-                        let  url, payment_type, date_time
-
-                        url = "/frontend/api/book-extension"
-                        payment_type = 'stripe'
+                        const url = "/frontend/api/book-extension"
+                        const payment_type = 'stripe'
 
 
                         const booking_obj = JSON.parse(document.getElementById('bookingObjVideoTalk').textContent)
@@ -955,7 +898,6 @@ bookingPayment()
                             payment_type: payment_type,
 
                             _token: token,
-                            date_time: date_time,
                             extension_time: parseInt(document.getElementById('paymentWalletPopUp').getElementsByClassName('extend_call_time')[0].textContent)
                         }
 
@@ -969,7 +911,7 @@ bookingPayment()
 
                                 if (response.success == true) {
 
-                                    if (response.data.hasOwnProperty('redirect')) {
+                                    if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
 
                                         if (response.data.redirect == null) {
                                             //toastify(response.message)
@@ -1065,11 +1007,8 @@ bookingPayment()
                         }
                         const defaultCardElement = activeCard.dataset.cardId
                         const amount = parseFloat(document.getElementById('online_amount').value)
-                        let payment_type, url
-
-
-                            payment_type = 'stripe'
-                            url = "/frontend/api/deposite-in-wallet"
+                        const payment_type = 'stripe'
+                        const url = "/frontend/api/deposite-in-wallet"
 
                         const params = {
 
@@ -1091,9 +1030,9 @@ bookingPayment()
 
                                 if (response.depositeInWallet.success == true) {
 
-                                    if (response.depositeInWallet.hasOwnProperty('data')) {
+                                    if (Object.prototype.hasOwnProperty.call(response.depositeInWallet, 'data')) {
 
-                                        if (response.depositeInWallet.data.hasOwnProperty('redirect')) {
+                                        if (Object.prototype.hasOwnProperty.call(response.depositeInWallet.data, 'redirect')) {
                                             const origins = location.origin
 
                                             if (origins.includes('www.')) {
@@ -1146,33 +1085,9 @@ bookingPayment()
             }
 
 
-            class TryCatchBookingPaymentFunction extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "TryCatchBookingPaymentFunction"
-                }
-            }
 
-            class depositInWalletPaymentStripeError_settingsWallet extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "depositInWalletPaymentStripeError_settingsWallet"
-                }
-            }
 
-            class bookExtensionPaymentStripeError_videoConference extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "bookExtensionPaymentStripeError_videoConference"
-                }
-            }
 
-            class TryCatchBlockBookingPaymentFunction extends Error {
-                constructor(message) {
-                    super(message)
-                    this.name = "TryCatchBlockBookingPaymentFunction"
-                }
-            }
         }
 
         //this is for adding stripe cards
@@ -1190,7 +1105,7 @@ bookingPayment()
                     try {
                         getCreditCard()
                     } catch (err) {
-                        Sentry.captureException(new TryCatchAddCardToWalletXMLHttpRequestFunction(err));
+                        Sentry.captureException(new Error('TryCatchAddCardToWalletXMLHttpRequestFunction: ' + err));
                     }
 
                     function getCreditCard() {
@@ -1243,7 +1158,7 @@ bookingPayment()
 
                         xhr.onerror = function (error) {
                             toastify(this.statusText)
-                            Sentry.captureException(new SubmitFeedbackSubmitError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+                            Sentry.captureException(new Error('SubmitFeedbackSubmitError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
                         }
 
                         xhr.open("GET", "/add-stripe-card", true)
@@ -1286,7 +1201,7 @@ bookingPayment()
                 try {
                     bookingPayment()
                 } catch (err) {
-                    Sentry.captureException(new TryCatchAddCardToWalletXMLHttpRequestFunction(err));
+                    Sentry.captureException(new Error('TryCatchAddCardToWalletXMLHttpRequestFunction: ' + err));
                 }
             })
 
@@ -1342,8 +1257,8 @@ bookingPayment()
                                 const response = JSON.parse(this.responseText)
 
                                 if (response.success == true) {
-                                    if (response.hasOwnProperty('data')) {
-                                        if (response.data.hasOwnProperty('redirect')) {
+                                    if (Object.prototype.hasOwnProperty.call(response, 'data')) {
+                                        if (Object.prototype.hasOwnProperty.call(response.data, 'redirect')) {
 
 
                                             const origins = location.origin
@@ -1424,24 +1339,6 @@ bookingPayment()
         }
     })
 
-    class TryCatchBookingPaymentFunction extends Error {
-        constructor(message) {
-            super(message)
-            this.name = "TryCatchBookingPaymentFunction"
-        }
-    }
-    class depositInWalletPaymentStripeError_settingsWallet extends Error {
-        constructor(message) {
-            super(message)
-            this.name = "depositInWalletPaymentStripeError_settingsWallet"
-        }
-    }
-    class bookExtensionPaymentStripeError_videoConference extends Error {
-        constructor(message) {
-            super(message)
-            this.name = "bookExtensionPaymentStripeError_videoConference"
-        }
-    }
 
 }
 
@@ -1605,7 +1502,7 @@ export function deleteCards() {
     document.getElementById('deleteStripeCardPopUp').addEventListener('click', clearDeleteCardsEventsAndCloseDeleteCardsPrePopup)
 }
 
-function deleteCardHelper(e) {
+function deleteCardHelper() {
 
     document.getElementById('delete_card_id').value = this.dataset.cardId
     openPopup('deleteStripeCardPopUp')

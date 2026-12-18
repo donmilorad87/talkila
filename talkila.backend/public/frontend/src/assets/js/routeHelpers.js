@@ -65,7 +65,7 @@ export function calendarLogics() {
                     xhr.onerror = function (error) {
                         hideLoading()
                         toastify(this.statusText)
-                        Sentry.captureException(new SubmitFeedbackSubmitError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+                        Sentry.captureException(new Error('SubmitFeedbackSubmitError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
                     }
 
                     xhr.open('POST', envAppBackendUrl + '/set-primary-calendar/' + calendar_id, true)
@@ -132,8 +132,8 @@ export function calendarLogics() {
     }
 
     if (document.getElementsByClassName('swp1')[0]) {
-        let calendarStatesSwitch = document.getElementsByClassName('swp1'),
-            state
+        const calendarStatesSwitch = document.getElementsByClassName('swp1')
+        let state
         for (let i = 0; i < calendarStatesSwitch.length; i++) {
             calendarStatesSwitch[i].addEventListener('click', function () {
                 if (this.dataset.clicked === '0' || this.dataset.clicked === ' 0 ') {
@@ -281,9 +281,6 @@ export function calendarLogics() {
     }
 
     function getStateForCalendar(clientCaleInputState, supplierCaleInputState) {
-        if (document.body.className === '') {
-
-        }
         if (clientCaleInputState.checked === false && (supplierCaleInputState ? supplierCaleInputState.checked : false) === false) {
             return 0
         } else if (clientCaleInputState.checked === true && (supplierCaleInputState ? supplierCaleInputState.checked : false) === false) {
@@ -424,7 +421,7 @@ export function calendarLogics() {
 
         const xhr = new XMLHttpRequest()
 
-        const url = envAppBackendUrl + '/supplier-availabilities/' + document.getElementsByClassName('dataTalkId')[0]?.dataset.talkId ?? 0
+        const url = envAppBackendUrl + '/supplier-availabilities/' + (document.getElementsByClassName('dataTalkId')[0]?.dataset.talkId ?? 0)
 
         xhr.onreadystatechange = function () {
 
@@ -957,7 +954,7 @@ export function unfallowFunction(e, t) {
 
     xhr.onerror = function (error) {
         toastify(this.statusText);
-        Sentry.captureException(new UnfollowUserRequestError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
+        Sentry.captureException(new Error('UnfollowUserRequestError: ' + error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
     }
 
     xhr.open('POST', url, true)
@@ -1114,7 +1111,7 @@ export function showMoreFavoriteUsers() {
                 offset += offsetAdd
             }
 
-            displayFavoriteUsers(offset, this, document.getElementById('filter-form')?.elements ?? false)
+            displayFavoriteUsers(offset)
         })
 
     }
@@ -1122,15 +1119,7 @@ export function showMoreFavoriteUsers() {
 
 
 
-    function displayFavoriteUsers(offset, target, filter) {
-        let f
-
-        if (filter) {
-            f = getFilterObj(filter)
-        } else {
-            f = {}
-        }
-
+    function displayFavoriteUsers(offset) {
         ajax({
             type: 'GET',
             url: '/favorites/users',
@@ -1456,7 +1445,6 @@ function showMoreTalksSearch(clickedElement, html, helper) {
             return
 
         }
-        showMoreTeacherTalks()
     } else {
 
         toastify(getPoTranslate('NO_RESULT_FOR_THIS_FILTER'))
@@ -1566,12 +1554,6 @@ class GetTalksError3 extends Error {
     constructor(message) {
         super(message)
         this.name = "GetTalksError3"
-    }
-}
-class GetTalksError4 extends Error {
-    constructor(message) {
-        super(message)
-        this.name = "GetTalksError4"
     }
 }
 class GetFavoriteUsersError extends Error {
