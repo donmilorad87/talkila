@@ -14,9 +14,10 @@ return [
     // Value in seconds that determines for how long will the users phone ring.
     'ringing' => env('RINGING_TIME_FOR_CALL', 60),
 
-    // Value in minutes that determine for how long the room will remain active until supplier joins.
+    // Minutes the room waits for the teacher to join (talks up to 15 minutes / longer). The .env values are seconds
+    // (120 and 300 in every template and in production); read as minutes they gave teachers 2 to 5 hours.
     'room' => [
-        'short' => env('PICKUP_TIME_FOR_CALL_UNDER_15', 5),
-        'long' => env('PICKUP_TIME_FOR_CALL_OVER_15', 10),
+        'short' => intdiv((int) env('PICKUP_TIME_FOR_CALL_UNDER_15', 120), 60),
+        'long' => intdiv((int) env('PICKUP_TIME_FOR_CALL_OVER_15', 300), 60),
     ],
 ];

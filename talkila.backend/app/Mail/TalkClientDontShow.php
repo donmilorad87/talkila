@@ -22,6 +22,8 @@ class TalkClientDontShow extends Mailable
 
     public $date;
 
+    public $start_time;
+
     public $type;
 
     public $price;
@@ -31,11 +33,12 @@ class TalkClientDontShow extends Mailable
      *
      * @return void
      */
-    public function __construct($email_mentor, $talk_name, $date, $type, $price)
+    public function __construct($email_mentor, $talk_name, $date, $start_time, $type, $price)
     {
         $this->email_mentor = $email_mentor;
         $this->talk_name = $talk_name;
         $this->date = $date;
+        $this->start_time = $start_time;
         $this->type = $type;
         $this->price = $price;
     }
@@ -48,7 +51,7 @@ class TalkClientDontShow extends Mailable
     public function build()
     {
         $address = 'mail@talkila.com';
-        $subject = __('CLIENT_DONT_SHOW_SUBJECT');
+        $subject = __('EMAIL_CLIENT_DONT_SHOW_SUBJECT');
 
         $name = 'Talkila';
 
@@ -65,6 +68,7 @@ class TalkClientDontShow extends Mailable
                 'bookingsUrl' => $bookingsUrl,
                 'talk_name' => $this->talk_name,
                 'date' => $this->date,
+                'start_time' => $this->start_time,
                 'type' => $this->type,
                 'price' => $this->price,
             ]);
@@ -77,6 +81,7 @@ class TalkClientDontShow extends Mailable
             'bookingsUrl' => $bookingsUrl,
             'talk_name' => $this->talk_name,
             'date' => $this->date,
+            'start_time' => $this->start_time,
             'type' => $this->type,
             'price' => $this->price,
         ]);

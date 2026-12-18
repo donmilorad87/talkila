@@ -547,7 +547,7 @@ class TwilioController extends Controller
                 return response()->success(__('ONLY_SUPPLIER_CAN_KICK'));
             } else {
                 if ($user_type == UserTypes::PROVIDER) {
-                    $twilio = new Twilio;
+                    $twilio = app(Twilio::class);
                     $twilio->kickParticipant($payload->socket_room_id, $payload->user_id);
 
                     SocketParticipant::query()
@@ -759,7 +759,7 @@ class TwilioController extends Controller
         DB::beginTransaction();
 
         try {
-            $twilio = new Twilio;
+            $twilio = app(Twilio::class);
             $current_user = $payload->user();
             $user_type = $payload->user_type;
             $socket_room_id = $payload->socket_room_id;
@@ -947,7 +947,7 @@ class TwilioController extends Controller
             app()->setLocale($request->user()->last_language ?: app()->getLocale());
 
             // The call page sends twilio_room_missing when Twilio says "room not found"; confirm with Twilio before acting.
-            if ($isParticipant && $request->boolean('twilio_room_missing') && ! (new Twilio)->roomIsActive($room_info->id)) {
+            if ($isParticipant && $request->boolean('twilio_room_missing') && ! app(Twilio::class)->roomIsActive($room_info->id)) {
                 $this->markNoneShowed($room_info);
             }
 

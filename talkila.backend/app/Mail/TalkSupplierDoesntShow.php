@@ -51,7 +51,7 @@ class TalkSupplierDoesntShow extends Mailable
     public function build()
     {
         $address = 'mail@talkila.com';
-        $subject = __('SUPPLIER_DONT_SHOW_SUBJECT');
+        $subject = __('EMAIL_SUPPLIER_DONT_SHOW_SUBJECT');
 
         $name = 'Talkila';
 
@@ -68,6 +68,7 @@ class TalkSupplierDoesntShow extends Mailable
                 'bookingsUrl' => $bookingsUrl,
                 'talk_name' => $this->talk_name,
                 'date' => $this->date,
+                'start_time' => $this->start_time,
                 'type' => $this->type,
                 'price' => $this->price,
             ]);
@@ -80,6 +81,7 @@ class TalkSupplierDoesntShow extends Mailable
             'bookingsUrl' => $bookingsUrl,
             'talk_name' => $this->talk_name,
             'date' => $this->date,
+            'start_time' => $this->start_time,
             'type' => $this->type,
             'price' => $this->price,
         ]);

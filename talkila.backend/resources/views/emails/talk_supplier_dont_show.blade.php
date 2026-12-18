@@ -1,9 +1,9 @@
 
 @component('mail::message')
 
-<h1><span class="red-text">{{ __('TALK_SUPPLIER_DOESNT_SHOW_HEADLINE') }} </span></h1>
+<h1><span class="red-text">{{ __('EMAIL_TALK_SUPPLIER_DOESNT_SHOW_HEADLINE') }} </span></h1>
 
-<p class="mb-0">{{ __('TALK_SUPPLIER_DOESNT_SHOW_DESCRIPTION', ['talk_name' => $talk_name, 'talk_date' => $date, 'start_time' => $start_time]) }}</p>
+<p class="mb-0">{{ __('EMAIL_TALK_SUPPLIER_DOESNT_SHOW_DESCRIPTION', ['talk_name' => $talk_name, 'talk_date' => $date, 'talk_start_time' => $start_time]) }}</p>
 <br>
 
 <table class="table">

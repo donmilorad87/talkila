@@ -16,8 +16,8 @@ use App\Events\SingleUserEndCall;
 use App\Events\SingleUserNotify;
 use App\Exceptions\Handler;
 use App\Mail\BookingInvoiceClient;
-use App\Mail\TalkClientDidNotShow;
-use App\Mail\TalkSupplierDidNotShow;
+use App\Mail\TalkClientDontShow;
+use App\Mail\TalkSupplierDoesntShow;
 use App\Models\SocketCallsProtocol;
 use App\Models\SocketParticipant;
 use App\Models\SocketRoom;
@@ -91,8 +91,7 @@ class NotifyCallDuration extends Command
             $socket_call_protocol = new SocketCallsProtocol;
             $socket_call_protocol->socket_room_id = $room_id;
 
-            // using provider id to avoid foreign key constraint
-            $socket_call_protocol->socket_participant_id = $provider_id;
+            $socket_call_protocol->socket_participant_id = $provider_id; // the teacher's participant row of this room
             $socket_call_protocol->event = Events::TALK_END;
             $socket_call_protocol->support_data = 'room-name: '.$room_name.'||reason: '.$reason;
             $socket_call_protocol->created_at = new DateTime;
@@ -183,7 +182,7 @@ class NotifyCallDuration extends Command
 
                     event(new EndCall($duration, $room_info->id));
 
-                    $this->endRoom($room_info->id, $room_info->room_name, "Teacher didn't show up.", 1);
+                    $this->endRoom($room_info->id, $room_info->room_name, "Teacher didn't show up.", $supplier?->id);
 
                     $supplier_updated = SocketParticipant::query()
                         ->where('socket_room_id', '=', $room_info->id)
@@ -200,7 +199,9 @@ class NotifyCallDuration extends Command
                         ]);
 
                     if ($supplier_updated) {
-                        Mail::to($supplier->user->email)->queue(new TalkSupplierDidNotShow($supplier->email, $talk, $booking, $room_info, $type));
+                        $start = Carbon::parse($booking->start_call)->addMinutes((int) $supplier->user->timezone); // the teacher's time
+                        Mail::to($supplier->user->email)->locale($supplier->user->last_language ?: 'de')->queue(new TalkSupplierDoesntShow($supplier->user->email, $talk->headline,
+                            $start->format('d.m.Y'), $start->format('H:i'), $type, $booking->price));
                     }
 
                     DB::commit();
@@ -227,7 +228,7 @@ class NotifyCallDuration extends Command
 
                     event(new EndCall($duration, $room_info->id));
 
-                    $this->endRoom($room_info->id, $room_info->room_name, "Student didn't show up.", 1);
+                    $this->endRoom($room_info->id, $room_info->room_name, "Student didn't show up.", $supplier?->id);
 
                     SocketParticipant::query()
                         ->where('socket_room_id', '=', $room_info->id)
@@ -236,8 +237,9 @@ class NotifyCallDuration extends Command
                             'is_active' => ParticipantStates::OTHER_PERSON_DIDNT_SHOW,
                         ]);
 
-                    Mail::to($client->user->email)->queue(new TalkClientDidNotShow($supplier->email, $talk, $booking, $room_info, $type));
-                    Mail::to($client->user->email)->queue(new BookingInvoiceClient($client->user->last_lang ?: 'de', $booking, $supplier->user, $client->user));
+                    $start = Carbon::parse($booking->start_call)->addMinutes((int) $client->user->timezone); // the student's time
+                    Mail::to($client->user->email)->locale($client->user->last_language ?: 'de')->queue(new TalkClientDontShow($client->user->email, $talk->headline, $start->format('d.m.Y'), $start->format('H:i'), $type, $booking->price));
+                    Mail::to($client->user->email)->queue(new BookingInvoiceClient($client->user->last_language ?: 'de', $booking, $supplier->user, $client->user));
 
                     DB::commit();
 
@@ -255,7 +257,7 @@ class NotifyCallDuration extends Command
                             'state' => RoomStates::ROOM_DONE,
                         ]);
 
-                    $this->endRoom($room_info->id, $room_info->room_name, 'Talk finished.', 1);
+                    $this->endRoom($room_info->id, $room_info->room_name, 'Talk finished.', $supplier?->id);
 
                     SocketParticipant::query()
                         ->where('socket_room_id', '=', $room_info->id)
@@ -318,7 +320,7 @@ class NotifyCallDuration extends Command
         DB::beginTransaction();
 
         try {
-            $twilio = new Twilio;
+            $twilio = app(Twilio::class);
             $expired_participants = SocketParticipant::where('socket_room_id', '=', $socket_room_id)
                 ->whereIn('is_active', [ParticipantStates::INACTIVE, ParticipantStates::JOINED, ParticipantStates::REJOINED, ParticipantStates::DECLINED])
                 ->where('user_type', '=', UserTypes::CLIENT)

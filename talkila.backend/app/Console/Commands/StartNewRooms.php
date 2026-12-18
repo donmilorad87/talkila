@@ -63,7 +63,7 @@ class StartNewRooms extends Command
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
 
         try {
-            $twilio = new Twilio;
+            $twilio = app(Twilio::class);
             $time_to_start = Carbon::now();
             $pending_rooms = SocketRoom::query()
                 ->where('state', '=', RoomStates::ROOM_PENDING)
