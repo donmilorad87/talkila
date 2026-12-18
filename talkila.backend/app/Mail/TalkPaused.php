@@ -59,7 +59,7 @@ class TalkPaused extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('TALK_PAUSED_SUBJECT', ['talk_name' => $this->course_name]);
 
         $name = 'Talkila';

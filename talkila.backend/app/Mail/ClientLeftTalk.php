@@ -89,7 +89,7 @@ class ClientLeftTalk extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('CLIENT_LEFT_TALK_SUBJECT', ['talk_name' => $this->talk_name]);
         $name = 'Talkila';
         $bookingsUrl = config('app.frontend_url').'/bookings';

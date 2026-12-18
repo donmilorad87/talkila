@@ -79,7 +79,7 @@ class BookingPostponedSupplier extends Mailable
     {
         app()->setLocale($this->language);
 
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('BOOKING_POSTPONED_SUPPLIER_SUBJECT');
         $name = 'Talkila';
         $bookingUrl = config('app.frontend_url').'/booking/'.$this->booking_id;

@@ -53,7 +53,7 @@ class RefundedCoins extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('REFUNDED_COINS_SUBJECT');
 
         $name = 'Talkila';

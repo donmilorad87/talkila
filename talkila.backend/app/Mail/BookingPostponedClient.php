@@ -82,7 +82,7 @@ class BookingPostponedClient extends Mailable
     {
         app()->setLocale($this->language);
 
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('BOOKING_POSTPONED_SUBJECT', ['talk_name' => $this->course_name]);
         $name = 'Talkila';
 

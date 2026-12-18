@@ -62,7 +62,7 @@ class NewTalkCreated extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('NEW_TALK_CREATED_SUBJECT', ['talk' => $this->course_name]);
 
         $name = 'Talkila';

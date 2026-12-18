@@ -47,7 +47,7 @@ class PayoutPerMonth extends Mailable
      */
     public function build()
     {
-        $address = 'payout@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         //        $subject    = 'Talkila Payout '.date('F', strtotime($this->month)) .'/'. $this->year .' - '.  $this->userData['name'];
         $subject = __('PAYOUT_PER_MONTH_SUBJECT', ['username' => $this->userData['name']]);
         $name = $this->userData['name'];

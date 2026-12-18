@@ -53,7 +53,7 @@ class FeedbackNew extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('FEEDBACK_NEW_SUBJECT', ['talk' => $this->courseName]);
         $name = 'Talkila';
         $userUrl = config('app.frontend_url').'/'.$this->feedbackUserName;

@@ -62,7 +62,7 @@ class BookingRefundedTalkClient extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('BOOKING_REFUNDED_TALK_CLIENT_SUBJECT');
         $name = 'Talkila';
         $bookingUrl = config('app.frontend_url').'/booking/'.$this->booking_id;

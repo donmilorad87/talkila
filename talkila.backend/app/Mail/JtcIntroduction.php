@@ -32,7 +32,7 @@ class JtcIntroduction extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('JTC_INTRODUCTION_SUBJECT');
         $name = 'Talkila';
         $message = $this->getMessage();

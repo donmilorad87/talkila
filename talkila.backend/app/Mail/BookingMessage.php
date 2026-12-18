@@ -55,7 +55,7 @@ class BookingMessage extends Mailable
     {
         app()->setLocale($this->language);
 
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('BOOKING_MESSAGE_SUBJECT');
         $name = 'Talkila';
         $message = $this->getMessage();

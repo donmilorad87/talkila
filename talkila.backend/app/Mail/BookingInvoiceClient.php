@@ -53,7 +53,7 @@ class BookingInvoiceClient extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('SUBJECT_BOOKING_INVOICE_CLIENT', ['talk' => $this->booking->talk->headline]);
         $name = 'Talkila';
         $bookingUrl = config('app.frontend_url').'/bookings/'.$this->booking->id;

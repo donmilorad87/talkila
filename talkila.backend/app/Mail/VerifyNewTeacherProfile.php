@@ -65,7 +65,7 @@ class VerifyNewTeacherProfile extends Mailable
      */
     public function build()
     {
-        $address = 'jtc@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('VERIFY_NEW_SUPPLIER_SUBJECT', ['name' => $this->name, 'username' => $this->username]);
 
         $name = 'Talkila';

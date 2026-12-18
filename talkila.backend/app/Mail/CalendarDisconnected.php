@@ -42,7 +42,7 @@ class CalendarDisconnected extends Mailable
     {
         app()->setLocale($this->user->last_language);
 
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('CALENDAR_DISCONNECTED_SUBJECT');
         $name = 'Talkila';
         $profileUrl = config('app.frontend_url').'/settings/profile';

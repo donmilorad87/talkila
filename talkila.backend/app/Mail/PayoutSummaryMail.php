@@ -37,7 +37,7 @@ class PayoutSummaryMail extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('PAYOUT_SUMMARY', ['date' => Carbon::parse($this->payout->payout_date)->format('Y F')]);
         $name = 'Talkila';
         $message = $this->getMessage();

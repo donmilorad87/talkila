@@ -58,7 +58,7 @@ class BoughtNewCoins extends Mailable
     {
         app()->setLocale($this->language);
 
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('BOUGHT_NEW_COINS_SUBJECT');
 
         $name = 'Talkila';

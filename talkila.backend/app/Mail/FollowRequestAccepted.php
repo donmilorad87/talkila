@@ -38,7 +38,7 @@ class FollowRequestAccepted extends Mailable
      */
     public function build()
     {
-        $address = 'mail@talkila.com';
+        $address = config('mail.from.address'); // the address the SMTP account may send as
         $subject = __('FOLLOW_REQUEST_ACCEPTED_SUBJECT', ['username' => $this->username]);
         $name = 'Talkila';
         $url = config('app.frontend_url').'/'.$this->username;
