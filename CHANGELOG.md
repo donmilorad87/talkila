@@ -6,8 +6,14 @@ versions: [SemVer](https://semver.org/). Newest first.
 ## [Unreleased]
 ### Security
 - The call join link works only for that booking's teacher and student, from 10 minutes before the call until 10 minutes after its scheduled end, and never replaces a login of someone else; it stays reusable for rejoining. Expired links open the login page with a message.
+### Added
+- Serbian (Latin script) is a site language: pick it in the language menu. Lists that come from the database (professions, languages, countries) show in Croatian until Serbian versions exist.
 ### Changed
 - Refunds are never automatic. A student asks for a refund on the booking page with a reason (once per booking, up to 14 days after the talk); cancelling in time, a teacher no-show or a closed account opens such a request instead of paying back. Admins review the queue (booking, amount, how it was paid, reason) and either approve it, back to the card, PayPal or Adyen payment or to the wallet, which e-mails both sides, or reject it with a reason the student receives by e-mail.
+### Fixed
+- Every string of the site, the e-mails, the cookie and privacy pages and the form error messages is translated in English, German, Croatian and Polish; hundreds were empty or still English, and some showed a placeholder or a wrong number.
+- The Croatian cookie and privacy texts were in Serbian and are now Croatian.
+- An unknown language in the address (?hl=) falls back to German instead of breaking database lists.
 ### Removed
 - The old app endpoint that refunded a cancelled call to the wallet directly.
 

@@ -115,7 +115,8 @@ class TranslationsCompleteTest extends TestCase
         $this->assertIsArray($strings, $path);
 
         // Nested keys repeat (e.g. "numeric" under min and max), so compare by dotted path.
-        return Arr::dot($strings);
+        // Empty groups (e.g. 'attributes' => []) have no strings to translate.
+        return array_filter(Arr::dot($strings), fn ($value) => $value !== []);
     }
 
     private function lang(string $relative): string

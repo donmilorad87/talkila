@@ -153,7 +153,7 @@ return [
     'default_profile_talks_show_more' => env('CATEGORY_PROFILE_PRIVATE_TALKS_SHOW_MORE', 5),
     'default_notifications_count_show_more' => env('NOTIFICATIONS_COUNT_SHOW_MORE', 5),
     'app_talk_categories_version' => '0.01',
-    'app_flags_version' => '4',
+    'app_flags_version' => '5', // bump when public/frontend/assets/js/lang.json changes (browsers cache the flags)
     'app_languages_version' => '0.2',
     /*
     |--------------------------------------------------------------------------

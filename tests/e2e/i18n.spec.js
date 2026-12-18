@@ -5,6 +5,8 @@ const strings = ( locale ) => JSON.parse( readFileSync( new URL( `../../talkila.
 const plain = ( html ) => html.replace( /<[^>]+>/g, ' ' ).replace( /\s+/g, ' ' ).trim();
 
 test( 'the language switcher turns the site Serbian', async ( { page } ) => {
+	const scriptErrors = [];
+	page.on( 'pageerror', ( error ) => scriptErrors.push( error.message ) );
 	const heading = plain( strings( 'sr' ).HOMEPAGE_H1 );
 	expect( heading ).not.toBe( plain( strings( 'en' ).HOMEPAGE_H1 ) );
 
@@ -14,4 +16,6 @@ test( 'the language switcher turns the site Serbian', async ( { page } ) => {
 
 	await expect( page.locator( 'html' ) ).toHaveAttribute( 'lang', 'sr' );
 	await expect( page.locator( 'h1.mainTitle' ) ).toHaveText( heading );
+	await expect( page.locator( '#languageCellFlag svg' ) ).toBeVisible();
+	expect( scriptErrors, 'the menu found a flag for every language (assets/js/lang.json)' ).toEqual( [] );
 } );
