@@ -120,6 +120,15 @@
         "talkila.backend/public/frontend/tests/lib.test.js"
       ]
     },
+    "i18n": {
+      "description": "Languages: every string translated in en, sr, de, hr, pl (no missing or empty keys, same placeholders), the language switcher",
+      "php": [
+        "talkila.backend/tests/Feature/Architecture/TranslationsCompleteTest.php"
+      ],
+      "e2e": [
+        "tests/e2e/i18n.spec.js"
+      ]
+    },
     "architecture": {
       "description": "Code rules: MariaDB-only SQL, config() not env(), Carbon diffs, request merge, GDPR deletion, no whole request or credentials in the log, mail sender from config",
       "php": [
