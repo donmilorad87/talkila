@@ -211,11 +211,10 @@ class User extends Authenticatable
      */
     public $filters;
 
-    public function __construct(array $attributes = [])
+    /** Registered once per class; it used to be in the constructor, adding one more listener for every User instance. */
+    protected static function booted(): void
     {
-        parent::__construct($attributes);
-
-        self::created(function (User $user) {
+        static::created(function (User $user) {
             if (auth()->check()) {
                 $user->verified = 1;
                 $user->verified_at = Carbon::now()->format(config('panel.date_format').' '.config('panel.time_format'));

@@ -7,7 +7,8 @@
         "talkila.backend/tests/Feature/Web/SocialLoginTest.php",
         "talkila.backend/tests/Feature/Web/IdentityConfirmationTest.php",
         "talkila.backend/tests/Feature/Web/JoinTheClubTest.php",
-        "talkila.backend/tests/Feature/Web/LoginAndVerificationTest.php"
+        "talkila.backend/tests/Feature/Web/LoginAndVerificationTest.php",
+        "talkila.backend/tests/Feature/Web/UserModelEventsTest.php"
       ]
     },
     "calls": {
