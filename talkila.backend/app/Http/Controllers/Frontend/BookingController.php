@@ -14,7 +14,9 @@ use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Country;
+use App\Models\RefundRequest;
 use App\ModelsApi\Feedback;
+use App\Services\RefundService;
 use DateInterval;
 use DateTime;
 use Illuminate\Http\Request;
@@ -708,7 +710,7 @@ class BookingController extends Controller
         );
     }
 
-    public function booking_details(Request $request, $bookingId)
+    public function booking_details(Request $request, RefundService $refunds, $bookingId)
     {
         $booking = Booking::find($bookingId);
 
@@ -736,6 +738,9 @@ class BookingController extends Controller
             'page_name' => __('BOOKINGS'),
             'bookingPaymentType' => $bookingPaymentType,
             'paymentDate' => $paymentDate,
+            'bookingId' => $booking->id,
+            'refundRequest' => RefundRequest::query()->where('booking_id', $booking->id)->first(),
+            'canRequestRefund' => (int) $booking->participant_user_id === (int) auth()->id() && $refunds->refusal($booking) === null,
 
         ]);
     }

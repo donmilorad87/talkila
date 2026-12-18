@@ -8,6 +8,7 @@ use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\IdentityController;
 use App\Http\Controllers\Frontend\Jtc2Controller;
 use App\Http\Controllers\Frontend\NotificationController;
+use App\Http\Controllers\Frontend\RefundRequestController;
 use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Frontend\SettingsController;
 use App\Http\Controllers\Frontend\TalkDetailsController;
@@ -71,6 +72,7 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/bookings', [BookingController::class, 'booking'])->name('booking');
     Route::get('/get-booking/{date}', [BookingController::class, 'getBookingDetail'])->name('booking_get_by_date');
     Route::get('/booking/{id}', [BookingController::class, 'booking_details'])->name('booking_details');
+    Route::post('/booking/{id}/refund-request', [RefundRequestController::class, 'store'])->whereNumber('id')->middleware('throttle:10,1')->name('booking_refund_request');
     Route::get('/set-booking/notification', [BookingController::class, 'setBookingNotification'])->name('set_booking_notification');
     // shortcut: a GET that changes state (cross-site link can cancel the user's own booking; owner check is in place), make it POST when the frontend bundle (closeSpanPopup.js) is next rebuilt
     Route::post('/cancel-booking', [BookingController::class, 'cancelBooking'])->name('cancel_booking');

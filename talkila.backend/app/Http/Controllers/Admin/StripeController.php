@@ -422,30 +422,20 @@ class StripeController extends Controller
         }
     }
 
-    public function refundCharge($user, $payment)
+    /**
+     * Gives a card payment (a charge ch_… or payment intent pi_…) back; Stripe errors are thrown. The idempotency key
+     * makes a retried approval refund only once.
+     *
+     * @return string the Stripe refund id
+     */
+    public function refundCharge(string $paymentId, float $amount, string $idempotencyKey): string
     {
-        try {
-            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$user');
-            Log::notice($user);
+        $key = str_starts_with($paymentId, 'pi_') ? 'payment_intent' : 'charge';
+        $refund = (new StripeClient(config('services.stripe.secret')))->refunds
+            ->create([$key => $paymentId, 'amount' => (int) round($amount * 100)], ['idempotency_key' => $idempotencyKey]);
+        Log::info('Stripe refund', ['payment' => $paymentId, 'refund' => $refund->id, 'status' => $refund->status]);
 
-            Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$payment');
-            Log::notice($payment);
-
-            $user->refund($payment->id);
-
-            return response()->json([
-                'success' => true,
-            ], 200);
-        } catch (IncompletePayment $exception) {
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-
-            app(Handler::class)->report($exception, Handler::PRIORITY['PAYMENT'], Handler::TYPE_EXCEPTION_8009, self::class, __FUNCTION__);
-
-            return response()->json([
-                'message' => 'Error: '.Handler::TYPE_EXCEPTION_8009,
-                'success' => false,
-            ], 500);
-        }
+        return $refund->id;
     }
 
     public function getSetupIntent($request): JsonResponse

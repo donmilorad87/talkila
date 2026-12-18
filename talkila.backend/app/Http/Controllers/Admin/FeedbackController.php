@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Entity\TalkTypes;
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\CsvImportTrait;
@@ -14,19 +13,14 @@ use App\Jobs\NotifyClientHardRefund;
 use App\Jobs\NotifyClientSoftRefund;
 use App\Jobs\NotifySupplierHardRefund;
 use App\Jobs\NotifySupplierSoftRefund;
-use App\Mail\BookingHardRefundedTalkClient;
-use App\Mail\BookingRefundedTalkClient;
-use App\Mail\BookingRefundedTalkSupplier;
 use App\Models\Booking;
 use App\Models\Feedback;
 use App\Models\SocketParticipant;
 use App\Models\Talk;
 use App\Models\User;
-use App\Models\WalletHistory;
-use Carbon\Carbon;
+use App\Services\RefundService;
 use Gate;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
@@ -413,7 +407,7 @@ class FeedbackController extends Controller
         ]);
     }
 
-    public function updateReviewStatus(Request $request, $feedback_id)
+    public function updateReviewStatus(Request $request, RefundService $refunds, $feedback_id)
     {
         try {
             \DB::beginTransaction();
@@ -432,98 +426,19 @@ class FeedbackController extends Controller
             $participant = User::withTrashed()->select('id', 'email')->where('id', $booking->participant_user_id)->first();
             $teacher = User::withTrashed()->select('id', 'email')->where('id', $booking->teacher_user_id)->first();
 
-            if ($status == 2) {
-                NotifyClientSoftRefund::dispatch($participant->id, $booking->talk->headline, Carbon::parse($booking->start_date)->format('d.m.Y'), convertToUserTimezone($booking->start_time, 'H:i'));
-                NotifySupplierSoftRefund::dispatch($teacher->id, $booking->talk->headline, Carbon::parse($booking->start_date)->format('d.m.Y'), convertToUserTimezone($booking->start_time, 'H:i'));
-
-                Mail::to($participant->email)
-                    ->queue(
-                        new BookingRefundedTalkClient(
-                            $participant->last_language,
-                            $teacher->email,
-                            $participant->email,
-                            $booking->talk->headline,
-                            convertToUserTimezone($booking->start_date, 'd.m.Y'),
-                            convertToUserTimezone($booking->start_time, 'H:i'),
-                            convertToUserTimezone($booking->end_time, 'H:i'),
-                            $booking->duration,
-                            $booking->price,
-                            $booking->talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk',
-                            $booking->id
-                        )
-                    );
-
-                \Mail::to($teacher->email)->queue(
-                    new BookingRefundedTalkSupplier(
-                        $participant->last_language,
-                        $teacher->email,
-                        $teacher->name,
-                        $booking->talk->headline,
-                        // $booking->start_call,
-                        convertToUserTimezone($booking->start_call, 'd.m.Y'),
-                        // $booking->start_time,
-                        convertToUserTimezone($booking->start_time, 'H:i'),
-                        // $booking->end_time,
-                        convertToUserTimezone($booking->end_time, 'H:i'),
-                        $booking->duration,
-                        $booking->price,
-                        $booking->talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk',
-                        $booking->id
-                    )
-                );
-
-                $this->addFundsInWalletAfterFeedback($participant, $booking);
-            } elseif ($status == 3) {
-                NotifyClientHardRefund::dispatch($participant->id, $booking->talk->headline, convertToUserTimezone($booking->start_date, 'd.m.Y'), convertToUserTimezone($booking->start_time, 'H:i'));
-                NotifySupplierHardRefund::dispatch($teacher->id, $booking->talk->headline, convertToUserTimezone($booking->start_date, 'd.m.Y'), convertToUserTimezone($booking->start_time, 'H:i'));
-
-                \Mail::to($participant->email)->queue(
-                    new BookingHardRefundedTalkClient(
-                        $participant->last_language,
-                        $teacher->email,
-                        $participant->email,
-                        $booking->talk->headline,
-                        // $booking->start_call,
-                        convertToUserTimezone($booking->start_date, 'd.m.Y'),
-                        // $booking->start_time,
-                        convertToUserTimezone($booking->start_time, 'H:i'),
-                        // $booking->end_time,
-                        convertToUserTimezone($booking->end_time, 'H:i'),
-                        $booking->duration,
-                        $booking->price,
-                        $booking->talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk',
-                        $booking->id
-                    )
-                );
-
-                \Mail::to($teacher->email)->queue(
-                    new BookingHardRefundedTalkClient(
-                        $participant->last_language,
-                        $teacher->email,
-                        $teacher->name,
-                        $booking->talk->headline,
-                        // $booking->start_call,
-                        convertToUserTimezone($booking->start_call, 'd.m.Y'),
-                        // $booking->start_time,
-                        convertToUserTimezone($booking->start_time, 'H:i'),
-                        // $booking->end_time,
-                        convertToUserTimezone($booking->end_time, 'H:i'),
-                        $booking->duration,
-                        $booking->price,
-                        $booking->talk->talk_type == TalkTypes::VOICE_CALL ? 'Phone-Talk' : 'Video-Talk',
-                        $booking->id
-                    )
-                );
-
-                $walletLedger = WalletHistory::query()->where('booking_id', $booking->id)->where('transaction_type', 'credit')->first();
-
-                if ($walletLedger->card_details == 'Paid By PayPal') {
-                } elseif (! empty($walletLedger->card_details)) {
-                    $stripeController = new StripeController;
-                    $stripeController->refundCharge($participant, $walletLedger->transaction_id);
+            // Refunds only by admin review: this decision is the review; 2 = to the wallet, 3 = back the way it was paid.
+            if ($status == 2 || $status == 3) {
+                $date = convertToUserTimezone($booking->start_date, 'd.m.Y');
+                $time = convertToUserTimezone($booking->start_time, 'H:i');
+                if ($status == 2) {
+                    NotifyClientSoftRefund::dispatch($participant->id, $booking->talk->headline, $date, $time);
+                    NotifySupplierSoftRefund::dispatch($teacher->id, $booking->talk->headline, $date, $time);
                 } else {
-                    $this->addFundsInWalletAfterFeedback($participant, $booking);
+                    NotifyClientHardRefund::dispatch($participant->id, $booking->talk->headline, $date, $time);
+                    NotifySupplierHardRefund::dispatch($teacher->id, $booking->talk->headline, $date, $time);
                 }
+                $method = $status == 3 && $refunds->gateway($booking) ? 'gateway' : 'wallet';
+                $refunds->approve($refunds->open($booking, "Feedback #{$feedback_id} under review."), $request->user(), $method);
             }
             \DB::commit();
 
@@ -537,11 +452,5 @@ class FeedbackController extends Controller
 
             return back();
         }
-    }
-
-    public function addFundsInWalletAfterFeedback($participant, $booking)
-    {
-        $walletHistoryModel = new WalletHistory;
-        $walletHistoryModel->addFundsInWallet($participant, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
     }
 }

@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\PayoutsMethodsController;
 use App\Http\Controllers\Admin\PermissionsController;
 use App\Http\Controllers\Admin\ProfilCvController;
 use App\Http\Controllers\Admin\ProfileVerificationController;
+use App\Http\Controllers\Admin\RefundRequestsController;
 use App\Http\Controllers\Admin\RolesController;
 use App\Http\Controllers\Admin\SearchesController;
 use App\Http\Controllers\Admin\SiteSettingsController;
@@ -256,6 +257,11 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::post('talks/process-csv-import', [TalkController::class, 'processCsvImport'])->name('talks.processCsvImport');
     Route::get('user-talks/{id}', [TalkController::class, 'userTalks'])->name('user-talks.userTalks');
     Route::resource('talks', TalkController::class);
+
+    // Refund requests: the only way money goes back (admin review)
+    Route::get('refund-requests', [RefundRequestsController::class, 'index'])->name('refund-requests.index');
+    Route::post('refund-requests/{refundRequest}/approve', [RefundRequestsController::class, 'approve'])->name('refund-requests.approve');
+    Route::post('refund-requests/{refundRequest}/reject', [RefundRequestsController::class, 'reject'])->name('refund-requests.reject');
 
     // Feedback
     Route::delete('feedback/destroy', [FeedbackController::class, 'massDestroy'])->name('feedback.massDestroy');

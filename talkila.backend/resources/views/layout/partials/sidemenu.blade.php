@@ -11,6 +11,10 @@
                         <i data-feather="check-square" class="icon"></i>
                         <span class="title">{{ trans('cruds.booking.title') }}</span>
                     </a>
+                    <a class="nav-link" href="{{ route('admin.refund-requests.index') }}">
+                        <i data-feather="rotate-ccw" class="icon"></i>
+                        <span class="title">{{ __('Refund requests') }}</span>
+                    </a>
                 @endcan
 
                 <a class="nav-link" href="{{ route('admin.socket-rooms.index') }}">

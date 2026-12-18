@@ -23,7 +23,8 @@
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",
         "talkila.backend/tests/Feature/Web/TalkJoinLinkTest.php",
         "talkila.backend/tests/Feature/Console/NotifyCallDurationTest.php",
-        "talkila.backend/tests/Feature/Console/CallRoomsTest.php"
+        "talkila.backend/tests/Feature/Console/CallRoomsTest.php",
+        "talkila.backend/tests/Feature/Console/NoShowRefundRequestTest.php"
       ],
       "e2e": [
         "tests/e2e/calls.spec.js"
@@ -50,11 +51,13 @@
       ]
     },
     "payments": {
-      "description": "Paying with a card (Stripe fake), PayPal (fake) and the wallet; Adyen webhooks",
+      "description": "Paying with a card (Stripe fake), PayPal (fake) and the wallet; Adyen webhooks; refunds only by admin review",
       "php": [
         "talkila.backend/tests/Feature/Web/PaymentsTest.php",
         "talkila.backend/tests/Feature/Web/AdyenWebhookTest.php",
-        "talkila.backend/tests/Feature/Web/BookTalkTest.php"
+        "talkila.backend/tests/Feature/Web/BookTalkTest.php",
+        "talkila.backend/tests/Feature/Web/RefundRequestsTest.php",
+        "talkila.backend/tests/Feature/Console/NoShowRefundRequestTest.php"
       ],
       "e2e": [
         "tests/e2e/booking.spec.js"
@@ -100,7 +103,8 @@
         "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
         "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
         "talkila.backend/tests/Feature/Web/GdprPagesTest.php",
-        "talkila.backend/tests/Feature/Web/AdminPagesTest.php"
+        "talkila.backend/tests/Feature/Web/AdminPagesTest.php",
+        "talkila.backend/tests/Feature/Web/RefundRequestsTest.php"
       ],
       "e2e": [
         "tests/e2e/admin.spec.js"

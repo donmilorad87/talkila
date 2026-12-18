@@ -43,6 +43,7 @@ use App\ModelsApi\FinanceCurrency;
 use App\ModelsApi\StaticMetric;
 use App\ModelsApi\Talk;
 use App\ModelsApi\User;
+use App\Services\RefundService;
 use Carbon\Carbon;
 use Gate;
 use Illuminate\Database\Eloquent\Builder;
@@ -2518,27 +2519,13 @@ class BookingsApiController extends Controller
                     BookingsController::createBookingProtocolEvent($oBookings->id, Booking::STATE['canceled_without_refund']);
                     $oBookings->update(['cancellation_reason_id' => $oCancelReason->id, 'cancel_type' => $cancelUser, 'state' => Booking::STATE['canceled_without_refund']]);
                 } else {
-                    if ($teacherRequest) {
-                        $protocolEvent = Booking::STATE['canceled_by_teacher'];
-                        $user = User::withTrashed()->find($oBookings->participant_user_id);
-                    } else {
-                        $protocolEvent = Booking::STATE['canceled'];
-                    }
+                    $protocolEvent = $teacherRequest ? Booking::STATE['canceled_by_teacher'] : Booking::STATE['canceled'];
 
                     BookingsController::createBookingProtocolEvent($oBookings->id, $protocolEvent);
-
-                    $wallethistory = new WalletHistory;
-                    $responseFromWalletHistory = $wallethistory->addFundsInWallet($user, $oBookings->price, WalletHistory::TYPE['CREDIT'], $oBookings->id, Str::uuid()->toString(), null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
-
-                    if ($responseFromWalletHistory['success'] == false) {
-                        DB::rollBack();
-
-                        return response()->json([
-                            'message' => $responseFromWalletHistory['message'],
-                            'success' => false,
-                        ], 200);
-                    }
                     $oBookings->update(['cancellation_reason_id' => $oCancelReason->id, 'cancel_type' => $cancelUser, 'state' => $protocolEvent]);
+                    // Refunds only by admin review: the cancellation opens a request, no money moves here.
+                    app(RefundService::class)->open($oBookings, ($teacherRequest ? 'The teacher cancelled the talk.' : 'Cancelled in time by the student.')
+                        .' '.CallsCancellationReason::query()->whereKey($oCancelReason->id)->value('english'));
                 }
 
                 // if ($originBookings->event_id) {

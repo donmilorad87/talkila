@@ -241,6 +241,10 @@
                         'item' => $bookingDetails,
                     ])
 
+                    @if ($refundRequest || $canRequestRefund || $errors->has('reason'))
+                        @include('frontend.partials.pages.booking.refund-request')
+                    @endif
+
                 </div>
 
             </div>

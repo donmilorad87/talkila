@@ -418,6 +418,21 @@ class PayPalHelper
         ];
     }
 
+    /** The order with its payments (the capture id a refund needs): GET checkout/orders/{id}. */
+    public function orderDetails(string $orderId): array
+    {
+        if ($this->_token === null) {
+            $this->_getToken();
+        }
+        $this->_http->resetHelper();
+        $this->_setDefaultHeaders();
+        $this->_http->addHeader('Content-Type: application/json');
+        $this->_http->addHeader('Authorization: Bearer '.$this->_token);
+        $this->_http->setUrl($this->_createApiUrl('checkout/orders/'.rawurlencode($orderId)));
+
+        return ['ack' => true, 'data' => $this->_http->sendRequest()];
+    }
+
     /**
      *    Call private capture order class function to forward curl request to helper.
      *

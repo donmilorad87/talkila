@@ -18,6 +18,7 @@ use App\Models\Affiliates\Affiliate;
 use App\Models\Affiliates\Subaffiliate;
 use App\ModelsApi\StaticProfession;
 use App\Notifications\ResetPasswordNotification;
+use App\Services\RefundService;
 use App\Traits\Serializable;
 use Carbon\Carbon;
 use File;
@@ -1391,10 +1392,9 @@ class User extends Authenticatable
             ->get();
     }
 
+    /** Cancels the closed account's future bookings; refunds go through admin review (RefundService), never directly. */
     public function refundBookings($bookings)
     {
-        $wallet_history = new WalletHistory;
-
         foreach ($bookings->get() as $booking) {
             if ($booking->state == $booking::STATE['cancelled_due_supplier']) {
                 $talk = $booking->talk;
@@ -1405,7 +1405,7 @@ class User extends Authenticatable
                 BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['cancelled_due_supplier']);
 
                 if ($client) {
-                    $wallet_history->addFundsInWallet($client, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
+                    app(RefundService::class)->open($booking, 'The teacher closed their account.');
 
                     NotifyClientTalkCanceled::dispatch(
                         $client->id,
@@ -1464,7 +1464,7 @@ class User extends Authenticatable
                 BookingsController::createBookingProtocolEvent($booking->id, Booking::STATE['cancelled_due_client']);
 
                 if ($time_difference > 48) {
-                    $this->wallet_history->addFundsInWallet($client, $booking->price, WalletHistory::TYPE['CREDIT'], $booking->id, null, null, WalletHistory::STATUS['COMPLETED'], WalletHistory::SOURCE['REFUND']);
+                    app(RefundService::class)->open($booking, 'The student closed their account.');
                 }
 
                 NotifyTeacherTalkCanceled::dispatch(
