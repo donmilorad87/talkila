@@ -94,8 +94,6 @@ class User extends Authenticatable
         'verified',
         'verified_at',
         'verification_token',
-        'talk_token',
-        'talk_token_used_at',
         'firebase_id',
         'voip_token',
         'timezone',

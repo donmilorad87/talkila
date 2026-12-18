@@ -21,7 +21,7 @@ class ProfileSource implements DataSource
     private const CLEARED = [
         'full_name', 'phone', 'address', 'info', 'marketing_opt_in', 'marketing_opt_in_at', 'description', 'profession',
         'youtube_video', 'notification_message', 'deactivation_reason', 'pm_type', 'pm_last_four', 'remember_token',
-        'verification_token', 'talk_token', 'password_tmp', 'password_salt', 'email_activation_id',
+        'verification_token', 'password_tmp', 'password_salt', 'email_activation_id',
     ];
 
     public function key(): string

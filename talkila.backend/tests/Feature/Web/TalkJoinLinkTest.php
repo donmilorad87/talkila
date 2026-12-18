@@ -15,6 +15,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MakesTalkilaData;
@@ -160,7 +161,7 @@ class TalkJoinLinkTest extends TestCase
     {
         $this->bookingStartingAt(now()->subMinutes(5)->format('Y-m-d H:i:s'));
         $legacy = str_repeat('s', 40);
-        User::query()->where('username', 'student')->update(['talk_token' => $legacy]);
+        $this->assertFalse(Schema::hasColumn('users', 'talk_token'), 'card #29 dropped the per-user token column');
 
         $this->join($legacy)->assertRedirect(route('login'))->assertSessionHas('alert-danger');
         $this->assertGuest();

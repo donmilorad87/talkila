@@ -13,6 +13,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 ### Added
 - Admins can close a payout stuck with an unknown outcome by hand after checking PayPal: mark it paid, or failed (the amount goes back to the teacher's balance and the teacher is e-mailed). A reason is required, the action is written to the payout ledger and the audit log, and no money is sent. It is offered only once automatic resends have stopped.
 ### Changed
+- The old per-user call link token (`users.talk_token`, `talk_token_used_at`) is removed from the database; call links use the per-booking tokens since the change above. Back up the database before deploying this migration.
 - Payouts are PayPal-only for now: a bank account (IBAN) can no longer be added as a payout destination, by a teacher or an admin. A teacher whose destination is still an IBAN is asked to add a PayPal account; the old IBAN stays stored, unused, and an admin can still disable it.
 ### Fixed
 - About 300 texts (e-mail subjects and bodies, buttons, messages, admin labels) showed their raw key, like BOOKING_MISSED_TALK_SUBJECT, in every language. They now read as proper text in English, Serbian, German, Croatian and Polish, and the tests fail when code uses a key that has no text.
