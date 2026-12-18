@@ -62,7 +62,6 @@ Route::group(['namespace' => 'Frontend'], function () {
 
 Route::post('/frontend/api/joinTheClubAvailability', [ApiUserController::class, 'talks'])->name('joinTheClubAvailability');
 
-
 // User profile
 Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/verification-account', [FrontendHomeController::class, 'verificationEmail'])->name('verificationEmail');

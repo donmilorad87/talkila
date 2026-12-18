@@ -3,6 +3,7 @@
 namespace Tests\Feature\Architecture;
 
 use Illuminate\Console\Scheduling\CallbackEvent;
+use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
@@ -17,7 +18,7 @@ class ScheduleRunsInProcessTest extends TestCase
     /** Scheduled by the blazingsun/laravel-gdpr package itself; that package is fixed upstream. */
     private const PACKAGE_EVENTS = ['gdpr:retention'];
 
-    /** @return list<\Illuminate\Console\Scheduling\Event> */
+    /** @return list<Event> */
     private function appEvents(): array
     {
         return array_values(array_filter(
