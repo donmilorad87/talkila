@@ -16,7 +16,7 @@ class PayPalController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $data = $request->all();
             $currency = 'EUR';
@@ -73,7 +73,7 @@ class PayPalController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $data = $request->all();
 
@@ -122,7 +122,7 @@ class PayPalController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $data = $request->all();
 

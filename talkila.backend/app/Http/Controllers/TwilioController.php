@@ -51,7 +51,7 @@ class TwilioController extends Controller
     public function prepareCall(Request $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         DB::beginTransaction();
         try {
@@ -146,7 +146,7 @@ class TwilioController extends Controller
     public function handleEvents(Request $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         $payload = $request;
         $event = $payload->event;
@@ -931,7 +931,7 @@ class TwilioController extends Controller
     public function roomStatus(Request $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             // TODO This need to be changed to get room based on user token as on user-rooms

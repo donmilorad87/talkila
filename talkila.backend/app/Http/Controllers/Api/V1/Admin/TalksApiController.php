@@ -1549,7 +1549,7 @@ class TalksApiController extends Controller
     public function checkActiveFilters(Request $request, $category = null, $subcategory = null)
     {
         Log::notice("\n\n".'::TalksApiController::checkActiveFilters::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
         Log::notice("\n\n".'::TalksApiController::checkActiveFilters::$category');
         Log::notice($category);
         Log::notice("\n\n".'::TalksApiController::checkActiveFilters::$subcategory');

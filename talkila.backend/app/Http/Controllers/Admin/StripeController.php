@@ -19,7 +19,7 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::StripeController::createCustomer::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $user = $request->user();
 
             $stripeCustomer = $user->createOrGetStripeCustomer();
@@ -44,7 +44,7 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $options = [];
             $user = $request->user();
@@ -95,7 +95,7 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
 
@@ -152,7 +152,7 @@ class StripeController extends Controller
 
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentMethod');
             Log::notice($request->payment_method);
@@ -203,7 +203,7 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$message');
             Log::notice($message);
@@ -268,7 +268,7 @@ class StripeController extends Controller
 
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$paymentMethod');
             Log::notice($request->card_id);
@@ -452,7 +452,7 @@ class StripeController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
 

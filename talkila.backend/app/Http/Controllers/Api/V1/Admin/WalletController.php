@@ -840,7 +840,7 @@ class WalletController extends Controller
 
         try {
             Log::notice("\n\n".'::WalletController::addPayPalTransaction::$request');
-            Log::notice($request);
+            Log::notice(['paypal_transaction' => $request]); // an array built by the PayPal controller, no user input
 
             $userId = $request['user_id'];
             $amount = $request['amount'];

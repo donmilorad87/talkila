@@ -1032,7 +1032,7 @@ class AuthController extends Controller
         try {
             Log::notice('::AuthController::loginWithAppleCallback::test::$request');
 
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             // get abstract user object, not persisted
             $user = Socialite::driver(self::SOCIALITE_TYPE_APPLE)

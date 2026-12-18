@@ -14,7 +14,7 @@ class SocketNetworkQualityController extends Controller
     public function store(Request $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
         DB::beginTransaction();
 
         try {

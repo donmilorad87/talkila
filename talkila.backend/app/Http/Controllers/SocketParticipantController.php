@@ -14,7 +14,7 @@ class SocketParticipantController extends Controller
     public function store(SocketParticipantRequest $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
-        Log::notice($request);
+        Log::notice($request->except(Controller::SECRET_INPUT));
         DB::beginTransaction();
 
         try {

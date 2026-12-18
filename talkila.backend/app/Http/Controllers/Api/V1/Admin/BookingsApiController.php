@@ -1851,7 +1851,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $user = $request->user();
             $user_id = $user->id;
@@ -2815,7 +2815,7 @@ class BookingsApiController extends Controller
     {
         try {
             Log::notice("\n\n".'::BookingsApiController::setBookingMessage::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
 
             $booking_id = $request->input('booking_id');
             $message = $request->input('message');

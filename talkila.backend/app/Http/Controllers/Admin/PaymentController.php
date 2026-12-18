@@ -21,7 +21,7 @@ class PaymentController extends Controller
     {
         try {
             Log::notice("\n\n".'::'.self::class.'::'.__FUNCTION__.'::$request');
-            Log::notice($request);
+            Log::notice($request->except(Controller::SECRET_INPUT));
             $user = $request->user();
 
             $paymentGateway = $request->payment_type ?? config('talkila.payment_gateway');
