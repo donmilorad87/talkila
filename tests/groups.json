@@ -60,6 +60,7 @@
         "talkila.backend/tests/Feature/Web/RefundRequestsTest.php",
         "talkila.backend/tests/Feature/Console/NoShowRefundRequestTest.php",
         "talkila.backend/tests/Feature/Web/TeacherPayoutPagesTest.php",
+        "talkila.backend/tests/Feature/Web/AdminPayoutDestinationsTest.php",
         "talkila.backend/tests/Feature/Console/TeacherPayoutsTest.php",
         "talkila.backend/tests/Feature/Console/PayoutRefundRequestsTest.php"
       ],

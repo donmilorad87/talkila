@@ -36,7 +36,7 @@ border-right : 1px solid;
 <li>{{ $billing->street }}</li>
 <li>{{ $billing->zip . ' ' . $billing->city }}</li>
 <li>{{ $billing->countries->name }}</li>
-<li>{{ $payout_method->value }}</li>
+<li>{{ $payout_method?->masked() }}</li>
 </ul>
 <p style="margin: 8px 0; padding: 0; text-align: left">
 {!! __('PAYOUT_SUMMARY_DESCRIPTION', [

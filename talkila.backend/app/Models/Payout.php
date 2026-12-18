@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Query\JoinClause;
 
 /**
  * App\Models\Payout
@@ -290,6 +291,14 @@ class Payout extends Model
         return collect($this->getPayoutData())->sum('bookings_count');
     }
 
+    /** Joins only the teacher's current destination: old ones stay as rows (#13), and its value is encrypted, so only the method is read. */
+    private function currentDestination(JoinClause $join): void
+    {
+        $join->on('users.id', '=', 'payout_method.user_id')
+            ->where('payout_method.state', ProfilPayoutMethod::STATE['valid'])
+            ->whereNull('payout_method.deleted_at');
+    }
+
     /**
      * Returns all Suppliers.
      */
@@ -298,7 +307,7 @@ class Payout extends Model
         return $this
             ->join('users', 'users.id', '=', 'payouts.user_id')
             ->join('bookings as revenue', 'revenue.payout_id', '=', 'payouts.id')
-            ->join('payouts_methods AS payout_method', 'users.id', '=', 'payout_method.user_id')
+            ->leftJoin('payouts_methods AS payout_method', $this->currentDestination(...))
             ->select([
                 'users.id',
                 'users.username',
@@ -307,7 +316,7 @@ class Payout extends Model
                 // 'ROUND(SUM(revenue.price-revenue.price*0.2), 2) AS payout',
                 'payouts.payout_date as payout_date',
                 'payouts.id as payout_id',
-                \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
+                \DB::raw("CASE payout_method.method WHEN 1 THEN 'IBAN' WHEN 2 THEN 'PayPal' ELSE '' END AS payout_method"),
             ])
             ->groupBy('revenue.teacher_user_id')
             ->get();
@@ -322,7 +331,7 @@ class Payout extends Model
             ->where('payout_date', $month)
             ->join('users', 'users.id', '=', 'payouts.user_id')
             ->join('bookings as revenue', 'revenue.payout_id', '=', 'payouts.id')
-            ->join('payouts_methods AS payout_method', 'users.id', '=', 'payout_method.user_id')
+            ->leftJoin('payouts_methods AS payout_method', $this->currentDestination(...))
             ->select([
                 'users.id',
                 'users.username',
@@ -332,7 +341,7 @@ class Payout extends Model
                 'payouts.payout_date as payout_date',
                 'payouts.id as payout_id',
                 'payouts.paid_with',
-                \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
+                \DB::raw("CASE payout_method.method WHEN 1 THEN 'IBAN' WHEN 2 THEN 'PayPal' ELSE '' END AS payout_method"),
             ])
             ->groupBy('revenue.teacher_user_id')
             ->get();

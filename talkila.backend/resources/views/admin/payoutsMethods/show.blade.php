@@ -46,7 +46,7 @@
                                         {{ trans('cruds.profilPayoutMethod.fields.value') }}
                                     </th>
                                     <td>
-                                        {{ $profilPayoutMethod->value }}
+                                        {{ $profilPayoutMethod->masked() }}
                                     </td>
                                 </tr>
                                 <tr>

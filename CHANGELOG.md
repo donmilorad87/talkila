@@ -4,6 +4,10 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- Admin pages, the admin destination lists and the monthly payout statement e-mail show payout destinations (PayPal e-mail or IBAN) masked, never in full. An admin can disable a destination without seeing or retyping it.
+### Fixed
+- The admin payout lists show the method of the teacher's current payout destination, one row per teacher.
 
 ## [1.1.10] - 2026-12-18
 ### Security

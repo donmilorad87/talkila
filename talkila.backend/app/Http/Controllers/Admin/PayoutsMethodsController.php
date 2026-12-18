@@ -55,9 +55,8 @@ class PayoutsMethodsController extends Controller
             $table->editColumn('method', function ($row) {
                 return $row->method ? $row->method : '';
             });
-            $table->editColumn('value', function ($row) {
-                return $row->value ? $row->value : '';
-            });
+            $table->editColumn('value', fn ($row) => $row->masked());
+            $table->filterColumn('value', fn () => null); // encrypted at rest: not searchable in SQL
             $table->editColumn('state', function ($row) {
                 return $row->state ? $row->state : '';
             });
@@ -136,6 +135,7 @@ class PayoutsMethodsController extends Controller
             $table = DataTables::of($query);
 
             $table->addColumn('placeholder', '');
+            $table->addColumn('value', fn ($row) => $row->masked());
 
             return $table->make(true);
         }

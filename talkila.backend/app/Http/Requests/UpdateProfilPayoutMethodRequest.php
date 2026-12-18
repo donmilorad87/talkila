@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\ProfilPayoutMethod;
 use Gate;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -17,6 +18,11 @@ class UpdateProfilPayoutMethodRequest extends StoreProfilPayoutMethodRequest
 
     public function rules()
     {
-        return array_diff_key(parent::rules(), ['user_id' => true]);
+        $rules = array_diff_key(parent::rules(), ['user_id' => true]);
+        if ((string) $this->input('state') === ProfilPayoutMethod::STATE['not_valid']) {
+            $rules['value'] = ['nullable']; // disabling keeps the stored destination; the form never shows it unmasked
+        }
+
+        return $rules;
     }
 }

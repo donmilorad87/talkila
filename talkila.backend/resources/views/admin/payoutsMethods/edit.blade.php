@@ -38,7 +38,7 @@
                     </div>
                     <div class="form-group">
                         <label for="value">{{ trans('cruds.profilPayoutMethod.fields.value') }}</label>
-                        <input class="form-control {{ $errors->has('value') ? 'is-invalid' : '' }}" type="text" name="value" id="value" value="{{ old('value', $profilPayoutMethod->value) }}">
+                        <input class="form-control {{ $errors->has('value') ? 'is-invalid' : '' }}" type="text" name="value" id="value" value="{{ old('value') }}" placeholder="{{ $profilPayoutMethod->masked() }}">
                         @if($errors->has('value'))
                             <div class="invalid-feedback">
                                 {{ $errors->first('value') }}

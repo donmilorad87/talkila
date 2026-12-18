@@ -763,30 +763,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Returns all Suppliers.
-     */
-    public function getSuppliers(): Collection
-    {
-        return $this->where('type', User::TYPE['supplier'])
-            ->join('bookings AS revenue', function ($join) {
-                $join->on('revenue.teacher_user_id', '=', 'users.id')
-                    ->whereNull('revenue.cancel_type')
-                    ->where('users.type', User::TYPE['supplier']);
-            })
-            ->join('payouts_methods AS payout_method', 'users.id', '=', 'payout_method.user_id')
-            ->select([
-                'users.id',
-                'users.username',
-                \DB::raw('ROUND(SUM(revenue.price), 2) AS revenue'),
-                \DB::raw('ROUND(SUM(revenue.price*0.2), 2) AS commission'),
-                \DB::raw('ROUND(SUM(revenue.price-revenue.price*0.2), 2) AS payout'),
-                \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
-            ])
-            ->groupBy('revenue.teacher_user_id')
-            ->get();
-    }
-
-    /**
      * Return all User Bookings.
      */
     public function getBookings(): Collection
@@ -810,86 +786,11 @@ class User extends Authenticatable
     }
 
     /**
-     * Return all User Bookings for Payout.
-     */
-    public function getBookingsForPayout(): Collection
-    {
-        return $this->bookings()
-            ->whereNull('cancel_type')
-            ->join('static_vat', 'bookings.vat_id', '=', 'static_vat.id')
-            ->join('payouts_methods AS payout_method', 'bookings.teacher_user_id', '=', 'payout_method.user_id')
-            ->select([
-                'bookings.id',
-                'static_vat.english AS country_of_residence',
-                'bookings.vat AS vat_value',
-                'bookings.start_date',
-                \DB::raw('COUNT(*) AS bookings_count'),
-                \DB::raw('ROUND(SUM(bookings.price), 2) AS revenue'),
-                \DB::raw('ROUND(SUM(bookings.price-bookings.price*0.2), 2) AS payout'),
-                \DB::raw('ROUND(SUM((bookings.price-bookings.price*0.2)-(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01))), 2) AS tax'),
-                \DB::raw('ROUND(SUM(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01)), 2) AS net'),
-                \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
-            ])
-            ->groupBy('country_of_residence', 'vat_value')
-            ->get();
-    }
-
-    /**
-     * Return all User Bookings for Payout by each Month.
-     */
-    public function getBookingsForPayoutByMonth(): Collection
-    {
-        return $this->bookings()
-            // ->join('static_vat', 'bookings.vat_id', '=', 'static_vat.id')
-            ->join('payouts_methods AS payout_method', 'bookings.teacher_user_id', '=', 'payout_method.user_id')
-            ->select([
-                'bookings.id',
-                // 'static_vat.english AS country_of_residence',
-                'bookings.vat AS vat_value',
-                \DB::raw('COUNT(*) AS bookings_count'),
-                \DB::raw('ROUND(SUM(bookings.price), 2) AS revenue'),
-                \DB::raw('ROUND(SUM(bookings.price-bookings.price*0.2), 2) AS payout'),
-                \DB::raw('ROUND(SUM((bookings.price-bookings.price*0.2)-(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01))), 2) AS tax'),
-                \DB::raw('ROUND(SUM(bookings.price-bookings.price*0.2)/(1+(bookings.vat*0.01)), 2) AS net'),
-                \DB::raw("CASE WHEN payout_method.method=1 THEN 'IBAN' ELSE 'PayPal' END AS payout_method"),
-                \DB::raw("DATE_FORMAT(bookings.start_date, '%M') AS month"),
-                \DB::raw('YEAR(bookings.start_date) AS year'),
-            ])
-            ->whereNull('cancel_type')
-            ->groupBy('month')
-            ->get();
-    }
-
-    /**
      * Return User Bookings for Payout by Month.
      */
     public function getBookingsByPayout(string $payout): Collection
     {
         return $this->payouts()->where('id', $payout)->first()->bookings;
-    }
-
-    /**
-     * Returns Revenue of all User Bookings.
-     */
-    public function getBookingsRevenue(): float
-    {
-        return round($this->getBookingsForPayout()->sum('revenue'), 2);
-    }
-
-    /**
-     * Returns Commission of all User Bookings.
-     */
-    public function getBookingsCommission(): float
-    {
-        return round($this->getBookingsForPayout()->sum('revenue') * 0.2, 2);
-    }
-
-    /**
-     * Returns Commission of all User Bookings.
-     */
-    public function getBookingsPayout(): float
-    {
-        return round($this->getBookingsRevenue() - $this->getBookingsCommission(), 2);
     }
 
     /**
