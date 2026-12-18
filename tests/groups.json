@@ -70,11 +70,12 @@
       ]
     },
     "admin": {
-      "description": "Admin area: site settings, image approval, GDPR admin",
+      "description": "Admin area: every admin page and its data renders, access control, site settings, image approval, GDPR admin",
       "php": [
         "talkila.backend/tests/Feature/Web/SiteSettingsTest.php",
         "talkila.backend/tests/Feature/Web/UserImagePathTest.php",
-        "talkila.backend/tests/Feature/Web/GdprPagesTest.php"
+        "talkila.backend/tests/Feature/Web/GdprPagesTest.php",
+        "talkila.backend/tests/Feature/Web/AdminPagesTest.php"
       ]
     },
     "site": {

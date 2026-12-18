@@ -19,7 +19,7 @@ class SocketParticipantController extends Controller
         abort_if(Gate::denies('socket_room_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
         if ($request->ajax()) {
-            $room_id = $_GET['room_id'];
+            $room_id = $request->integer('room_id');
 
             $query = SocketParticipant::with('user')->where('socket_room_id', $room_id)->select(sprintf('%s.*', (new SocketParticipant)->table));
 

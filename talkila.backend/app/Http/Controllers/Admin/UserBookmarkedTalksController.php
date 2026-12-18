@@ -58,14 +58,14 @@ class UserBookmarkedTalksController extends Controller
             return $table->make(true);
         }
 
-        return view('admin.userBookmarkedTalks.index');
+        return view('admin.userBookmarkedCourses.index');
     }
 
     public function create()
     {
         abort_if(Gate::denies('user_bookmarked_talks_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        return view('admin.userBookmarkedTalks.create');
+        return view('admin.userBookmarkedCourses.create');
     }
 
     public function store(StoreUserBookmarkedTalksRequest $request)
@@ -79,7 +79,7 @@ class UserBookmarkedTalksController extends Controller
     {
         abort_if(Gate::denies('user_bookmarked_talks_edit'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        return view('admin.userBookmarkedTalks.edit', compact('userBookmarkedTalks'));
+        return view('admin.userBookmarkedCourses.edit', compact('userBookmarkedTalks'));
     }
 
     public function update(UpdateUserBookmarkedTalksRequest $request, UserBookmarkedTalks $userBookmarkedTalks)
@@ -93,7 +93,7 @@ class UserBookmarkedTalksController extends Controller
     {
         abort_if(Gate::denies('user_bookmarked_talks_show'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        return view('admin.userBookmarkedTalks.show', compact('userBookmarkedTalks'));
+        return view('admin.userBookmarkedCourses.show', compact('userBookmarkedTalks'));
     }
 
     public function destroy(UserBookmarkedTalks $userBookmarkedTalks)

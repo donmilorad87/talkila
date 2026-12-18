@@ -706,7 +706,9 @@
 				});
 			}
 
+			@if ($suppliers)
 			populateDataListSuppliers('{{ $suppliers[0]['id'] }}');
+			@endif
 		});
     </script>
     <!-- Talk Switch -->

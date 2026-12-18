@@ -18,6 +18,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\DataTables;
@@ -156,6 +157,8 @@ class PayoutsController extends Controller
                 ]);
             });
         } catch (Exception $exception) {
+            Log::error("Payout {$payout->id} could not be marked as paid", ['exception' => $exception]);
+
             return redirect()->back()->with('error', 'Payout failed.');
         }
 

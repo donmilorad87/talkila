@@ -7,10 +7,12 @@ use App\Http\Controllers\Traits\CsvImportTrait;
 use App\Http\Requests\MassDestroyBookingsPayoutRequest;
 use App\Http\Requests\StoreBookingsPayoutRequest;
 use App\Http\Requests\UpdateBookingsPayoutRequest;
+use App\Models\Booking;
 use App\Models\BookingsPayout;
 use App\Models\Payout;
 use Gate;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -60,9 +62,10 @@ class BookingsPayoutsController extends Controller
             return $table->make(true);
         }
 
-        $payouts = Payout::get()->pluck('invoice_number')->toArray();
+        $payouts = Payout::query()->pluck('invoice_number')->all();
+        $bookings = Booking::query()->distinct()->orderBy('price')->pluck('price')->all(); // the "price" column filter
 
-        return view('admin.bookingsPayouts.index', compact('payouts'));
+        return view('admin.bookingsPayouts.index', compact('payouts', 'bookings'));
     }
 
     public function create()
@@ -71,7 +74,9 @@ class BookingsPayoutsController extends Controller
 
         $payouts = Payout::all()->pluck('invoice_number', 'id')->prepend(trans('global.pleaseSelect'), '');
 
-        return view('admin.bookingsPayouts.create', compact('payouts'));
+        $calls = $this->bookingOptions();
+
+        return view('admin.bookingsPayouts.create', compact('payouts', 'calls'));
     }
 
     public function store(StoreBookingsPayoutRequest $request)
@@ -89,7 +94,9 @@ class BookingsPayoutsController extends Controller
 
         $bookingsPayout->load('payouts');
 
-        return view('admin.bookingsPayouts.edit', compact('payouts', 'bookingsPayout'));
+        $calls = $this->bookingOptions();
+
+        return view('admin.bookingsPayouts.edit', compact('payouts', 'calls', 'bookingsPayout'));
     }
 
     public function update(UpdateBookingsPayoutRequest $request, BookingsPayout $bookingsPayout)
@@ -122,5 +129,12 @@ class BookingsPayoutsController extends Controller
         BookingsPayout::whereIn('id', request('ids'))->delete();
 
         return response(null, Response::HTTP_NO_CONTENT);
+    }
+
+    /** Booking id => id for the "calls" select of the create/edit forms. */
+    private function bookingOptions(): Collection
+    {
+        // shortcut: the newest 500 bookings only, switch to a search field once older ones need payout lines
+        return Booking::query()->latest('id')->limit(500)->pluck('id', 'id')->prepend(trans('global.pleaseSelect'), '');
     }
 }

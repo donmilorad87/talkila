@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\AuditLogsController;
 use App\Http\Controllers\Admin\AvailabilityController;
 use App\Http\Controllers\Admin\BillingAddressController;
 use App\Http\Controllers\Admin\BookingsController;
-use App\Http\Controllers\Admin\BookingsPaymentDetailsController;
 use App\Http\Controllers\Admin\BookingsPayoutsController;
 use App\Http\Controllers\Admin\CallsCancellationReasonController;
 use App\Http\Controllers\Admin\CountriesController;
@@ -108,19 +107,16 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::post('user-image-verification/disapprove', [UserImageVerificationController::class, 'disapprove'])->name('user-image-verification.disapprove');
 
     // Socket Calls Protocol
-    Route::resource('socket-calls-protocol', SocketCallsProtocolController::class);
+    Route::resource('socket-calls-protocol', SocketCallsProtocolController::class)->only('index');
 
     // Socket Participants
-    Route::resource('socket-participants', SocketParticipantController::class);
+    Route::resource('socket-participants', SocketParticipantController::class)->only(['index', 'store']);
 
     // Socket Rooms
     Route::get('socket-rooms/talks-select-list', [SocketRoomController::class, 'talksSelectList'])->name('socket-rooms.talksSelectList');
     Route::resource('socket-rooms', SocketRoomController::class);
 
     // Store Bookings Payment Details
-    Route::delete('bookings-payment-details/destroy', [BookingsPaymentDetailsController::class, 'massDestroy'])->name('bookings-payment-details.massDestroy');
-    Route::post('bookings-payment-details/paymentStore', [BookingsPaymentDetailsController::class, 'paymentStore'])->name('bookings-payment-details.paymentStore');
-    Route::resource('bookings-payment-details', BookingsPaymentDetailsController::class);
 
     // System Logins
     Route::delete('system-logins/destroy', [SystemLoginController::class, 'massDestroy'])->name('system-logins.massDestroy');

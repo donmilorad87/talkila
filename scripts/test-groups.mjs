@@ -12,11 +12,10 @@ const KINDS = [ 'php', 'e2e', 'unit' ];
 const BACKEND = 'talkila.backend/';
 
 // Where each kind's test files live; --check demands every one of them is in a group.
-// PHP = the suites CI runs (phpunit.xml Api + Web); tests/Unit, tests/Browser (Dusk) and the two stray
-// tests/Feature/*Test.php are not run anywhere and stay out.
+// PHP = the suites CI runs (phpunit.xml Api + Web).
 const UNIVERSE = {
 	php: [ [ 'talkila.backend/tests/Feature/Api', /Test\.php$/ ], [ 'talkila.backend/tests/Feature/Web', /Test\.php$/ ],
-		[ 'talkila.backend/tests/Feature/Architecture', /Test\.php$/ ] ],
+		[ 'talkila.backend/tests/Feature/Architecture', /Test\.php$/ ], [ 'talkila.backend/tests/Feature/Console', /Test\.php$/ ] ],
 	e2e: [ [ 'tests/e2e', /\.spec\.js$/ ] ],
 	unit: [ [ 'talkila.backend/public/frontend/tests', /\.test\.m?js$/ ], [ 'tests/unit', /\.test\.m?js$/ ] ],
 };
