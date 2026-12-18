@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.11] - 2026-12-18
 ### Security
 - Admin pages, the admin destination lists and the monthly payout statement e-mail show payout destinations (PayPal e-mail or IBAN) masked, never in full. An admin can disable a destination without seeing or retyping it.
 ### Fixed
@@ -136,7 +138,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.10...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.11...HEAD
+[1.1.11]: https://github.com/donmilorad87/talkila/compare/v1.1.10...v1.1.11
 [1.1.10]: https://github.com/donmilorad87/talkila/compare/v1.1.9...v1.1.10
 [1.1.9]: https://github.com/donmilorad87/talkila/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/donmilorad87/talkila/compare/v1.1.7...v1.1.8
