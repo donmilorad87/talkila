@@ -17,3 +17,6 @@ rsync.log
 
 # Private deployment notes with credentials (never commit)
 /deploy.md
+
+# Knowledge graph (graphify)
+.graphify/
