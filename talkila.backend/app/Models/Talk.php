@@ -98,9 +98,7 @@ class Talk extends Model implements HasMedia
      */
     public function scopeWithEligibleSuppliers($query)
     {
-        $user = request()->has('logged_user_id')
-            ? User::query()->find(request()->input('logged_user_id'))
-            : auth()->user();
+        $user = auth()->user(); // never a user named by the request: that exposed whom another user blocks or follows
 
         $blockedSuppliers = $user
             ? $user

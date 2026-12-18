@@ -50,4 +50,14 @@ class SearchHidesOwnTalksTest extends TestCase
         $this->actingAs($alice);
         $this->assertSame([$bobTalk], Talk::query()->withEligibleSuppliers()->pluck('id')->all(), 'Alice sees only Bob');
     }
+
+    public function test_the_request_cannot_choose_whose_view_of_the_search_is_used(): void
+    {
+        $this->seed([RolesTableSeeder::class, CountriesTableSeeder::class, LanguagesSeeder::class, FinanceCurrenciesTableSeeder::class,
+            TalkCategoriesTableSeeder::class, TalkSubCategoriesTableSeeder::class]);
+        [$alice, $aliceTalk] = $this->eligibleTeacherWithTalk('Alice');
+        request()->merge(['logged_user_id' => $alice->id]); // it once made the search act as that user (blocked/followed lists)
+
+        $this->assertSame([$aliceTalk], Talk::query()->withEligibleSuppliers()->pluck('id')->all());
+    }
 }

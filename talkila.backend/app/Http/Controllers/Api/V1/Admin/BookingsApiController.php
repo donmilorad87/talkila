@@ -1353,15 +1353,7 @@ class BookingsApiController extends Controller
             Log::notice("\n\n".'::BookingsApiController::getLoggedUserBookings::$request');
             Log::notice($request->except(Controller::SECRET_INPUT));
 
-            if ($request->user()) {
-                $userId = $request->user()->id;
-            } else {
-                if ($request->has('logged_user_id')) {
-                    $userId = $request->input('logged_user_id');
-                } else {
-                    $userId = -99;
-                }
-            }
+            $userId = $request->user()->id; // the route requires a log-in (auth:api)
 
             $requestedDate = $request->input('requested_date');
             //            $user                   = User::where('id', '=', $userId)->first();
