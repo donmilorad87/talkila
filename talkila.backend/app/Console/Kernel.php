@@ -2,8 +2,11 @@
 
 namespace App\Console;
 
+use Illuminate\Console\Scheduling\CallbackEvent;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 
 class Kernel extends ConsoleKernel
 {
@@ -32,30 +35,29 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('static:metric')
-            ->dailyAt('00:05');
+        // In-process on purpose: Hostinger disables proc_open/exec, and $schedule->command() would start each task as
+        // a child process (every task failed there). Every-minute tasks never overlap; a lock left by a crashed run
+        // expires after 5 minutes.
+        $this->artisan($schedule, 'static:metric')->dailyAt('00:05');
+        $this->artisan($schedule, 'update:users_inactive')->dailyAt('00:15');
+        $this->artisan($schedule, 'remove:not_verified_users')->everyThirtyMinutes();
+        $this->artisan($schedule, 'calendars:sync')->dailyAt('00:00');
 
-        $schedule->command('update:users_inactive')
-            ->dailyAt('00:15');
+        foreach (['check_talk_start_time_one_minute', 'check_talk_start_time_ten_minutes', 'calendars:fetch',
+            'notify:duration', 'start:newroom'] as $command) {
+            $this->artisan($schedule, $command)->everyMinute()->withoutOverlapping(5);
+        }
+    }
 
-        $schedule->command('remove:not_verified_users')
-            ->everyThirtyMinutes();
-
-        $schedule->command('check_talk_start_time_one_minute')
-            ->everyMinute();
-
-        $schedule->command('check_talk_start_time_ten_minutes')
-            ->everyMinute();
-
-        $schedule->command('calendar:fetch')
-            ->everyMinute();
-
-        $schedule->command('calendar:sync')
-            ->dailyAt('00:00');
-
-        // Twilio scheduled commands (merged from twiliobackend)
-        $schedule->command('notify:duration')->everyMinute();
-        $schedule->command('start:newroom')->everyMinute();
+    /** Runs an artisan command inside the schedule:run process; the name is the command (needed for overlap locks). */
+    private function artisan(Schedule $schedule, string $command): CallbackEvent
+    {
+        return $schedule->call(function () use ($command) {
+            $exitCode = Artisan::call($command);
+            if ($exitCode !== 0) {
+                Log::error("Scheduled command {$command} failed with exit code {$exitCode}", ['output' => Artisan::output()]);
+            }
+        })->name($command);
     }
 
     /**

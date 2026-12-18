@@ -141,10 +141,11 @@ All under `v1/twilio/` prefix with `auth:api` middleware:
 
 ### Scheduled Commands
 
-Defined in `app/Console/Kernel.php`:
-- Every minute: `check_talk_start_time_one_minute`, `check_talk_start_time_ten_minutes`, `calendar:fetch`, `notify:duration`, `start:newroom`
+Defined in `app/Console/Kernel.php`, run **in-process** (`$schedule->call(fn () => Artisan::call(...))`): Hostinger disables
+`proc_open`/`exec`, so `$schedule->command()` (a child process) fails there. `ScheduleRunsInProcessTest` guards it.
+- Every minute (no overlap): `check_talk_start_time_one_minute`, `check_talk_start_time_ten_minutes`, `calendars:fetch`, `notify:duration`, `start:newroom`
 - Every 30 min: `remove:not_verified_users`
-- Daily: `static:metric`, `update:users_inactive`, `calendar:sync`
+- Daily: `static:metric`, `update:users_inactive`, `calendars:sync`
 
 ### Event-Driven Architecture
 
