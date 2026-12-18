@@ -83,7 +83,7 @@ class SecurityHardeningApiTest extends TestCase
 
         // Before: the date was pasted into the SQL, so a quote broke the query (and OR 1=1 / SLEEP() went through).
         $this->getJson('/v1/user-bookings-data/'.rawurlencode("2099-03-10'"))
-            ->assertOk()->assertJson(['success' => true, 'message' => 'BOOKING_NO_DATA']);
+            ->assertOk()->assertJson(['success' => true, 'message' => __('BOOKING_NO_DATA')]);
     }
 
     public function test_someone_elses_booking_cannot_be_cancelled(): void
