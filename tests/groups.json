@@ -79,10 +79,11 @@
       ]
     },
     "site": {
-      "description": "Public pages, landing-page carousels, frontend libraries, health check",
+      "description": "Public pages, every user page for guest/student/teacher, frontend API access, landing-page carousels, frontend libraries, health check",
       "php": [
         "talkila.backend/tests/Feature/Web/HomePageTest.php",
-        "talkila.backend/tests/Feature/Api/HealthTest.php"
+        "talkila.backend/tests/Feature/Api/HealthTest.php",
+        "talkila.backend/tests/Feature/Web/UserPagesTest.php"
       ],
       "e2e": [
         "tests/e2e/home.spec.js",

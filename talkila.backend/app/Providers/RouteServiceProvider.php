@@ -174,7 +174,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapFrontendApiRoutes()
     {
-        Route::middleware('web')
+        Route::middleware(['web', 'auth']) // every endpoint acts for the logged-in user
             ->namespace($this->namespace)
             ->group(base_path('routes/frontend-api.php'));
     }

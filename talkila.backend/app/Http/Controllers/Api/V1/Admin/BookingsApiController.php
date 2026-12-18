@@ -2645,7 +2645,8 @@ class BookingsApiController extends Controller
                     ->where('talk_end_time', $oBookings->end_call)
                     ->first();
 
-                $socketCancelWorkflow = $this->removeParticipants($socketRoom->id)->getData(true);
+                // A booking without a pending room (an older one, or one whose call already started) has no one to remove.
+                $socketCancelWorkflow = $socketRoom ? $this->removeParticipants($socketRoom->id)->getData(true) : ['success' => true];
 
                 if ($socketCancelWorkflow['success'] == false) {
                     DB::rollBack();

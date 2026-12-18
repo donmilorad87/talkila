@@ -138,7 +138,7 @@ export function showPopup() {
 
             const bookingId = this.getAttribute('data-booking-id');
             const xhttp = new XMLHttpRequest();
-            const url = '/cancel-booking/?booking_id=' + bookingId + '&reason_id=' + checkedReason
+            const body = new URLSearchParams( { booking_id: bookingId, reason_id: checkedReason } )
 
 
             xhttp.onreadystatechange = function () {
@@ -177,8 +177,10 @@ export function showPopup() {
                 Sentry.captureException(new CancelBookingError(error + 'status: ' + this.statusText + '|| response: ' + this.statusText + ' || url: ' + location.href));
             };
 
-            xhttp.open("GET", url, true);
-            xhttp.send();
+            xhttp.open("POST", '/cancel-booking', true);
+            xhttp.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
+            xhttp.setRequestHeader('Accept', 'application/json');
+            xhttp.send(body);
 
         })
     }

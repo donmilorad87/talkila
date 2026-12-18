@@ -561,7 +561,7 @@ class User extends Authenticatable
      */
     public function metric(): HasOne
     {
-        return $this->hasOne(StaticMetric::class);
+        return $this->hasOne(StaticMetric::class)->withDefault(['my_bookings' => 0, 'talks' => 0, 'received_followers' => 0]); // no row until the e-mail is verified
     }
 
     /**

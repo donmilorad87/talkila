@@ -48,6 +48,9 @@ class NotificationController extends Controller
         $tokenType = session('token_type');
         $accessToken = session('access_token');
         $item = $request->input('notification');
+        if (! is_array($item) || ! isset($item['values'])) {
+            return redirect()->route('settings_notifications');
+        }
 
         if ($item['values'] == '101' ||
             $item['values'] == '102' ||

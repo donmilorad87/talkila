@@ -504,7 +504,8 @@ class HomeController extends Controller
 
     public function joinVideoViaToken(Request $request): RedirectResponse
     {
-        $user = (new User)->findViaToken($request->get('token'));
+        $token = (string) $request->query('token', '');
+        $user = $token === '' ? null : (new User)->findViaToken($token);
 
         if (! $user) {
             return redirect()->route('login');
@@ -526,15 +527,6 @@ class HomeController extends Controller
     public function logout(Request $request): RedirectResponse
     {
         return redirect()->route('logout-admin');
-
-        if (! auth()->user()->id) {
-            return redirect()->route('login');
-        }
-
-        $logoutUserObject = new AuthController;
-        $logoutUser = $logoutUserObject->logout($request)->getData(true);
-
-        return view('frontend.pages.login');
     }
 
     public function signup()

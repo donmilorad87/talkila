@@ -7,6 +7,7 @@ namespace Tests\Feature\Web;
 use App\Entity\CallTypes;
 use App\Models\Booking;
 use App\Models\User;
+use Database\Seeders\CallsCancellationReasonsTableSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -118,11 +119,27 @@ class BookTalkTest extends TestCase
         $this->assertSame(0, Booking::count());
     }
 
-    public function test_a_guest_is_sent_to_the_login(): void
+    public function test_a_student_cancels_a_booking_with_a_post_only(): void
+    {
+        $this->seed(CallsCancellationReasonsTableSeeder::class);
+        $booking = $this->makeBooking($this->makeTalk($this->teacher), $this->student, now()->addDays(3)->format('Y-m-d H:00:00'));
+        $reasonId = DB::table('calls_cancellation_reasons')->value('id');
+
+        // A GET could be triggered from another site (a link, an <img>); it used to cancel the booking.
+        $this->actingAs($this->student)->get("/cancel-booking?booking_id={$booking->id}&reason_id={$reasonId}");
+        $this->assertSame(Booking::STATE['paid'], (string) $booking->fresh()->state);
+
+        $response = $this->actingAs($this->student)->postJson('/cancel-booking', ['booking_id' => $booking->id, 'reason_id' => $reasonId]);
+
+        $this->assertTrue($response->json('success'), (string) $response->json('message'));
+        $this->assertNotSame(Booking::STATE['paid'], (string) $booking->fresh()->state);
+    }
+
+    public function test_a_guest_is_turned_away(): void
     {
         $talk = $this->makeTalk($this->teacher);
 
-        $this->postJson('/frontend/api/bookings', ['talk_id' => $talk->id, 'start_call' => '2099-03-10 14:00'])->assertRedirect(route('login'));
+        $this->postJson('/frontend/api/bookings', ['talk_id' => $talk->id, 'start_call' => '2099-03-10 14:00'])->assertUnauthorized();
         $this->assertSame(0, Booking::count());
     }
 }

@@ -171,10 +171,10 @@ class BookingController extends Controller
 
     public function cancelBooking(Request $request)
     {
-        $data = $request->all();
+        $request->validate(['booking_id' => 'required|integer']);
 
         $cancelBookingObject = new BookingsApiController;
-        $cancelBooking = $cancelBookingObject->cancelBooking($request, $data['booking_id'])->getData(true);
+        $cancelBooking = $cancelBookingObject->cancelBooking($request, $request->integer('booking_id'))->getData(true);
 
         return $cancelBooking ?? [];
     }
@@ -531,9 +531,8 @@ class BookingController extends Controller
 
     public function bookingPostpone(Request $request)
     {
-
-        if (! auth()->user()->id) {
-            return redirect()->route('login');
+        if (empty($_COOKIE['bookingObj'])) { // the new slot, chosen on the booking page
+            return redirect()->route('booking');
         }
 
         // get cookie
@@ -670,15 +669,11 @@ class BookingController extends Controller
 
     public function bookingThankYou(Request $request)
     {
-        if (! auth()->user()->id) {
-            return redirect()->route('login');
-        }
-
         $request->merge(['user_id' => auth()->user()->id]);
         $lastBookingDataObject = new BookingsApiController;
         $lastBookingData = $lastBookingDataObject->getUserLastBooking($request)->getData(true);
 
-        $lastBooking = $lastBookingData['data'];
+        $lastBooking = $lastBookingData['data'] ?? null; // no data: the user has not booked anything yet
 
         if (empty($lastBooking)) {
             return redirect()->route('home');

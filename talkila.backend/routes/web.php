@@ -66,7 +66,6 @@ Route::post('/frontend/api/joinTheClubAvailability', [ApiUserController::class, 
 Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/verification-account', [FrontendHomeController::class, 'verificationEmail'])->name('verificationEmail');
     Route::get('/teacher-talks', [FrontendHomeController::class, 'teacherTalks'])->name('teacher_talks');
-    Route::get('/teacher-date-functionality', [FrontendHomeController::class, 'teacherDateFuncionality'])->name('teacher_date_functionality');
     Route::get('/profile/{id}', [ProfileController::class, 'userProfile'])->name('profile');
     Route::get('{user:username}', [ProfileController::class, 'userProfile'])->name('profile');
 });

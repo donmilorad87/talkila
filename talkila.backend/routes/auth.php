@@ -36,7 +36,6 @@ Route::get('/verify/socials', [AuthController::class, 'socials'])->name('vsocial
 
 Route::post('/add/social/verification', [AuthController::class, 'addSocialVerification'])->name('addSocialVerification');
 Route::post('/delete/social/verification', [AuthController::class, 'deleteSocialVerification'])->name('deleteSocialVerification');
-Route::get('/get/social/verifications', [AuthController::class, 'getSocialVerifications'])->name('getSocialVerifications');
 
 Route::get('/verify/linkedin', [AuthController::class, 'verifyLinkedin'])->name('verifyLinkedin');
 Route::get('/verify/instagram', [AuthController::class, 'verifyInstagram'])->name('verifyInstagram');

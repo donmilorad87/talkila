@@ -78,27 +78,6 @@ class SettingsController extends Controller
         ]);
     }
 
-    public function cv_function(Request $request)
-    {
-        $loggedUser = UserController::loggedUserData($request);
-        $loggedUserJTC = UserController::loggedUserJTC($request);
-
-        $countriesDataObject = new VATController;
-        $countriesData = $countriesDataObject->index($request)->getData(true);
-
-        $userAccountingObject = new BillingAddressApiController;
-        $userAccounting = $userAccountingObject->userAccounting($request)->getData(true);
-
-        return view('frontend.pages.settings_cv', [
-            'loggedUserData' => $loggedUser['data'],
-            'loggedUserJTC' => $loggedUserJTC,
-            'userAccounting' => $userAccounting['data'] ?? [],
-            'countries' => $countriesData['data'] ?? [],
-            'page_name' => __('SETTINGS'),
-
-        ]);
-    }
-
     public function settings_payouts_page(Request $request)
     {
         // settings payout page

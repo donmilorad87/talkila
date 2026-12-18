@@ -19,7 +19,6 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/settings/profile', [SettingsController::class, 'settings_profile'])->name('settings_profile');
     Route::get('/settings/billing-informations', [SettingsController::class, 'billing_ingormations'])->name('billing_ingormations');
 
-    Route::get('/settings/cv', [SettingsController::class, 'cv_function'])->name('cv');
     Route::get('/settings/following', [SettingsController::class, 'settings_following'])->name('settings_following');
     Route::get('/settings/blocked-profiles', [SettingsController::class, 'settings_blocked_profiles'])->name('settings_blocked_profiles');
     Route::get('/settings/faq', [SettingsController::class, 'settings_faq'])->name('settings_faq');
@@ -74,14 +73,12 @@ Route::group(['namespace' => 'Frontend'], function () {
     Route::get('/booking/{id}', [BookingController::class, 'booking_details'])->name('booking_details');
     Route::get('/set-booking/notification', [BookingController::class, 'setBookingNotification'])->name('set_booking_notification');
     // shortcut: a GET that changes state (cross-site link can cancel the user's own booking; owner check is in place), make it POST when the frontend bundle (closeSpanPopup.js) is next rebuilt
-    Route::get('/cancel-booking', [BookingController::class, 'cancelBooking'])->name('cancel_booking');
+    Route::post('/cancel-booking', [BookingController::class, 'cancelBooking'])->name('cancel_booking');
     Route::get('/booking-thank-you', [BookingController::class, 'bookingThankYou'])->name('booking_thank_you');
     Route::get('/booking-payment', [BookingController::class, 'bookSlotPayment'])->name('book_slot_payment');
     Route::get('/booking-postpone', [BookingController::class, 'bookingPostpone'])->name('booking_postpone');
     Route::post('/booking/transaction', [BookingController::class, 'bookingTransaction'])->name('booking_transaction');
     Route::post('/settings/deposit-coins', [BookingController::class, 'depositCoins'])->name('settings_deposit_coins');
-
-    Route::get('/paypal', [HomeController::class, 'paypal'])->name('paypal');
 
     Route::get('/talk/incall', [HomeController::class, 'video_conference'])->name('video_conference');
     Route::get('/talk/join', [HomeController::class, 'joinVideoViaToken'])->withoutMiddleware(['auth', 'role:Student|Teacher|Affiliate']);
