@@ -139,6 +139,9 @@
       ],
       "e2e": [
         "tests/e2e/i18n.spec.js"
+      ],
+      "unit": [
+        "talkila.backend/public/frontend/tests/getPoTranslate.test.js"
       ]
     },
     "architecture": {

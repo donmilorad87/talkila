@@ -571,45 +571,15 @@ window.clearAfterDestroyCropper = function(){
 }
 
 
-window.getPoTranslate = function (poTranslateStringName, poArgs = false){
-
-    if(poArgs){
-        if(typeof window.i18n !== 'undefined' && typeof window.i18n === 'object'){
-            if(typeof window.i18n[poTranslateStringName] !== 'undefined' && window.i18n[poTranslateStringName].length > 0){
-
-                const splitPoTag = window.i18n[poTranslateStringName].split(':')
-                let translatedWithArgs = ''
-
-                for (let i = 0; i < splitPoTag.length-1; i++) {
-                    const seccondSplitPoTag = splitPoTag[i+1].split(' ')
-
-                    const position = splitPoTag[i+1].indexOf(" ")
-
-                    splitPoTag[i+1] = poArgs[seccondSplitPoTag[0]] + splitPoTag[i+1].slice(position)
-                }
-
-                for (let i = 0; i < splitPoTag.length; i++) {
-                    translatedWithArgs += splitPoTag[i]
-                }
-
-                return translatedWithArgs
-            }else{
-                return poTranslateStringName
-            }
-        }else{
-            return poTranslateStringName
-        }
+// The text of a translation key from window.i18n (the key itself when missing); :name placeholders take args.name.
+window.getPoTranslate = function (key, args = null) {
+    const strings = window.i18n
+    const text = strings && typeof strings[key] === 'string' && strings[key].length > 0 ? strings[key] : key
+    if (!args) {
+        return text
     }
 
-    if(typeof window.i18n !== 'undefined' && typeof window.i18n === 'object'){
-        if(typeof window.i18n[poTranslateStringName] !== 'undefined' && window.i18n[poTranslateStringName].length > 0){
-            return window.i18n[poTranslateStringName]
-        }else{
-            return poTranslateStringName
-        }
-    }else{
-        return poTranslateStringName
-    }
+    return text.replace(/:([a-z_]\w*)/gi, (match, name) => (Object.hasOwn(args, name) ? String(args[name]) : match))
 }
 
 window.editAvailability = function(that) {
