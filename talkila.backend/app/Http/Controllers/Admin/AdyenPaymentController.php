@@ -18,7 +18,7 @@ class AdyenPaymentController
     private function initializeAdyen()
     {
         // Set your X-API-KEY with the API key from the Customer Area.
-        $client = new Client;
+        $client = app(Client::class); // from the container so tests can fake its HTTP client
         $client->setEnvironment(Environment::TEST);
         $client->setXApiKey(config('talkila.adyen.x_api_key'));
 
@@ -192,8 +192,10 @@ class AdyenPaymentController
         }
     }
 
-    public function adyenRefundPayment($bookingId)
+    /** Refunds $amountEuros of the booking's Adyen payment; Adyen takes amounts in minor units (cents). */
+    public function adyenRefundPayment($bookingId, float $amountEuros)
     {
+        assert($amountEuros > 0);
         try {
             $client = $this->initializeAdyen();
             $service = new Modification($client);
@@ -203,7 +205,7 @@ class AdyenPaymentController
             $params = [
                 'merchantAccount' => config('talkila.adyen.merchant_account'),
                 'modificationAmount' => [
-                    'value' => floatval($bookingPaymentDetailsData->amount_value),
+                    'value' => (int) round($amountEuros * 100),
                     'currency' => 'EUR',
                 ],
                 'originalReference' => $bookingPaymentDetailsData->payment_reference,

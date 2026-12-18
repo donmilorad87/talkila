@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Web;
 
-use App\Http\Controllers\Admin\AdyenPaymentController;
 use App\Http\Controllers\PayPal\HttpHelper;
 use App\Mail\BookingRefundedTalkClient;
 use App\Mail\BookingRefundedTalkSupplier;
@@ -22,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\Concerns\MakesTalkilaData;
+use Tests\Fakes\FakeAdyenHttp;
 use Tests\Fakes\FakePayPalHttp;
 use Tests\Fakes\FakeStripe;
 use Tests\TestCase;
@@ -141,12 +141,12 @@ class RefundRequestsTest extends TestCase
         $booking = $this->pastBooking();
         $this->paidWith($booking, 'ch_fake', '{}');
 
-        $this->actingAs($this->student)->get(route('booking_details', $booking->id))->assertOk()
+        $this->actingAs($this->student)->get(route('booking_details', $booking->id).'?hl=en')->assertOk()
             ->assertSee(route('booking_refund_request', $booking->id), false);
 
         $this->openRequest($booking);
 
-        $this->actingAs($this->student)->get(route('booking_details', $booking->id))->assertOk()
+        $this->actingAs($this->student)->get(route('booking_details', $booking->id).'?hl=en')->assertOk()
             ->assertDontSee(route('booking_refund_request', $booking->id), false)->assertSee('The teacher left after five minutes.');
     }
 
@@ -176,7 +176,7 @@ class RefundRequestsTest extends TestCase
         Mail::assertQueued(BookingRefundedTalkClient::class);
         Mail::assertQueued(BookingRefundedTalkSupplier::class);
         $this->paidWith($booking, 'ch_fake', '{}'); // the booking page reads the payment
-        $this->actingAs($this->student)->get(route('booking_details', $booking->id))->assertOk()
+        $this->actingAs($this->student)->get(route('booking_details', $booking->id).'?hl=en')->assertOk()
             ->assertSee('Refunded')->assertSee('Approved: the money was refunded.');
     }
 
@@ -211,17 +211,50 @@ class RefundRequestsTest extends TestCase
         $this->assertEquals(0, $this->student->fresh()->wallet_balance);
     }
 
-    public function test_approving_an_adyen_payment_refunds_through_adyen(): void
+    /** Adyen stores and expects amounts in minor units (cents); the booking price is in euros. */
+    private function paidWithAdyen(Booking $booking, int $amountCents): void
+    {
+        DB::table('bookings_payment_details')->insert(['booking_id' => $booking->id, 'payment_reference' => 'PSP-1',
+            'event_code' => 'AUTHORISATION', 'status' => 1, 'amount_value' => $amountCents, 'amount_currency' => 'EUR', 'payload' => '{}', 'created_at' => now(), 'updated_at' => now()]);
+    }
+
+    public function test_approving_an_adyen_payment_refunds_the_price_in_cents(): void
     {
         $booking = $this->pastBooking();
-        DB::table('bookings_payment_details')->insert(['booking_id' => $booking->id, 'payment_reference' => 'PSP-1',
-            'event_code' => 'AUTHORISATION', 'status' => 1, 'amount_value' => 15, 'amount_currency' => 'EUR', 'payload' => '{}', 'created_at' => now(), 'updated_at' => now()]);
-        $this->mock(AdyenPaymentController::class)->shouldReceive('adyenRefundPayment')->once()->with($booking->id)
-            ->andReturn(['pspReference' => 'PSP-2', 'response' => '[refund-received]']);
+        $this->paidWithAdyen($booking, 1500);
+        $adyen = FakeAdyenHttp::install($this->app, ['pspReference' => 'PSP-2', 'response' => '[refund-received]']);
 
         $this->approve($this->openRequest($booking), 'gateway')->assertSessionHas('success');
 
+        $body = collect($adyen->requests)->sole()['params'];
+        $this->assertSame(['value' => 1500, 'currency' => 'EUR'], $body['modificationAmount']);
+        $this->assertSame('PSP-1', $body['originalReference']);
         $this->assertSame(Booking::STATE['refunded'], (string) $booking->fresh()->state);
+        $this->assertEquals(0, $this->student->fresh()->wallet_balance);
+    }
+
+    public function test_an_adyen_payment_larger_than_the_booking_refunds_only_the_booking_price(): void
+    {
+        $booking = $this->pastBooking();
+        $this->paidWithAdyen($booking, 4500); // the payment also covered other bookings (extensions)
+        $adyen = FakeAdyenHttp::install($this->app, ['pspReference' => 'PSP-2', 'response' => '[refund-received]']);
+
+        $this->approve($this->openRequest($booking), 'gateway')->assertSessionHas('success');
+
+        $this->assertSame(1500, collect($adyen->requests)->sole()['params']['modificationAmount']['value']);
+        $this->assertEquals(0, $this->student->fresh()->wallet_balance);
+    }
+
+    public function test_an_adyen_payment_smaller_than_the_booking_refunds_the_rest_to_the_wallet(): void
+    {
+        $booking = $this->pastBooking();
+        $this->paidWithAdyen($booking, 1000); // 10 of the 15 euros by card, the rest from the wallet
+        $adyen = FakeAdyenHttp::install($this->app, ['pspReference' => 'PSP-2', 'response' => '[refund-received]']);
+
+        $this->approve($this->openRequest($booking), 'gateway')->assertSessionHas('success');
+
+        $this->assertSame(1000, collect($adyen->requests)->sole()['params']['modificationAmount']['value']);
+        $this->assertEquals(5, $this->student->fresh()->wallet_balance);
     }
 
     public function test_a_failed_gateway_refund_changes_nothing(): void

@@ -74,8 +74,8 @@ class RefundService
     {
         $adyen = BookingsPaymentDetails::query()->where('booking_id', $booking->parent_id ?: $booking->id)
             ->where('status', BookingsPaymentDetails::STATUS['success'])->first();
-        if ($adyen) {
-            return ['name' => 'adyen', 'reference' => $adyen->payment_reference, 'amount' => min((float) $adyen->amount_value, (float) $booking->price)];
+        if ($adyen) { // Adyen amounts are stored in minor units (cents), as its webhook sends them
+            return ['name' => 'adyen', 'reference' => $adyen->payment_reference, 'amount' => min((float) $adyen->amount_value / 100, (float) $booking->price)];
         }
         $payment = WalletHistory::query()->where('booking_id', $booking->id)->where('source', WalletHistory::SOURCE['BOOKING'])
             ->where('transaction_type', WalletHistory::TYPE['CREDIT'])->where('status', WalletHistory::STATUS['COMPLETED'])
@@ -148,7 +148,7 @@ class RefundService
             $refunded = match ($gateway['name']) {
                 'stripe' => app(StripeController::class)->refundCharge($gateway['reference'], $gateway['amount'], "refund-request-{$request->id}"),
                 'paypal' => $this->refundPayPal($gateway['reference']),
-                'adyen' => $this->adyenResult(app(AdyenPaymentController::class)->adyenRefundPayment($booking->id)),
+                'adyen' => $this->adyenResult(app(AdyenPaymentController::class)->adyenRefundPayment($booking->id, $gateway['amount'])),
             };
         } catch (Throwable $exception) {
             Log::error('Gateway refund failed', ['refund_request' => $request->id, 'gateway' => $gateway['name'], 'error' => $exception->getMessage()]);
