@@ -221,6 +221,14 @@ Two event streams meet in the backend:
 
 Both streams update `SocketRoom` / `SocketParticipant` (and `SocketRoomError` on failures). The backend then broadcasts a Laravel event on the private channel **`room.{roomId}`** through Pusher Channels. All Twilio routes require an API token (`auth:api`, Laravel Passport).
 
+**Channel contract (web and mobile clients).** Every call event is broadcast on a **private** channel, so a client
+subscribes to `private-user.{userId}` and `private-room.{socketRoomId}` (Echo: `Echo.private('user.' + id)`), not to the
+old public `user.*` / `room.*` names. Pusher asks the client to sign each subscription at
+**`POST /api/broadcasting/auth`** (`socket_id`, `channel_name`, header `Authorization: Bearer <API token>`; limited to
+60 a minute). `user.{id}` is signed only for that user; `room.{id}` only for the room's participants (the teacher and
+the booked students). Anyone else gets HTTP 403, a missing or invalid token HTTP 401. `ExtensionRequest` and
+`NotifyProvider` go to the teacher's `user.{id}` channel (they were sent to `room.{teacherId}` before).
+
 Time-driven call logic runs in the scheduler:
 
 | Command | When | Purpose |

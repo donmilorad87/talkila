@@ -18,6 +18,8 @@ class BroadcastServiceProvider extends ServiceProvider
     public function boot()
     {
         Broadcast::routes();
+        // Web call page and mobile apps sign private-channel subscriptions with their API (Passport) token.
+        Broadcast::routes(['prefix' => 'api', 'middleware' => ['auth:api', 'throttle:60,1']]);
 
         require base_path('routes/channels.php');
     }

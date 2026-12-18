@@ -1,5 +1,5 @@
 function ReconnectToRoom_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.socket_room_id).listen("ReconnectToRoom", function () {
+    window.Echo.private("user." + call.user_id).listen("ReconnectToRoom", function () {
 
         if (twilioRoom) {
             if (Object.prototype.hasOwnProperty.call(twilioRoom, 'state')) {
@@ -35,7 +35,7 @@ function ReconnectToRoom_Socket_Listen_Function(call) {
 }
 
 function ClientCallActions_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.user_id).listen("ClientCallActions", function (data) {
+    window.Echo.private("user." + call.user_id).listen("ClientCallActions", function (data) {
         console.log(data, 'krrrr');
         if (data.action_on === "video") {
             if (data.action === "off") {
@@ -54,7 +54,7 @@ function ClientCallActions_Socket_Listen_Function(call) {
 }
 
 function GlobalCallActions_Socket_Listen_Function(call) {
-    window.Echo.channel("room." + call.socket_room_id).listen("GlobalCallActions", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("GlobalCallActions", function (data) {
         if (data.action_on === "video") {
             if (data.action === "off") {
                 muteVideo(false)
@@ -72,7 +72,7 @@ function GlobalCallActions_Socket_Listen_Function(call) {
 }
 
 function ExtensionRejected_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.user_id).listen("ExtensionRejected", function (data) {
+    window.Echo.private("user." + call.user_id).listen("ExtensionRejected", function (data) {
         if (call.call_type === CallTypes.ONE_TO_ONE) {
 
             document.getElementById('teacherExAnswerPicture').src = data.supplier_profile_picture
@@ -97,7 +97,7 @@ function ExtensionRejected_Socket_Listen_Function(call) {
 
 function ExtensionRequest_Socket_Listen_Function(call) {
 
-    window.Echo.channel("user." + call.provider_id).listen("ExtensionRequest", function (data) {
+    window.Echo.private("user." + call.provider_id).listen("ExtensionRequest", function (data) {
 
         if (call.call_type === CallTypes.ONE_TO_ONE) {
 
@@ -124,7 +124,7 @@ function ExtensionRequest_Socket_Listen_Function(call) {
 }
 
 function ExtensionAccepted_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.user_id).listen("ExtensionAccepted", function (data) {
+    window.Echo.private("user." + call.user_id).listen("ExtensionAccepted", function (data) {
 
         closePopup('extendAnswerAwait')
         console.log(data)
@@ -145,7 +145,7 @@ function ExtensionAccepted_Socket_Listen_Function(call) {
 }
 
 function EndCall_Socket_Listen_Function(call) {
-    window.Echo.channel("room." + call.socket_room_id).listen("EndCall", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("EndCall", function (data) {
 
         if (data.message.length > 0) {
             // show reason from the message here
@@ -189,7 +189,7 @@ function openReviewPopup() {
 }
 
 function SingleUserNotify_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.user_id).listen("SingleUserNotify", function (data) {
+    window.Echo.private("user." + call.user_id).listen("SingleUserNotify", function (data) {
 
         this.total = data.total_duration;
         this.end_time = data.end_time;
@@ -257,7 +257,7 @@ function SingleUserNotify_Socket_Listen_Function(call) {
 }
 
 function SingleUserExtension_Socket_Listen_Function(call) {
-    window.Echo.channel("user." + call.user_id).listen("SingleUserExtension", function (data) {
+    window.Echo.private("user." + call.user_id).listen("SingleUserExtension", function (data) {
 
         if (Number(call.user_type) === UserTypes.PROVIDER) {
 
@@ -318,7 +318,7 @@ function SingleUserExtension_Socket_Listen_Function(call) {
 }
 
 function CallActionRequest_Socket_Listen_Function(call, userObj) {
-    window.Echo.channel("room." + call.socket_room_id).listen("CallActionRequest", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("CallActionRequest", function (data) {
 
         if (data.user_id === userObj.id) {
 
@@ -559,7 +559,7 @@ function addAudioMuteStudentIcon(data) {
 }
 
 function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
-    window.Echo.channel("user." + call.user_id).listen("SingleUserEndCall", function (data) {
+    window.Echo.private("user." + call.user_id).listen("SingleUserEndCall", function (data) {
 
         if (data.is_kicked) {
             // In the student's own language (data.reason was translated in the teacher's browser).
@@ -600,7 +600,7 @@ function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
 
 function ClientRaiseHand_Socket_Listen_Function(call, others) {
     console.log('123', "room." + call.socket_room_id)
-    window.Echo.channel("room." + call.socket_room_id).listen("ClientRaiseHand", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("ClientRaiseHand", function (data) {
         console.log('data received for ClientRaiseHand: ' + data, data)
 
         const client = others.filter(other => other.user_id === data.client_id)[0]
@@ -727,7 +727,7 @@ function ClientRaiseHand_Socket_Listen_Function(call, others) {
 }
 
 function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
-    window.Echo.channel("room." + call.socket_room_id).listen("SupplierAcceptRaisedHand", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("SupplierAcceptRaisedHand", function (data) {
         console.log('data received for SupplierAcceptRaisedHand: ', data)
 
         const provider = others.filter(other => other.user_id === call.provider_id)[0]
@@ -774,7 +774,7 @@ function SupplierAcceptRaisedHand_Socket_Listen_Function(call, others) {
 }
 
 function SupplierRejectRaisedHand_Socket_Listen_Function(call, others) {
-    window.Echo.channel("room." + call.socket_room_id).listen("SupplierRejectRaisedHand", function (data) {
+    window.Echo.private("room." + call.socket_room_id).listen("SupplierRejectRaisedHand", function (data) {
         console.log('data received for SupplierRejectRaisedHand: ', data)
 
         const provider = others.filter(other => other.user_id === call.provider_id)[0]

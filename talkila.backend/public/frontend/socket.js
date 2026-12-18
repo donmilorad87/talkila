@@ -16,7 +16,10 @@ window.Echo = new Echo({
     // From .env via configuration_parameters.blade.php: Reverb locally, Pusher Channels in production.
     key: document.getElementById('pusherAppKey').value,
     cluster: document.getElementById('pusherAppCluster').value,
-    enabledTransports: ['ws', 'wss']
+    enabledTransports: ['ws', 'wss'],
+    // Call channels are private: the API token (meta access_token, "Bearer …") signs each subscription.
+    authEndpoint: '/api/broadcasting/auth',
+    auth: { headers: { Authorization: document.querySelector("meta[name='access_token']")?.content ?? '' } }
 });
 
 const {

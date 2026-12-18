@@ -5,6 +5,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
 ### Security
+- Live-call updates (call end, extensions, raised hands, screen share, kicks) reach only the people in that call: each user's and each room's channel is private and signed for its own user or the room's participants. Mobile apps must subscribe to `private-user.{id}` / `private-room.{id}` and sign at `/api/broadcasting/auth` with their API token (see the README).
 - Names, messages, reviews and billing addresses that users typed are escaped in e-mails and on profile pages, so nobody can put HTML into another person's e-mail or page.
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
 - On a call, each participant's app receives only their own call credentials and device data; about the other participants it gets only what the call screen shows (name, picture, audio/video state). Call request details are written to the log without sign-in data.

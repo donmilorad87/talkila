@@ -588,7 +588,7 @@ function connectToRoom(data) {
     } else if (Number(call.user_type) === UserTypes.PROVIDER) {
         extendCallLogicsProfesor(call)
 
-        window.Echo.channel("user." + call.provider_id).listen("ExtensionCancelled", function (data) {
+        window.Echo.private("user." + call.provider_id).listen("ExtensionCancelled", function (data) {
 
             if (document.getElementById('userCanceledExtendionImage')) {
                 document.getElementById('userCanceledExtendionImage').src = data.client_profile_picture
