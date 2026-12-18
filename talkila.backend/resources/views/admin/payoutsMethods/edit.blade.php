@@ -13,18 +13,13 @@
                     @method('PUT')
                     @csrf
                     <div class="form-group">
-                        <label class="required" for="user_id">{{ trans('cruds.profilPayoutMethod.fields.user') }}</label>
-                        <select class="form-control {{ $errors->has('user') ? 'is-invalid' : '' }}" name="user_id" id="user_id" required>
+                        <label for="user_id">{{ trans('cruds.profilPayoutMethod.fields.user') }}</label>
+                        <select class="form-control" id="user_id" disabled aria-describedby="user_id-help">
                             @foreach($users as $id => $user)
-                                <option value="{{ $id }}" {{ ($profilPayoutMethod->user ? $profilPayoutMethod->user->id : old('user_id')) == $id ? 'selected' : '' }}>{{ $user }}</option>
+                                <option value="{{ $id }}" @selected($profilPayoutMethod->user_id == $id)>{{ $user }}</option>
                             @endforeach
                         </select>
-                        @if($errors->has('user'))
-                            <div class="invalid-feedback">
-                                {{ $errors->first('user') }}
-                            </div>
-                        @endif
-                        <small class="form-text text-muted">{{ trans('cruds.profilPayoutMethod.fields.user_helper') }}</small>
+                        <small class="form-text text-muted" id="user_id-help">{{ trans('cruds.profilPayoutMethod.fields.user_locked') }}</small>
                     </div>
                     <div class="form-group">
                         <label for="method">{{ trans('cruds.profilPayoutMethod.fields.method') }}</label>
@@ -38,13 +33,13 @@
                     </div>
                     <div class="form-group">
                         <label for="value">{{ trans('cruds.profilPayoutMethod.fields.value') }}</label>
-                        <input class="form-control {{ $errors->has('value') ? 'is-invalid' : '' }}" type="text" name="value" id="value" value="{{ old('value') }}" placeholder="{{ $profilPayoutMethod->masked() }}">
+                        <input class="form-control {{ $errors->has('value') ? 'is-invalid' : '' }}" type="text" name="value" id="value" value="{{ old('value') }}" autocomplete="off" aria-describedby="value-help">
                         @if($errors->has('value'))
                             <div class="invalid-feedback">
                                 {{ $errors->first('value') }}
                             </div>
                         @endif
-                        <small class="form-text text-muted">{{ trans('cruds.profilPayoutMethod.fields.value_helper') }}</small>
+                        <small class="form-text text-muted" id="value-help">{{ trans('cruds.profilPayoutMethod.fields.value_current', ['masked' => $profilPayoutMethod->masked()]) }}</small>
                     </div>
                     <div class="form-group">
                         <label for="state">{{ trans('cruds.profilPayoutMethod.fields.state') }}</label>

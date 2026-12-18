@@ -1638,7 +1638,7 @@
     "No payout destination yet.": "Noch kein Auszahlungsziel.",
     "Payouts are sent to PayPal. Changing the destination needs your password; you get an e-mail and payouts wait :hours hours.": "Auszahlungen gehen an PayPal. Für eine Änderung des Ziels brauchst du dein Passwort; du bekommst eine E-Mail und Auszahlungen warten :hours Stunden.",
     "Where should we send your money?": "Wohin sollen wir dein Geld senden?",
-    "PayPal e-mail (for PayPal)": "PayPal-E-Mail (für PayPal)",
+    "PayPal e-mail": "PayPal-E-Mail",
     "IBAN (for a bank transfer)": "IBAN (für eine Banküberweisung)",
     "Current password": "Aktuelles Passwort",
     "Save destination": "Ziel speichern",
@@ -1974,5 +1974,10 @@
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Dein Konto (:username) wurde gesperrt. Grund: :block_reason",
     "YOU_HEADLINE": "Du",
     "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Nur eine Auszahlung, die nicht mehr automatisch gesendet wird, kann manuell erledigt werden: nach dem letzten Versuch, :minutes Minuten unverändert.",
-    "Payout marked as :status.": "Auszahlung markiert als: :status."
+    "Payout marked as :status.": "Auszahlung markiert als: :status.",
+    "Mark failed": "Als fehlgeschlagen markieren",
+    "Mark paid": "Als bezahlt markieren",
+    "Reason (what you checked in PayPal)": "Grund (was du in PayPal geprüft hast)",
+    "Resolve": "Erledigen",
+    "Resolve by hand": "Manuell erledigen"
 }

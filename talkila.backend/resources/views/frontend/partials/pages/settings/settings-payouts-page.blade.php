@@ -58,7 +58,7 @@
         <form method="POST" action="{{ route('settings_payout_destination') }}" class="payouts__form">
             @csrf
             <input type="hidden" name="method" value="paypal">
-            <label for="payout-paypal">{{ __('PayPal e-mail (for PayPal)') }}</label>
+            <label for="payout-paypal">{{ __('PayPal e-mail') }}</label>
             <input id="payout-paypal" name="paypal_email" type="email" required autocomplete="email" value="{{ old('paypal_email') }}">
             @error('paypal_email')<p class="payouts__error" role="alert">{{ $message }}</p>@enderror
             <label for="payout-password">{{ __('Current password') }}</label>

@@ -105,6 +105,9 @@ class AdminPayoutDestinationsTest extends TestCase
 
         $this->assertStringContainsString('t***@example.com', $show);
         $this->assertStringContainsString('t***@example.com', $edit);
+        // the masked value is in the field's description (read by screen readers), not in a placeholder that vanishes
+        $this->assertMatchesRegularExpression('/id="value"[^>]*aria-describedby="value-help"/', $edit);
+        $this->assertMatchesRegularExpression('/id="value-help">Stored now: t\*\*\*@example\.com/', $edit);
         $this->assertNeverRevealed($show.$edit);
     }
 

@@ -1638,7 +1638,7 @@
     "No payout destination yet.": "Još nema odredišta isplate.",
     "Payouts are sent to PayPal. Changing the destination needs your password; you get an e-mail and payouts wait :hours hours.": "Isplate se šalju na PayPal. Za promjenu odredišta potrebna je tvoja lozinka; dobit ćeš e-mail, a isplate čekaju :hours sati.",
     "Where should we send your money?": "Kamo da pošaljemo tvoj novac?",
-    "PayPal e-mail (for PayPal)": "PayPal e-mail (za PayPal)",
+    "PayPal e-mail": "PayPal e-mail",
     "IBAN (for a bank transfer)": "IBAN (za bankovni prijenos)",
     "Current password": "Trenutna lozinka",
     "Save destination": "Spremi odredište",
@@ -1974,5 +1974,10 @@
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Tvoj račun (:username) je blokiran. Razlog: :block_reason",
     "YOU_HEADLINE": "Ti",
     "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Ručno se može riješiti samo isplata koja se više ne šalje automatski: nakon posljednjeg pokušaja, netaknuta :minutes minuta.",
-    "Payout marked as :status.": "Isplata je označena kao: :status."
+    "Payout marked as :status.": "Isplata je označena kao: :status.",
+    "Mark failed": "Označi kao neuspjelo",
+    "Mark paid": "Označi kao isplaćeno",
+    "Reason (what you checked in PayPal)": "Razlog (što si provjerio u PayPalu)",
+    "Resolve": "Riješi",
+    "Resolve by hand": "Riješi ručno"
 }

@@ -1638,7 +1638,7 @@
     "No payout destination yet.": "No payout destination yet.",
     "Payouts are sent to PayPal. Changing the destination needs your password; you get an e-mail and payouts wait :hours hours.": "Payouts are sent to PayPal. Changing the destination needs your password; you get an e-mail and payouts wait :hours hours.",
     "Where should we send your money?": "Where should we send your money?",
-    "PayPal e-mail (for PayPal)": "PayPal e-mail (for PayPal)",
+    "PayPal e-mail": "PayPal e-mail",
     "IBAN (for a bank transfer)": "IBAN (for a bank transfer)",
     "Current password": "Current password",
     "Save destination": "Save destination",
@@ -1974,5 +1974,10 @@
     "YOU_HAVE_BLOCKED_DESCRIPTION": "Your account (:username) has been blocked. Reason: :block_reason",
     "YOU_HEADLINE": "You",
     "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.": "Only a payout that is no longer sent automatically can be resolved: after the last attempt, untouched for :minutes minutes.",
-    "Payout marked as :status.": "Payout marked as :status."
+    "Payout marked as :status.": "Payout marked as :status.",
+    "Mark failed": "Mark failed",
+    "Mark paid": "Mark paid",
+    "Reason (what you checked in PayPal)": "Reason (what you checked in PayPal)",
+    "Resolve": "Resolve",
+    "Resolve by hand": "Resolve by hand"
 }

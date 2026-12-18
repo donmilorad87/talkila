@@ -422,6 +422,8 @@ return [
             'method_helper' => '',
             'value' => 'Value',
             'value_helper' => '',
+            'value_current' => 'Stored now: :masked. Leave this empty when you only disable the destination; type a new one to replace it.',
+            'user_locked' => 'The owner of a payout destination cannot be changed.',
             'state' => 'State',
             'state_helper' => '',
             'created_at' => 'Created at',

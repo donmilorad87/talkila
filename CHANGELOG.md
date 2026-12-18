@@ -7,10 +7,13 @@ versions: [SemVer](https://semver.org/). Newest first.
 ### Security
 - Names, messages, reviews and billing addresses that users typed are escaped in e-mails and on profile pages, so nobody can put HTML into another person's e-mail or page.
 - A call link from the app opens only the one booking it was made for. Links from before this change go to the login page with a message.
+### Added
+- Admins can close a payout stuck with an unknown outcome by hand after checking PayPal: mark it paid, or failed (the amount goes back to the teacher's balance and the teacher is e-mailed). A reason is required, the action is written to the payout ledger and the audit log, and no money is sent. It is offered only once automatic resends have stopped.
 ### Changed
 - Payouts are PayPal-only for now: a bank account (IBAN) can no longer be added as a payout destination, by a teacher or an admin. A teacher whose destination is still an IBAN is asked to add a PayPal account; the old IBAN stays stored, unused, and an admin can still disable it.
 ### Fixed
 - About 300 texts (e-mail subjects and bodies, buttons, messages, admin labels) showed their raw key, like BOOKING_MISSED_TALK_SUBJECT, in every language. They now read as proper text in English, Serbian, German, Croatian and Polish, and the tests fail when code uses a key that has no text.
+- The admin form for a payout destination says which destination is stored (masked) in a description that screen readers announce, instead of a placeholder that disappears, and shows the owner as read-only, since it cannot be changed there.
 - Live-call messages with a name in them (raised hands) show the name instead of a broken word.
 - The teacher's 80 % share and the requested payout amount are computed in whole cents without floating-point maths, rounded half up to the cent.
 
