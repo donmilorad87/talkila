@@ -93,4 +93,12 @@ class PayoutRefundRequestsTest extends TestCase
         $paid = (float) Payout::query()->where('user_id', $this->talk->teacher_user_id)->sum('price');
         $this->assertEqualsWithDelta(2 * $this->talk->price * 0.80, $paid, 0.001);
     }
+
+    public function test_payout_country_names_follow_the_language_and_serbian_reads_croatian(): void
+    {
+        $payout = new Payout;
+
+        $this->assertSame(['english', 'croatian', 'polish', 'croatian', 'german'],
+            array_map(fn ($language) => $payout->setLanguage($language), ['en', 'hr', 'pl', 'sr', null]));
+    }
 }

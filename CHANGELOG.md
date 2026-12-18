@@ -12,6 +12,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 - Refunds are never automatic. A student asks for a refund on the booking page with a reason (once per booking, up to 14 days after the talk); cancelling in time, a teacher no-show or a closed account opens such a request instead of paying back. Admins review the queue (booking, amount, how it was paid, reason) and either approve it, back to the card, PayPal or Adyen payment or to the wallet, which e-mails both sides, or reject it with a reason the student receives by e-mail.
 - Every 10 minutes, a booking the teacher did not show up to gets a refund request for admin review (never an automatic refund).
 ### Fixed
+- Payout lists show country names in Croatian for Serbian instead of German, like the other database lists.
 - An approved refund back to an Adyen payment returns exactly the booking's price (Adyen counts in cents); before, the amount was misread and the whole payment was sent back.
 - Teachers are never paid for a booking with an open or approved refund request; a rejected request leaves the booking to be completed and paid as usual. The monthly payout run, which failed on every run, works again, and the daily completion run no longer skips bookings.
 - Every string of the site, the e-mails, the cookie and privacy pages and the form error messages is translated in English, German, Croatian and Polish; hundreds were empty or still English, and some showed a placeholder or a wrong number.
