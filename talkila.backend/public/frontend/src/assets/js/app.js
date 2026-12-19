@@ -5,6 +5,7 @@ import '../../../../../vendor/blazingsun/laravel-gdpr/resources/js/gdpr-admin.js
 import { ConsentCleanup } from './lib/ConsentCleanup.js'
 import Toastify from 'toastify-js'
 import { ajax } from './lib/ajax.js'
+import { sendCallEvent } from './realtime/callSignals.js'
 import { Carousel } from './lib/Carousel.js'
 import { TimeSelect } from './components/TimeSelect.js'
 
@@ -158,34 +159,24 @@ function boot() {
 window.addEventListener("resize", mobileMenu.menuResponsiveCheck);
 
 window.sendEvents = function (event, options = {}, call) {
-
-    const data = options
-
-    if (!data['user_id']) {
-        data['user_id'] = call.user_id
-    }
-
-    data['event'] = event
-
-
-    fetch(socketServerUrl + '/api/socket-event', {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: {
-            "Content-type": "application/json; charset=UTF-8",
-            "Authorization": document.querySelector("meta[name='access_token']").content
-        }
-    }).then(response => response.json())
-        .then(data => {
-            toastify(data.message)
-        })
-        .catch(function (e) {
+    return sendCallEvent(event, options, call, {
+        realtime: window.Realtime,
+        post: (data) => fetch(socketServerUrl + '/api/socket-event', {
+            method: "POST",
+            body: JSON.stringify(data),
+            headers: {
+                "Content-type": "application/json; charset=UTF-8",
+                "Authorization": document.querySelector("meta[name='access_token']").content
+            }
+        }).then(response => response.json()),
+        toast: toastify,
+        report: function (e) {
             console.error('sendEvents error:', e)
             if (typeof Sentry !== 'undefined') {
                 Sentry.captureException(new Error('SocketSendEventsError: ' + e))
             }
-        })
-
+        },
+    })
 }
 
 

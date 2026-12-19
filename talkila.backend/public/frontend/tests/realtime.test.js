@@ -227,3 +227,18 @@ test('disconnect closes the stream and stops reconnecting', () => {
     assert.equal(FakeEventSource.instances.length, 1)
     assert.equal(timers.length, 0)
 })
+
+test('a channel the server denies (realtime.denied) is dropped, so the next stream does not ask for it again', () => {
+    const { realtime, flush, last } = setup()
+    const got = []
+    realtime.private('user.7').listen('A', (data) => got.push(data))
+    realtime.private('room.3').listen('A', () => assert.fail('denied channel'))
+    flush()
+
+    last().emit('realtime.denied', { channel: 'private-room.3' })
+    flush()
+
+    assert.equal(last().url, '/realtime/stream?channels=private-user.7')
+    last().emit(FQN + 'A', { channel: 'private-user.7', data: 1 })
+    assert.deepEqual(got, [1])
+})

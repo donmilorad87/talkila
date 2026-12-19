@@ -9,6 +9,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 - Call signals sent between participants (reconnect, mic and camera requests, extension requests and answers) are checked on the server: only people in the call can send them, mic and camera requests only by the call's teacher.
 ### Changed
 - Live call updates come from Talkila's own realtime server instead of Pusher, and arrive at once instead of waiting for the background queue (up to a minute before). Browsers and the mobile apps receive them as server-sent events from `/realtime/stream`; apps first take a 60-second ticket from `/api/realtime/ticket` (see the README). The call page no longer loads the Pusher and Echo libraries.
+- On the web call page, the teacher's mic and camera orders and the "I reconnected" signal go straight to the other participants through the realtime server; kicks, pick-ups, hang-ups and call extensions still go through the server's checks and call log.
 - The health check reports whether the realtime server answers, and every deploy starts it and checks it.
 ### Removed
 - Pusher Channels and the unused Reverb WebSocket server, with their keys and the `/broadcasting/auth` signing endpoints.

@@ -39,7 +39,9 @@
       "unit": [
         "talkila.backend/public/frontend/tests/callTextEscaped.test.js",
         "talkila.backend/public/frontend/tests/kickedLeavesRoom.test.js",
-        "talkila.backend/public/frontend/tests/realtime.test.js"
+        "talkila.backend/public/frontend/tests/realtime.test.js",
+        "talkila.backend/public/frontend/tests/callSignals.test.js",
+        "talkila.backend/public/frontend/tests/callSignalsReceived.test.js"
       ]
     },
     "security": {

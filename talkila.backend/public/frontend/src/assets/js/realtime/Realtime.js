@@ -7,8 +7,9 @@
  *   realtime.private('room.3').whisper('typing', data) / .listenForWhisper('typing', cb)
  *   realtime.leave('room.3'); realtime.disconnect()
  *
- * The browser's EventSource retries by itself (sending Last-Event-ID); only when it gives up (readyState CLOSED)
- * is a new one opened, after 1 s, 2 s, 4 s … up to 30 s.
+ * The browser's EventSource retries by itself (the server sends "retry: 3000"; it keeps no history, so the page
+ * refetches state after a reconnect as before); only when it gives up (readyState CLOSED) is a new one opened, after
+ * 1 s, 2 s, 4 s … up to 30 s. A channel the server denies ("realtime.denied") is dropped from the set.
  */
 
 const MAX_CHANNELS = 10 // the server's limit per stream
@@ -163,9 +164,23 @@ export class Realtime {
         this.sourceKey = key
         source.addEventListener('open', () => { this.retryMs = RETRY_FIRST_MS })
         source.addEventListener('error', () => this.onError(source))
+        source.addEventListener('realtime.denied', (message) => this.onDenied(message))
         for (const channel of this.channels.values()) {
             for (const name of channel.listeners.keys()) this.watchEvent(name)
         }
+    }
+
+    // The server refused or withdrew one channel (e.g. kicked from the room): stop asking for it.
+    onDenied(message) {
+        let channel
+        try {
+            channel = JSON.parse(message.data).channel
+        } catch (error) {
+            console.error('Realtime: unreadable realtime.denied', message.data, error)
+            return
+        }
+        console.warn('Realtime: channel denied', channel)
+        if (this.channels.delete(channel)) this.schedule(0)
     }
 
     onError(source) {
