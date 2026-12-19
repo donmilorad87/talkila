@@ -4,7 +4,7 @@ Talkila is a **booking-based e-learning marketplace**. Students find teachers an
 
 - **Booking & availability**: teachers publish talks and availability; students book slots. Teachers can connect their **Google Calendar** so availability and bookings stay in sync.
 - **Payments**: **Stripe** (via Laravel Cashier) and **PayPal**, plus an internal **wallet/coins** system, refunds and teacher **payouts**. Adyen support exists in the code base.
-- **Live calls**: **Twilio Video** provides the media (audio/video/screen share). Call state (ringing, pickup, hang-up, extend call, raise hand, kick, …) is coordinated by the Laravel backend through **socket events** and **Twilio room status callbacks**, and pushed to clients over **WebSockets** (Laravel Reverb).
+- **Live calls**: **Twilio Video** provides the media (audio/video/screen share). Call state (ringing, pickup, hang-up, extend call, raise hand, kick, …) is coordinated by the Laravel backend through **socket events** and **Twilio room status callbacks**, and pushed to clients as **server-sent events** from Talkila's own realtime hub (a Swoole process; see [Realtime](#realtime)).
 - **Admin panel**: users, talks, categories, bookings, payouts, profile and image verification, reports, affiliates.
 
 ---
@@ -79,14 +79,12 @@ flowchart LR
             FPM["php-fpm :9000"]
             Workers["queue workers x2"]
             Scheduler["scheduler (every 60s)"]
-            Reverb["Reverb WebSockets :6001"]
         end
         MariaDB[("MariaDB 12.3")]
         PhpMyAdmin["phpMyAdmin"]
     end
 
     Nginx -->|"*.php (FastCGI)"| FPM
-    Nginx -->|"/app/ (WebSocket)"| Reverb
     Nginx -->|"/phpmyadmin/"| PhpMyAdmin
     Nginx -->|"/supervisor/"| Laravel
     FPM --> MariaDB
@@ -97,8 +95,8 @@ flowchart LR
 
 | Service | Image | Role |
 |---|---|---|
-| `nginx` | `nginx:1.31-alpine` (custom) | Terminates SSL, serves `public/`, sends PHP to FPM, proxies `/app/` (WebSockets), `/phpmyadmin/`, `/supervisor/`. Binds `127.0.0.8:80/443`. |
-| `laravel` | `php:8.6-fpm` (custom) | Runs the app. **Supervisord** manages php-fpm, 2 queue workers (database queue), the scheduler loop and the Reverb WebSocket server. Workers run as `www-data`. |
+| `nginx` | `nginx:1.31-alpine` (custom) | Terminates SSL, serves `public/`, sends PHP to FPM, proxies `/phpmyadmin/`, `/supervisor/`. Binds `127.0.0.8:80/443`. |
+| `laravel` | `php:8.6-fpm` (custom) | Runs the app. **Supervisord** manages php-fpm, 2 queue workers (database queue), and the scheduler loop. Workers run as `www-data`. |
 | `mariadb` | `mariadb:12.3` | Main database (newest LTS, same series as production: MariaDB 12.3.4). Data in the `talkila_mariadb-data` volume. Binds `127.0.0.8:3306`. Also holds `talkila_test` for PHPUnit. |
 | `phpmyadmin` | `phpmyadmin:5.2` | Database UI under `/phpmyadmin/`. |
 
@@ -106,7 +104,7 @@ Notes:
 
 - The source code is **bind-mounted** (`./talkila.backend → /var/www/html`), so code changes apply immediately. Restart the `laravel` container after changing `.env`, because the queue workers keep the old config in memory.
 - The compose project is pinned with `name: talkila`, so the named volumes keep the same names even if the folder is renamed.
-- Live call events go through **Pusher Channels** (cluster `eu`), locally and in production. The Reverb server in the container (`autostart=false`) is only a fallback: to use it instead, set `PUSHER_HOST=laravel`, `PUSHER_PORT=6001`, `PUSHER_SCHEME=http` and start it from the Supervisor UI.
+- Live call events go through the realtime hub (`docker compose --profile hub up -d hub`, `BROADCAST_DRIVER=hub`); see [Realtime](#realtime).
 - `talkila.backend/storage` must be owned by `www-data`. If you get "Permission denied" on log files, run:
   `docker compose exec laravel chown -R www-data:www-data storage bootstrap/cache`
 
@@ -125,7 +123,7 @@ docker compose logs -f laravel                      # app + supervisor logs
 
 ## Application architecture (Laravel)
 
-**Stack:** Laravel 13, PHP 8.6 (production: 8.5), MariaDB 12.3 (production: 12.3.4), Laravel Passport (API tokens), Laravel Cashier (Stripe), Pusher Channels (WebSockets; Laravel Reverb as self-hosted fallback, Pusher protocol), Twilio SDK, Spatie Media Library, Spatie Webhook Client.
+**Stack:** Laravel 13, PHP 8.6 (production: 8.5), MariaDB 12.3 (production: 12.3.4), Laravel Passport (API tokens), Laravel Cashier (Stripe), realtime hub (Swoole) + server-sent events, Twilio SDK, Spatie Media Library, Spatie Webhook Client.
 
 ### Layers
 
@@ -198,13 +196,13 @@ sequenceDiagram
     participant C as Client app (student/teacher)
     participant App as Laravel (TwilioController)
     participant TW as Twilio Video
-    participant WS as Pusher Channels (WebSockets)
+    participant WS as Realtime hub (SSE: GET /realtime/stream)
 
     C->>App: POST /v1/twilio/socket-event (prepare call)
     App->>TW: create room
     App-->>C: Twilio access token (JWT)
     C->>TW: connect audio/video with token
-    C->>WS: subscribe to channel room.{roomId}
+    C->>WS: stream channels private-room.{roomId}, private-user.{userId}
     C->>App: POST /v1/twilio/socket-event (PICKUP, AUDIO_OFF, EXTEND_CALL_REQUEST, …)
     App->>App: update SocketRoom / SocketParticipant
     App->>WS: broadcast event (EndCall, ExtensionRequest, ScreenShareOn, …)
@@ -219,18 +217,15 @@ Two event streams meet in the backend:
    `PICKUP (10)`, `HANGUP (11)`, `REDIAL (12)`, `CLIENT_WAITING (13)`, `TALK_END (15)`, `AUDIO_ON/OFF (21/20)`, `VIDEO_ON/OFF (31/32)`, `EXTEND_CALL_REQUEST (57)`, `EXTEND_CALL_ACCEPT/REJECT (55/56)`, plus raise hand, screen share and kick.
 2. **Twilio events**: room and participant status callbacks on `POST /v1/twilio/room-status` (`TwilioController@roomStatus`), plus `POST /v1/twilio/network-quality` for call quality metrics.
 
-Both streams update `SocketRoom` / `SocketParticipant` (and `SocketRoomError` on failures). The backend then broadcasts a Laravel event on the private channel **`room.{roomId}`** through Pusher Channels. All Twilio routes require an API token (`auth:api`, Laravel Passport).
+Both streams update `SocketRoom` / `SocketParticipant` (and `SocketRoomError` on failures). The backend then broadcasts a Laravel event on the private channel **`room.{roomId}`** through the realtime hub, at once (no queue). All Twilio routes require an API token (`auth:api`, Laravel Passport).
 
-**Channel contract (web and mobile clients).** Every call event is broadcast on a **private** channel, so a client
-subscribes to `private-user.{userId}` and `private-room.{socketRoomId}` (Echo: `Echo.private('user.' + id)`), not to the
-old public `user.*` / `room.*` names. Pusher asks the client to sign each subscription at
-**`POST /api/broadcasting/auth`** (`socket_id`, `channel_name`, header `Authorization: Bearer <API token>`; limited to
-60 a minute). `user.{id}` is signed only for that user; `room.{id}` only for the room's participants (the teacher and
-the booked students). Anyone else gets HTTP 403, a missing or invalid token HTTP 401. `ExtensionRequest` and
-`NotifyProvider` go to the teacher's `user.{id}` channel (they were sent to `room.{teacherId}` before).
-When the teacher kicks a participant, that user gets `SingleUserEndCall` with `is_kicked: true` on their `user.{id}`
-channel and must leave `private-room.{id}` (Echo: `Echo.leave('room.' + id)`); a kicked participant is refused (403)
-any new `room.{id}` subscription, so a reconnect cannot bring the room's events back.
+**Channel contract (web and mobile clients).** Every call event is broadcast on a **private** channel:
+`private-user.{userId}` and `private-room.{socketRoomId}`, streamed with `GET /realtime/stream` (see
+[Realtime](#realtime)), which authorizes each one: `user.{id}` only for that user, `room.{id}` only for the room's
+participants (the teacher and the booked students). `ExtensionRequest` and `NotifyProvider` go to the teacher's
+`user.{id}` channel. When the teacher kicks a participant, that user gets `SingleUserEndCall` with `is_kicked: true` on
+their `user.{id}` channel, then the server closes their room channel (`event: realtime.denied`); a kicked participant
+is refused that room on every new stream.
 
 Time-driven call logic runs in the scheduler:
 
@@ -262,6 +257,24 @@ The usual pattern is **Event → queued Job → Mail and/or push**:
 
 ---
 
+## Realtime
+
+Live call events reach browsers and apps as **server-sent events** (Hostinger offers no WebSocket port). Laravel
+broadcasts (driver `hub`, `app/Realtime/HubBroadcaster.php`) to the **realtime hub** (`talkila.backend/hub/hub.php`, a
+Swoole process on the socket file `storage/app/hub.sock`); `GET /realtime/stream` passes the hub's messages on.
+
+| Endpoint | Who | What |
+|---|---|---|
+| `GET /realtime/stream?channels=a,b` | web session, or `&ticket=` | up to 10 channels (`private-user.<id>`, `private-room.<id>`), each authorized by `routes/channels.php`. Events: `id: <ulid>` / `event: <name>` / `data: {"channel","event","data"}`; `: ping` every 15 s; ends after 25 min (reconnect); `event: realtime.denied` `{"channel"}` for a channel refused or lost (a kicked student loses the room after the kick event arrives). 401 / 403 (no channel allowed) / 422 / 429 (30 opens a minute) / 503 (hub down) |
+| `POST /api/realtime/ticket` | API token | `{"ticket", "expires_in": 60}`: single use, for an EventSource that cannot send headers (mobile apps) |
+| `POST /realtime/whisper` (session + CSRF), `POST /api/realtime/whisper` (API token) | a participant of the room | `{"channel": "private-room.<id>", "event": <Events code>, "data": {}}` → event `client-<code>` on the room, `data.from_user_id` set by the server, never echoed to the sender. Only the signals in `RealtimeController::WHISPERS`: reconnect (anyone), mic/camera orders (the call's teacher, `data.user_id` = the student), extension request/cancel (student), accept/reject (teacher). 2 KB, 20 per 10 s |
+
+Event names are the broadcast class names (`App\Events\EndCall`); every call event is sent at once (no queue), after
+its database transaction commits. Production: the deploy starts the hub (`scripts/start-hub.sh`, folder `~/talkila-hub`)
+and an hPanel cron runs its `keepalive.sh` every minute; `/v1/health` reports `"hub": "ok"|"down"`. Locally:
+`docker compose --profile hub up -d hub` (PHP 8.5 + Swoole; the Laravel image is PHP 8.6, which Swoole does not support).
+Hub tests: `scripts/test-hub.sh`; keepalive tests: `tests/ci/hub-keepalive.test.sh`.
+
 ## Configuration
 
 | File | Purpose | In git |
@@ -277,7 +290,7 @@ Important Laravel variables:
 - `DB_*`
 - `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `PAYPAL_*`
 - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_API_SID`, `TWILIO_API_SECRET`
-- `PUSHER_*`: the Pusher Channels app (`PUSHER_APP_CLUSTER=eu`). Keep `PUSHER_HOST`, `PUSHER_PORT` and `PUSHER_SCHEME` empty to use Pusher; CI uses `BROADCAST_DRIVER=log`.
+- `BROADCAST_DRIVER=hub` (`HUB_SOCKET` only if the socket is not `storage/app/hub.sock`); CI uses `BROADCAST_DRIVER=log`.
 - `FIREBASE_ACCESS_KEY`, `APNS_*`: push notifications
 
 Never commit real `.env` files or credentials. GitHub push protection rejects them.

@@ -14,6 +14,7 @@ use App\Events;
 use App\Models\SocketParticipant;
 use App\Models\SocketRoom;
 use App\Models\User;
+use App\Realtime\Hub;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,11 +26,12 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\MakesTalkilaData;
+use Tests\Fakes\FakeHub;
 use Tests\TestCase;
 
 /**
  * Call events go out on private channels: user.{id} only for that user, room.{id} only for that room's participants.
- * Web and mobile clients sign their subscriptions at /api/broadcasting/auth with their API token.
+ * Web and mobile clients get them from GET /realtime/stream, which authorizes each channel (RealtimeStreamTest).
  */
 class BroadcastChannelAuthTest extends TestCase
 {
@@ -51,9 +53,9 @@ class BroadcastChannelAuthTest extends TestCase
         Mail::fake();
         Queue::fake();
 
-        // phpunit.xml uses the null broadcaster, which signs anything: test against a real (offline) Pusher signer.
-        config(['broadcasting.default' => 'pusher', 'broadcasting.connections.pusher.key' => 'test-key',
-            'broadcasting.connections.pusher.secret' => 'test-secret', 'broadcasting.connections.pusher.app_id' => '1']);
+        // phpunit.xml uses the null broadcaster: test against the hub driver, with a hub that runs in memory.
+        $this->app->instance(Hub::class, new FakeHub);
+        config(['broadcasting.default' => 'hub']);
         Broadcast::forgetDrivers();
         require base_path('routes/channels.php');
 
@@ -74,15 +76,15 @@ class BroadcastChannelAuthTest extends TestCase
     private function authorize(?User $as, string $channel): TestResponse
     {
         if ($as !== null) {
-            Passport::actingAs($as);
+            $this->actingAs($as);
         }
 
-        return $this->postJson('/api/broadcasting/auth', ['socket_id' => '1234.5678', 'channel_name' => $channel]);
+        return $this->get('/realtime/stream?channels='.$channel);
     }
 
     public function test_a_user_may_subscribe_to_their_own_user_channel(): void
     {
-        $this->authorize($this->student, 'private-user.'.$this->student->id)->assertOk()->assertJsonStructure(['auth']);
+        $this->authorize($this->student, 'private-user.'.$this->student->id)->assertOk();
     }
 
     public function test_a_user_may_not_subscribe_to_someone_elses_user_channel(): void
@@ -92,8 +94,8 @@ class BroadcastChannelAuthTest extends TestCase
 
     public function test_both_parties_may_subscribe_to_their_room_channel(): void
     {
-        $this->authorize($this->teacher, 'private-room.'.$this->room->id)->assertOk()->assertJsonStructure(['auth']);
-        $this->authorize($this->student, 'private-room.'.$this->room->id)->assertOk()->assertJsonStructure(['auth']);
+        $this->authorize($this->teacher, 'private-room.'.$this->room->id)->assertOk();
+        $this->authorize($this->student, 'private-room.'.$this->room->id)->assertOk();
     }
 
     public function test_a_non_participant_may_not_subscribe_to_a_room_channel(): void

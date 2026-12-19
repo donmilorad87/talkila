@@ -25,9 +25,7 @@ class BroadcastServiceProvider extends ServiceProvider
     public function boot()
     {
         Broadcast::extend('hub', fn ($app) => new HubBroadcaster($app->make(Hub::class)));
-        Broadcast::routes();
-        // Web call page and mobile apps sign private-channel subscriptions with their API (Passport) token.
-        Broadcast::routes(['prefix' => 'api', 'middleware' => ['auth:api', 'throttle:60,1']]);
+        // No /broadcasting/auth: browsers and apps get their channels from GET /realtime/stream, authorized there.
 
         require base_path('routes/channels.php');
     }

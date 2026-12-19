@@ -29,6 +29,8 @@ remote() { # remote <script>: runs a bash script in DEPLOY_PATH on the server
 
 echo "▶ Checking the server"
 remote "test -f .env || { echo '.env is missing in $DEPLOY_PATH: create it first (DEPLOYMENT.md, section 3.3)' >&2; exit 1; }"
+# Live call events go through the realtime hub only (Pusher is gone): any other driver would fail every call action.
+remote "grep -Eq '^BROADCAST_DRIVER=\"?hub\"?[[:space:]]*\$' .env || { echo 'BROADCAST_DRIVER must be hub in $DEPLOY_PATH/.env (DEPLOYMENT.md)' >&2; exit 1; }"
 first_deploy=$(remote "test -f artisan && echo no || echo yes")
 
 maintenance=off

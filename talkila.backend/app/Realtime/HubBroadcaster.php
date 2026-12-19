@@ -22,20 +22,15 @@ class HubBroadcaster extends Broadcaster
 
     public function __construct(private readonly Hub $hub) {}
 
-    /** Pusher-style signing (/broadcasting/auth): not used by the SSE stream, kept as a plain yes/no. */
+    /** No Pusher-style signing endpoint: channels are authorized by RealtimeController::stream through allows(). */
     public function auth($request)
     {
-        $channel = (string) $request->channel_name;
-        if (! str_starts_with($channel, 'private-')) {
-            throw new AccessDeniedHttpException;
-        }
-
-        return parent::verifyUserCanAccessChannel($request, substr($channel, strlen('private-')));
+        throw new AccessDeniedHttpException;
     }
 
     public function validAuthenticationResponse($request, $result)
     {
-        return ['auth' => true];
+        return null;
     }
 
     /** Whether the user may receive a channel: private ones by their routes/channels.php callback, public ones always. */

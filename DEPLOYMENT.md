@@ -203,7 +203,7 @@ Add the two cron jobs from [section 10](#10-cron-jobs), then point external serv
 |---|---|
 | Stripe | Webhook endpoint `https://talkila.blazingsun.space/stripe/webhook` → its signing secret into `STRIPE_WEBHOOK_SECRET` |
 | Google, Facebook, LinkedIn, Instagram, Twitter | OAuth redirect URLs on `https://talkila.blazingsun.space/...` (the exact list is in `.env`, `*_REDIRECT*`) |
-| Pusher | the app keys are in `.env` (`PUSHER_APP_*`, cluster `eu`) |
+| hPanel cron (realtime hub) | `/bin/bash /home/<user>/talkila-hub/keepalive.sh` every minute: starts the hub if it does not answer (the deploy installs it) |
 | Google Vision (optional) | service-account JSON into `storage/app/google/` on the server, never into `public/` |
 
 ---
@@ -444,7 +444,7 @@ Lives only on the server (`public_html/talkila/.env`, permissions `600`) and in 
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | `localhost` / `u383076216_talkila` / `u383076216_talkila` / the database password (in single quotes) |
 | `CACHE_DRIVER` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `file` / `file` / `database`: there is no Redis on shared hosting |
 | `SESSION_DOMAIN` / `SESSION_SECURE_COOKIE` | `talkila.blazingsun.space` / `true` |
-| `BROADCAST_DRIVER`, `PUSHER_APP_*` | `pusher`, cluster `eu`; keep `PUSHER_HOST`, `PUSHER_PORT`, `PUSHER_SCHEME` **empty** |
+| `BROADCAST_DRIVER` | `hub` (the deploy refuses anything else): live events go through the realtime hub, a Swoole process in `~/talkila-hub` on `storage/app/hub.sock` |
 | `SOCKET_SERVER_URL_SHORT` / `SOCKET_SERVER_PORT` | `ws-eu.pusher.com` / `443` (where browsers connect for live call events) |
 | `MAIL_*` | a real mailbox (hPanel → Emails) for delivered e-mail; a Mailtrap sandbox only catches mail |
 | Stripe, PayPal, Twilio, Google, Facebook, Firebase, … | your service keys |
@@ -556,7 +556,7 @@ In GitHub: every job writes a **Summary** (test results, lint counts, files depl
 | Login fails with HTTP 500 | Passport client missing: `php artisan passport:client --personal …` ([3.6](#36-one-time-data-setup-right-after-the-first-deploy)) |
 | E-mails not sent | Queue cron missing (section 10), or `MAIL_*` wrong; check `php artisan queue:failed` |
 | `Duplicate entry … for key 'PRIMARY'` after `db:seed` | Seeders were run twice; nothing was changed. See [section 7](#7-seeders) |
-| Live call events do not arrive | `BROADCAST_DRIVER=pusher`, `PUSHER_APP_*` set, `PUSHER_HOST` empty, then `config:cache` |
+| Live call events do not arrive | `/v1/health` must say `"hub":"ok"`. If it says `down`: `tail ~/talkila-hub/hub.log`, run `bash ~/talkila-hub/keepalive.sh`, check the hPanel cron and that PHP CLI has `swoole` (`php -m`) |
 
 ---
 

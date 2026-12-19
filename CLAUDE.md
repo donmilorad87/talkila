@@ -51,8 +51,8 @@ docker compose up --build -d
 
 ### Docker Architecture
 
-- **Nginx** — SSL termination (self-signed for local.talkila.com), reverse proxy to PHP-FPM, phpMyAdmin, Supervisord, and WebSockets
-- **Laravel** (PHP 8.6-FPM; production is PHP 8.5, and `composer.json` pins `config.platform.php` to 8.5 so the lock file stays installable there) — Supervisord manages: php-fpm, 2x queue workers (database queue), scheduler (every minute), Reverb WebSocket server (port 6001)
+- **Nginx** — SSL termination (self-signed for local.talkila.com), reverse proxy to PHP-FPM, phpMyAdmin, Supervisord
+- **Laravel** (PHP 8.6-FPM; production is PHP 8.5, and `composer.json` pins `config.platform.php` to 8.5 so the lock file stays installable there) — Supervisord manages: php-fpm, 2x queue workers (database queue), scheduler (every minute)
 - **MariaDB 12.3 LTS** — Database, locally, in CI and in production (Hostinger: 12.3.4; DB_CONNECTION=mysql)
 - **phpMyAdmin** — Database management UI
 
@@ -65,8 +65,9 @@ cd talkila.backend/public/frontend && npm run build && npm run css
 # Swagger API docs
 docker compose exec laravel php artisan l5-swagger:generate
 
-# WebSocket server (managed by supervisord, but manual start)
-docker compose exec laravel php artisan reverb:start
+# Realtime hub (Swoole, own PHP 8.5 image) and its tests
+docker compose --profile hub up -d hub
+scripts/test-hub.sh
 
 # Queue
 docker compose exec laravel php artisan queue:work database
@@ -86,7 +87,7 @@ autofixes.
 - **Laravel 13.46** on **PHP 8.6** locally / in CI, **PHP 8.5** in production
 - **MariaDB 12.3 LTS** locally, in CI and in production (Hostinger MariaDB 12.3.4)
 - No Redis: cache and sessions are files, the queue is the `jobs` table — the same drivers as production
-- **Pusher Channels** (cluster eu) for WebSockets, locally and in production. `PUSHER_HOST` empty = Pusher; set it only to use a self-hosted Reverb server instead
+- **Realtime hub** (`hub/hub.php`, Swoole, PHP 8.5) + server-sent events (`GET /realtime/stream`): BROADCAST_DRIVER=hub; see README "Realtime"
 - **Spatie MediaLibrary v11** for file/image uploads
 - **OpCodes Log Viewer v3** (replaced arcanedev/log-viewer)
 
@@ -156,7 +157,7 @@ Pattern: **Event → Job → Mail**
 - 22 broadcast events in `app/Events/` (call lifecycle + screen share + raise hand)
 - 22 queued jobs in `app/Jobs/`
 - 47 mail classes in `app/Mail/`
-- Broadcasting via Laravel Reverb (self-hosted WebSocket server on port 6001)
+- Broadcasting via the realtime hub, at once (ShouldBroadcastNow) and after commit; browsers get it over SSE
 - Channel: `room.{roomId}` for live call state updates
 
 ### Key Integrations
@@ -167,7 +168,7 @@ Pattern: **Event → Job → Mail**
 - **Socialite** — Google, Facebook, Apple, LinkedIn, Instagram OAuth
 - **Firebase + APNS** — Push notifications (Android + iOS VoIP)
 - **Spatie Media Library v11** — File/image uploads
-- **Laravel Reverb** — Self-hosted WebSocket server
+- **Realtime hub** — Swoole on a socket file, `~/talkila-hub` on the host (deploy + hPanel keepalive cron)
 
 ### Call Flow
 
@@ -185,7 +186,7 @@ Pattern: **Event → Job → Mail**
 - `STRIPE_KEY`, `STRIPE_SECRET`, `PAYPAL_*`
 - `GOOGLE_*`, `FACEBOOK_*`, `APPLE_*`, `LINKEDIN_*` — Social OAuth
 - `FIREBASE_ACCESS_KEY`, `APNS_TOPIC`, `APNS_CERT_NAME` — Push notifications
-- `PUSHER_*` — Pusher Channels app (cluster eu); CI uses BROADCAST_DRIVER=log
+- `BROADCAST_DRIVER=hub` (production, local with `docker compose --profile hub up -d hub`); CI uses BROADCAST_DRIVER=log
 
 ## Database Notes
 
