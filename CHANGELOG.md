@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- Only the teacher of a call can remove a participant from it or switch a participant's microphone or camera, and only for students in that same call.
 
 ## [1.1.13] - 2026-12-19
 ### Security

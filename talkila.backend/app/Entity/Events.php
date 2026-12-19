@@ -78,6 +78,16 @@ class Events
 
     const SUPPLIER_SET_CLIENT_VIDEO_ON = 107;
 
+    /** Events that act on another participant: only the call's teacher may send them (Gate 'moderate-call'). */
+    const MODERATION = [
+        self::KICK_PARTICIPANT,
+        self::SUPPLIER_SET_CLIENT_AUDIO_OFF,
+        self::SUPPLIER_SET_CLIENT_AUDIO_ON,
+        self::SUPPLIER_SET_CLIENT_TO_AUDIO_ON,
+        self::SUPPLIER_SET_CLIENT_VIDEO_OFF,
+        self::SUPPLIER_SET_CLIENT_VIDEO_ON,
+    ];
+
     const KICK_PARTICIPANT = 108;
 
     const SUPPLIER_ON_HOLD = 120;

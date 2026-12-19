@@ -39,6 +39,7 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Twilio\Security\RequestValidator;
 
@@ -168,6 +169,11 @@ class TwilioController extends Controller
 
             if (! in_array($socket_room->state, [RoomStates::ROOM_PENDING, RoomStates::ROOM_IN_PROGRESS])) {
                 return response()->error('Room is not available.');
+            }
+
+            if (in_array((int) $event, Events::MODERATION, true)
+                && Gate::denies('moderate-call', [$socket_room, (int) $payload->user_id])) {
+                return response()->error(__('ONLY_SUPPLIER_CAN_KICK'), 403);
             }
 
             if (in_array($event, [Events::PICKUP, Events::REDIAL, Events::DECLINE, Events::HANGUP, Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_SUCCESSFUL])) {

@@ -18,6 +18,7 @@
       "description": "Video calls: rooms opened by start:newroom, no-shows and the every-minute commands, Twilio room events, /talk/incall, the reusable /talk/join link, next talk",
       "php": [
         "talkila.backend/tests/Feature/Api/TwilioRoomEventTest.php",
+        "talkila.backend/tests/Feature/Api/CallKickTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
@@ -41,6 +42,7 @@
       "description": "Audit 2026-12-18 regressions: booking/wallet/feedback/talk ownership, SQL in URLs, uploads, Adyen webhook signature, login throttle, no secrets in logs",
       "php": [
         "talkila.backend/tests/Feature/Api/SecurityHardeningApiTest.php",
+        "talkila.backend/tests/Feature/Api/CallKickTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Web/SecurityHardeningTest.php",
