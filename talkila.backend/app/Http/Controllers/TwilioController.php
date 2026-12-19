@@ -50,6 +50,14 @@ use Twilio\Security\RequestValidator;
 
 class TwilioController extends Controller
 {
+    /** A teacher's mic/camera order on a student, as the student's own audio/video state (what the call page knows). */
+    private const ORDER_STATES = [
+        Events::SUPPLIER_SET_CLIENT_AUDIO_OFF => Events::AUDIO_OFF,
+        Events::SUPPLIER_SET_CLIENT_AUDIO_ON => Events::AUDIO_ON,
+        Events::SUPPLIER_SET_CLIENT_VIDEO_OFF => Events::VIDEO_OFF,
+        Events::SUPPLIER_SET_CLIENT_VIDEO_ON => Events::VIDEO_ON,
+    ];
+
     public function prepareCall(Request $request)
     {
         Log::notice("\n\n".self::class.'::'.__FUNCTION__.'::$request');
@@ -213,11 +221,16 @@ class TwilioController extends Controller
                 ? UserTypes::CLIENT
                 : UserTypes::PROVIDER;
 
+            // The order is logged against the student it targets (the moderate-call gate above checked who that is).
+            $order_target = isset(self::ORDER_STATES[(int) $event])
+                ? $participants->where('user_id', (int) $payload->user_id)->first()
+                : null;
+
             $payload->merge([
                 'socket_room_id' => $socket_room->id,
-                'socket_participant_id' => isset($client) && $user_type === UserTypes::CLIENT
+                'socket_participant_id' => $order_target->id ?? (isset($client) && $user_type === UserTypes::CLIENT
                     ? $client->id
-                    : $supplier->id,
+                    : $supplier->id),
                 'user_type' => $user_type,
                 'supplier_name' => $supplier->name_of_user,
                 'support_data' => '',  // TODO: Construct Support data message depending on the event triggered.
@@ -1059,6 +1072,8 @@ class TwilioController extends Controller
                     if (is_null($participant['video_status'])) {
                         $participant['video_status'] = Events::VIDEO_ON;
                     }
+                    $participant['voice_status'] = self::ORDER_STATES[(int) $participant['voice_status']] ?? $participant['voice_status'];
+                    $participant['video_status'] = self::ORDER_STATES[(int) $participant['video_status']] ?? $participant['video_status'];
 
                     $participant->user_image = $participant->user_image ?: '/assets/images/avatar.png';
                 }

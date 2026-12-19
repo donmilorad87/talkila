@@ -15,6 +15,7 @@ versions: [SemVer](https://semver.org/). Newest first.
 - The health check reports whether the realtime server answers, and every deploy starts it and checks it.
 ### Fixed
 - A teacher unmuting a student's microphone on the web call page reaches the student again (the order was sent without its event code).
+- A student the teacher muted (or whose camera the teacher switched off) stays muted after refreshing the call page, on the web and in the apps: the teacher's order is now recorded on the student, and the room status reports it as the student's mic or camera state.
 ### Removed
 - Pusher Channels and the unused Reverb WebSocket server, with their keys and the `/broadcasting/auth` signing endpoints.
 

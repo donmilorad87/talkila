@@ -12,6 +12,7 @@ use App\Entity\Twilio;
 use App\Entity\UserTypes;
 use App\Events\ClientCallActions;
 use App\Events\SingleUserEndCall;
+use App\Models\SocketCallsProtocol;
 use App\Models\SocketParticipant;
 use App\Models\SocketRoom;
 use App\Models\User;
@@ -153,5 +154,30 @@ class CallKickTest extends TestCase
         $this->moderate($this->teacher, $this->classmate, Events::SUPPLIER_SET_CLIENT_AUDIO_OFF)->assertOk();
 
         Event::assertDispatched(ClientCallActions::class);
+    }
+
+    public static function moderationStates(): array
+    {
+        return ['muted' => [Events::SUPPLIER_SET_CLIENT_AUDIO_OFF, Events::AUDIO_ON, 'voice_status', Events::AUDIO_OFF],
+            'unmuted' => [Events::SUPPLIER_SET_CLIENT_AUDIO_ON, Events::AUDIO_OFF, 'voice_status', Events::AUDIO_ON],
+            'camera off' => [Events::SUPPLIER_SET_CLIENT_VIDEO_OFF, Events::VIDEO_ON, 'video_status', Events::VIDEO_OFF],
+            'camera on' => [Events::SUPPLIER_SET_CLIENT_VIDEO_ON, Events::VIDEO_OFF, 'video_status', Events::VIDEO_ON]];
+    }
+
+    /** The teacher's order is the student's state: a student who refreshes the call page keeps it. */
+    #[DataProvider('moderationStates')]
+    public function test_the_room_status_shows_the_teachers_order_on_the_student(int $order, int $ownBefore, string $field, int $expected): void
+    {
+        $classmateRow = SocketParticipant::query()->where('user_id', $this->classmate->id)->value('id');
+        SocketCallsProtocol::query()->create(['socket_room_id' => SocketParticipant::query()->whereKey($classmateRow)->value('socket_room_id'),
+            'socket_participant_id' => $classmateRow, 'event' => $ownBefore, 'created_at' => now()->subMinute()]);
+
+        $this->moderate($this->teacher, $this->classmate, $order)->assertOk();
+
+        $this->assertTrue(SocketCallsProtocol::query()->where('socket_participant_id', $classmateRow)->where('event', $order)->exists());
+        Passport::actingAs($this->classmate);
+        $users = collect($this->postJson('/api/room-status', ['socket_room_id' => SocketRoom::query()->value('id')])->assertOk()->json('data.active_users'));
+        $this->assertSame($expected, (int) $users->firstWhere('user_id', $this->classmate->id)[$field]);
+        $this->assertSame($field === 'voice_status' ? Events::AUDIO_ON : Events::VIDEO_ON, (int) $users->firstWhere('user_id', $this->teacher->id)[$field]);
     }
 }

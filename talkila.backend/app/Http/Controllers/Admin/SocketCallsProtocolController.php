@@ -99,6 +99,7 @@ class SocketCallsProtocolController extends Controller
             DB::commit();
         } catch (Exception $exception) {
             DB::rollBack();
+            report($exception);
         }
 
         return redirect()->route('index');
