@@ -52,7 +52,7 @@ final class HubServer
             'worker_num' => 1,
             'reactor_num' => 1,
             'enable_coroutine' => false,
-            'max_connection' => self::MAX_LISTENERS + 100,
+            'max_connection' => self::MAX_LISTENERS + 24, // 1024: the usual open-file limit; senders come and go at once
             // Swoole hands over a whole request: its headers and as many bytes as its Content-Length says.
             'open_http_protocol' => true,
             'package_max_length' => self::MAX_REQUEST_BYTES,
