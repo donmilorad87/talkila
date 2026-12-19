@@ -116,10 +116,11 @@ jobs:
           set -o pipefail
           npm run lint | tee lint.ci.log
 
-      - name: Release-rules tests (check-release.sh)
-        id: release-rules
+      # Shell tests of the deploy and host scripts (tests/ci/*.test.sh, kind "ci"; groups hub and release).
+      - name: Shell tests (tests/ci, selected groups)
+        id: shell
         if: ${{ !cancelled() }}
-        run: tests/ci/check-release.test.sh | tee release-rules.ci.log
+        run: node scripts/test-groups.mjs "$TEST_GROUPS" --kind=ci | tee shell.ci.log
 
       - name: Summary
         if: ${{ !cancelled() }}
@@ -129,7 +130,7 @@ jobs:
             echo "- ESLint: **$(grep -oE '[0-9]+ problems? \([0-9]+ errors?, [0-9]+ warnings?' lint.ci.log | tail -1 || echo 'no problems')**"
           } >> "$GITHUB_STEP_SUMMARY"
           scripts/ci/summary.sh "Lint" "${{ steps.lint.outcome }}" lint.ci.log
-          scripts/ci/summary.sh "Release rules" "${{ steps.release-rules.outcome }}" release-rules.ci.log
+          scripts/ci/summary.sh "Shell tests (tests/ci)" "${{ steps.shell.outcome }}" shell.ci.log
 
   image:
     name: 🐳 Build Docker image
@@ -316,9 +317,71 @@ jobs:
           scripts/ci/summary.sh "Playwright (desktop + mobile)" "${{ steps.e2e.outcome }}" e2e.ci.log
           echo "Full HTML report: **playwright-report** artifact on this run." >> "$GITHUB_STEP_SUMMARY"
 
+  hub:
+    name: 🛰️ Realtime hub (Swoole)
+    # Skipped by the deploy-only flag (see the header).
+    if: ${{ !(inputs.deploy_only || contains(github.event.head_commit.message, '[deploy-only]')) }}
+    needs: plan
+    env:
+      TEST_GROUPS: ${{ needs.plan.outputs.groups }} # read by scripts/test-groups.mjs
+      HUB_IMAGE: talkila-hub:ci # read by scripts/test-hub.sh
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select tests (test groups)
+        id: select
+        run: |
+          files="$(node scripts/test-groups.mjs "$TEST_GROUPS" --print=hub | paste -sd' ')"
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "Selected: ${files:-none}"
+
+      # PHP 8.5 + Swoole (Docker/Hub, as on Hostinger); compiling Swoole takes minutes, so the image is cached.
+      - name: Restore cached hub image
+        id: image-cache
+        if: ${{ steps.select.outputs.files != '' }}
+        uses: actions/cache/restore@v6
+        with:
+          path: /tmp/hub-image.tar
+          key: hub-image-${{ hashFiles('Docker/Hub/**') }}
+
+      - name: Build hub image (PHP 8.5 + Swoole)
+        if: ${{ steps.select.outputs.files != '' && steps.image-cache.outputs.cache-hit != 'true' }}
+        run: |
+          docker build -t "$HUB_IMAGE" Docker/Hub
+          docker save "$HUB_IMAGE" -o /tmp/hub-image.tar
+
+      - name: Save hub image
+        if: ${{ steps.select.outputs.files != '' && steps.image-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: /tmp/hub-image.tar
+          key: ${{ steps.image-cache.outputs.cache-primary-key }}
+
+      - name: Load hub image
+        if: ${{ steps.select.outputs.files != '' && steps.image-cache.outputs.cache-hit == 'true' }}
+        run: docker load -i /tmp/hub-image.tar
+
+      # Only vendor/ is needed (PHPUnit + the app classes); the hub image runs it, not the runner's PHP.
+      - name: Install PHP dependencies
+        if: ${{ steps.select.outputs.files != '' }}
+        working-directory: talkila.backend
+        run: composer install --no-interaction --no-progress --no-scripts --ignore-platform-reqs
+
+      - name: Hub tests (tests/Hub, scripts/test-hub.sh)
+        id: tests
+        if: ${{ steps.select.outputs.files != '' }}
+        run: node scripts/test-groups.mjs "$TEST_GROUPS" --kind=hub | tee hub.ci.log
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          echo "## 🛰️ Realtime hub (PHP 8.5 + Swoole)" >> "$GITHUB_STEP_SUMMARY"
+          scripts/ci/summary.sh "PHPUnit — hub" "${{ steps.tests.outcome }}" hub.ci.log
+
   bundle:
     name: 📦 Release bundle
-    needs: [image, api, web, e2e]
+    needs: [image, api, web, e2e, hub]
     # Skipped tests (deploy-only flag) must not stop it; a failed or cancelled job still does.
     if: ${{ !cancelled() && !failure() && startsWith(github.ref, 'refs/tags/') && needs.image.result == 'success' }}
     runs-on: ubuntu-24.04
