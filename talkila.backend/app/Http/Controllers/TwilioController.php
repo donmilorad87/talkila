@@ -176,7 +176,18 @@ class TwilioController extends Controller
                 return response()->error(__('ONLY_SUPPLIER_CAN_KICK'), 403);
             }
 
-            if (in_array($event, [Events::PICKUP, Events::REDIAL, Events::DECLINE, Events::HANGUP, Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_SUCCESSFUL])) {
+            // An extension is asked for and cancelled by a student of the call, answered only by its teacher.
+            $extensionSender = match ((int) $event) {
+                Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_CANCELLED => UserTypes::CLIENT,
+                Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REJECT => UserTypes::PROVIDER,
+                default => null,
+            };
+            if ($extensionSender !== null
+                && $participants->where('user_id', $current_user->id)->where('user_type', $extensionSender)->isEmpty()) {
+                return response()->error('Forbidden.', 403);
+            }
+
+            if (in_array($event, [Events::PICKUP, Events::REDIAL, Events::DECLINE, Events::HANGUP, Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_CANCELLED, Events::EXTEND_CALL_SUCCESSFUL])) {
                 $client = $participants
                     ->where('user_type', UserTypes::CLIENT)
                     ->where('user_id', $payload->user()->id)
