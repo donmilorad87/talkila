@@ -33,7 +33,8 @@
         "tests/e2e/calls.spec.js"
       ],
       "unit": [
-        "talkila.backend/public/frontend/tests/callTextEscaped.test.js"
+        "talkila.backend/public/frontend/tests/callTextEscaped.test.js",
+        "talkila.backend/public/frontend/tests/kickedLeavesRoom.test.js"
       ]
     },
     "security": {
@@ -46,7 +47,8 @@
         "talkila.backend/tests/Feature/Web/EmailUserTextEscapedTest.php"
       ],
       "unit": [
-        "talkila.backend/public/frontend/tests/callTextEscaped.test.js"
+        "talkila.backend/public/frontend/tests/callTextEscaped.test.js",
+        "talkila.backend/public/frontend/tests/kickedLeavesRoom.test.js"
       ]
     },
     "bookings": {

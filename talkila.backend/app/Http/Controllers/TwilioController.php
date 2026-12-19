@@ -558,7 +558,7 @@ class TwilioController extends Controller
                             'is_active' => ParticipantStates::KICKED,
                         ]);
 
-                    event(new SingleUserEndCall('End Call', $payload->user_id, true, $payload->reason));
+                    event(new SingleUserEndCall('End Call', $payload->user_id, true));
 
                     $socket_room = SocketRoom::query()
                         ->where('id', $socket_room_id)

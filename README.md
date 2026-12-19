@@ -228,6 +228,9 @@ old public `user.*` / `room.*` names. Pusher asks the client to sign each subscr
 60 a minute). `user.{id}` is signed only for that user; `room.{id}` only for the room's participants (the teacher and
 the booked students). Anyone else gets HTTP 403, a missing or invalid token HTTP 401. `ExtensionRequest` and
 `NotifyProvider` go to the teacher's `user.{id}` channel (they were sent to `room.{teacherId}` before).
+When the teacher kicks a participant, that user gets `SingleUserEndCall` with `is_kicked: true` on their `user.{id}`
+channel and must leave `private-room.{id}` (Echo: `Echo.leave('room.' + id)`); a kicked participant is refused (403)
+any new `room.{id}` subscription, so a reconnect cannot bring the room's events back.
 
 Time-driven call logic runs in the scheduler:
 

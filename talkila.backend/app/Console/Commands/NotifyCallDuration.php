@@ -330,7 +330,7 @@ class NotifyCallDuration extends Command
                 $twilio->kickParticipant($socket_room_id, $participant->user_id);
                 SocketParticipant::where('id', '=', $participant->id)
                     ->update(['is_active' => ParticipantStates::TIME_ENDED]);
-                event(new SingleUserEndCall('End Call', $participant->user_id, false, ''));
+                event(new SingleUserEndCall('End Call', $participant->user_id));
             }
             DB::commit();
         } catch (Exception $exception) {

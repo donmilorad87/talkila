@@ -590,9 +590,9 @@ function SingleUserEndCall_Socket_Listen_Function(call, twilioRoom) {
         // A kicked student can still review the teacher; in a group talk the talk goes on for the others.
 
         if (data.is_kicked) {
-
+            // Removed from the call: stop listening to it (the server also refuses this user a new room subscription).
+            window.Echo.leave("room." + call.socket_room_id)
             openReviewPopup()
-
         }
 
     })

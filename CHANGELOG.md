@@ -4,8 +4,11 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Security
+- A participant the teacher removes from a call stops receiving that call's live updates: their call screen leaves the call's channel, and the server refuses them the channel from then on, also after a reconnect. Mobile apps should leave `private-room.{id}` on `SingleUserEndCall` with `is_kicked: true` (see the README).
 ### Fixed
 - A deploy that stops while locking the payout ledger in the database can simply be run again; the lock migration no longer fails on a half-made lock.
+- A student removed from a call sees that the teacher removed them and can review the teacher, instead of a plain "talk ended".
 
 ## [1.1.12] - 2026-12-18
 ### Security

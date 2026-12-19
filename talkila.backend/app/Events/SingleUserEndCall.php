@@ -19,15 +19,19 @@ class SingleUserEndCall implements ShouldBroadcast
 
     public $identity;
 
+    /** The teacher removed this user: their page leaves the room channel. */
+    public bool $is_kicked;
+
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct($message, $identity)
+    public function __construct($message, $identity, bool $isKicked = false)
     {
         $this->message = $message;
         $this->identity = $identity;
+        $this->is_kicked = $isKicked;
     }
 
     /**

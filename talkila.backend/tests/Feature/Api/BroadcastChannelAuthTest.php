@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature\Api;
 
 use App\Entity\CallTypes;
+use App\Entity\Events as CallEvents;
+use App\Entity\ParticipantStates;
 use App\Entity\RoomStates;
+use App\Entity\Twilio;
 use App\Entity\UserTypes;
 use App\Events;
 use App\Models\SocketParticipant;
@@ -15,6 +18,7 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Broadcast;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Testing\TestResponse;
@@ -97,6 +101,34 @@ class BroadcastChannelAuthTest extends TestCase
         $this->authorize($this->stranger, 'private-room.'.$this->room->id)->assertForbidden();
     }
 
+    public function test_a_kicked_participant_may_no_longer_subscribe_to_the_room_channel(): void
+    {
+        SocketParticipant::query()->where('user_id', $this->student->id)->update(['is_active' => ParticipantStates::KICKED]);
+
+        $this->authorize($this->student, 'private-room.'.$this->room->id)->assertForbidden();
+        $this->authorize($this->teacher, 'private-room.'.$this->room->id)->assertOk();
+    }
+
+    public function test_a_kick_tells_the_student_on_their_user_channel_and_revokes_the_room_channel(): void
+    {
+        Event::fake([Events\SingleUserEndCall::class, Events\EndCall::class]);
+        $this->mock(Twilio::class)->shouldReceive('kickParticipant', 'closeRoom')->andReturnNull();
+        Passport::actingAs($this->teacher);
+
+        $this->postJson('/api/socket-event', ['event' => CallEvents::KICK_PARTICIPANT, 'user_id' => $this->student->id])
+            ->assertOk();
+
+        // The student's page leaves room.{id} when it gets this; a client that does not is refused on its next sign-in.
+        Event::assertDispatched(Events\SingleUserEndCall::class, fn (Events\SingleUserEndCall $e) => $e->is_kicked === true
+            && $e->broadcastOn()->name === 'private-user.'.$this->student->id);
+        $this->authorize($this->student, 'private-room.'.$this->room->id)->assertForbidden();
+    }
+
+    public function test_an_ordinary_end_of_call_is_not_a_kick(): void
+    {
+        $this->assertFalse((new Events\SingleUserEndCall('m', 7))->is_kicked);
+    }
+
     public function test_a_guest_cannot_sign_any_channel(): void
     {
         $this->authorize(null, 'private-user.'.$this->student->id)->assertUnauthorized();
@@ -113,7 +145,6 @@ class BroadcastChannelAuthTest extends TestCase
             'SingleUserNotify' => [new Events\SingleUserNotify('m', 30, null, null, 7), 'private-user.7'],
             'ExtensionCancelled' => [new Events\ExtensionCancelled('m', 7, 'n', 'p'), 'private-user.7'],
             'SingleUserExtension' => [new Events\SingleUserExtension('m', 30, null, 7), 'private-user.7'],
-            'KickedParticipant' => [new Events\KickedParticipant('m', 7), 'private-user.7'],
             'ExtensionAccepted' => [new Events\ExtensionAccepted('m', 7), 'private-user.7'],
             'ReconnectToRoom' => [new Events\ReconnectToRoom(7), 'private-user.7'],
             'ExtensionRejected' => [new Events\ExtensionRejected('m', 7), 'private-user.7'],
