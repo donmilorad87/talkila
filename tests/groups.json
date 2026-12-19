@@ -19,6 +19,7 @@
       "php": [
         "talkila.backend/tests/Feature/Api/TwilioRoomEventTest.php",
         "talkila.backend/tests/Feature/Api/CallKickTest.php",
+        "talkila.backend/tests/Feature/Api/CallExtensionSenderTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Api/HubBroadcasterTest.php",
@@ -50,6 +51,7 @@
       "php": [
         "talkila.backend/tests/Feature/Api/SecurityHardeningApiTest.php",
         "talkila.backend/tests/Feature/Api/CallKickTest.php",
+        "talkila.backend/tests/Feature/Api/CallExtensionSenderTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Api/RealtimeStreamTest.php",
