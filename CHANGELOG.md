@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.14] - 2026-12-19
 ### Security
 - Only the teacher of a call can remove a participant from it or switch a participant's microphone or camera, and only for students in that same call.
 
@@ -168,7 +170,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.13...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.14...HEAD
+[1.1.14]: https://github.com/donmilorad87/talkila/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/donmilorad87/talkila/compare/v1.1.12...v1.1.13
 [1.1.12]: https://github.com/donmilorad87/talkila/compare/v1.1.11...v1.1.12
 [1.1.11]: https://github.com/donmilorad87/talkila/compare/v1.1.10...v1.1.11
