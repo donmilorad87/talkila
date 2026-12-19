@@ -391,4 +391,5 @@ Route::group(['prefix' => 'api', 'middleware' => ['auth:api']], function () {
     Route::post('/user-rooms', [TwilioController::class, 'userRooms']);
     Route::get('/next-talk', [TwilioController::class, 'nextTalk']);
     Route::post('/realtime/ticket', [RealtimeController::class, 'ticket'])->middleware('throttle:30,1');
+    Route::post('/realtime/whisper', [RealtimeController::class, 'whisper']);
 });

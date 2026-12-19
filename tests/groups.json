@@ -23,6 +23,7 @@
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Api/HubBroadcasterTest.php",
         "talkila.backend/tests/Feature/Api/RealtimeStreamTest.php",
+        "talkila.backend/tests/Feature/Api/RealtimeWhisperTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
         "talkila.backend/tests/Feature/Web/CurrentCallRoomTest.php",
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",
@@ -48,6 +49,7 @@
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
         "talkila.backend/tests/Feature/Api/RealtimeStreamTest.php",
+        "talkila.backend/tests/Feature/Api/RealtimeWhisperTest.php",
         "talkila.backend/tests/Feature/Web/SecurityHardeningTest.php",
         "talkila.backend/tests/Feature/Web/EmailUserTextEscapedTest.php"
       ],

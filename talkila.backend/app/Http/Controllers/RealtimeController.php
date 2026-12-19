@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Entity\Events;
+use App\Entity\UserTypes;
+use App\Models\SocketRoom;
 use App\Models\User;
 use App\Realtime\Hub;
 use App\Realtime\HubBroadcaster;
@@ -11,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +30,29 @@ class RealtimeController extends Controller
     private const TICKET_SECONDS = 60;
 
     private const STREAM_OPENS_PER_MINUTE = 30;
+
+    private const WHISPERS_PER_10_SECONDS = 20;
+
+    private const MAX_WHISPER_DATA_BYTES = 2048;
+
+    /**
+     * The call signals that change nothing on the server, sent as whispers (straight to the hub, no queue), and who
+     * may send each. Anything that changes state (kick, pick up, hang up, paid extension) goes through /api/socket-event.
+     * any: a participant of the room; teacher / student: that participant type; moderation: Gate 'moderate-call' on
+     * data.user_id (the student it is about).
+     */
+    private const WHISPERS = [
+        Events::RECONNECT_TO_ROOM => 'any',
+        Events::SUPPLIER_SET_CLIENT_AUDIO_OFF => 'moderation',
+        Events::SUPPLIER_SET_CLIENT_AUDIO_ON => 'moderation',
+        Events::SUPPLIER_SET_CLIENT_TO_AUDIO_ON => 'moderation',
+        Events::SUPPLIER_SET_CLIENT_VIDEO_OFF => 'moderation',
+        Events::SUPPLIER_SET_CLIENT_VIDEO_ON => 'moderation',
+        Events::EXTEND_CALL_REQUEST => 'student',
+        Events::EXTEND_CALL_CANCELLED => 'student',
+        Events::EXTEND_CALL_ACCEPT => 'teacher',
+        Events::EXTEND_CALL_REJECT => 'teacher',
+    ];
 
     /** POST /api/realtime/ticket (auth:api): a single-use ticket for one stream, valid for 60 seconds. */
     public function ticket(Request $request): JsonResponse
@@ -68,6 +95,62 @@ class RealtimeController extends Controller
         }
 
         return $this->serve($stream, array_values(array_diff($channels, $allowed)));
+    }
+
+    /**
+     * POST /realtime/whisper (session) and /api/realtime/whisper (API token): {channel: "private-room.<id>", event: <an
+     * Events code in WHISPERS>, data: {..}} → event "client-<code>" on that room's topic, data stamped with from_user_id.
+     */
+    public function whisper(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        assert($user instanceof User);
+        $allowed = RateLimiter::attempt('realtime-whisper:'.$user->id, self::WHISPERS_PER_10_SECONDS, fn () => true, 10);
+        if (! $allowed) {
+            return response()->json(['message' => 'Too many signals.'], 429);
+        }
+        $channel = $request->input('channel');
+        $event = filter_var($request->input('event'), FILTER_VALIDATE_INT);
+        $data = $request->input('data', []);
+        if (! is_string($channel) || preg_match('/^private-room\.(\d{1,18})$/', $channel, $room) !== 1
+            || ! isset(self::WHISPERS[$event]) || ! is_array($data)
+            || strlen((string) json_encode($data)) > self::MAX_WHISPER_DATA_BYTES) {
+            return response()->json(['message' => 'channel: private-room.<id>; event: an allowed call signal; data: an object up to 2 KB.'], 422);
+        }
+        $broadcaster = Broadcast::connection();
+        if (! $broadcaster instanceof HubBroadcaster) {
+            return response()->json(['message' => 'Live events are not served by the hub here.'], 503);
+        }
+        if (! $broadcaster->allows($user, $channel) || ! $this->maySend($user, (int) $room[1], self::WHISPERS[$event], $data)) {
+            return response()->json(['message' => 'Forbidden.'], 403);
+        }
+        $line = json_encode(['event' => 'client-'.$event, 'data' => array_merge($data, ['from_user_id' => $user->id]), 'id' => (string) Str::ulid()],
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if (! app(Hub::class)->publish($channel, (string) $line)) {
+            return response()->json(['message' => 'Live events are not available right now.'], 503);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+    /** @param  array<mixed>  $data */
+    private function maySend(User $user, int $roomId, string $who, array $data): bool
+    {
+        if ($who === 'any') {
+            return true; // the room channel's authorization already made sure the user is in the call
+        }
+        $room = SocketRoom::query()->find($roomId);
+        if ($room === null) {
+            return false;
+        }
+        if ($who === 'moderation') {
+            $target = filter_var($data['user_id'] ?? null, FILTER_VALIDATE_INT);
+
+            return $target !== false && Gate::forUser($user)->allows('moderate-call', [$room, $target]);
+        }
+        $type = $who === 'teacher' ? UserTypes::PROVIDER : UserTypes::CLIENT;
+
+        return $room->participants()->where('user_id', $user->id)->where('user_type', $type)->exists();
     }
 
     /** @param  list<string>  $denied */

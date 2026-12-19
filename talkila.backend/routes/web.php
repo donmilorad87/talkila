@@ -15,6 +15,7 @@ use App\Http\Controllers\UserVerificationController;
 
 // Live events (server-sent events from the realtime hub): session or ?ticket= login, checked in the controller.
 Route::get('realtime/stream', [RealtimeController::class, 'stream'])->name('realtime.stream');
+Route::post('realtime/whisper', [RealtimeController::class, 'whisper'])->middleware('auth')->name('realtime.whisper');
 
 Route::webhooks('webhook-receiving-url', 'adyen');
 Route::webhooks('websocket-webhook-receiving-url', 'websocket');
