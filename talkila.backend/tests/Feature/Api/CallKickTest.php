@@ -156,6 +156,18 @@ class CallKickTest extends TestCase
         Event::assertDispatched(ClientCallActions::class);
     }
 
+    /** The call log keeps only what the server chose: a client cannot back-date an entry or write its own note. */
+    public function test_a_call_log_entry_ignores_client_sent_fields(): void
+    {
+        Passport::actingAs($this->teacher);
+        $this->postJson('/api/socket-event', ['event' => Events::SUPPLIER_SET_CLIENT_AUDIO_OFF, 'user_id' => $this->classmate->id,
+            'user_type' => UserTypes::PROVIDER, 'created_at' => '2001-01-01 00:00:00', 'id' => 999999])->assertOk();
+
+        $entry = SocketCallsProtocol::query()->where('event', Events::SUPPLIER_SET_CLIENT_AUDIO_OFF)->sole();
+        $this->assertNotSame(999999, (int) $entry->id);
+        $this->assertTrue(now()->subMinutes(5)->lessThan($entry->created_at));
+    }
+
     public static function moderationStates(): array
     {
         return ['muted' => [Events::SUPPLIER_SET_CLIENT_AUDIO_OFF, Events::AUDIO_ON, 'voice_status', Events::AUDIO_OFF],
@@ -169,7 +181,7 @@ class CallKickTest extends TestCase
     public function test_the_room_status_shows_the_teachers_order_on_the_student(int $order, int $ownBefore, string $field, int $expected): void
     {
         $classmateRow = SocketParticipant::query()->where('user_id', $this->classmate->id)->value('id');
-        SocketCallsProtocol::query()->create(['socket_room_id' => SocketParticipant::query()->whereKey($classmateRow)->value('socket_room_id'),
+        SocketCallsProtocol::query()->forceCreate(['socket_room_id' => SocketParticipant::query()->whereKey($classmateRow)->value('socket_room_id'),
             'socket_participant_id' => $classmateRow, 'event' => $ownBefore, 'created_at' => now()->subMinute()]);
 
         $this->moderate($this->teacher, $this->classmate, $order)->assertOk();

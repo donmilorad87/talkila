@@ -19,7 +19,13 @@ class SocketCallsProtocolController extends Controller
 
         try {
             $request->headers->set('Time-Zone-Offset-UTC', $_COOKIE['timezone'] ?? '');
-            $socketCallProtocol = SocketCallsProtocol::create($request->all());
+            // Only the fields handleEvents() chose on the server; created_at is the database's clock.
+            SocketCallsProtocol::create([
+                'socket_room_id' => (int) $request->input('socket_room_id'),
+                'socket_participant_id' => (int) $request->input('socket_participant_id'),
+                'event' => (int) $request->input('event'),
+                'support_data' => (string) $request->input('support_data', ''),
+            ]);
             DB::commit();
         } catch (Exception $exception) {
             DB::rollBack();

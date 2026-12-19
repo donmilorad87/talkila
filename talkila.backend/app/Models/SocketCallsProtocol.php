@@ -13,7 +13,7 @@ class SocketCallsProtocol extends Model
 
     public $table = 'socket_calls_protocol';
 
-    protected $fillable = ['socket_room_id', 'socket_participant_id', 'event', 'support_data', 'created_at'];
+    protected $fillable = ['socket_room_id', 'socket_participant_id', 'event', 'support_data'];
 
     public function room()
     {

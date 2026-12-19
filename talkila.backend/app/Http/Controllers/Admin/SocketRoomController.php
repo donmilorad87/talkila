@@ -131,7 +131,7 @@ class SocketRoomController extends Controller
     {
         try {
             DB::beginTransaction();
-            $socketRoom = SocketRoom::create($request->all());
+            $socketRoom = SocketRoom::create($request->validated());
             DB::commit();
         } catch (Exception $exception) {
             Log::error($exception);

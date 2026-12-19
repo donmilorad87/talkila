@@ -4,13 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Entity\Events;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\SocketCallsProtocolRequest;
 use App\Models\SocketCallsProtocol;
 use Carbon\Carbon;
-use Exception;
 use Gate;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -89,20 +86,6 @@ class SocketCallsProtocolController extends Controller
 
             return $table->addIndexColumn()->make(true);
         }
-    }
-
-    public static function store(SocketCallsProtocolRequest $request)
-    {
-        try {
-            DB::beginTransaction();
-            $socketCallProtocol = SocketCallsProtocol::create($request->all());
-            DB::commit();
-        } catch (Exception $exception) {
-            DB::rollBack();
-            report($exception);
-        }
-
-        return redirect()->route('index');
     }
 
     /**
