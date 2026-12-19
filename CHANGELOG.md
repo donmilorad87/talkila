@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Fixed
+- A deploy that stops while locking the payout ledger in the database can simply be run again; the lock migration no longer fails on a half-made lock.
 
 ## [1.1.12] - 2026-12-18
 ### Security

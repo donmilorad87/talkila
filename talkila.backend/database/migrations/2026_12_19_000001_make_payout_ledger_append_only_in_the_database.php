@@ -20,6 +20,7 @@ return new class extends Migration
             return;
         }
         foreach (self::TRIGGERS as $name => $operation) {
+            DB::unprepared("DROP TRIGGER IF EXISTS {$name}"); // card #35: re-runnable after a stop between the triggers
             DB::unprepared("CREATE TRIGGER {$name} BEFORE {$operation} ON payout_ledger FOR EACH ROW "
                 ."SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'The payout ledger is append-only.'");
         }
