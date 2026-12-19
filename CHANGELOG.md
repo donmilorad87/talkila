@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.15] - 2026-12-19
 ### Security
 - A student removed from a call loses that call's live updates on the server at once, right after they are told why; no change in their app is needed for it.
 - The only call signal participants can send each other directly is "I reconnected", and only people in the call can send it. Mic and camera orders and call extension requests and answers always go through the server's checks.
@@ -184,7 +186,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.14...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.15...HEAD
+[1.1.15]: https://github.com/donmilorad87/talkila/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/donmilorad87/talkila/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/donmilorad87/talkila/compare/v1.1.12...v1.1.13
 [1.1.12]: https://github.com/donmilorad87/talkila/compare/v1.1.11...v1.1.12
