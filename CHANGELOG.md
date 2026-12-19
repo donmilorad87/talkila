@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Fixed
+- A deploy and the every-minute keepalive can no longer start the realtime server twice at the same moment: the keepalive skips while a deploy starts it, and the deploy waits up to 30 seconds for a running keepalive.
 
 ## [1.1.15] - 2026-12-19
 ### Security

@@ -17,6 +17,7 @@ FAKE
 cat > "$work/bin/php" <<'FAKE'
 #!/usr/bin/env bash
 echo "$*" >> "$HOME/php-started"
+[[ -z "${FAKE_PHP_STAYS:-}" ]] || sleep 5 # a hub that keeps running
 FAKE
 chmod +x "$work/bin/curl" "$work/bin/php"
 failures=0
@@ -79,6 +80,22 @@ echo "$other" > "$hub/hub.pid"
 HOME="$home" PATH="$work/bin:$PATH" FAKE_HEALTH="" /bin/bash "$hub/keepalive.sh" > /dev/null 2>&1 || true
 check "another process in hub.pid is left alone" 'kill -0 "$other" 2>/dev/null'
 kill "$other" 2>/dev/null || true
+
+# While a hub start (scripts/start-hub.sh) holds hub.lock, the keepalive starts nothing.
+prepare locked
+flock "$hub/hub.lock" sleep 3 & holder=$!
+sleep 0.3
+status=0; HOME="$home" PATH="$work/bin:$PATH" FAKE_HEALTH="" /bin/bash "$hub/keepalive.sh" > /dev/null 2>&1 || status=$?
+sleep 0.3 # a hub would be started in the background
+check "a hub start holds the lock: exits 0 and starts nothing" '(( status == 0 )) && [[ ! -e "$home/php-started" ]]'
+check "a hub start holds the lock: logs the skip" 'grep --quiet "a hub start is running, skipped" "$hub/hub.log"'
+kill "$holder" 2>/dev/null || true
+
+# The hub it starts does not inherit the lock, or no later start could take it.
+prepare unlocks
+HOME="$home" PATH="$work/bin:$PATH" FAKE_HEALTH="" FAKE_PHP_STAYS=1 /bin/bash "$hub/keepalive.sh" > /dev/null 2>&1 || true
+sleep 0.3
+check "the started hub does not hold hub.lock" '[[ -s "$home/php-started" ]] && flock --nonblock "$hub/hub.lock" true'
 
 prepare nosocket; rm "$hub/socket"
 status=0; HOME="$home" PATH="$work/bin:$PATH" FAKE_HEALTH="" /bin/bash "$hub/keepalive.sh" > /dev/null 2>&1 || status=$?

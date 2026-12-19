@@ -186,7 +186,8 @@
     "hub": {
       "description": "Realtime hub (Swoole) on the host: the hub server itself, the every-minute keepalive cron",
       "ci": [
-        "tests/ci/hub-keepalive.test.sh"
+        "tests/ci/hub-keepalive.test.sh",
+        "tests/ci/start-hub.test.sh"
       ],
       "hub": [
         "talkila.backend/tests/Hub/*Test.php"
