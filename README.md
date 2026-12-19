@@ -267,7 +267,7 @@ Swoole process on the socket file `storage/app/hub.sock`); `GET /realtime/stream
 
 | Endpoint | Who | What |
 |---|---|---|
-| `GET /realtime/stream?channels=a,b` | web session, or `&ticket=` | up to 10 channels (`private-user.<id>`, `private-room.<id>`), each authorized by `routes/channels.php`. Events: `id: <ulid>` / `event: <name>` / `data: {"channel","event","data"}`; `: ping` every 15 s; ends after 25 min (reconnect); `event: realtime.denied` `{"channel"}` for a channel refused or lost (a kicked student loses the room after the kick event arrives). 401 / 403 (no channel allowed) / 422 / 429 (30 opens a minute) / 503 (hub down) |
+| `GET /realtime/stream?channels=a,b` | web session, or `&ticket=` | up to 10 channels (`private-user.<id>`, `private-room.<id>`), each authorized by `routes/channels.php`. Events: `id: <ulid>` / `event: <name>` / `data: {"channel","event","data"}`; `: ping` every 15 s; ends after 25 min (reconnect); `event: realtime.denied` `{"channel"}` for a channel refused or lost (a kicked student loses the room after the kick event arrives). 401 / 403 (no channel allowed) / 422 / 429 (30 opens a minute, or 5 streams already open for this user) / 503 (hub down) |
 | `POST /api/realtime/ticket` | API token | `{"ticket", "expires_in": 60}`: single use, for an EventSource that cannot send headers (mobile apps) |
 | `POST /realtime/whisper` (session + CSRF), `POST /api/realtime/whisper` (API token) | a participant of the room | `{"channel": "private-room.<id>", "event": <Events code>, "data": {}}` → event `client-<code>` on the room, `data.from_user_id` set by the server, never echoed to the sender. Only `RECONNECT_TO_ROOM`; mic/camera orders and extension events go through `/api/socket-event` (422 here). 2 KB, 20 per 10 s |
 

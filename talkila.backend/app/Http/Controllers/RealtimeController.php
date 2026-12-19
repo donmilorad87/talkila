@@ -28,6 +28,9 @@ class RealtimeController extends Controller
 
     private const STREAM_OPENS_PER_MINUTE = 30;
 
+    /** Streams one user may hold at once: each holds a PHP worker, a database connection and hub listeners. */
+    private const MAX_OPEN_STREAMS = 5;
+
     private const WHISPERS_PER_10_SECONDS = 20;
 
     private const MAX_WHISPER_DATA_BYTES = 2048;
@@ -74,12 +77,18 @@ class RealtimeController extends Controller
         if ($allowed === []) {
             return response()->json(['message' => 'Forbidden.'], 403);
         }
+        $slots = self::takeStreamSlot($user);
+        if ($slots === null) {
+            return response()->json(['message' => 'Too many streams open: close another tab.'], 429);
+        }
         $stream = new RealtimeStream(app(Hub::class), $broadcaster, $user, $allowed, self::emit(...));
         if (! $stream->open()) {
+            Cache::decrement($slots);
+
             return response()->json(['message' => 'Live events are not available right now.'], 503);
         }
 
-        return $this->serve($stream, array_values(array_diff($channels, $allowed)));
+        return $this->serve($stream, array_values(array_diff($channels, $allowed)), $slots);
     }
 
     /**
@@ -118,30 +127,68 @@ class RealtimeController extends Controller
         return response()->json(['ok' => true]);
     }
 
-    /** @param  list<string>  $denied */
-    private function serve(RealtimeStream $stream, array $denied): StreamedResponse
+    /** The cache key that counts the user's open streams, now one more; null when they already hold the most. */
+    private static function takeStreamSlot(Authenticatable $user): ?string
+    {
+        $slots = 'realtime-streams:'.$user->getAuthIdentifier();
+        $seconds = (int) config('broadcasting.connections.hub.stream_seconds') + 120;
+        // Expires after the longest stream: a count a killed process never gave back does not stay.
+        // shortcut: a stream that outlives the count's expiry gives back a place it no longer holds, so for a while a
+        // user may hold up to twice the most; count per stream id (a set) if that is ever abused.
+        Cache::add($slots, 0, $seconds);
+        $count = (int) Cache::increment($slots);
+        if ($count < 1) { // below zero after such a give-back: start counting again
+            Cache::put($slots, $count = 1, $seconds);
+        }
+        if ($count > self::MAX_OPEN_STREAMS) {
+            Cache::decrement($slots);
+
+            return null;
+        }
+
+        return $slots;
+    }
+
+    /**
+     * @param  list<string>  $denied
+     * @param  string  $slots  the user's open-stream count, given back when this stream ends
+     */
+    private function serve(RealtimeStream $stream, array $denied, string $slots): StreamedResponse
     {
         $config = config('broadcasting.connections.hub');
 
-        return response()->stream(function () use ($stream, $denied, $config): void {
-            // A test's PHP process runs on (no time limit for it) and captures the output in a buffer that must stay.
-            if (! app()->runningUnitTests()) {
-                set_time_limit((int) ceil($config['stream_seconds']) + 60);
-                // Every line must leave at once.
-                for ($level = 0; $level < 10 && ob_get_level() > 0; $level++) {
-                    ob_end_flush();
-                }
+        return response()->stream(function () use ($stream, $denied, $config, $slots): void {
+            try {
+                self::run($stream, $denied, $config);
+            } finally {
+                Cache::decrement($slots);
             }
-            self::emit("retry: 3000\n\n");
-            foreach ($denied as $channel) {
-                self::emit("event: realtime.denied\ndata: ".json_encode(['channel' => $channel])."\n\n");
-            }
-            $stream->run((float) $config['stream_seconds'], (float) $config['ping_seconds'], (float) $config['recheck_seconds']);
         }, 200, [
             'Content-Type' => 'text/event-stream',
             'Cache-Control' => 'no-store',
             'X-Accel-Buffering' => 'no', // nginx: pass every line on at once
         ]);
+    }
+
+    /**
+     * @param  list<string>  $denied
+     * @param  array<string, mixed>  $config
+     */
+    private static function run(RealtimeStream $stream, array $denied, array $config): void
+    {
+        // A test's PHP process runs on (no time limit for it) and captures the output in a buffer that must stay.
+        if (! app()->runningUnitTests()) {
+            set_time_limit((int) ceil($config['stream_seconds']) + 60);
+            // Every line must leave at once.
+            for ($level = 0; $level < 10 && ob_get_level() > 0; $level++) {
+                ob_end_flush();
+            }
+        }
+        self::emit("retry: 3000\n\n");
+        foreach ($denied as $channel) {
+            self::emit("event: realtime.denied\ndata: ".json_encode(['channel' => $channel])."\n\n");
+        }
+        $stream->run((float) $config['stream_seconds'], (float) $config['ping_seconds'], (float) $config['recheck_seconds']);
     }
 
     /** Writes to the browser at once. False: it is gone. */

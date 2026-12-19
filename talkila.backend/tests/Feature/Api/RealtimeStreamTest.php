@@ -109,6 +109,22 @@ class RealtimeStreamTest extends TestCase
         $this->actingAs($this->student)->get('/realtime/stream?channels='.$this->roomChannel())->assertStatus(503);
     }
 
+    public function test_one_user_holds_at_most_5_streams_at_once(): void
+    {
+        // Each stream holds a PHP worker, a database connection and hub listeners for up to 25 minutes.
+        $this->actingAs($this->student);
+        $open = [];
+        for ($stream = 0; $stream < 5; $stream++) {
+            $open[] = $this->get('/realtime/stream?channels='.$this->roomChannel())->assertOk();
+        }
+        $this->get('/realtime/stream?channels='.$this->roomChannel())->assertStatus(429);
+        $this->actingAs($this->teacher)->get('/realtime/stream?channels='.$this->roomChannel())->assertOk();
+
+        $open[0]->streamedContent(); // that stream ends: its place is free again
+
+        $this->actingAs($this->student)->get('/realtime/stream?channels='.$this->roomChannel())->assertOk();
+    }
+
     public function test_opening_streams_is_rate_limited_to_30_a_minute(): void
     {
         $this->actingAs($this->student);
