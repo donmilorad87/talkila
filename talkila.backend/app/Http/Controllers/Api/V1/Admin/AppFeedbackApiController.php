@@ -160,7 +160,7 @@ class AppFeedbackApiController extends Controller
                 $appFeedback->update(['state' => AppFeedback::STATE['inactive']]);
             }
 
-            AppFeedback::query()->create($request->all());
+            AppFeedback::query()->create(['user_id' => $user->id, 'rating' => $rating, 'comment' => $comment]);
 
             Mail::to('feedback@talkila.com')->queue(new \App\Mail\AppFeedback($user->username, $rating, $comment, date('Y-m-d H:i:s')));
 

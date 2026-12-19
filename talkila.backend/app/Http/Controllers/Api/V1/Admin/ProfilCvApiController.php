@@ -384,7 +384,7 @@ class ProfilCvApiController extends Controller
             if ($countUserActiveCvs < 31) {
                 DB::beginTransaction();
 
-                $profileCv = ProfilCv::query()->create($request->all())->toArray();
+                $profileCv = ProfilCv::query()->create(['user_id' => $request->user()->id] + $request->validated())->toArray();
 
                 Log::notice("\n\n".'::ProfilCvApiController::store::$profileCv');
                 Log::notice($profileCv);
@@ -490,12 +490,13 @@ class ProfilCvApiController extends Controller
      */
     public function update(UpdateProfilCvRequest $request, ProfilCv $profilCv)
     {
+        abort_unless((int) $profilCv->user_id === (int) $request->user()->id, Response::HTTP_FORBIDDEN); // #63: own entries only
         Log::notice("\n\n".'::ProfilCvApiController::update::$request');
         Log::notice($request->except(Controller::SECRET_INPUT));
 
         try {
             DB::beginTransaction();
-            $updatedProfileCv = $profilCv->update($request->all());
+            $updatedProfileCv = $profilCv->update($request->safe()->except('user_id'));
 
             DB::commit();
             if ($updatedProfileCv) {

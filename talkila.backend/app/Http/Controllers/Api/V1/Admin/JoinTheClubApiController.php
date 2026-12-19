@@ -787,12 +787,15 @@ class JoinTheClubApiController extends Controller
             $new_country = Country::query()->where('id', $request->input('countries_id'))->first();
             $localizedName = $this->getCountryNameLocalized($user->last_language);
 
+            // The address fields only: owner and state are set here, never from the request (#63).
+            $addressFields = $request->only(['street', 'zipcode', 'city', 'company_name', 'iban_recipient_name', 'tax_number', 'email', 'tel_number', 'vat', 'pays_vat', 'countries_id']);
+
             if (! empty($checkBillingAddress)) {
                 $existingBillingAddress = $checkBillingAddress;
-                $checkBillingAddress->update($request->all());
+                $checkBillingAddress->update($addressFields);
                 $mailPointer = false;
             } else {
-                $dataUpdate = $request->all();
+                $dataUpdate = $addressFields;
 
                 /* if ($request->has('billing_type')) {
                     if ($request->get('billing_type') === '0') {
@@ -804,12 +807,13 @@ class JoinTheClubApiController extends Controller
                     }
                 } */
 
-                if (! empty($request->input('id')) && $request->input('id') != null) {
-                    $activeBilling = BillingAddress::query()->select('iban_recipient_name', 'email')->find($request->input('id'));
+                // The replaced address must be the caller's own (#63).
+                $activeBilling = $request->filled('id') ? $request->user()->billingAddress()->find($request->input('id')) : null;
+                if ($activeBilling) {
                     $dataUpdate['iban_recipient_name'] = $activeBilling->iban_recipient_name;
                     $dataUpdate['email'] = $activeBilling->email;
 
-                    BillingAddress::query()->find($request->input('id'))->update(['state' => Availability::STATE['not_valid']]);
+                    $activeBilling->update(['state' => Availability::STATE['not_valid']]);
                     /* if ($dataUpdate['type'] !== BillingAddress::TYPE['client']) {
                         BillingAddress::query()->find($request->input('id'))->where('type', 0)->update(['state' => Availability::STATE['not_valid']]);
                     } */

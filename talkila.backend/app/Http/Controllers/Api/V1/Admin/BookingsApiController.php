@@ -565,9 +565,11 @@ class BookingsApiController extends Controller
         try {
             Log::notice("\n\n".'::BookingApiController::store::$request');
             Log::notice($request->except(Controller::SECRET_INPUT));
-            $newBookingData = $request->all();
+            // Only what the client may choose; money, owners, state and payout columns are set below (#63).
+            $newBookingData = $request->only(['talk_id', 'booking_type', 'anonym', 'message', 'notification_before_meeting', 'booking_id']);
+            $adminPanel = $request->input('admin_panel') && $request->user()?->is_admin; // admins may book any slot for anyone
 
-            if (! empty($newBookingData['start_call_time'])) {
+            if ($request->filled('start_call_time')) {
                 $startCallRequest = $request->input('start_call').' '.$request->input('start_call_time').':00';
             } else {
                 $startCallRequest = $request->input('start_call');
@@ -664,7 +666,7 @@ class BookingsApiController extends Controller
                 /* Call Type Change */
                 // if ($talk['talk_type'] == Talk::TALK_TYPE['group']) {
                 if ($talk['call_type'] == CallTypes::GROUP) {
-                    if ($request->has('admin_panel')) {
+                    if ($adminPanel) {
                         $endCallTime = date('Y-m-d H:i:00', strtotime('+'.$duration.' minutes', strtotime($startCall)));
                         $newBookingData['end_call'] = $endCallTime;
                     } else {
@@ -743,7 +745,7 @@ class BookingsApiController extends Controller
 
                 /* Call Type Change */
                 // if (($talk['talk_type'] == Talk::TALK_TYPE['group'] && $bookedTalksCount >= $talk['max_participiants']) || ($talk['talk_type'] == Talk::TALK_TYPE['face_to_face'] && $isBookingBooked)) {
-                if (($talk['call_type'] == CallTypes::GROUP && $bookedTalksCount >= $talk['max_participiants']) || ($talk['call_type'] == CallTypes::ONE_TO_ONE && $isBookingBooked && ! $request->input('admin_panel'))) {
+                if (($talk['call_type'] == CallTypes::GROUP && $bookedTalksCount >= $talk['max_participiants']) || ($talk['call_type'] == CallTypes::ONE_TO_ONE && $isBookingBooked && ! $adminPanel)) {
                     $response = response()->json([
                         'message' => 'No free time for booking',
                         'success' => false,
@@ -773,7 +775,7 @@ class BookingsApiController extends Controller
                     $user->update(['wallet_balance' => $teacherWaletBallance]);
                 }
 
-                if ($request->has('admin_panel')) {
+                if ($adminPanel) {
                     $client = User::find($participantUserId);
                     $vat_id = $client->vat_id;
                 }
@@ -1051,7 +1053,7 @@ class BookingsApiController extends Controller
                     /* Call Type Change */
                     // $socketRoomRequest['call_type']         = $talk['talk_type'];
                     $socketRoomRequest['call_type'] = $talk['call_type'];
-                    $socketRoomRequest['talk_type'] = $request->input('admin_panel') ? $request->input('talk_type') : $talk['talk_type'];
+                    $socketRoomRequest['talk_type'] = $adminPanel ? $request->input('talk_type') : $talk['talk_type'];
                     $socketRoomRequest['talk_start_time'] = date('Y-m-d H:i:00', strtotime('-1 minutes', strtotime($newBooking->start_call)));
                     $socketRoomRequest['talk_end_time'] = $newBooking->end_call;
                     $socketRoomRequest['state'] = RoomStates::ROOM_PENDING;
@@ -1274,6 +1276,9 @@ class BookingsApiController extends Controller
      */
     public function update(UpdateBookingRequest $request, Booking $booking)
     {
+        // Rewrites price, state and participants: admins only (teachers hold booking_edit too) (#63).
+        abort_unless($request->user()?->is_admin, Response::HTTP_FORBIDDEN);
+
         try {
             Log::notice("\n\n".'::BookingsApiController::update::$request');
             Log::notice($request->except(Controller::SECRET_INPUT));
@@ -1283,7 +1288,7 @@ class BookingsApiController extends Controller
 
             DB::beginTransaction();
 
-            $booking->update($request->all());
+            $booking->update($request->validated());
 
             DB::commit();
 

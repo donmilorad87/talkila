@@ -50,6 +50,7 @@
       "description": "Audit 2026-12-18 regressions: booking/wallet/feedback/talk ownership, SQL in URLs, uploads, Adyen webhook signature, login throttle, no secrets in logs",
       "php": [
         "talkila.backend/tests/Feature/Api/SecurityHardeningApiTest.php",
+        "talkila.backend/tests/Feature/Api/MassAssignmentTest.php",
         "talkila.backend/tests/Feature/Api/CallKickTest.php",
         "talkila.backend/tests/Feature/Api/CallExtensionSenderTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",

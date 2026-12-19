@@ -4,14 +4,10 @@ namespace App\Http\Controllers\Api\V1\Admin;
 
 use App\Exceptions\Handler;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\UpdateBillingAddressRequest;
-use App\Mail\BillingInformationChanged;
 use App\ModelsApi\BillingAddress;
-use App\ModelsApi\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 
 /**
  * @OA\Tag(
@@ -43,94 +39,8 @@ use Illuminate\Support\Facades\Mail;
  *     },
  * )
  */
-
-/**
- * @OA\Put(
- *      path="/v1/billing-addresses/{billing_address}",
- *      operationId="updateBillingAddress",
- *      tags={"BillingAddress"},
- *      summary="Method update of BillingAddressApiController",
- *      description="Method update of BillingAddressApiController",
- *
- *      @OA\Response(
- *          response=202,
- *          description="successful operation",
- *       ),
- *      @OA\Response(response=400, description="Bad request"),
- *      @OA\Response(response=404, description="Resource Not Found"),
- *      @OA\Response(response=500, description="Server error"),
- *      @OA\Response(response=503, description="Service unavailable"),
- *      security={
- *         {
- *             "bearer_token": {}
- *         }
- *     },
- * )
- */
 class BillingAddressApiController extends Controller
 {
-    public function updateBillingAddress(UpdateBillingAddressRequest $request, BillingAddress $billingAddress)
-    {
-        try {
-            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$request');
-            Log::notice($request->except(Controller::SECRET_INPUT));
-
-            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$billingAddress');
-            Log::notice($billingAddress);
-
-            $billingAddress->update(['state' => BillingAddress::STATE['not_valid']]);
-
-            $newBillingAddress = BillingAddress::create($request->all());
-
-            $addressUser = User::query()->where('id', $billingAddress->user_id)->first();
-            $originalBillingAddress = BillingAddress::query()->where('id', $billingAddress->id)->with('countries')->first();
-            $newBillingAddress = BillingAddress::query()->where('id', $newBillingAddress->id)->with('countries')->first();
-
-            Mail::to($addressUser->email)->queue(
-                new BillingInformationChanged(
-                    $request->header('Application-Language', 'en'),
-                    $addressUser->email,
-                    $originalBillingAddress->company_name,
-                    $newBillingAddress->company_name,
-                    $originalBillingAddress->street,
-                    $newBillingAddress->street,
-                    $originalBillingAddress->city,
-                    $newBillingAddress->city,
-                    $originalBillingAddress->zipcode,
-                    $newBillingAddress->zipcode,
-                    $originalBillingAddress->pays_vat,
-                    $newBillingAddress->pays_vat,
-                    $originalBillingAddress->countries->name,
-                    $newBillingAddress->countries->name,
-                    // $newBillingAddress->updated_at
-                    convertToUserTimezone($newBillingAddress->updated_at)
-                )
-            );
-            // Mail::to($addressUser->email)->queue(new BillingInformationChanged($request->header('Application-Language', 'en'), $addressUser->email, $originalBillingAddress->company_name, $newBillingAddress->company_name, $originalBillingAddress->street, $newBillingAddress->street, $originalBillingAddress->city, $newBillingAddress->city, $originalBillingAddress->zipcode, $newBillingAddress->zipcode, $originalBillingAddress->tax_number, $newBillingAddress->tax_number, $originalBillingAddress->countries->name, $newBillingAddress->countries->name, $billingAddress->updated_at))
-            $response = response()->json([
-                'data' => [
-                    'billing_address_id' => $newBillingAddress->id,
-                ],
-                'message' => 'Previous billing address successfully deactivated and new billing address successfully added',
-                'success' => true,
-            ]);
-
-            Log::notice("\n\n".'::BillingAddressApiController::updateBillingAddress::$response');
-            Log::notice($response);
-
-            return $response;
-        } catch (\Exception $exception) {
-            Log::notice(self::class.'::'.__FUNCTION__.' (ERROR)::');
-
-            app(Handler::class)->report($exception, Handler::PRIORITY['HIGH'], Handler::TYPE_EXCEPTION_2200, self::class, __FUNCTION__);
-
-            return response()->json([
-                'message' => 'Error: '.Handler::TYPE_EXCEPTION_2200,
-                'success' => false,
-            ], 500);
-        }
-    }
-
     /**
      * @return JsonResponse
      */

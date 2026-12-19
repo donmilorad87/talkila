@@ -105,12 +105,15 @@ class TalksApiController extends Controller
      * @throws Throwable
      */
     /**
-     * What a teacher may set on their own talk: ratings and reviews come from feedback, the owner from the session, and
-     * of the states only valid / paused / deleted (updated and inappropriate are moderation states).
+     * What a teacher may set on their own talk (an allow-list, #63): ratings and reviews come from feedback, the owner and
+     * billing address from the session, and of the states only valid / paused / deleted (updated and inappropriate are
+     * moderation states).
      */
     private function teacherEditableFields(Request $request): array
     {
-        $data = $request->except(['teacher_user_id', 'ratings', 'reviews', 'created_at', 'updated_at', 'deleted_at']);
+        $data = $request->only(['languages_id', 'anonym_call', 'call_type', 'talk_type', 'interactive_mode', 'repeat', 'headline',
+            'description', 'duration', 'start_time_call', 'end_time_call', 'weekday', 'price', 'max_participiants',
+            'finance_currencies_id', 'talk_categories_id', 'talk_subcategories_id', 'state']);
         if (isset($data['state']) && ! in_array((string) $data['state'], [Talk::STATE['deleted'], Talk::STATE['valid'], Talk::STATE['paused']], true)) {
             unset($data['state']);
         }

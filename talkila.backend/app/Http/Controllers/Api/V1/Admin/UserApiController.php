@@ -1181,7 +1181,11 @@ class UserApiController extends Controller
                 return $response;
             }
 
-            ProfilCv::query()->where('user_id', '=', $request->user()->id)->update($request->all());
+            // A query-builder update skips $fillable: name the columns (#63).
+            $cvFields = $request->only(['type', 'start_date', 'end_date', 'company_name', 'profession', 'profession_id', 'location', 'work_here']);
+            if ($cvFields !== []) {
+                ProfilCv::query()->where('user_id', '=', $request->user()->id)->update($cvFields);
+            }
 
             $notificationData = [
                 'user_id' => $userCv->user_id,

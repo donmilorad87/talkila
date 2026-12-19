@@ -320,7 +320,7 @@ class UserBookmarkedTalksApiController extends Controller
                 $this->unfollowSingleTalk($request);
             }
 
-            $user_bookmarked_talks = UserBookmarkedTalks::create($request->all());
+            $user_bookmarked_talks = UserBookmarkedTalks::create(['user_id' => $request->user()->id, 'talks_id' => $request->input('talks_id')]);
 
             $createdBookmark = Talk::query()->find($user_bookmarked_talks->talks_id)->toArray();
 
@@ -379,7 +379,7 @@ class UserBookmarkedTalksApiController extends Controller
      */
     public function update(UpdateUserBookmarkedTalksRequest $request, $id)
     {
-        UserBookmarkedTalks::query()->find($id)->update($request->all());
+        UserBookmarkedTalks::query()->findOrFail($id)->update($request->validated());
 
         $user_bookmarked_talks = UserBookmarkedTalks::query()->find($id);
 

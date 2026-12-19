@@ -48,7 +48,6 @@ class Talk extends Model implements HasMedia
         'price',
         'max_participiants',
         'finance_currencies_id',
-        'billing_address_id',
         'talk_categories_id',
         'talk_subcategories_id',
         'state',
