@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.16] - 2026-12-19
 ### Security
 - Call log entries keep only what the server records (room, participant, event and the server's own time); fields a client adds to a call event, such as a back-dated time, are ignored.
 ### Fixed
@@ -190,7 +192,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.15...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.16...HEAD
+[1.1.16]: https://github.com/donmilorad87/talkila/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/donmilorad87/talkila/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/donmilorad87/talkila/compare/v1.1.13...v1.1.14
 [1.1.13]: https://github.com/donmilorad87/talkila/compare/v1.1.12...v1.1.13
