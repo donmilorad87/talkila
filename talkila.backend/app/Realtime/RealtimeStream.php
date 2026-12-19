@@ -21,7 +21,7 @@ class RealtimeStream
     /** The loop bound (Power of 10 rule 2): each turn waits at most a second or handles a line. */
     private const MAX_TURNS = 1_000_000;
 
-    private const JSON = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
+    private const JSON_FLAGS = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
 
     /** @var array<string, resource> channel => its hub stream */
     private array $listeners = [];
@@ -146,7 +146,7 @@ class RealtimeStream
     {
         $id = is_string($message['id'] ?? null) ? preg_replace('/[^0-9A-Za-z]/', '', $message['id']) : '';
         $event = (string) preg_replace('/[\r\n]/', '', $message['event']);
-        $data = json_encode(['channel' => $channel, 'event' => $event, 'data' => $message['data'] ?? null], self::JSON);
+        $data = json_encode(['channel' => $channel, 'event' => $event, 'data' => $message['data'] ?? null], self::JSON_FLAGS);
 
         return ($this->emit)(($id !== '' ? "id: $id\n" : '')."event: $event\ndata: $data\n\n");
     }
@@ -170,7 +170,7 @@ class RealtimeStream
                 fclose($this->listeners[$channel]);
                 unset($this->listeners[$channel]);
             }
-            ($this->emit)("event: realtime.denied\ndata: ".json_encode(['channel' => $channel], self::JSON)."\n\n");
+            ($this->emit)("event: realtime.denied\ndata: ".json_encode(['channel' => $channel], self::JSON_FLAGS)."\n\n");
         }
         $this->channels = array_values($this->channels);
     }

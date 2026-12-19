@@ -159,10 +159,13 @@ class RealtimeController extends Controller
         $config = config('broadcasting.connections.hub');
 
         return response()->stream(function () use ($stream, $denied, $config): void {
-            set_time_limit((int) ceil($config['stream_seconds']) + 60);
-            // Every line must leave at once; a test captures the output in its own buffer, which must stay.
-            for ($level = 0; $level < 10 && ob_get_level() > 0 && ! app()->runningUnitTests(); $level++) {
-                ob_end_flush();
+            // A test's PHP process runs on (no time limit for it) and captures the output in a buffer that must stay.
+            if (! app()->runningUnitTests()) {
+                set_time_limit((int) ceil($config['stream_seconds']) + 60);
+                // Every line must leave at once.
+                for ($level = 0; $level < 10 && ob_get_level() > 0; $level++) {
+                    ob_end_flush();
+                }
             }
             self::emit("retry: 3000\n\n");
             foreach ($denied as $channel) {
