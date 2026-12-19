@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Test groups: run one group, several, or all of them (tests/groups.json). See CLAUDE.md "Test groups".
-//   node scripts/test-groups.mjs --list | --check | <groups|all> [--kind=php|e2e|unit] [--print=php|e2e|unit]
+//   node scripts/test-groups.mjs --list | --check | <groups|all> [--kind=php|e2e|unit|ci|hub] [--print=<kind>]
 // Patterns in groups.json are repo-relative paths; `*` is allowed in the file name only (not in directories).
 import { readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join( dirname( fileURLToPath( import.meta.url ) ), '..' );
-const KINDS = [ 'php', 'e2e', 'unit' ];
+const KINDS = [ 'php', 'e2e', 'unit', 'ci', 'hub' ];
 const BACKEND = 'talkila.backend/';
 
 // Where each kind's test files live; --check demands every one of them is in a group.
@@ -18,6 +18,8 @@ const UNIVERSE = {
 		[ 'talkila.backend/tests/Feature/Architecture', /Test\.php$/ ], [ 'talkila.backend/tests/Feature/Console', /Test\.php$/ ] ],
 	e2e: [ [ 'tests/e2e', /\.spec\.js$/ ] ],
 	unit: [ [ 'talkila.backend/public/frontend/tests', /\.test\.m?js$/ ], [ 'tests/unit', /\.test\.m?js$/ ] ],
+	ci: [ [ 'tests/ci', /\.test\.sh$/ ] ],
+	hub: [ [ 'talkila.backend/tests/Hub', /Test\.php$/ ] ],
 };
 
 // Each kind runs through the command the repo already uses (CLAUDE.md); PHPUnit paths are relative to the container's app.
@@ -26,6 +28,10 @@ const COMMANDS = {
 		...files.map( ( file ) => file.slice( BACKEND.length ) ) ] ],
 	e2e: ( files ) => [ 'npx', [ 'playwright', 'test', ...files ] ],
 	unit: ( files ) => [ process.execPath, [ '--test', ...files ] ],
+	// Shell tests of the deploy and host scripts: each file on its own, all of them run even when one fails.
+	ci: ( files ) => [ 'bash', [ '-c', 's=0; for f; do bash "$f" || s=1; done; exit $s', 'ci', ...files ] ],
+	// The realtime hub's tests need PHP 8.5 + Swoole: scripts/test-hub.sh runs them in the hub image (Docker/Hub).
+	hub: ( files ) => [ 'scripts/test-hub.sh', files.map( ( file ) => file.slice( BACKEND.length ) ) ],
 };
 
 export function globToRegExp( pattern ) {

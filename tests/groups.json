@@ -179,6 +179,21 @@
       "unit": [
         "tests/unit/*.test.mjs"
       ]
+    },
+    "hub": {
+      "description": "Realtime hub (Swoole) on the host: the hub server itself, the every-minute keepalive cron",
+      "ci": [
+        "tests/ci/hub-keepalive.test.sh"
+      ],
+      "hub": [
+        "talkila.backend/tests/Hub/*Test.php"
+      ]
+    },
+    "release": {
+      "description": "Release rules: tag matches the version, is newer than every release, is on master",
+      "ci": [
+        "tests/ci/check-release.test.sh"
+      ]
     }
   }
 }

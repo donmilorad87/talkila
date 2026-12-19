@@ -54,3 +54,13 @@ test( 'findProblems: ungrouped test files and patterns that match nothing', () =
 	] );
 	assert.deepEqual( findProblems( manifest, { php: [ 'a/AuthTest.php' ], e2e: [], unit: [] }, listDir ), [] );
 } );
+
+test( 'findProblems: shell tests (ci) and hub tests are kinds the coverage check knows', () => {
+	const withShell = { groups: { hub: { description: 'hub', ci: [ 'c/keepalive.test.sh' ], hub: [ 'h/*Test.php' ] } } };
+	const shellDisk = { c: [ 'keepalive.test.sh' ], h: [ 'HubServerTest.php' ] };
+	const universe = { ci: [ 'c/keepalive.test.sh', 'c/orphan.test.sh' ], hub: [ 'h/HubServerTest.php', 'h/OrphanTest.php' ] };
+	assert.deepEqual( findProblems( withShell, universe, ( dir ) => shellDisk[ dir ] ?? [] ), [
+		'Test file is in no group: c/orphan.test.sh',
+		'Test file is in no group: h/OrphanTest.php',
+	] );
+} );
