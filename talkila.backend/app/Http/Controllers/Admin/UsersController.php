@@ -151,7 +151,7 @@ class UsersController extends Controller
             DB::beginTransaction();
             $request->merge(['youtube_video' => $youtubeVideo]);
 
-            $user = User::create($request->all());
+            $user = User::create($request->only(['state', 'name', 'email', 'password', 'visibility', 'billing_address_id', 'gender', 'description', 'profession', 'youtube_video', 'notification_message', 'profile_picture', 'username']));
             $user->roles()->sync($request->input('roles', []));
 
             if ($request->has('profile_picture')) {
@@ -277,7 +277,7 @@ class UsersController extends Controller
 
         $request->merge(['youtube_video' => $youtubeVideo]);
 
-        $user->update($request->all());
+        $user->update($request->only(['state', 'name', 'email', 'password', 'visibility', 'billing_address_id', 'description', 'youtube_video', 'notification_message', 'deactivation_reason', 'username']));
         $user->roles()->sync($request->input('roles', []));
 
         return redirect()->route('admin.users.index');

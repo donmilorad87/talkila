@@ -30,7 +30,7 @@ class UserReportTypesController extends Controller
 
     public function store(StoreUserReportTypeRequest $request)
     {
-        $userReportType = UserReportType::create($request->all());
+        $userReportType = UserReportType::create($request->only(['name', 'croatian', 'english', 'german']));
 
         return redirect()->route('admin.user-report-types.index');
     }
@@ -44,7 +44,7 @@ class UserReportTypesController extends Controller
 
     public function update(UpdateUserReportTypeRequest $request, UserReportType $userReportType)
     {
-        $userReportType->update($request->all());
+        $userReportType->update($request->only(['name', 'croatian', 'english', 'german']));
 
         return redirect()->route('admin.user-report-types.index');
     }

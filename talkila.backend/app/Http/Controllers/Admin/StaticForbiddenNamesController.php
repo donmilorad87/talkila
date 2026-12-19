@@ -69,7 +69,7 @@ class StaticForbiddenNamesController extends Controller
 
     public function store(StoreStaticForbiddenNameRequest $request)
     {
-        $staticForbiddenName = StaticForbiddenName::create($request->all());
+        $staticForbiddenName = StaticForbiddenName::create($request->validated());
 
         return redirect()->route('admin.static-forbidden-names.index');
     }
@@ -83,7 +83,7 @@ class StaticForbiddenNamesController extends Controller
 
     public function update(UpdateStaticForbiddenNameRequest $request, StaticForbiddenName $staticForbiddenName)
     {
-        $staticForbiddenName->update($request->all());
+        $staticForbiddenName->update($request->validated());
 
         return redirect()->route('admin.static-forbidden-names.index');
     }

@@ -40,7 +40,7 @@ class LanguagesProfilController extends Controller
 
     public function store(StoreLanguagesProfilRequest $request)
     {
-        $languagesProfil = LanguagesProfil::create($request->all());
+        $languagesProfil = LanguagesProfil::create($request->validated());
 
         return redirect()->route('admin.languages-profils.index');
     }
@@ -60,7 +60,7 @@ class LanguagesProfilController extends Controller
 
     public function update(UpdateLanguagesProfilRequest $request, LanguagesProfil $languagesProfil)
     {
-        $languagesProfil->update($request->all());
+        $languagesProfil->update($request->validated());
 
         return redirect()->route('admin.languages-profils.index');
     }

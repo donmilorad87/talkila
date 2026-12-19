@@ -103,7 +103,7 @@ class StaticMetricsController extends Controller
 
     public function store(StoreStaticMetricRequest $request)
     {
-        $staticMetric = StaticMetric::create($request->all());
+        $staticMetric = StaticMetric::create($request->validated());
 
         return redirect()->route('admin.static-metrics.index');
     }
@@ -121,7 +121,7 @@ class StaticMetricsController extends Controller
 
     public function update(UpdateStaticMetricRequest $request, StaticMetric $staticMetric)
     {
-        $staticMetric->update($request->all());
+        $staticMetric->update($request->validated());
 
         return redirect()->route('admin.static-metrics.index');
     }

@@ -75,7 +75,7 @@ class UserVisitedController extends Controller
 
     public function store(StoreUserVisitedRequest $request)
     {
-        $userVisited = UserVisited::create($request->all());
+        $userVisited = UserVisited::create($request->only(['user_id', 'visited_user_id']));
 
         return redirect()->route('admin.user-visiteds.index');
     }
@@ -95,7 +95,7 @@ class UserVisitedController extends Controller
 
     public function update(UpdateUserVisitedRequest $request, UserVisited $userVisited)
     {
-        $userVisited->update($request->all());
+        $userVisited->update($request->only(['user_id', 'visited_user_id']));
 
         return redirect()->route('admin.user-visiteds.index');
     }

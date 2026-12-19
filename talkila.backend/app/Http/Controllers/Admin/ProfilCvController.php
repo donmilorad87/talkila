@@ -84,7 +84,7 @@ class ProfilCvController extends Controller
 
     public function store(StoreProfilCvRequest $request)
     {
-        $profilCv = ProfilCv::create($request->all());
+        $profilCv = ProfilCv::create($request->validated());
 
         return redirect()->route('admin.profile-cvs.index');
     }
@@ -104,7 +104,7 @@ class ProfilCvController extends Controller
 
     public function update(UpdateProfilCvRequest $request, ProfilCv $profilCv)
     {
-        $profilCv->update($request->all());
+        $profilCv->update($request->validated());
 
         return redirect()->route('admin.profile-cvs.index');
     }

@@ -79,7 +79,7 @@ class AvailabilityController extends Controller
 
     public function store(StoreAvailabilityRequest $request)
     {
-        $availability = Availability::create($request->all());
+        $availability = Availability::create($request->only(['user_id', 'state', 'start_time', 'end_time']));
 
         return redirect()->route('admin.availabilities.index');
     }
@@ -97,7 +97,7 @@ class AvailabilityController extends Controller
 
     public function update(UpdateAvailabilityRequest $request, Availability $availability)
     {
-        $availability->update($request->all());
+        $availability->update($request->only(['user_id', 'state', 'start_time', 'end_time']));
 
         return redirect()->route('admin.availabilities.index');
     }

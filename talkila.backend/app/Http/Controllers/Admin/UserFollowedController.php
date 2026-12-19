@@ -77,7 +77,7 @@ class UserFollowedController extends Controller
 
     public function store(StoreUserFollowedRequest $request)
     {
-        $userFollowed = UserFollowed::create($request->all());
+        $userFollowed = UserFollowed::create($request->validated());
 
         return redirect()->route('admin.users-followed.index');
     }
@@ -97,7 +97,7 @@ class UserFollowedController extends Controller
 
     public function update(UpdateUserFollowedRequest $request, UserFollowed $userFollowed)
     {
-        $input = $request->all();
+        $input = $request->validated();
         // $input['state'] = 0;
         $userFollowed->update($input);
 

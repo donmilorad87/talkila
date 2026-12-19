@@ -97,7 +97,7 @@ class BillingAddressController extends Controller
 
     public function store(StoreBillingAddressRequest $request)
     {
-        $billingAddress = BillingAddress::create($request->all());
+        $billingAddress = BillingAddress::create($request->validated());
 
         return redirect()->route('admin.billing-addresses.index');
     }
@@ -115,12 +115,12 @@ class BillingAddressController extends Controller
 
     public function update(UpdateBillingAddressRequest $request, BillingAddress $billingAddress)
     {
-        $billingAddress->update($request->all());
+        $billingAddress->update($request->validated());
 
         if ($billingAddress->created_at != $billingAddress->updated_at) {
             $billingAddress->update(['state' => BillingAddress::STATE['not_valid']]);
 
-            $newBilling = BillingAddress::create($request->all());
+            $newBilling = BillingAddress::create($request->validated());
 
             $addressUser = User::query()->where('id', $billingAddress->user_id)->first();
             $originalBillingAddress = \App\ModelsApi\BillingAddress::query()->where('id', $billingAddress->id)->with('countries')->first();

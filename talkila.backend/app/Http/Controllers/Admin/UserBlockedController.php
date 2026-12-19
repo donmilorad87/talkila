@@ -78,7 +78,7 @@ class UserBlockedController extends Controller
 
     public function store(StoreUserBlockedRequest $request)
     {
-        $userBlocked = UserBlocked::create($request->all());
+        $userBlocked = UserBlocked::create($request->validated());
 
         return redirect()->route('admin.users-blocked.index');
     }
@@ -98,7 +98,7 @@ class UserBlockedController extends Controller
 
     public function update(UpdateUserBlockedRequest $request, UserBlocked $userBlocked)
     {
-        $input = $request->all();
+        $input = $request->validated();
         $input['state'] = 0;
 
         $userBlocked->update($input);

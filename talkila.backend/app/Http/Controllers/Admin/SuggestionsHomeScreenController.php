@@ -170,7 +170,7 @@ class SuggestionsHomeScreenController extends Controller
 
     public function store(StoreSuggestionsHomeScreenRequest $request)
     {
-        $suggestionsHomeScreen = SuggestionsHomeScreen::create($request->all());
+        $suggestionsHomeScreen = SuggestionsHomeScreen::create($request->validated());
 
         return redirect()->back();
     }
@@ -184,7 +184,7 @@ class SuggestionsHomeScreenController extends Controller
 
     public function update(UpdateSuggestionsHomeScreenRequest $request, SuggestionsHomeScreen $suggestionsHomeScreen)
     {
-        $suggestionsHomeScreen->update($request->all());
+        $suggestionsHomeScreen->update($request->validated());
 
         return redirect()->route('admin.suggestions-home-screen.index');
     }

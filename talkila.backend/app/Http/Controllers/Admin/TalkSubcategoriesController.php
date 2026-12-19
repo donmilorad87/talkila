@@ -90,7 +90,7 @@ class TalkSubcategoriesController extends Controller
 
     public function store(StoreTalkSubcategoriesRequest $request)
     {
-        $talkSubcategories = TalkSubcategories::create($request->all());
+        $talkSubcategories = TalkSubcategories::create($request->validated());
 
         return redirect()->route('admin.talk-subcategories.index');
     }
@@ -110,7 +110,7 @@ class TalkSubcategoriesController extends Controller
 
     public function update(UpdateTalksSubcategoriesRequest $request, TalksSubcategories $talksSubcategories, $id)
     {
-        TalkSubcategories::query()->find($id)->update($request->all());
+        TalkSubcategories::query()->find($id)->update($request->only(['talk_categories_id', 'croatian', 'german', 'english']));
 
         return redirect()->route('admin.talks-subcategories.index');
     }

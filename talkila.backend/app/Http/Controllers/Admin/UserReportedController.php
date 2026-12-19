@@ -82,7 +82,7 @@ class UserReportedController extends Controller
 
     public function store(StoreUserReportedRequest $request)
     {
-        $userReported = UserReported::create($request->all());
+        $userReported = UserReported::create($request->only(['user_id', 'reporter_user_id', 'description', 'state']));
 
         return redirect()->route('admin.user-reporteds.index');
     }
@@ -102,7 +102,7 @@ class UserReportedController extends Controller
 
     public function update(UpdateUserReportedRequest $request, UserReported $userReported)
     {
-        $userReported->update($request->all());
+        $userReported->update($request->only(['user_id', 'reporter_user_id', 'description', 'state']));
 
         return redirect()->route('admin.user-reporteds.index');
     }

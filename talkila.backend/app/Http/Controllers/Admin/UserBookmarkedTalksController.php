@@ -67,7 +67,7 @@ class UserBookmarkedTalksController extends Controller
 
     public function store(StoreUserBookmarkedTalksRequest $request)
     {
-        $userBookmarkedTalks = UserBookmarkedTalks::create($request->all());
+        $userBookmarkedTalks = UserBookmarkedTalks::create($request->validated());
 
         return redirect()->route('admin.user-bookmarked-talks.index');
     }
@@ -81,7 +81,7 @@ class UserBookmarkedTalksController extends Controller
 
     public function update(UpdateUserBookmarkedTalksRequest $request, UserBookmarkedTalks $userBookmarkedTalks)
     {
-        $userBookmarkedTalks->update($request->all());
+        $userBookmarkedTalks->update($request->validated());
 
         return redirect()->route('admin.user-bookmarked-talks.index');
     }

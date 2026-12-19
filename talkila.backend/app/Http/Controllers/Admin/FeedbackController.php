@@ -135,7 +135,7 @@ class FeedbackController extends Controller
 
     public function store(StoreFeedbackRequest $request)
     {
-        $feedback = Feedback::create($request->all());
+        $feedback = Feedback::create($request->validated());
 
         if ($media = $request->input('ck-media', false)) {
             Media::whereIn('id', $media)->update(['model_id' => $feedback->id]);
@@ -159,7 +159,7 @@ class FeedbackController extends Controller
 
     public function update(UpdateFeedbackRequest $request, Feedback $feedback)
     {
-        $feedback->update($request->all());
+        $feedback->update($request->validated());
 
         return redirect()->route('admin.feedback.index');
     }

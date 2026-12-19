@@ -79,7 +79,7 @@ class CallsCancellationReasonController extends Controller
 
     public function store(StoreCallsCancellationReasonRequest $request)
     {
-        $callsCancellationReason = CallsCancellationReason::create($request->all());
+        $callsCancellationReason = CallsCancellationReason::create($request->validated());
 
         return redirect()->route('admin.calls-cancellation-reasons.index');
     }
@@ -93,7 +93,7 @@ class CallsCancellationReasonController extends Controller
 
     public function update(UpdateCallsCancellationReasonRequest $request, CallsCancellationReason $callsCancellationReason)
     {
-        $callsCancellationReason->update($request->all());
+        $callsCancellationReason->update($request->validated());
 
         return redirect()->route('admin.calls-cancellation-reasons.index');
     }

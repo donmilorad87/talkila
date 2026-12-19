@@ -171,7 +171,7 @@ class TalkController extends Controller
             }
         }
 
-        $talk = Talk::create($request->all());
+        $talk = Talk::create($request->validated());
 
         if ($media = $request->input('ck-media', false)) {
             Media::whereIn('id', $media)->update(['model_id' => $talk->id]);

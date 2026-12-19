@@ -76,7 +76,7 @@ class SystemLoginController extends Controller
 
     public function store(StoreSystemLoginRequest $request)
     {
-        $systemLogin = SystemLogin::create($request->all());
+        $systemLogin = SystemLogin::create($request->validated());
 
         return redirect()->route('admin.system-logins.index');
     }
@@ -94,7 +94,7 @@ class SystemLoginController extends Controller
 
     public function update(UpdateSystemLoginRequest $request, SystemLogin $systemLogin)
     {
-        $systemLogin->update($request->all());
+        $systemLogin->update($request->validated());
 
         return redirect()->route('admin.system-logins.index');
     }

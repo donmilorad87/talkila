@@ -30,7 +30,7 @@ class FinanceCurrenciesController extends Controller
 
     public function store(StoreFinanceCurrencyRequest $request)
     {
-        $payoutCurrency = FinanceCurrency::create($request->all());
+        $payoutCurrency = FinanceCurrency::create($request->only(['iso_code', 'short_code', 'name', 'value', 'symbol']));
 
         return redirect()->route('admin.payout-currencies.index');
     }
@@ -44,7 +44,7 @@ class FinanceCurrenciesController extends Controller
 
     public function update(UpdateFinanceCurrencyRequest $request, FinanceCurrency $payoutCurrency)
     {
-        $payoutCurrency->update($request->all());
+        $payoutCurrency->update($request->only(['iso_code', 'short_code', 'name', 'value', 'symbol']));
 
         return redirect()->route('admin.payout-currencies.index');
     }

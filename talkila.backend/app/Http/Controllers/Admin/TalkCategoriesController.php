@@ -80,7 +80,7 @@ class TalkCategoriesController extends Controller
 
     public function store(StoreTalkCategoriesRequest $request)
     {
-        $talkCategories = TalkCategories::create($request->all());
+        $talkCategories = TalkCategories::create($request->validated());
 
         return redirect()->route('admin.talk-categories.index');
     }
@@ -95,7 +95,7 @@ class TalkCategoriesController extends Controller
 
     public function update(UpdateTalkCategoriesRequest $request, TalkCategories $talkCategories, $id)
     {
-        TalkCategories::query()->find($id)->update($request->all());
+        TalkCategories::query()->find($id)->update($request->validated());
 
         return redirect()->route('admin.talk-categories.index');
     }

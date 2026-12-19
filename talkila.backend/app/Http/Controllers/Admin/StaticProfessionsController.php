@@ -79,7 +79,7 @@ class StaticProfessionsController extends Controller
 
     public function store(StoreStaticProfessionRequest $request)
     {
-        $staticProfession = StaticProfession::create($request->all());
+        $staticProfession = StaticProfession::create($request->only(['croatian', 'german', 'english', 'spanish', 'french', 'italien']));
 
         return redirect()->route('admin.static-professions.index');
     }
@@ -93,7 +93,7 @@ class StaticProfessionsController extends Controller
 
     public function update(UpdateStaticProfessionRequest $request, StaticProfession $staticProfession)
     {
-        $staticProfession->update($request->all());
+        $staticProfession->update($request->only(['croatian', 'german', 'english', 'spanish', 'french', 'italien']));
 
         return redirect()->route('admin.static-professions.index');
     }

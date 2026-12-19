@@ -30,7 +30,7 @@ class DisposalEmailsController extends Controller
 
     public function store(StoreDisposalEmailRequest $request)
     {
-        $disposalEmail = DisposalEmail::create($request->all());
+        $disposalEmail = DisposalEmail::create($request->validated());
 
         return redirect()->route('admin.disposal-email.index');
     }
@@ -44,7 +44,7 @@ class DisposalEmailsController extends Controller
 
     public function update(UpdateDisposalEmailRequest $request, DisposalEmail $disposalEmails)
     {
-        $disposalEmails->update($request->all());
+        $disposalEmails->update($request->validated());
 
         return redirect()->route('admin.disposal-emails.index');
     }

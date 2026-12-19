@@ -73,7 +73,7 @@ class SocketParticipantController extends Controller
     {
         try {
             DB::beginTransaction();
-            $socketParticipant = SocketParticipant::create($request->all());
+            $socketParticipant = SocketParticipant::create($request->validated());
             DB::commit();
 
             return $socketParticipant;

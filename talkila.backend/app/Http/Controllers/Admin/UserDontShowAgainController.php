@@ -74,7 +74,7 @@ class UserDontShowAgainController extends Controller
 
     public function store(StoreUserDontShowAgainRequest $request)
     {
-        $userDontShowAgain = UserDontShowAgain::create($request->all());
+        $userDontShowAgain = UserDontShowAgain::create($request->validated());
 
         return redirect()->route('admin.user-dont-show-against.index');
     }
@@ -94,7 +94,7 @@ class UserDontShowAgainController extends Controller
 
     public function update(UpdateUserDontShowAgainRequest $request, UserDontShowAgain $userDontShowAgain)
     {
-        $userDontShowAgain->update($request->all());
+        $userDontShowAgain->update($request->validated());
 
         return redirect()->route('admin.user-dont-show-against.index');
     }

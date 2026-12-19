@@ -80,7 +80,7 @@ class CountriesController extends Controller
 
     public function store(StoreCountryRequest $request)
     {
-        $country = Country::create($request->all());
+        $country = Country::create($request->validated());
 
         return redirect()->route('admin.countries.index');
     }
@@ -94,7 +94,7 @@ class CountriesController extends Controller
 
     public function update(UpdateCountryRequest $request, Country $country)
     {
-        $country->update($request->all());
+        $country->update($request->validated());
 
         return redirect()->route('admin.countries.index');
     }

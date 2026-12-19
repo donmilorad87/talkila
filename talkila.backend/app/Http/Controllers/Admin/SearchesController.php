@@ -73,7 +73,7 @@ class SearchesController extends Controller
 
     public function store(StoreSearchRequest $request)
     {
-        $search = Search::create($request->all());
+        $search = Search::create($request->validated());
 
         return redirect()->route('admin.searches.index');
     }
@@ -91,7 +91,7 @@ class SearchesController extends Controller
 
     public function update(UpdateSearchRequest $request, Search $search)
     {
-        $search->update($request->all());
+        $search->update($request->validated());
 
         return redirect()->route('admin.searches.index');
     }

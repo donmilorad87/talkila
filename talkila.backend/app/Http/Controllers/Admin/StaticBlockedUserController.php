@@ -64,7 +64,7 @@ class StaticBlockedUserController extends Controller
 
     public function store(StoreStaticBlockedUserRequest $request)
     {
-        $staticBlockedUser = StaticBlockedUser::create($request->all());
+        $staticBlockedUser = StaticBlockedUser::create($request->validated());
 
         return redirect()->route('admin.static-blocked-users.index');
     }
@@ -78,7 +78,7 @@ class StaticBlockedUserController extends Controller
 
     public function update(UpdateStaticBlockedUserRequest $request, StaticBlockedUser $staticBlockedUser)
     {
-        $staticBlockedUser->update($request->all());
+        $staticBlockedUser->update($request->validated());
 
         return redirect()->route('admin.static-blocked-users.index');
     }

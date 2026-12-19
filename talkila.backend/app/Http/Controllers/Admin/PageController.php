@@ -78,7 +78,7 @@ class PageController extends Controller
 
     public function store(StorePagesRequest $request)
     {
-        $pages = Pages::create($request->all());
+        $pages = Pages::create($request->only(['title', 'slug', 'body', 'meta_data', 'language']));
 
         return redirect()->route('admin.cms.index');
     }
@@ -96,7 +96,7 @@ class PageController extends Controller
     {
         $pages = Pages::find($id);
 
-        $pages->update($request->all());
+        $pages->update($request->only(['title', 'slug', 'body', 'meta_data', 'language']));
 
         return redirect()->route('admin.cms.index');
     }

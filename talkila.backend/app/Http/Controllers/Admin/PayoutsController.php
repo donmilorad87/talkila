@@ -75,7 +75,7 @@ class PayoutsController extends Controller
 
     public function store(StorePayoutRequest $request)
     {
-        $payout = Payout::create($request->all());
+        $payout = Payout::create($request->validated());
 
         return redirect()->route('admin.payout-invoices.index');
     }
@@ -95,7 +95,7 @@ class PayoutsController extends Controller
 
     public function update(UpdatePayoutRequest $request, Payout $payout)
     {
-        $payout->update($request->all());
+        $payout->update($request->validated());
 
         return redirect()->route('admin.payout-invoices.index');
     }

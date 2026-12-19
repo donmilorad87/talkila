@@ -115,7 +115,7 @@ class BookingsController extends Controller
 
     public function store(StoreBookingRequest $request)
     {
-        $bookingData = $request->all();
+        $bookingData = $request->only(['state', 'anonym', 'participant_user_id', 'start_call', 'end_call', 'duration', 'price', 'talk_id', 'message', 'cancellation_reason_id', 'teacher_user_id', 'currency']);
         $bookingData['billing_address_id'] = $request->user()->billing_user_id;
 
         $teacher = User::find($request->input('teacher_user_id'));
@@ -171,7 +171,7 @@ class BookingsController extends Controller
 
     public function update(UpdateBookingRequest $request, Booking $booking)
     {
-        $booking->update($request->all());
+        $booking->update($request->only(['state', 'anonym', 'participant_user_id', 'start_call', 'end_call', 'duration', 'price', 'talk_id', 'message', 'cancellation_reason_id', 'teacher_user_id', 'currency']));
 
         return redirect()->route('admin.bookings.index');
     }

@@ -30,7 +30,7 @@ class LanguagesController extends Controller
 
     public function store(StoreLanguageRequest $request)
     {
-        $language = Language::create($request->all());
+        $language = Language::create($request->validated());
 
         return redirect()->route('admin.languages.index');
     }
@@ -44,7 +44,7 @@ class LanguagesController extends Controller
 
     public function update(UpdateLanguageRequest $request, Language $language)
     {
-        $language->update($request->all());
+        $language->update($request->validated());
 
         return redirect()->route('admin.languages.index');
     }

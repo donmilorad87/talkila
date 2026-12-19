@@ -78,7 +78,7 @@ class BookingsPayoutsController extends Controller
 
     public function store(StoreBookingsPayoutRequest $request)
     {
-        $bookingsPayout = BookingsPayout::create($request->all());
+        $bookingsPayout = BookingsPayout::create($request->validated());
 
         return redirect()->route('admin.bookings-payout-invoices.index');
     }
@@ -98,7 +98,7 @@ class BookingsPayoutsController extends Controller
 
     public function update(UpdateBookingsPayoutRequest $request, BookingsPayout $bookingsPayout)
     {
-        $bookingsPayout->update($request->all());
+        $bookingsPayout->update($request->validated());
 
         return redirect()->route('admin.bookings-payout-invoices.index');
     }

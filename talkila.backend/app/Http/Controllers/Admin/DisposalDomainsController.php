@@ -30,7 +30,7 @@ class DisposalDomainsController extends Controller
 
     public function store(StoreDisposalDomainRequest $request)
     {
-        $disposalDomain = DisposalDomain::create($request->all());
+        $disposalDomain = DisposalDomain::create($request->validated());
 
         return redirect()->route('admin.disposal-domains.index');
     }
@@ -44,7 +44,7 @@ class DisposalDomainsController extends Controller
 
     public function update(UpdateDisposalDomainRequest $request, DisposalDomain $disposalDomain)
     {
-        $disposalDomain->update($request->all());
+        $disposalDomain->update($request->validated());
 
         return redirect()->route('admin.disposal-domains.index');
     }
