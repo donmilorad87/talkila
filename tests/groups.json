@@ -21,6 +21,7 @@
         "talkila.backend/tests/Feature/Api/CallKickTest.php",
         "talkila.backend/tests/Feature/Api/CallRoomDataTest.php",
         "talkila.backend/tests/Feature/Api/BroadcastChannelAuthTest.php",
+        "talkila.backend/tests/Feature/Api/HubBroadcasterTest.php",
         "talkila.backend/tests/Feature/Api/NextTalkTest.php",
         "talkila.backend/tests/Feature/Web/CurrentCallRoomTest.php",
         "talkila.backend/tests/Feature/Web/IncallWithoutTalkTest.php",

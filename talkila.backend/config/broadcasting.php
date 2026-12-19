@@ -11,7 +11,7 @@ return [
     | framework when an event needs to be broadcast. You may set this to
     | any of the connections defined in the "connections" array below.
     |
-    | Supported: "pusher", "redis", "log", "null"
+    | Supported: "hub", "pusher", "redis", "log", "null"
     |
     */
 
@@ -29,6 +29,12 @@ return [
     */
 
     'connections' => [
+
+        // Talkila's own realtime hub (hub/hub.php, a Swoole process on a socket file); browsers stream it over SSE.
+        'hub' => [
+            'driver' => 'hub',
+            'socket' => env('HUB_SOCKET') ?: storage_path('app/hub.sock'),
+        ],
 
         'pusher' => [
             'driver' => 'pusher',
