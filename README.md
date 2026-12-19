@@ -99,7 +99,7 @@ flowchart LR
 |---|---|---|
 | `nginx` | `nginx:1.31-alpine` (custom) | Terminates SSL, serves `public/`, sends PHP to FPM, proxies `/app/` (WebSockets), `/phpmyadmin/`, `/supervisor/`. Binds `127.0.0.8:80/443`. |
 | `laravel` | `php:8.6-fpm` (custom) | Runs the app. **Supervisord** manages php-fpm, 2 queue workers (database queue), the scheduler loop and the Reverb WebSocket server. Workers run as `www-data`. |
-| `mariadb` | `mariadb:12.3` | Main database (newest LTS; production is still MariaDB 11.8). Data in the `talkila_mariadb-data` volume. Binds `127.0.0.8:3306`. Also holds `talkila_test` for PHPUnit. |
+| `mariadb` | `mariadb:12.3` | Main database (newest LTS, same series as production: MariaDB 12.3.4). Data in the `talkila_mariadb-data` volume. Binds `127.0.0.8:3306`. Also holds `talkila_test` for PHPUnit. |
 | `phpmyadmin` | `phpmyadmin:5.2` | Database UI under `/phpmyadmin/`. |
 
 Notes:
@@ -125,7 +125,7 @@ docker compose logs -f laravel                      # app + supervisor logs
 
 ## Application architecture (Laravel)
 
-**Stack:** Laravel 13, PHP 8.6 (production: 8.5), MariaDB 12.3 (production: 11.8), Laravel Passport (API tokens), Laravel Cashier (Stripe), Pusher Channels (WebSockets; Laravel Reverb as self-hosted fallback, Pusher protocol), Twilio SDK, Spatie Media Library, Spatie Webhook Client.
+**Stack:** Laravel 13, PHP 8.6 (production: 8.5), MariaDB 12.3 (production: 12.3.4), Laravel Passport (API tokens), Laravel Cashier (Stripe), Pusher Channels (WebSockets; Laravel Reverb as self-hosted fallback, Pusher protocol), Twilio SDK, Spatie Media Library, Spatie Webhook Client.
 
 ### Layers
 

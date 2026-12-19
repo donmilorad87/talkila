@@ -2,7 +2,7 @@
 
 Everything about getting Talkila to production and keeping it there: the pipeline, the first deployment from zero, everyday releases, database migrations, seeders, maintenance mode, backups, rollbacks and troubleshooting.
 
-**Production:** https://talkila.blazingsun.space · Hostinger shared hosting · PHP 8.5 · MariaDB 11.8 · deployed by GitHub Actions over SSH.
+**Production:** https://talkila.blazingsun.space · Hostinger shared hosting · PHP 8.5 · MariaDB 12.3.4 · deployed by GitHub Actions over SSH.
 
 ## Contents
 
@@ -333,7 +333,7 @@ docker compose exec -u www-data laravel php artisan migrate:rollback # check dow
 docker compose exec -u www-data laravel php artisan migrate          # and up() again
 ```
 
-Commit it, merge, release. The CI tests run every migration on a fresh MariaDB 12.3 (production runs 11.8), so a migration that cannot run fails the build before it can reach production.
+Commit it, merge, release. The CI tests run every migration on a fresh MariaDB 12.3 (production runs 12.3.4 too), so a migration that cannot run fails the build before it can reach production.
 
 ### Rules
 

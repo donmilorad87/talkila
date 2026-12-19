@@ -203,7 +203,7 @@ jobs:
       - name: Summary
         if: ${{ !cancelled() }}
         run: |
-          echo "## 🧪 PHPUnit — API (PHP $(docker compose exec -T laravel php -r 'echo PHP_VERSION;'), MariaDB 11.8)" >> "$GITHUB_STEP_SUMMARY"
+          echo "## 🧪 PHPUnit — API (PHP $(docker compose exec -T laravel php -r 'echo PHP_VERSION;'), MariaDB 12.3)" >> "$GITHUB_STEP_SUMMARY"
           scripts/ci/summary.sh "PHPUnit — API" "${{ steps.tests.outcome }}" php-api.ci.log
 
   web:
@@ -239,7 +239,7 @@ jobs:
       - name: Summary
         if: ${{ !cancelled() }}
         run: |
-          echo "## 🌐 PHPUnit — web routes (PHP $(docker compose exec -T laravel php -r 'echo PHP_VERSION;'), MariaDB 11.8)" >> "$GITHUB_STEP_SUMMARY"
+          echo "## 🌐 PHPUnit — web routes (PHP $(docker compose exec -T laravel php -r 'echo PHP_VERSION;'), MariaDB 12.3)" >> "$GITHUB_STEP_SUMMARY"
           scripts/ci/summary.sh "PHPUnit — web routes" "${{ steps.tests.outcome }}" php-web.ci.log
 
   e2e:

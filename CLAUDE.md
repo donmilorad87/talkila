@@ -53,7 +53,7 @@ docker compose up --build -d
 
 - **Nginx** — SSL termination (self-signed for local.talkila.com), reverse proxy to PHP-FPM, phpMyAdmin, Supervisord, and WebSockets
 - **Laravel** (PHP 8.6-FPM; production is PHP 8.5, and `composer.json` pins `config.platform.php` to 8.5 so the lock file stays installable there) — Supervisord manages: php-fpm, 2x queue workers (database queue), scheduler (every minute), Reverb WebSocket server (port 6001)
-- **MariaDB 12.3 LTS** — Database (production: MariaDB 11.8; DB_CONNECTION=mysql)
+- **MariaDB 12.3 LTS** — Database, locally, in CI and in production (Hostinger: 12.3.4; DB_CONNECTION=mysql)
 - **phpMyAdmin** — Database management UI
 
 ## Common Commands
@@ -84,7 +84,7 @@ autofixes.
 ### Tech Stack
 
 - **Laravel 13.46** on **PHP 8.6** locally / in CI, **PHP 8.5** in production
-- **MariaDB 12.3 LTS** locally / in CI (production: Hostinger MariaDB 11.8)
+- **MariaDB 12.3 LTS** locally, in CI and in production (Hostinger MariaDB 12.3.4)
 - No Redis: cache and sessions are files, the queue is the `jobs` table — the same drivers as production
 - **Pusher Channels** (cluster eu) for WebSockets, locally and in production. `PUSHER_HOST` empty = Pusher; set it only to use a self-hosted Reverb server instead
 - **Spatie MediaLibrary v11** for file/image uploads
@@ -189,7 +189,7 @@ Pattern: **Event → Job → Mail**
 
 ## Database Notes
 
-- **MariaDB 12.3** locally (Docker) and in CI, **11.8** in production. All 216 migrations and the seeders run on it.
+- **MariaDB 12.3** locally (Docker, `mariadb:12.3`), in CI (same image) and in production (12.3.4). All 216 migrations and the seeders run on it.
 - Migrations must stay database-agnostic: use the schema builder (`->change()`), never engine-specific raw SQL.
 
 ## CI/CD
