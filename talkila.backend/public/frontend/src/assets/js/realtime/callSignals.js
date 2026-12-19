@@ -1,18 +1,14 @@
 /**
- * How a call event leaves the page (the one routing table). Signals that change nothing on the server go straight to
- * the room as whispers (POST /realtime/whisper → hub); the server still checks who may send each one
- * (RealtimeController::WHISPERS). Everything else — kick, pick up, hang up, decline, and every extension step, whose
- * prices and names must come from the server — is a POST to /api/socket-event, which writes the call log and
- * broadcasts at once.
+ * How a call event leaves the page (the one routing table). Only signals that change nothing on the server go straight
+ * to the room as whispers (POST /realtime/whisper → hub, checked by RealtimeController::WHISPERS). Everything else —
+ * kick, pick up, hang up, decline, extensions (prices and names come from the server) and the teacher's mic/camera
+ * orders (kept in the call log, so a refresh cannot undo them) — is a POST to /api/socket-event, which checks it,
+ * writes the call log and broadcasts at once.
  *
- * code → { action_on, action } tells the receiving page what to switch (null: no switch), message is the sender's toast.
+ * code → message: the sender's toast.
  */
 export const CALL_SIGNALS = {
     160: { message: 'User has reconnected to room.' }, // RECONNECT_TO_ROOM
-    104: { action_on: 'voice', action: 'off', message: 'User muted.' }, // SUPPLIER_SET_CLIENT_AUDIO_OFF
-    105: { action_on: 'voice', action: 'on', message: 'User unmuted.' }, // SUPPLIER_SET_CLIENT_AUDIO_ON
-    106: { action_on: 'video', action: 'off', message: 'User camera off.' }, // SUPPLIER_SET_CLIENT_VIDEO_OFF
-    107: { action_on: 'video', action: 'on', message: 'User camera on.' }, // SUPPLIER_SET_CLIENT_VIDEO_ON
 }
 
 /**

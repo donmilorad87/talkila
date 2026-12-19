@@ -1,7 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CALL_SIGNALS } from '../src/assets/js/realtime/callSignals.js'
 
 // socketListenFunctions.js is a classic page script: load it with stubbed page globals and take the listeners out.
 const source = readFileSync(new URL('../assets/js/talk/socketListenFunctions.js', import.meta.url), 'utf8')
@@ -16,7 +15,7 @@ function fakePage() {
         }
         return api
     }
-    const window = { Realtime: { private: channel }, callSignals: CALL_SIGNALS }
+    const window = { Realtime: { private: channel } }
     const load = new Function('window', 'Events', 'mute', 'unmute', 'muteVideo', 'unmuteVideo', 'twilioRoom',
         `${source}\nreturn { ClientCallActions_Socket_Listen_Function, ReconnectToRoom_Socket_Listen_Function }`)
     const record = (what) => (arg) => switched.push([what, arg])
@@ -25,21 +24,14 @@ function fakePage() {
     return { handlers, switched, listeners }
 }
 
-test('a teacher mic/camera order whispered to the room switches only the student it is about', () => {
+test('mic/camera orders are not taken from whispers (only the server-checked broadcast counts)', () => {
     const page = fakePage()
     page.listeners.ClientCallActions_Socket_Listen_Function({ user_id: 7, socket_room_id: 3 })
 
-    page.handlers['room.3:client-104']({ user_id: 12, from_user_id: 1 })
-    assert.deepEqual(page.switched, [], 'another student: nothing changes')
-
-    page.handlers['room.3:client-104']({ user_id: 7, from_user_id: 1 })
-    page.handlers['room.3:client-105']({ user_id: '7', from_user_id: 1 })
-    page.handlers['room.3:client-106']({ user_id: 7, from_user_id: 1 })
-    page.handlers['room.3:client-107']({ user_id: 7, from_user_id: 1 })
-    assert.deepEqual(page.switched, [['mute', false], ['unmute', false], ['muteVideo', false], ['unmuteVideo', false]])
+    assert.deepEqual(Object.keys(page.handlers).filter((key) => key.includes('client-')), [])
 })
 
-test('the broadcast ClientCallActions (API path, mobile apps) still switches as before', () => {
+test('the broadcast ClientCallActions switches the student\'s mic', () => {
     const page = fakePage()
     page.listeners.ClientCallActions_Socket_Listen_Function({ user_id: 7, socket_room_id: 3 })
 

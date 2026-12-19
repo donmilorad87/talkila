@@ -3,12 +3,9 @@
 
 
 import { Realtime } from './src/assets/js/realtime/Realtime.js'
-import { CALL_SIGNALS } from './src/assets/js/realtime/callSignals.js'
 import TwilioVideo from 'twilio-video'
 
 // Call events arrive over one Server-Sent Events stream (/realtime/stream); the web session authorizes each channel.
-// The call signals table, for the classic talk/*.js listeners.
-window.callSignals = CALL_SIGNALS
 window.Realtime = new Realtime({ csrfToken: document.querySelector("meta[name='csrf-token']")?.content ?? '' })
 
 const {

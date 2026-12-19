@@ -9,7 +9,7 @@ function SUPPLIER_SET_CLIENT_AUDIO_OFF_Send_Event_Function(call, participant_ide
 }
 
 function SUPPLIER_SET_CLIENT_TO_AUDIO_ON_Send_Event_Function(call, participant_identity) {
-    sendEvents(Events.SUPPLIER_SET_CLIENT_TO_AUDIO_ON, {
+    sendEvents(Events.SUPPLIER_SET_CLIENT_AUDIO_ON, { // the server handles 105; 109 was never defined on this page
         user_id: parseInt(participant_identity)
     }, call)
 }

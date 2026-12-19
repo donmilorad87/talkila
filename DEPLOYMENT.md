@@ -445,7 +445,6 @@ Lives only on the server (`public_html/talkila/.env`, permissions `600`) and in 
 | `CACHE_DRIVER` / `SESSION_DRIVER` / `QUEUE_CONNECTION` | `file` / `file` / `database`: there is no Redis on shared hosting |
 | `SESSION_DOMAIN` / `SESSION_SECURE_COOKIE` | `talkila.blazingsun.space` / `true` |
 | `BROADCAST_DRIVER` | `hub` (the deploy refuses anything else): live events go through the realtime hub, a Swoole process in `~/talkila-hub` on `storage/app/hub.sock` |
-| `SOCKET_SERVER_URL_SHORT` / `SOCKET_SERVER_PORT` | `ws-eu.pusher.com` / `443` (where browsers connect for live call events) |
 | `MAIL_*` | a real mailbox (hPanel → Emails) for delivered e-mail; a Mailtrap sandbox only catches mail |
 | Stripe, PayPal, Twilio, Google, Facebook, Firebase, … | your service keys |
 

@@ -126,9 +126,6 @@ return [
 
     'appBackendServerUrl' => env('APP_BACKEND_URL', 'https://api.talkila.top/v1'),
     'appSocketServerUrl' => env('SOCKET_SERVER_URL', 'https://socket.talkila.top'),
-    'appSocketServerUrlShort' => env('SOCKET_SERVER_URL_SHORT', 'https://socket.talkila.top'),
-
-    'socket_server_port' => env('SOCKET_SERVER_PORT', '443'),
     'iosStoreLink' => env('IOS_STORE', 'https://apps.apple.com/de/app/talkila/id1580285450'),
     'app_store_app_id' => env('IOS_STORE_APP_ID', 1564331828),
     'androidStoreLink' => env('ANDROID_STORE', 'https://play.google.com/store/apps/details?id=com.romic.talkila.production'),

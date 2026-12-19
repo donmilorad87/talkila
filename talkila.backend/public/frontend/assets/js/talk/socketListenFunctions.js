@@ -41,15 +41,6 @@ function ReconnectToRoom_Socket_Listen_Function(call) {
 function ClientCallActions_Socket_Listen_Function(call) {
     window.Realtime.private("user." + call.user_id).listen("ClientCallActions", switchCallAction)
 
-    // The teacher's mic/camera orders arrive as whispers to the whole room: act only on the ones about this user.
-    const room = window.Realtime.private("room." + call.socket_room_id)
-    for (const [code, signal] of Object.entries(window.callSignals)) {
-        if (!signal.action_on) continue
-        room.listenForWhisper(code, function (data) {
-            if (Number(data.user_id) === Number(call.user_id)) switchCallAction(signal)
-        })
-    }
-
     function switchCallAction(data) {
         if (data.action_on === "video") {
             if (data.action === "off") {
