@@ -2,25 +2,11 @@
 //browserify socket.js -o socketBundle.js
 
 
-import Echo from 'laravel-echo'
-import Pusher from 'pusher-js'
+import { Realtime } from './src/assets/js/realtime/Realtime.js'
 import TwilioVideo from 'twilio-video'
 
-window.Pusher = Pusher
-
-window.Echo = new Echo({
-    broadcaster: 'pusher',
-    wsHost: document.getElementById('socketServerUrlShort').textContent.trim(),
-    wssPort: document.getElementById('socketServerPort').value,
-    forceTLS: true,
-    // From .env via configuration_parameters.blade.php: Reverb locally, Pusher Channels in production.
-    key: document.getElementById('pusherAppKey').value,
-    cluster: document.getElementById('pusherAppCluster').value,
-    enabledTransports: ['ws', 'wss'],
-    // Call channels are private: the API token (meta access_token, "Bearer …") signs each subscription.
-    authEndpoint: '/api/broadcasting/auth',
-    auth: { headers: { Authorization: document.querySelector("meta[name='access_token']")?.content ?? '' } }
-});
+// Call events arrive over one Server-Sent Events stream (/realtime/stream); the web session authorizes each channel.
+window.Realtime = new Realtime({ csrfToken: document.querySelector("meta[name='csrf-token']")?.content ?? '' })
 
 const {
     connect,

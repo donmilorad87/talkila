@@ -805,7 +805,7 @@ function hideStuffOnEndCall() {
     document.getElementsByClassName("top-bar-right")[0].innerHTML = getPoTranslate('TALK_END')
     document.getElementsByClassName("video-conference-page")[0].classList.add('dn')
 
-    window.Echo.disconnect()
+    window.Realtime.disconnect()
 
 }
 

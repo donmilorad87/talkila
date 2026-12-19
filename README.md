@@ -226,6 +226,8 @@ participants (the teacher and the booked students). `ExtensionRequest` and `Noti
 `user.{id}` channel. When the teacher kicks a participant, that user gets `SingleUserEndCall` with `is_kicked: true` on
 their `user.{id}` channel, then the server closes their room channel (`event: realtime.denied`); a kicked participant
 is refused that room on every new stream.
+The web client is `public/frontend/src/assets/js/realtime/Realtime.js`, an Echo-compatible subset
+(`Realtime.private('room.3').listen('EndCall', cb)`, `leave`, `whisper`, `listenForWhisper`) over one stream.
 
 Time-driven call logic runs in the scheduler:
 

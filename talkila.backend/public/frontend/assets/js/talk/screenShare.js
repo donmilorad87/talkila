@@ -119,7 +119,7 @@ if (document.getElementsByClassName('share_screen')[0]) {
 
 
 function ScreenShareOn_Socket_Listen_Function(call, userObj) {
-    window.Echo.private("room." + call.socket_room_id).listen("ScreenShareOn", function (data) {
+    window.Realtime.private("room." + call.socket_room_id).listen("ScreenShareOn", function (data) {
 
 
 
@@ -150,7 +150,7 @@ function ScreenShareOn_Socket_Listen_Function(call, userObj) {
 }
 
 function ScreenShareOff_Socket_Listen_Function(call, userObj) {
-    window.Echo.private("room." + call.socket_room_id).listen("ScreenShareOff", function (data) {
+    window.Realtime.private("room." + call.socket_room_id).listen("ScreenShareOff", function (data) {
 
         if (String(data.user_id) !== String(userObj.id)) {
 

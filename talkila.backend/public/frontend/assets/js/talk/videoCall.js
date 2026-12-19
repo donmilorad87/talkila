@@ -588,7 +588,7 @@ function connectToRoom(data) {
     } else if (Number(call.user_type) === UserTypes.PROVIDER) {
         extendCallLogicsProfesor(call)
 
-        window.Echo.private("user." + call.provider_id).listen("ExtensionCancelled", function (data) {
+        window.Realtime.private("user." + call.provider_id).listen("ExtensionCancelled", function (data) {
 
             if (document.getElementById('userCanceledExtendionImage')) {
                 document.getElementById('userCanceledExtendionImage').src = data.client_profile_picture
@@ -725,7 +725,7 @@ function connectToTwillioRoom(data, pointerForRecconection) {
             //onunload occurs when the user navigates away from the page
             //disconect from socket server
             window.onunload = function () {
-                window.Echo.disconnect()
+                window.Realtime.disconnect()
                 if (Number(call.user_type) === UserTypes.CLIENT) {
                     clearInterval(checkForExtendionInterval)
                 }

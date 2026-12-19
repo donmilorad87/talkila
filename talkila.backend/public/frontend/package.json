@@ -16,8 +16,6 @@
   "author": "",
   "license": "PolyForm-Noncommercial-1.0.0",
   "dependencies": {
-    "laravel-echo": "^2.6.3",
-    "pusher-js": "^8.6.0",
     "toastify-js": "^1.12.0",
     "twilio-video": "^2.37.0"
   },

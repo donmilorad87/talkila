@@ -10,7 +10,7 @@ function fakePage() {
     const left = []
     const element = { classList: { remove() {}, add() {} }, textContent: '', innerHTML: '' }
     const window = {
-        Echo: {
+        Realtime: {
             private: (channel) => ({ listen: (event, handler) => { handlers[`${channel}:${event}`] = handler } }),
             leave: (channel) => left.push(channel),
         },
