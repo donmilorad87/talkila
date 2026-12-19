@@ -2503,8 +2503,6 @@ class BookingsApiController extends Controller
                 StaticMetric::query()->where('user_id', $oBookings->teacher_user_id)->decrement('received_booked_hours', $oBookings->duration);
                 StaticMetric::query()->where('user_id', $oBookings->participant_user_id)->decrement('my_booked_hours', $oBookings->duration);
 
-                //            $adyen = new AdyenPaymentController();
-
                 if ($user->id == $oBookings->teacher_user_id) {
                     $teacherRequest = true;
                 }

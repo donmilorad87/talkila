@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\AdyenPaymentController;
 use App\Http\Controllers\Admin\AuditLogsController;
 use App\Http\Controllers\Admin\AvailabilityController;
 use App\Http\Controllers\Admin\BillingAddressController;
@@ -137,10 +136,6 @@ Route::group(['prefix' => '', 'as' => 'admin.'], function () {
     Route::delete('profile-payout-methods/destroy', [PayoutsMethodsController::class, 'massDestroy'])->name('profile-payout-methods.massDestroy');
     Route::resource('profile-payout-methods', PayoutsMethodsController::class)->parameters(['profile-payout-methods' => 'profilPayoutMethod']);
     Route::get('user-payout-methods/{id}', [PayoutsMethodsController::class, 'userPayoutMethod'])->name('user-payout-methods.userPayoutMethod');
-
-    Route::get('adyen-payment-methods', [AdyenPaymentController::class, 'adyenPaymentMethods'])->name('adyen-payment-methods');
-    Route::post('adyen-make-payment', [AdyenPaymentController::class, 'adyenMakePayment'])->name('adyen-make-payment');
-    Route::post('adyen-additional-details', [AdyenPaymentController::class, 'adyenAdditionalDetails'])->name('adyen-additional-details');
 
     // Profil Cvs
     Route::delete('profile-cvs/destroy', [ProfilCvController::class, 'massDestroy'])->name('profile-cvs.massDestroy');

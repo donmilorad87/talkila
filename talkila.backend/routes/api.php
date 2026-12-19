@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Admin\AdyenPaymentController;
 use App\Http\Controllers\Api\V1\Admin\AppFeedbackApiController;
 use App\Http\Controllers\Api\V1\Admin\AvailabilityApiController;
 use App\Http\Controllers\Api\V1\Admin\BillingAddressApiController;
@@ -111,13 +110,6 @@ Route::group(['prefix' => 'v1/frontend', 'as' => 'frontend-api.'], function () {
     Route::get('search-talks', [UserProfileApiController::class, 'searchTalks']);
     Route::get('/talks/{category}/{subcategory}', [UserProfileApiController::class, 'searchTalksByCategory'])->name('talks.category-subcategory');
     Route::get('/talks-search/{category}/{subcategory?}', [UserProfileApiController::class, 'getTalkSearch'])->name('talks-search.category-subcategory');
-});
-
-Route::group(['namespace' => 'Admin', 'middleware' => ['auth:api']], function () {
-    // Adyen
-    Route::any('payment/adyen-payment-methods', [AdyenPaymentController::class, 'adyenPaymentMethods'])->name('adyen-payment-methods');
-    Route::post('payment/payments/', [AdyenPaymentController::class, 'adyenMakePayment']);
-    Route::post('payment/payments/details/', [AdyenPaymentController::class, 'adyenAdditionalDetails']);
 });
 
 Route::group(['prefix' => 'v1', 'as' => 'api.', 'middleware' => ['auth:api']], function () {

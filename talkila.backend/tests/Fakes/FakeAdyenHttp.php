@@ -11,7 +11,7 @@ use Illuminate\Contracts\Container\Container;
 
 /**
  * Adyen without the network: records every request (URL and JSON body) and answers with one canned response.
- * Install with FakeAdyenHttp::install($this->app); AdyenPaymentController resolves its Adyen\Client from the container.
+ * Install with FakeAdyenHttp::install($this->app); App\Services\AdyenRefunds resolves its Adyen\Client from the container.
  */
 class FakeAdyenHttp implements ClientInterface
 {

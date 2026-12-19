@@ -352,17 +352,7 @@ class Handler extends ExceptionHandler
     // UserReportedTypeApiController
     const TYPE_EXCEPTION_4600 = 4600;
 
-    // AdyenPaymentController
-    const TYPE_EXCEPTION_5000 = 5000;
-
-    const TYPE_EXCEPTION_5001 = 5001;
-
-    const TYPE_EXCEPTION_5002 = 5002;
-
-    const TYPE_EXCEPTION_5003 = 5003;
-
-    const TYPE_EXCEPTION_5004 = 5004;
-
+    // Adyen: AdyenRefunds (5005), webhook events (5006+)
     const TYPE_EXCEPTION_5005 = 5005;
 
     const TYPE_EXCEPTION_5006 = 5006;

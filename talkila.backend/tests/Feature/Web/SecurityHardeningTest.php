@@ -94,4 +94,18 @@ class SecurityHardeningTest extends TestCase
     {
         $this->assertFalse(Route::has('admin.adyen-refund-payment-tmp'));
     }
+
+    /** Card #64: the old admin/API Adyen checkout (it logged full payment data) is removed; refunds use App\Services\AdyenRefunds. */
+    public function test_old_adyen_checkout_routes_are_gone(): void
+    {
+        foreach (['admin.adyen-payment-methods', 'admin.adyen-make-payment', 'admin.adyen-additional-details', 'adyen-payment-methods'] as $name) {
+            $this->assertFalse(Route::has($name), $name);
+        }
+        $uris = collect(Route::getRoutes()->getRoutes())->map->uri();
+        foreach (['payment/payments', 'payment/payments/details', 'payment/adyen-payment-methods', 'admin/adyen-make-payment'] as $uri) {
+            $this->assertNotContains($uri, $uris, $uri);
+        }
+        $this->assertFileDoesNotExist(app_path('Http/Controllers/Admin/AdyenPaymentController.php'));
+        $this->assertFileDoesNotExist(app_path('Http/Controllers/AdyenPaymentPageController.php'));
+    }
 }

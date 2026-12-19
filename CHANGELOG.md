@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Removed
+- The old admin and API Adyen checkout (payment methods, make payment, payment details) and its test page, which logged full payment data. Refunds of Adyen payments and Adyen notifications keep working.
 
 ## [1.1.17] - 2026-12-19
 ### Security

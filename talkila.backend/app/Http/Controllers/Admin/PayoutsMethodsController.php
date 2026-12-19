@@ -63,13 +63,7 @@ class PayoutsMethodsController extends Controller
             return $table->make(true);
         }
 
-        //        $users = User::get()->pluck('name')->toArray();
-
-        $adyenPayment = new AdyenPaymentController;
-        $paymentMethods = json_encode($adyenPayment->adyenPaymentMethods());
-        //        dd($paymentMethods);
-
-        return view('admin.payoutsMethods.index', compact('paymentMethods'));
+        return view('admin.payoutsMethods.index');
     }
 
     public function create()

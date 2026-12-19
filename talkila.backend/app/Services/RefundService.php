@@ -6,7 +6,6 @@ namespace App\Services;
 
 use App\Entity\TalkTypes;
 use App\Exceptions\RefundFailed;
-use App\Http\Controllers\Admin\AdyenPaymentController;
 use App\Http\Controllers\Admin\BookingsController;
 use App\Http\Controllers\Admin\StripeController;
 use App\Http\Controllers\PayPal\PayPalHelper;
@@ -149,7 +148,7 @@ class RefundService
             $refunded = match ($gateway['name']) {
                 'stripe' => app(StripeController::class)->refundCharge($gateway['reference'], $gateway['amount'], "refund-request-{$request->id}"),
                 'paypal' => $this->refundPayPal($gateway['reference']),
-                'adyen' => $this->adyenResult(app(AdyenPaymentController::class)->adyenRefundPayment($booking->id, $gateway['amount'])),
+                'adyen' => $this->adyenResult(app(AdyenRefunds::class)->refund($gateway['reference'], $gateway['amount'])),
             };
         } catch (Throwable $exception) {
             Log::error('Gateway refund failed', ['refund_request' => $request->id, 'gateway' => $gateway['name'], 'error' => $exception->getMessage()]);
