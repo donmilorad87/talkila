@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.17] - 2026-12-19
 ### Security
 - Booking, profile CV, billing address, talk, favourite and app feedback requests save only the fields a user may set: owner, price, payout and state columns sent along are ignored, a CV entry or billing address of another account can no longer be changed or copied, and only admins can rewrite a booking through the generic booking update.
 - Admin forms save only the fields shown on the form (or the fields their validation lists); a user's wallet or verification and a booking's payout columns no longer change through an edit form.
@@ -197,7 +199,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.16...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.17...HEAD
+[1.1.17]: https://github.com/donmilorad87/talkila/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/donmilorad87/talkila/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/donmilorad87/talkila/compare/v1.1.14...v1.1.15
 [1.1.14]: https://github.com/donmilorad87/talkila/compare/v1.1.13...v1.1.14
