@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\Auth\PartnerController;
 use App\Http\Controllers\Api\V1\FrontendApiCalls\UserProfileApiController;
 use App\Http\Controllers\Api\V1\HealthController;
+use App\Http\Controllers\RealtimeController;
 use App\Http\Controllers\SocketNetworkQualityController;
 use App\Http\Controllers\TwilioController;
 
@@ -389,4 +390,5 @@ Route::group(['prefix' => 'api', 'middleware' => ['auth:api']], function () {
     Route::post('/network-quality', [SocketNetworkQualityController::class, 'store']);
     Route::post('/user-rooms', [TwilioController::class, 'userRooms']);
     Route::get('/next-talk', [TwilioController::class, 'nextTalk']);
+    Route::post('/realtime/ticket', [RealtimeController::class, 'ticket'])->middleware('throttle:30,1');
 });

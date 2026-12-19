@@ -34,6 +34,11 @@ return [
         'hub' => [
             'driver' => 'hub',
             'socket' => env('HUB_SOCKET') ?: storage_path('app/hub.sock'),
+            // GET /realtime/stream: how long one stream stays open (the page then reconnects), how often it pings and
+            // how often it authorizes its private channels again.
+            'stream_seconds' => 1500,
+            'ping_seconds' => 15,
+            'recheck_seconds' => 30,
         ],
 
         'pusher' => [

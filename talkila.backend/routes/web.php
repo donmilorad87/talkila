@@ -10,7 +10,11 @@ use App\Http\Controllers\Frontend\BookingController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\HomeController as FrontendHomeController;
 use App\Http\Controllers\Frontend\ProfileController;
+use App\Http\Controllers\RealtimeController;
 use App\Http\Controllers\UserVerificationController;
+
+// Live events (server-sent events from the realtime hub): session or ?ticket= login, checked in the controller.
+Route::get('realtime/stream', [RealtimeController::class, 'stream'])->name('realtime.stream');
 
 Route::webhooks('webhook-receiving-url', 'adyen');
 Route::webhooks('websocket-webhook-receiving-url', 'websocket');
