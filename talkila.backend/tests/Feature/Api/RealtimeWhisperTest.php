@@ -21,7 +21,7 @@ use Tests\TestCase;
 
 /**
  * POST /realtime/whisper {channel, event, data}: a call signal that changes nothing on the server goes straight to the
- * hub as "client-<event>", without the queue. Only allow-listed events, only by who may send them.
+ * hub as "client-<event>", without the queue. Only the reconnect signal, only by a participant of the room.
  */
 class RealtimeWhisperTest extends TestCase
 {
@@ -89,28 +89,16 @@ class RealtimeWhisperTest extends TestCase
         $this->assertCount(1, $this->hub->published);
     }
 
-    public function test_only_the_teacher_may_send_mic_and_camera_orders_to_a_student_of_the_call(): void
+    public function test_mic_camera_orders_and_extension_events_are_not_whispers(): void
     {
+        // They carry state (mute) or server-computed prices and names: only /api/socket-event may send them.
         foreach ([Events::SUPPLIER_SET_CLIENT_AUDIO_OFF, Events::SUPPLIER_SET_CLIENT_AUDIO_ON, Events::SUPPLIER_SET_CLIENT_TO_AUDIO_ON,
-            Events::SUPPLIER_SET_CLIENT_VIDEO_OFF, Events::SUPPLIER_SET_CLIENT_VIDEO_ON] as $event) {
-            $this->whisper($this->student, $event, ['user_id' => $this->student->id])->assertForbidden();
-            $this->whisper($this->teacher, $event, ['user_id' => $this->stranger->id])->assertForbidden();
-            $this->whisper($this->teacher, $event, [])->assertForbidden();
-            $this->whisper($this->teacher, $event, ['user_id' => $this->student->id])->assertOk();
+            Events::SUPPLIER_SET_CLIENT_VIDEO_OFF, Events::SUPPLIER_SET_CLIENT_VIDEO_ON, Events::EXTEND_CALL_REQUEST,
+            Events::EXTEND_CALL_CANCELLED, Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REJECT] as $event) {
+            $this->whisper($this->teacher, $event, ['user_id' => $this->student->id])->assertStatus(422);
+            $this->whisper($this->student, $event, ['user_id' => $this->student->id])->assertStatus(422);
         }
-        $this->assertCount(5, $this->hub->published);
-    }
-
-    public function test_extension_requests_come_from_the_student_and_answers_from_the_teacher(): void
-    {
-        foreach ([Events::EXTEND_CALL_REQUEST, Events::EXTEND_CALL_CANCELLED] as $event) {
-            $this->whisper($this->teacher, $event)->assertForbidden();
-            $this->whisper($this->student, $event)->assertOk();
-        }
-        foreach ([Events::EXTEND_CALL_ACCEPT, Events::EXTEND_CALL_REJECT] as $event) {
-            $this->whisper($this->student, $event)->assertForbidden();
-            $this->whisper($this->teacher, $event)->assertOk();
-        }
+        $this->assertSame([], $this->hub->published);
     }
 
     public function test_state_changing_events_are_not_whispers(): void
