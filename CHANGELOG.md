@@ -4,6 +4,8 @@ All notable changes to Talkila. Format: [Keep a Changelog](https://keepachangelo
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.18] - 2026-12-19
 ### Removed
 - The old admin and API Adyen checkout (payment methods, make payment, payment details) and its test page, which logged full payment data. Refunds of Adyen payments and Adyen notifications keep working.
 
@@ -201,7 +203,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 - First release: a booking-based e-learning marketplace where students book teachers and meet them in video or audio calls in the browser.
 - Release tags deploy to talkila.blazingsun.space with maintenance mode during the deploy.
 
-[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.17...HEAD
+[Unreleased]: https://github.com/donmilorad87/talkila/compare/v1.1.18...HEAD
+[1.1.18]: https://github.com/donmilorad87/talkila/compare/v1.1.17...v1.1.18
 [1.1.17]: https://github.com/donmilorad87/talkila/compare/v1.1.16...v1.1.17
 [1.1.16]: https://github.com/donmilorad87/talkila/compare/v1.1.15...v1.1.16
 [1.1.15]: https://github.com/donmilorad87/talkila/compare/v1.1.14...v1.1.15
