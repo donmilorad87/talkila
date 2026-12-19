@@ -3,7 +3,7 @@
 #   1. checks the server is ready (.env exists)          4. migrate, seed the legal policies, rebuild caches
 #   2. maintenance mode on (php artisan down)            5. maintenance mode off (php artisan up)
 #   3. rsync: only changed files are sent; files removed  6. smoke test: /v1/health ok, .env & co. not reachable
-#      from the project are deleted on the server
+#      from the project are deleted on the server        7. realtime hub (scripts/start-hub.sh) runs and is seen
 # If any step after 2 fails, the site STAYS in maintenance (never half-deployed). Recover with `php artisan up`.
 #
 # Env: SSH_HOST SSH_PORT SSH_USER DEPLOY_PATH SSH_KEY_FILE (private key file) [SITE_URL] [PHP_BIN] [RELEASE_DIR]
@@ -93,6 +93,17 @@ for secret_path in .env composer.json artisan vendor/autoload.php storage/logs/l
 	[[ "$code" != 200 ]] || { echo "::error title=Project file is public::$SITE_URL/$secret_path returned 200 — check the root .htaccess" >&2; exit 1; }
 done
 echo "  health: $health; project files are not reachable"
+
+# The realtime hub (scripts/start-hub.sh): started if it does not run, started again if its code changed. The site is
+# already up (it works without live events, pages reconnect), but a hub that does not run fails the deploy.
+echo "▶ Realtime hub"
+hub_state="$(scripts/start-hub.sh)" \
+	|| { echo "::error title=Realtime hub not running::scripts/start-hub.sh failed; the site itself is deployed and up." >&2; exit 1; }
+health=$(curl --silent --max-time 30 "$SITE_URL/v1/health" || true)
+# "hub" is in the health answer only with BROADCAST_DRIVER=hub; then the site must see the hub.
+[[ "$health" != *'"hub":'* || "$health" == *'"hub":"ok"'* ]] \
+	|| { echo "::error title=Realtime hub not seen::the hub started, but $SITE_URL/v1/health says: $health" >&2; exit 1; }
+echo "  hub: $hub_state; health: $health"
 
 {
 	echo "### 🚀 Deployed to $SITE_URL"

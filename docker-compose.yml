@@ -53,6 +53,21 @@ services:
       - talkila-network
     restart: unless-stopped
 
+  # The realtime hub (talkila.backend/hub/hub.php) on PHP 8.5 + Swoole, as on Hostinger (the Laravel image is PHP 8.6,
+  # which Swoole does not support). Opt-in: `docker compose --profile hub up -d hub`, then BROADCAST_DRIVER=hub in .env.
+  # It runs as www-data (33) so php-fpm may use its socket, storage/app/hub.sock.
+  hub:
+    profiles: ["hub"]
+    build:
+      context: ./Docker/Hub
+    image: talkila-hub:local
+    container_name: talkila-hub
+    user: "33:33"
+    volumes:
+      - ./talkila.backend:/var/www/html
+    command: ["php", "/var/www/html/hub/hub.php", "/var/www/html/storage/app/hub.sock"]
+    restart: unless-stopped
+
   # Newest LTS, same series as production (Hostinger MariaDB 12.3.4); CI runs this same image.
   mariadb:
     image: mariadb:12.3
